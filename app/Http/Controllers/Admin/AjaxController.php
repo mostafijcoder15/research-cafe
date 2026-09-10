@@ -44,6 +44,8 @@ use App\Models\Community;
 use App\Models\CommunityAudience;
 use App\Models\CommunityAdvisor;
 use App\Models\CommunityPost;
+use App\Models\CommunityPostComment;
+use App\Models\CommunityPostLike;
 use App\Models\HostManagement;
 use App\Country;
 use Carbon\Carbon;
@@ -1888,6 +1890,16 @@ class AjaxController extends Controller
             );
         }elseif($name=="community_post_store"){
 
+            $type = strtolower(trim((string) $req->type));
+            // normalize common typo / whitespace
+            if (in_array($type, ['resourse', 'resources'], true)) {
+                $type = CommunityPost::TYPE_RESOURCE;
+            }
+            if (!in_array($type, [CommunityPost::TYPE_POST, CommunityPost::TYPE_RESOURCE], true)) {
+                $type = CommunityPost::TYPE_POST;
+            }
+            $req->merge(['type' => $type]);
+
             $rules = [
                 'community_id' => 'required|exists:communities,id',
                 'type'         => 'required|in:post,resource',
@@ -1897,7 +1909,7 @@ class AjaxController extends Controller
                 'file'         => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
             ];
 
-            if ($req->type === 'resource') {
+            if ($type === CommunityPost::TYPE_RESOURCE) {
                 $rules['link_url'] = 'required|url|max:500';
             }
 
@@ -1931,15 +1943,184 @@ class AjaxController extends Controller
                 'community_id' => $req->community_id,
                 'created_by'   => $user->id,
                 'updated_by'   => $user->id,
-                'type'         => $req->type,
+                'type'         => $type,
                 'title'        => $req->title,
                 'body'         => $req->body,
                 'image'        => $imageId,
                 'link_url'     => $req->link_url,
+                'is_pinned'    => $type === CommunityPost::TYPE_POST
+                    ? (int) ((bool) $req->is_pinned)
+                    : 0,
                 'status'       => CommunityPost::STATUS_ACTIVE,
             ]);
 
-            return response(['msg' => 'Posted successfully.']);
+            $msg = $type === CommunityPost::TYPE_RESOURCE
+                ? 'Resource shared successfully.'
+                : 'Posted successfully.';
+
+            return response(['msg' => $msg]);
+
+        }elseif($name=="community_post_like_toggle"){
+
+            $validator = \Validator::make($req->all(), [
+                'post_id' => 'required|integer|exists:community_posts,id',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('admin')->user();
+            if (!$user) {
+                return response(['msg' => 'Unauthorized.'], 401);
+            }
+
+            $post = CommunityPost::active()->findOrFail($req->post_id);
+
+            $existing = CommunityPostLike::where('community_post_id', $post->id)
+                ->where('admin_id', $user->id)
+                ->first();
+
+            if ($existing) {
+                $existing->delete();
+                $liked = false;
+            } else {
+                CommunityPostLike::create([
+                    'community_post_id' => $post->id,
+                    'admin_id' => $user->id,
+                    'member_id' => null,
+                ]);
+                $liked = true;
+            }
+
+            $post->likes_count = CommunityPostLike::where('community_post_id', $post->id)->count();
+            $post->save();
+
+            return response([
+                'msg' => $liked ? 'Liked.' : 'Like removed.',
+                'liked' => $liked,
+                'likes_count' => (int) $post->likes_count,
+                'post_id' => (int) $post->id,
+            ]);
+
+        }elseif($name=="community_post_comment_store"){
+
+            $validator = \Validator::make($req->all(), [
+                'post_id' => 'required|integer|exists:community_posts,id',
+                'body' => 'required|string|max:2000',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('admin')->user();
+            if (!$user) {
+                return response(['msg' => 'Unauthorized.'], 401);
+            }
+
+            $post = CommunityPost::active()->findOrFail($req->post_id);
+
+            $comment = CommunityPostComment::create([
+                'community_post_id' => $post->id,
+                'admin_id' => $user->id,
+                'member_id' => null,
+                'body' => trim($req->body),
+                'status' => CommunityPostComment::STATUS_ACTIVE,
+            ]);
+
+            $post->comments_count = CommunityPostComment::where('community_post_id', $post->id)
+                ->active()
+                ->count();
+            $post->save();
+
+            $comment->load(['admin', 'member']);
+
+            $community = Community::with(['advisors'])->find($post->community_id);
+            $feedLocalTz = local_tz($user, 'Europe/London');
+            $feedDateFormat = 'd M Y, g:i A';
+
+            return response([
+                'msg' => 'Comment posted.',
+                'post_id' => (int) $post->id,
+                'comments_count' => (int) $post->comments_count,
+                'html' => view('research_cafe.cafe_admin.sub_contents.partials.community_post_comment_row', [
+                    'comment' => $comment,
+                    'community' => $community,
+                    'adminUser' => $user,
+                    'feedLocalTz' => $feedLocalTz,
+                    'feedDateFormat' => $feedDateFormat,
+                ])->render(),
+            ]);
+
+        }elseif($name=="community_post_comment_update"){
+
+            $validator = \Validator::make($req->all(), [
+                'comment_id' => 'required|integer|exists:community_post_comments,id',
+                'body' => 'required|string|max:2000',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('admin')->user();
+            if (!$user) {
+                return response(['msg' => 'Unauthorized.'], 401);
+            }
+
+            $comment = CommunityPostComment::active()->findOrFail($req->comment_id);
+            if ((int) $comment->admin_id !== (int) $user->id) {
+                return response(['msg' => 'You can only edit your own comments.'], 403);
+            }
+
+            $comment->body = trim($req->body);
+            $comment->save();
+
+            return response([
+                'msg' => 'Comment updated.',
+                'comment_id' => (int) $comment->id,
+                'body' => $comment->body,
+                'post_id' => (int) $comment->community_post_id,
+            ]);
+
+        }elseif($name=="community_post_comment_delete"){
+
+            $validator = \Validator::make($req->all(), [
+                'comment_id' => 'required|integer|exists:community_post_comments,id',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('admin')->user();
+            if (!$user) {
+                return response(['msg' => 'Unauthorized.'], 401);
+            }
+
+            $comment = CommunityPostComment::active()->findOrFail($req->comment_id);
+            if ((int) $comment->admin_id !== (int) $user->id) {
+                return response(['msg' => 'You can only delete your own comments.'], 403);
+            }
+
+            $comment->status = CommunityPostComment::STATUS_DELETED;
+            $comment->save();
+
+            $post = CommunityPost::find($comment->community_post_id);
+            if ($post) {
+                $post->comments_count = CommunityPostComment::where('community_post_id', $post->id)
+                    ->active()
+                    ->count();
+                $post->save();
+            }
+
+            return response([
+                'msg' => 'Comment deleted.',
+                'comment_id' => (int) $comment->id,
+                'post_id' => (int) $comment->community_post_id,
+                'comments_count' => (int) ($post->comments_count ?? 0),
+            ]);
 
         }elseif($name=="community_member_approve"){
             // status: 0 = Pending; 1 = Approved; 2 = Denied

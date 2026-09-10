@@ -62,6 +62,23 @@ class CommunityPost extends Model
         return $this->belongsTo(Admin::class, 'updated_by');
     }
 
+    public function likes()
+    {
+        return $this->hasMany(CommunityPostLike::class, 'community_post_id');
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(CommunityPostComment::class, 'community_post_id');
+    }
+
+    public function activeComments()
+    {
+        return $this->hasMany(CommunityPostComment::class, 'community_post_id')
+            ->where('status', CommunityPostComment::STATUS_ACTIVE)
+            ->orderBy('created_at');
+    }
+
     public function scopeActive($query)
     {
         return $query->where('status', self::STATUS_ACTIVE);

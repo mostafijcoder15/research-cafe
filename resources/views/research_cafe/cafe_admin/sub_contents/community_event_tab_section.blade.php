@@ -94,7 +94,7 @@
                         <div class="attendee-av person-av--purple">KL</div>
                     </div>
                     <span class="event-rsvp-count">+{{ $goingCount }} going</span>
-                    <button type="button" class="btn gen_btn rsvp" onclick="toggleRsvp(this)"><i class="fi fi-rr-check"></i> RSVP</button>
+                    <button type="button" class="btn gen_btn rsvp" onclick="toggleRsvp(this)"><i class="fi fi-rr-check"></i> Register</button>
                 </div>
             </div>
         </div>

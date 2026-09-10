@@ -1349,6 +1349,17 @@ class ResearchCafeAdminController extends Controller
                 'groupMembers as approved_members_count' => function ($query) {
                     $query->where('status', 1);
                 },
+
+                // Feed tab = active posts + published community events
+                'posts as feed_posts_count' => function ($query) {
+                    $query->where('status', 1);
+                },
+
+                'events as feed_events_count' => function ($query) {
+                    $query->where('status', 1)
+                        ->where('action_type', 'publish')
+                        ->where('create_type', 'community_event');
+                },
             ])
             ->findOrFail($id);
 
@@ -1367,6 +1378,9 @@ class ResearchCafeAdminController extends Controller
             ->whereDate('start_date', '>=', Carbon::today())
             ->orderBy('start_date', 'asc')
             ->get(); 
+
+        $community->feed_count = (int) ($community->feed_posts_count ?? 0)
+            + (int) ($community->feed_events_count ?? 0);
 
         $data = [
             'community'=> $community,

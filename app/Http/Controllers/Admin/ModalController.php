@@ -9,6 +9,7 @@ use App\Models\ReferUser;
 use App\Models\ResearchCafe; 
 use App\Models\Event; 
 use App\Models\HostManagement; 
+use App\Models\CommunityPost;
 use Hash;
 use DB;
 use Session;
@@ -48,7 +49,19 @@ class ModalController extends Controller{
         }elseif($name=="host_profile_edit"){
             $data['hostUser'] = HostManagement::with('user')->find($req->id);
         }elseif($name=="community_post_liked"){
-            
+            $postId = (int) ($req->id ?: $req->post_id);
+            $likes = collect();
+
+            if ($postId > 0) {
+                $likes = \App\Models\CommunityPostLike::with(['admin', 'member'])
+                    ->where('community_post_id', $postId)
+                    ->orderByDesc('created_at')
+                    ->get();
+            }
+
+            $data['post_id'] = $postId;
+            $data['likes'] = $likes;
+
         }elseif($name=="community_evant_details"){
 
             $data['community_events'] = Event::find($req->id); 

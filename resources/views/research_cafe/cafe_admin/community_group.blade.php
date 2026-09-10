@@ -1182,7 +1182,7 @@
                             <button type="button" class="ctab switch_tab act" data-status="feed" onclick="switchTab('feed', this)">
                                 <i class="fi fi-rr-home"></i>
                                 Feed
-                                <span class="ctab-badge">12</span>
+                                <span class="ctab-badge" id="feedTabCount">{{ $community->feed_count ?? 0 }}</span>
                             </button>
                             <button type="button" class="ctab switch_tab" data-status="events" onclick="switchTab('events', this)">
                                 <i class="fi fi-rr-calendar"></i>
@@ -1611,8 +1611,14 @@
 
         $(config.container).load(baseRoute + "?" + form_data, null, function () {
             loadedCommunityTabs[cacheKey] = true;
-            if (tab_status === 'feed' && typeof initQuillEditors === 'function') {
-                initQuillEditors();
+            if (tab_status === 'feed') {
+                if (typeof initQuillEditors === 'function') {
+                    initQuillEditors();
+                }
+                var feedCountText = $('#feedContainer .feed-filter .filter-chip').first().find('.filter-count-badge').first().text();
+                if (feedCountText !== undefined && feedCountText !== '') {
+                    $('#feedTabCount').text(feedCountText.trim());
+                }
             }
             if (tab_status === 'events') {
                 var countText = $('#eventContainer .events-tab-filter[data-format="all"] .filter-count-badge').first().text();
@@ -1743,7 +1749,25 @@
                 linkField.style.display = 'inline-flex';
                 var linkInput = document.getElementById('composeLinkUrl');
                 if (linkInput) linkInput.focus();
+            } else {
+                linkField.style.display = 'none';
             }
+        }
+        var pinWrap = document.getElementById('composePinWrap');
+        if (pinWrap) {
+            pinWrap.style.display = (type === 'post') ? '' : 'none';
+            if (type !== 'post') {
+                var pinCheck = document.getElementById('composePinCheck');
+                var pinHidden = document.getElementById('composeIsPinned');
+                if (pinCheck) pinCheck.checked = false;
+                if (pinHidden) pinHidden.value = '0';
+            }
+        }
+        var submitBtn = document.querySelector('#composeBox .compose-submit');
+        if (submitBtn) {
+            submitBtn.innerHTML = type === 'resource'
+                ? '<i class="fi fi-rr-paper-plane me-1"></i> Share Resource'
+                : '<i class="fi fi-rr-paper-plane me-1"></i> Post';
         }
     }
 
@@ -1759,13 +1783,62 @@
 
     /* ── LIKE ── */
     function toggleLike(btn) {
-        btn.classList.toggle('liked');
-        const html = btn.innerHTML;
-        const num = parseInt(html.replace(/<[^>]*>/g, '').trim());
-        const liked = btn.classList.contains('liked');
-        const icon = liked ? '<i class="fi fi-rr-heart"></i>' : '<i class="fi fi-rr-heart"></i>';
-        btn.innerHTML = icon + ' ' + (liked ? num + 1 : num - 1);
+        var postId = btn.getAttribute('data-post-id');
+        if (!postId) return;
+
+        $.post("{{ route('admin.ajax-post', ['name' => 'community_post_like_toggle']) }}", {
+            _token: "{{ csrf_token() }}",
+            post_id: postId
+        })
+        .done(function (res) {
+            var liked = !!res.liked;
+            var count = parseInt(res.likes_count, 10) || 0;
+
+            document.querySelectorAll('.post-like-btn[data-post-id="' + postId + '"]').forEach(function (el) {
+                el.classList.toggle('liked', liked);
+                var icon = el.querySelector('i');
+                if (icon) {
+                    icon.className = liked ? 'fi fi-sr-heart' : 'fi fi-rr-heart';
+                }
+            });
+
+            document.querySelectorAll('[data-post-id="' + postId + '"] .post-like-count').forEach(function (el) {
+                if (count > 0) {
+                    el.textContent = count;
+                    el.style.display = '';
+                } else {
+                    el.textContent = '';
+                    el.style.display = 'none';
+                }
+            });
+
+            document.querySelectorAll('.post-liked-by-btn[data-post-id="' + postId + '"]').forEach(function (el) {
+                if (count > 0) {
+                    el.style.display = '';
+                    el.classList.add('open_modal_page');
+                } else {
+                    el.style.display = 'none';
+                    el.classList.remove('open_modal_page');
+                }
+            });
+        })
+        .fail(function (err) {
+            if (typeof pop_up_msg === 'function') {
+                pop_up_msg(typeof err_msg === 'function' ? err_msg(err) : 'Unable to update like.', 'error');
+            }
+        });
     }
+
+    // Do not open Liked By modal when there are no likes
+    $(document).off('click.likedByGuard', '.post-liked-by-btn').on('click.likedByGuard', '.post-liked-by-btn', function (e) {
+        var countText = ($(this).find('.post-like-count').text() || '').trim();
+        var count = parseInt(countText, 10) || 0;
+        if (count < 1 || $(this).css('display') === 'none') {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return false;
+        }
+    });
 
     /* ── JOIN ── */
     function toggleJoin() {
@@ -1787,7 +1860,7 @@
         const isGoing = btn.classList.contains('going');
         if (isGoing) {
             btn.className = 'btn gen_btn rsvp';
-            btn.innerHTML = '<i class="fi fi-rr-check"></i> RSVP';
+            btn.innerHTML = '<i class="fi fi-rr-check"></i> Register';
             showToast('RSVP cancelled.');
         } else {
             btn.className = 'btn gen_btn rsvp going';
@@ -1805,7 +1878,140 @@
                 el.style.display === 'none'
                     ? 'block'
                     : 'none';
+            if (el.style.display === 'block') {
+                var input = el.querySelector('.comment-input');
+                if (input) input.focus();
+            }
         }
+    }
+
+    function updateCommentCount(postId, count) {
+        count = parseInt(count, 10) || 0;
+        document.querySelectorAll('.post-comment-btn[data-post-id="' + postId + '"] .post-comment-count').forEach(function (el) {
+            if (count > 0) {
+                el.textContent = count;
+                el.style.display = '';
+            } else {
+                el.textContent = '';
+                el.style.display = 'none';
+            }
+        });
+        document.querySelectorAll('.post-responded-block[data-post-id="' + postId + '"]').forEach(function (el) {
+            el.style.display = count > 0 ? '' : 'none';
+        });
+        document.querySelectorAll('.post-responded-count[data-post-id="' + postId + '"]').forEach(function (el) {
+            el.textContent = count + (count === 1 ? ' person' : ' people');
+        });
+    }
+
+    function submitComment(el) {
+        var row = el.closest('.comment-input-row');
+        var thread = el.closest('.comment-thread');
+        if (!row || !thread) return;
+
+        var input = row.querySelector('.comment-input');
+        var postId = thread.getAttribute('data-post-id');
+        var body = (input && input.value || '').trim();
+        if (!postId || !body) return;
+
+        var btn = row.querySelector('button');
+        if (btn) btn.disabled = true;
+
+        $.post("{{ route('admin.ajax-post', ['name' => 'community_post_comment_store']) }}", {
+            _token: "{{ csrf_token() }}",
+            post_id: postId,
+            body: body
+        })
+        .done(function (res) {
+            var list = thread.querySelector('.comment-list');
+            if (list && res.html) {
+                list.insertAdjacentHTML('beforeend', res.html);
+            }
+            if (input) input.value = '';
+            updateCommentCount(postId, res.comments_count);
+        })
+        .fail(function (err) {
+            if (typeof pop_up_msg === 'function') {
+                pop_up_msg(typeof err_msg === 'function' ? err_msg(err) : 'Unable to post comment.', 'error');
+            }
+        })
+        .always(function () {
+            if (btn) btn.disabled = false;
+        });
+    }
+
+    function startCommentEdit(el) {
+        var row = el.closest('.comment-row');
+        if (!row) return;
+        var text = row.querySelector('.comment-text');
+        var wrap = row.querySelector('.comment-edit-wrap');
+        var input = row.querySelector('.comment-edit-input');
+        if (!text || !wrap || !input) return;
+        input.value = (text.textContent || '').trim();
+        text.style.display = 'none';
+        wrap.style.display = 'block';
+        input.focus();
+    }
+
+    function cancelCommentEdit(el) {
+        var row = el.closest('.comment-row');
+        if (!row) return;
+        var text = row.querySelector('.comment-text');
+        var wrap = row.querySelector('.comment-edit-wrap');
+        if (text) text.style.display = '';
+        if (wrap) wrap.style.display = 'none';
+    }
+
+    function saveCommentEdit(el) {
+        var row = el.closest('.comment-row');
+        if (!row) return;
+        var commentId = row.getAttribute('data-comment-id');
+        var input = row.querySelector('.comment-edit-input');
+        var body = (input && input.value || '').trim();
+        if (!commentId || !body) return;
+
+        $.post("{{ route('admin.ajax-post', ['name' => 'community_post_comment_update']) }}", {
+            _token: "{{ csrf_token() }}",
+            comment_id: commentId,
+            body: body
+        })
+        .done(function (res) {
+            var text = row.querySelector('.comment-text');
+            if (text) {
+                text.textContent = res.body || body;
+                text.style.display = '';
+            }
+            var wrap = row.querySelector('.comment-edit-wrap');
+            if (wrap) wrap.style.display = 'none';
+        })
+        .fail(function (err) {
+            if (typeof pop_up_msg === 'function') {
+                pop_up_msg(typeof err_msg === 'function' ? err_msg(err) : 'Unable to update comment.', 'error');
+            }
+        });
+    }
+
+    function deleteComment(el) {
+        var row = el.closest('.comment-row');
+        if (!row) return;
+        var commentId = row.getAttribute('data-comment-id');
+        if (!commentId) return;
+
+        $.post("{{ route('admin.ajax-post', ['name' => 'community_post_comment_delete']) }}", {
+            _token: "{{ csrf_token() }}",
+            comment_id: commentId
+        })
+        .done(function (res) {
+            row.remove();
+            if (res.post_id) {
+                updateCommentCount(res.post_id, res.comments_count);
+            }
+        })
+        .fail(function (err) {
+            if (typeof pop_up_msg === 'function') {
+                pop_up_msg(typeof err_msg === 'function' ? err_msg(err) : 'Unable to delete comment.', 'error');
+            }
+        });
     }
 
     /* ── EVENT CREATE (Events tab → existing create form) ── */

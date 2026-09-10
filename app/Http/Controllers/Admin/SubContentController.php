@@ -9,6 +9,7 @@ use App\Models\ResearchCafe;
 use App\Models\Event;
 use App\Models\SeatReservationMembership;
 use App\Models\Community;
+use App\Models\CommunityPost;
 use App\Models\HostManagement;
 use App\Country;
 use Carbon\Carbon;
@@ -638,9 +639,95 @@ class SubContentController extends Controller
                 'registeredHostMember'=> $registeredHostMember
             ];
         }elseif($name=="community_feed_tab_section"){
-            $community = Community::findOrFail($req->community_id);
+            $community = Community::with(['advisor', 'advisors', 'ambassador', 'secretary'])
+                ->findOrFail($req->community_id);
+
+            $posts = CommunityPost::with([
+                    'member',
+                    'createdBy',
+                    'activeComments.admin',
+                    'activeComments.member',
+                ])
+                ->where('community_id', $community->id)
+                ->active()
+                ->get();
+
+            $adminUser = Auth::guard('admin')->user();
+            $likedPostIds = [];
+            if ($adminUser && $posts->isNotEmpty()) {
+                $likedPostIds = \App\Models\CommunityPostLike::whereIn('community_post_id', $posts->pluck('id'))
+                    ->where('admin_id', $adminUser->id)
+                    ->pluck('community_post_id')
+                    ->all();
+            }
+
+            $communityEvents = Event::with([
+                    'added_by',
+                    'hostMember',
+                    'hostCompany',
+                    'event_reg_members' => function ($q) {
+                        $q->with('member')->limit(4);
+                    },
+                ])
+                ->withCount('event_reg_members')
+                ->where('community_id', $community->id)
+                ->where('status', 1)
+                ->where('action_type', 'publish')
+                ->where('create_type', 'community_event')
+                ->get();
+
+            $feedItems = collect();
+
+            foreach ($posts as $post) {
+                $postType = strtolower(trim((string) $post->type));
+                if (in_array($postType, ['resourse', 'resources'], true)) {
+                    $postType = CommunityPost::TYPE_RESOURCE;
+                }
+
+                if ($postType === CommunityPost::TYPE_RESOURCE) {
+                    $kind = 'resource';
+                } elseif ($post->is_pinned) {
+                    $kind = 'announcement'; // pinned announcement card
+                } else {
+                    $kind = 'post'; // regular post card
+                }
+
+                $feedItems->push((object) [
+                    'kind' => $kind,
+                    'sort_at' => $post->created_at,
+                    'post' => $post,
+                    'event' => null,
+                ]);
+            }
+
+            foreach ($communityEvents as $event) {
+                $feedItems->push((object) [
+                    'kind' => 'event',
+                    'sort_at' => $event->created_at ?? $event->start_date,
+                    'post' => null,
+                    'event' => $event,
+                ]);
+            }
+
+            $feedItems = $feedItems
+                ->sortByDesc(function ($item) {
+                    return optional($item->sort_at)->timestamp ?? 0;
+                })
+                ->values();
+
+            $announcementsCount = $feedItems->where('kind', 'announcement')->count();
+            $resourceCount = $feedItems->where('kind', 'resource')->count();
+            $eventCount = $feedItems->where('kind', 'event')->count();
+
             $data = [
                 'community' => $community,
+                'feedItems' => $feedItems,
+                'likedPostIds' => $likedPostIds,
+                'adminUser' => $adminUser,
+                'allFeedCount' => $feedItems->count(),
+                'announcementsCount' => $announcementsCount,
+                'eventsCount' => $eventCount,
+                'resourcesCount' => $resourceCount,
             ];
         }elseif($name=="community_event_tab_section"){
             $community = Community::findOrFail($req->community_id);
