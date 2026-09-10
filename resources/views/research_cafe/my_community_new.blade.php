@@ -3,15 +3,18 @@
 @push('css')
 <style>
     .hero .hero-content .right-box {
-        background: #fff;
+        /* background: #fff;
         padding: 1rem;
-        border-radius: 12px;
+        border-radius: 12px; */
         line-height: 1.35;
     }
     .hero .hero-content .right-box .item-part {
         display: flex;
         gap: 12px;
         align-items: center;
+        padding: 1rem;
+        background: #fff;
+        border-radius: 12px;
     }
     .hero .hero-content .right-box .item-part .ava {
         width: 42px;
@@ -38,8 +41,8 @@
         color: var(--text);
     }
     .hero .hero-content .right-box .item-part:first-child {
-        border-bottom: 1px solid #afaad64a;
-        padding-bottom: 1rem;
+        /* border-bottom: 1px solid #afaad64a;
+        padding-bottom: 1rem; */
         margin-bottom: 1rem;
     }
     .hero .hero-content .right-box .item-part:first-child {
@@ -53,6 +56,9 @@
     }
     .hero .hero-content .right-box .item-part:last-child .main-text {
         color: var(--accent);
+    }
+    .hero .hero-content .right-box .item-part:last-child .gen-badge {
+        background: #e468221a;
     }
     .hero .hero-content .right-box .item-part .main-text img {
         width: 1.25rem;
@@ -71,11 +77,9 @@
         border-bottom-right-radius: var(--radius);
         padding: 12px 24px;
     }
-    .invite-box .fi{
-        color: #444c58c9;
-        margin-right: 0.75rem;
-        top: 2px;
-        position: relative;
+    .invite-box img{
+        width: 1.25rem;
+        margin-right: .25rem;
     }
     .invite-box .col-md-8{
         align-content: center;
@@ -102,64 +106,6 @@
         background: #fff;
         color: #e43f52;
         border-color: #e43f52;
-    }
-    .strip{
-        padding: 1.5rem;
-        background: #fff;
-        border-radius: var(--radius);
-    }
-    .strip .flex-box {
-        display: flex;
-        gap: 24px;
-        align-items: center;
-    }
-    .strip .flex-box .flex-ava {
-        width: 75px;
-        height: 75px;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 35px;
-        font-weight: 800;
-        flex-shrink: 0;
-        background: var(--primary-soft);
-        display: block;
-        text-align: center;
-        line-height: 1;
-        align-content: space-around;
-    }
-    .strip.country .flex-box .flex-ava {
-        color: var(--primary);
-    }
-    .strip.campus .flex-box .flex-ava {
-        color: #e46822;
-    }
-    .strip .bold-line {
-        font-family: "Host Grotesk", sans-serif;
-        letter-spacing: .35px;
-        position: inherit;
-        font-size: 20px !important;
-        line-height: 1.25;
-    }
-    .strip .bold-line span {
-        font-weight: 200;
-        font-size: .875rem;
-        color: var(--text-muted);
-    }
-    .strip.country{
-        border-left: 3px solid #5b5bd6;
-        /* background: #f4f4f9f2; */
-    }
-    .strip.campus{
-        border-left: 3px solid #e46822;
-        /* background: #e9e1e2; */
-    }
-    .strip.country .bold-line{
-        color: var(--primary);
-    }
-    .strip.campus .bold-line{
-        color: var(--accent);
     }
     .box{
         background: #fff;
@@ -411,11 +357,17 @@
 
     .box.blank{
         padding: 1.125rem;
-        /* height: 20rem;
+        height: 20rem;
         display: flex;
         align-items: center;
-        justify-content: center; */
-        border: 2px dashed #afaad64a;
+        justify-content: center;
+        border: 3px dotted #afaad64a;
+        background: #f5f3f9;
+        background: #fff;
+    }
+    .box.blank .inner{
+        text-align: center;
+        font-size: .9rem;
     }
     .box.blank .blank-icon{
         width: 48px;
@@ -457,7 +409,7 @@
         width: fit-content;
         z-index: 2;
         position: relative;
-        margin-top: 2rem;
+        margin-top: 3.5rem;
     }
     .filter-box .right-msg .fi{
         top: 1px;
@@ -565,7 +517,6 @@
     .community-bar{
         display: flex;
         justify-content: flex-start;
-        border: 1px solid #afaad64a;
         border-radius: var(--radius);
         background: #fff;
         width: 100%;
@@ -612,6 +563,7 @@
         font-size: 16px;
         font-weight: 600;
         color: var(--text);
+        cursor: pointer;
     }
     .community-bar .part:nth-child(n+2):nth-child(-n+5) .flex-box .flex-ava {
         width: 30px;
@@ -622,9 +574,9 @@
     .suggesion-bar{
         display: flex;
         justify-content: flex-start;
-        border: 2px dashed #afaad64a;
+        border: 3px dotted #afaad64a;
         border-radius: var(--radius);
-        background: #fcf6f6;
+        background: #ecddde;
         width: 100%;
     }
     .suggesion-bar .part:nth-child(1) {
@@ -692,40 +644,44 @@
                     <div class="hero-blob-crimson"></div>
                     <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
-                            <div class="col-md-7">
+                            <div class="col-md-6">
                                 <div class="sec-eyebrow">Learn, Practice and Grow Together</div>
                                 <h1>Grow with a community <br> that's already around you</h1>
                                 <span class="hero-sub">
                                     From your country to your campus, local communities give you the resources, support, and connections to learn and practice alongside fellow researchers.
                                 </span>
                             </div>
-                            <div class="col-md-5">
+                            <div class="col-md-6">
                                 <div class="right-box">
                                     <div class="item-part">
-                                        <div class="ava">
+                                        {{-- <div class="ava">
                                             <i class="fi fi-rr-marker"></i>
-                                        </div>
+                                        </div> --}}
                                         <div>
-                                            <div class="light-text mt-0">You're based in</div>
+                                            <div class="main-text gen-badge">Country Community</div>
+                                            <div class="light-text">Connect with researchers based in your country - share opportunities, attend local events, and grow together.</div>
+                                            {{-- <div class="light-text mt-0">You're based in</div>
                                             <div class="main-text">
                                                 {{ $cafeUser->presentLocation->name ?? 'United Kingdom' }}
                                                 @php
                                                     $flagCode = strtolower($cafeUser->presentLocation->iso_3166_2 ?? 'gb');
                                                 @endphp
                                                 <img src="{{ asset('assets/img/flags/4x3/'.$flagCode.'.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
-                                            </div>
+                                            </div> --}}
                                         </div>
                                     </div>
                                     @if(in_array((int) ($cafeUser->current_level ?? 0), [1, 3], true))
                                     <div class="item-part">
-                                        <div class="ava">
+                                        {{-- <div class="ava">
                                             <i class="fi fi-rr-school"></i>
-                                        </div>
+                                        </div> --}}
                                         <div>
-                                            <div class="light-text mt-0">You're a student of</div>
+                                            <div class="main-text gen-badge">Campus Community</div>
+                                            <div class="light-text">Meet like-minded people from your campus, learn new research skills, practice together, and exchange ideas.</div>
+                                            {{-- <div class="light-text mt-0">You're a student of</div>
                                             <div class="main-text">
                                                 {{ $cafeUser->university ?? 'University A' }} @if(!empty($cafeUser->instituteCountry->name)), {{ $cafeUser->instituteCountry->name }}@endif
-                                            </div>
+                                            </div> --}}
                                         </div>
                                     </div>
                                     @endif
@@ -738,7 +694,8 @@
                 <div class="invite-box mb-4">
                     <div class="row">
                         <div class="col-md-8">
-                            <i class="fi fi-rr-invite-alt"></i>You have been invited to join the community <span class="bold-line-sm">United Kingdom Community</span>
+                            <img src="{{ asset('web/images/community.png') }}" class="img-fluid" alt="">
+                            You have been invited to join the community <span class="bold-line-sm">United Kingdom Community</span>
                         </div>
                         <div class="col-md-4">
                             <div class="d-flex">
@@ -749,50 +706,6 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-12 mb-4">
-                        <div class="strip country">
-                            <div class="row">
-                                <div class="col-md-9">
-                                    <div class="flex-box">
-                                        <div class="flex-ava">
-                                            <i class="fi fi-rr-marker"></i>
-                                        </div>
-                                        <div>
-                                            <div class="bold-line">
-                                                Country Community <br>
-                                                <span>Connect with researchers based in your country - share opportunities, attend local events, and grow together.</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 text-end">
-                                    {{-- <div class="gen-badge dark-blue mt-4">Matched by your location</div> --}}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-12 mb-4">
-                        <div class="strip campus">
-                            <div class="row">
-                                <div class="col-md-9">
-                                    <div class="flex-box">
-                                        <div class="flex-ava">
-                                            <i class="fi fi-rr-school"></i>
-                                        </div>
-                                        <div>
-                                            <div class="bold-line">
-                                                Campus Community <br>
-                                                <span>Meet researchers from your own institute - matched by the university or campus on your profile.</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 text-end">
-                                    {{-- <div class="gen-badge orange mt-4">Matched by your institute</div> --}}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     @forelse($communities as $community)
                         @php
                             $isCountry = $community->community_type === 'country';
@@ -1038,24 +951,12 @@
                     @empty
                     <div class="col-md-12">
                         <div class="box blank">
-                            <div class="row">
-                                <div class="col-md-6 text-center px-5">
-                                    <div class="blank-icon">
-                                        <i class="fi fi-rr-not-found-magnifying-glass"></i>
-                                    </div>
-                                    <div class="bold-line-sm title mb-1">We’re Not in Bangladesh Yet</div>
-                                    <p>We’re looking for passionate academic leaders to help establish and represent our community in <span class="bold-line-sm">Bangladesh</span>. If you’re interested in taking an active role in building our community in the country, we’d love to hear from you.</p>
+                            <div class="inner">
+                                <div class="blank-icon">
+                                    <i class="fi fi-rr-not-found-magnifying-glass"></i>
                                 </div>
-                                <div class="col-md-6 text-center px-5">
-                                    <div class="blank-icon hidden">
-                                        <i class="fi fi-rr-not-found-magnifying-glass"></i>
-                                    </div>
-                                    <div class="bold-line-sm title mb-1">Interested in getting involved?</div>
-                                    <p>Register your interest and tell us a little about yourself. Our team will review your submission and, if there is sufficient interest, we will work with you to establish and grow our local community in <span class="bold-line-sm">Bangladesh</span>.</p>
-                                </div>
-                                <div class="col-md-12 text-center mt-3">
-                                    <button type="button" class="btn-rc-light">Register Your Interest →</button>
-                                </div>
+                                <p class="text-danger mb-0">We don’t have a local community in <strong>Bangladesh</strong> yet.</p>
+                                <p class="mb-0">Stay connected for future updates.</p>
                             </div>
                         </div>
                     </div>
@@ -1067,7 +968,7 @@
                                 <div class="col-md-7">
                                     <div class="bold-line">
                                         Join our Research Café community at your campus <br>
-                                        <span>Students like you are joining our on-campus communities across the world to learn, practice and exchange research skills.</span>
+                                        <span>Students like you are joining our on-campus communities across the world <br> to learn, practice and exchange research skills.</span>
                                     </div>
                                 </div>
                                 <div class="col-md-5">
@@ -1102,7 +1003,7 @@
                                         <i class="fi fi-rr-school"></i>
                                     </div>
                                     <div>
-                                        <div class="main-line">Aston University Community</div>
+                                        <div class="main-line open_modal_page hov_clr" data-url="{{ route('modal-get',['name'=>'campus_community_details'])}}" data-eye_brow="Community Details" data-title="Aston University Community">Aston University Community</div>
                                         <div class="icon-text mt-0">
                                             <div class="item">
                                                 Aston University
@@ -1135,7 +1036,7 @@
                                         <div class="bold-line-sm">54</div>
                                         <div class="icon-text mt-0">
                                             <div class="item">
-                                                Total Members
+                                                Members
                                             </div>
                                         </div>
                                     </div>
@@ -1167,7 +1068,7 @@
                                         <i class="fi fi-rr-school"></i>
                                     </div>
                                     <div>
-                                        <div class="main-line">SOAS University Community</div>
+                                        <div class="main-line open_modal_page hov_clr" data-url="{{ route('modal-get',['name'=>'campus_community_details'])}}" data-eye_brow="Community Details" data-title="Aston University Community">SOAS University Community</div>
                                         <div class="icon-text mt-0">
                                             <div class="item">
                                                 SOAS University of London
@@ -1200,7 +1101,7 @@
                                         <div class="bold-line-sm">15</div>
                                         <div class="icon-text mt-0">
                                             <div class="item">
-                                                Total Members
+                                                Members
                                             </div>
                                         </div>
                                     </div>
@@ -1232,7 +1133,7 @@
                                         <i class="fi fi-rr-school"></i>
                                     </div>
                                     <div>
-                                        <div class="main-line">Liverpool University Community</div>
+                                        <div class="main-line open_modal_page hov_clr" data-url="{{ route('modal-get',['name'=>'campus_community_details'])}}" data-eye_brow="Community Details" data-title="Aston University Community">Liverpool University Community</div>
                                         <div class="icon-text mt-0">
                                             <div class="item">
                                                 University of Liverpool
@@ -1265,7 +1166,7 @@
                                         <div class="bold-line-sm">54</div>
                                         <div class="icon-text mt-0">
                                             <div class="item">
-                                                Total Members
+                                                Members
                                             </div>
                                         </div>
                                     </div>
@@ -1294,20 +1195,20 @@
                             <div class="part">
                                 <div class="flex-box">
                                     <div class="flex-ava">
-                                        <i class="fi fi-rr-not-found-magnifying-glass"></i>
+                                        <i class="fi fi-rr-search"></i>
                                     </div>
                                     <div>
-                                        <div class="main-line">Don't see your university?</div>
+                                        <div class="main-line">Your campus isn’t part of our community yet.</div>
                                         <div class="icon-text mt-0">
                                             <div class="item">
-                                                Suggest a campus and we'll help set up a Campus Advisor and Ambassador.
+                                                Suggest your campus, and we’ll work on bringing our community to you.
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="part">
-                                <button type="button" class="btn-rc-light">Suggest a Campus</button>
+                                <button type="button" class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'suggest_a_campus'])}}" data-eye_brow="Suggest a Campus" data-title="Bring Research Café to your University">Suggest a Campus</button>
                             </div>
                         </div>
                         {{-- <div class="box blank">
