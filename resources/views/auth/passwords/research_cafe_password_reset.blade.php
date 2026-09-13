@@ -467,7 +467,7 @@
                     </div>
                 @endif
 
-               <form method="POST" action="{{ url('/cafe/password/reset') }}">
+               <form method="POST" action="{{ url('/password/reset') }}">
                 @csrf
                 <input type="hidden" name="token" value="{{ $token }}">
                   <input id="email" type="email" class="@error('email') is-invalid @enderror" name="email"value="{{ $email }}" required autocomplete="email" autofocus placeholder="Email Address" readonly>

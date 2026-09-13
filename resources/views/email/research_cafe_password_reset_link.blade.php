@@ -149,7 +149,7 @@
                   
       <div
          style="font-family: Helvetica,Arial,sans-serif !important;font-size:14px;font-weight:800;line-height:1;text-align:center;text-decoration:white;color:#333e49;"
-      ><a href="{{ url('cafe/password/reset', $info['token_email']) }}" style="text-align:center; display: inline-block; background: #2c2d4d; color: white; font-family: Helvetica,Arial,sans-serif !important; font-size: 14px; font-weight: bolder; line-height: 120%; letter-spacing: .4px;  margin: 0; text-decoration: none; text-transform: none; padding: 10px 25px; mso-padding-alt: 0px; border-radius: 30px;"> Reset Password</a></div>
+      ><a href="{{ url('/password/reset', $info['token_email']) }}" style="text-align:center; display: inline-block; background: #2c2d4d; color: white; font-family: Helvetica,Arial,sans-serif !important; font-size: 14px; font-weight: bolder; line-height: 120%; letter-spacing: .4px;  margin: 0; text-decoration: none; text-transform: none; padding: 10px 25px; mso-padding-alt: 0px; border-radius: 30px;"> Reset Password</a></div>
     
                 </td>
               </tr>
@@ -161,7 +161,7 @@
                   <div
                     style="font-family: Helvetica,Arial,sans-serif !important;font-size:14px;font-weight:400;line-height:1;text-align:left;color:#333e49;"
                   >If the link doesn’t work, copy and paste this URL into your browser: <br>
-                  {{ url('cafe/password/reset', $info['token_email']) }}</div>
+                  {{ url('/password/reset', $info['token_email']) }}</div>
     
                 </td>
               </tr>  --}}
