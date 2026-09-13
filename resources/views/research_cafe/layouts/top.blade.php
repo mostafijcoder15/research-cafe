@@ -506,8 +506,8 @@
             background-color: #e9ecef;
         }
         .breadcrumb .breadcrumb-item {
-            font-size: .85rem;
-            font-weight: 400;
+            font-size: .825rem;
+            font-weight: 300;
             margin-bottom: 0 !important;
         }
         .breadcrumb .breadcrumb-item a {

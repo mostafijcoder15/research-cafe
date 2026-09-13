@@ -174,16 +174,15 @@
         flex-shrink: 0;
     }
     .form-topbar .form-topbar-title {
-        font-size: 16px;
-        font-weight: 800;
+        font-size: 13.5px;
+        font-weight: 600;
         color: var(--navy);
-        letter-spacing: -0.2px;
         line-height: 1.2;
     }
     .form-topbar .form-topbar-sub {
-        font-size: 12.5px;
-        color: var(--text-muted);
-        font-weight: 600;
+        font-size: 12px;
+        color: #8886aa;
+        font-weight: 400;
         margin-top: 2px;
     }
     .form-topbar .step-trail {
@@ -843,15 +842,15 @@
         align-items: center;
     }
     .accordion .acc-title {
-        font-size: 15px;
-        font-weight: 700;
+        font-size: 13.5px;
+        font-weight: 600;
         color: var(--navy);
     }
     .accordion .acc-sub {
         font-size: 12.5px;
-        color: var(--text-muted);
-        margin-top: 3px;
-        font-weight: 500;
+        color: #8886aa;
+        margin-top: 0;
+        font-weight: 400;
     }
     .accordion .acc-toggle {
         width: 32px;
@@ -952,9 +951,9 @@
         margin-top: 4px;
     }
     .accordion .add-btn:hover {
-        background: var(--navy-mid);
+        background: #372580;
         color: #fff;
-        border-color: var(--navy-mid);
+        border-color: #372580;
         border-style: solid;
         box-shadow: 0 2px 12px rgba(30, 27, 58, 0.22);
     }
@@ -1154,20 +1153,20 @@
         margin-bottom: 16px;
     }
     .review-meta-key {
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 600;
-        color: var(--text-muted);
+        color: #5a5780;
         text-transform: uppercase;
         letter-spacing: 0.8px;
         margin-bottom: 4px;
     }
     .review-meta-val {
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 500;
     }
     .review-meta-val-lg {
-        font-size: 15px;
-        font-weight: 700;
+        font-size: 13px;
+        font-weight: 500;
         color: var(--navy);
     }
     .review-meta-val-link {
@@ -1320,10 +1319,12 @@
         margin-bottom: 16px;
         background: var(--accent-c);
     }
-
+    .publish-panel .alert {
+        font-size: 12px;
+    }
     .publish-panel-title {
         font-size: 14px;
-        font-weight: 700;
+        font-weight: 600;
         color: #fff;
         margin-bottom: 6px;
     }
@@ -1346,7 +1347,7 @@
     }
     .sidebar-panel-title {
         font-size: 13px;
-        font-weight: 700;
+        font-weight: 600;
         color: var(--text);
         margin-bottom: 14px;
     }
@@ -1367,8 +1368,8 @@
         justify-content: center;
     }
     .completion-pct {
-        font-size: 18px;
-        font-weight: 700;
+        font-size: 16px;
+        font-weight: 600;
         color: var(--text);
     }
     .completion-label {
@@ -1384,8 +1385,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        font-size: 13px;
-        font-weight: 500;
+        font-weight: 300;
     }
     .completion-icon {
         width: 20px;
@@ -1416,11 +1416,11 @@
     .snapshot-label {
         font-size: 12px;
         color: var(--text-muted);
-        font-weight: 500;
+        font-weight: 400;
     }
     .snapshot-val {
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--text);
     }
     .snapshot-val-primary {
@@ -1787,7 +1787,7 @@
                     <div class="hero-blob-crimson"></div>
                     <div class="px-4 hero-content">
                         <div class="row align-items-end g-4">
-                            <div class="col-lg-8">
+                            <div class="col-lg-12">
                                 <div class="sec-eyebrow">
                                     <span class="gen-badge course">Course</span>
                                     @if(!empty($editCourse->generate_code))

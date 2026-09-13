@@ -1700,10 +1700,10 @@
         }
 
         .guide-btn{
-            font-size: 15px;
-            font-weight: 300;
+            font-size: 12px;
+            font-weight: 400;
             color: #4e4b6e;
-            width: 10rem;
+            width: 11rem;
             margin-left: auto;
         }
         .sec-label .single-guide-btn{

@@ -45,19 +45,19 @@
         padding-bottom: 1rem; */
         margin-bottom: 1rem;
     }
-    .hero .hero-content .right-box .item-part:first-child {
+    .hero .hero-content .right-box .item-part.country {
         color: var(--primary);
     }
-    .hero .hero-content .right-box .item-part:last-child {
+    .hero .hero-content .right-box .item-part.campus {
         color: var(--accent);
     }
-    .hero .hero-content .right-box .item-part:first-child .main-text {
+    .hero .hero-content .right-box .item-part.country .main-text {
         color: var(--primary);
     }
-    .hero .hero-content .right-box .item-part:last-child .main-text {
+    .hero .hero-content .right-box .item-part.campus .main-text {
         color: var(--accent);
     }
-    .hero .hero-content .right-box .item-part:last-child .gen-badge {
+    .hero .hero-content .right-box .item-part.campus .gen-badge {
         background: #e468221a;
     }
     .hero .hero-content .right-box .item-part .main-text img {
@@ -653,7 +653,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="right-box">
-                                    <div class="item-part">
+                                    <div class="item-part country">
                                         {{-- <div class="ava">
                                             <i class="fi fi-rr-marker"></i>
                                         </div> --}}
@@ -671,7 +671,7 @@
                                         </div>
                                     </div>
                                     @if(in_array((int) ($cafeUser->current_level ?? 0), [1, 3], true))
-                                    <div class="item-part">
+                                    <div class="item-part campus">
                                         {{-- <div class="ava">
                                             <i class="fi fi-rr-school"></i>
                                         </div> --}}

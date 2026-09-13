@@ -691,7 +691,7 @@
 }
 .info-row .info-key {
 	font-size: 10px;
-	font-weight: 700;
+	font-weight: 600;
 	color: #5a5780;
 	text-transform: uppercase;
 	letter-spacing: 0.8px;

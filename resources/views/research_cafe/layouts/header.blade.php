@@ -1075,6 +1075,7 @@
                             Request::is('consultant-agreement') ||
                             Request::is('consultant/workshop/*') ||
                             Request::is('consultant/course/*') ||
+                            Request::is('community-guideline') ||
                             Request::is('create-workshop-guide') ||
                             Request::is('create-course-guide')
                         )
@@ -1088,8 +1089,6 @@
                                     'consultant-dashboard',
                                     'consultant/workshop/*',
                                     'consultant/course/*',
-                                    'create-workshop-guide',
-                                    'create-course-guide',
                                     'manage-session-details/*'
                                 ]) ? 'active' : '' }}">
                                     <a href="{{ url('/consultant-dashboard') }}" class="sub-menu-item">
