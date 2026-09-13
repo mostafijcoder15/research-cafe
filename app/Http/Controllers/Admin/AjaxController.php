@@ -1191,6 +1191,12 @@ class AjaxController extends Controller
         }elseif($name=="store_community"){
 
             $req->merge([
+                'audience' => collect(Arr::wrap($req->input('audience', [])))
+                    ->map(fn ($id) => (int) $id)
+                    ->filter(fn ($id) => $id >= 1 && $id <= 6)
+                    ->unique()
+                    ->values()
+                    ->all(),
                 'advisor_id' => collect(Arr::wrap($req->input('advisor_id', [])))
                     ->filter(fn ($id) => filled($id))
                     ->map(fn ($id) => (int) $id)

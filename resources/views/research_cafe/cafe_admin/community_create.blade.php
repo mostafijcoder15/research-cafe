@@ -953,7 +953,7 @@
                                                     @foreach($communityAudienceList as $audienceId => $audienceItem)
                                                     <div class="col-sm-6 col-lg-4">
                                                         <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="{{ $audienceId }}" class="d-none">
+                                                            <input type="checkbox" name="audience[]" value="{{ $audienceId }}" data-audience-id="{{ $audienceId }}" class="d-none audience-checkbox">
                                                             <div class="aud-ic">
                                                                 <i class="fi {{ $audienceItem['icon'] }}"></i>
                                                             </div>
@@ -1301,7 +1301,7 @@
                                                     @foreach($communityAudienceList as $audienceId => $audienceItem)
                                                     <div class="col-sm-6 col-lg-4">
                                                         <div class="aud-card">
-                                                            <input type="checkbox" name="audience[]" value="{{ $audienceId }}" class="d-none">
+                                                            <input type="checkbox" name="audience[]" value="{{ $audienceId }}" data-audience-id="{{ $audienceId }}" class="d-none audience-checkbox">
                                                             <div class="aud-ic"><i class="fi {{ $audienceItem['icon'] }}"></i></div>
                                                             <div>
                                                                 <div class="aud-nm">{{ $audienceItem['name'] }}</div>
@@ -1341,7 +1341,7 @@
                                                                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                                                             </svg>
                                                             <input type="text" class="form-control" id="typeaheadAdvisor2" placeholder="Search by name or institution..." autocomplete="off"/>
-                                                            <input type="hidden" name="advisor_id" id="advisor_id2" value="">
+                                                            <input type="hidden" name="advisor_id[]" id="advisor_id2" value="">
                                                         </div>
                                                     </div>
                                                     <div id="selectedArea2">
@@ -1821,6 +1821,8 @@
             event.preventDefault();
             var self = $(this);
 
+            syncAudienceCheckboxes('#audienceGrid');
+
             let clickedBtn = $(document.activeElement);
 
             let action = clickedBtn.data('action');
@@ -1837,6 +1839,8 @@
             event.preventDefault();
             var self = $(this);
 
+            syncAudienceCheckboxes('#audienceGrid2');
+
             let clickedBtn = $(document.activeElement);
 
             let action = clickedBtn.data('action');
@@ -1847,6 +1851,17 @@
                 window.location.href = baseUrl + '/admin/manage-community';
             });
         });
+
+        function syncAudienceCheckboxes(gridSelector) {
+            document.querySelectorAll(gridSelector + ' .aud-card').forEach(function (card) {
+                var checkbox = card.querySelector('input[type="checkbox"][name="audience[]"]');
+                if (!checkbox) return;
+                var audienceId = checkbox.getAttribute('data-audience-id') || checkbox.defaultValue || checkbox.value;
+                if (audienceId) checkbox.value = audienceId;
+                checkbox.disabled = false;
+                checkbox.checked = card.classList.contains('sel-i');
+            });
+        }
     });
 </script>
 <script>
@@ -1862,6 +1877,10 @@
             // hide all forms
             document.querySelectorAll('.community-form').forEach(form => {
                 form.classList.add('d-none');
+                form.querySelectorAll('input, textarea, select, button').forEach(el => {
+                    if (el.name === '_token') return;
+                    el.disabled = true;
+                });
             });
 
             // hide empty state
@@ -1872,7 +1891,11 @@
 
             // show selected form
             const target = this.getAttribute('data-target');
-            document.getElementById(target).classList.remove('d-none');
+            const activeForm = document.getElementById(target);
+            activeForm.classList.remove('d-none');
+            activeForm.querySelectorAll('input, textarea, select, button').forEach(el => {
+                el.disabled = false;
+            });
 
 			// Show form area
 			document.querySelector('.formArea').classList.remove('d-none');
@@ -1904,7 +1927,12 @@
         const checkbox = card.querySelector('input[type="checkbox"]');
 
         card.classList.toggle('sel-i', selected);
-        if (checkbox) checkbox.checked = selected;
+        if (checkbox) {
+            const audienceId = checkbox.getAttribute('data-audience-id') || checkbox.defaultValue || checkbox.value;
+            if (audienceId) checkbox.value = audienceId;
+            checkbox.checked = !!selected;
+            checkbox.disabled = false;
+        }
 
         const badge = [...badgeList].find(b =>
             b.textContent.trim().replace(/\s+/g, ' ').includes(cardName)

@@ -312,9 +312,9 @@
                 <div class="post-actions">
                     <div class="inner">
                         <button type="button" class="post-act-btn post-like-btn {{ $likedByMe ? 'liked' : '' }}" data-post-id="{{ $post->id }}" onclick="toggleLike(this)"><i class="fi {{ $likedByMe ? 'fi-sr-heart' : 'fi-rr-heart' }}"></i> <span class="post-like-count" @if((int)$post->likes_count < 1) style="display:none" @endif>{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
-                        <button type="button" class="post-act-btn {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif><i class="fi fi-rr-heart"></i> <span class="post-like-count">{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
                         <div class="post-act-sep"></div>
                         <button type="button" class="post-act-btn post-comment-btn" data-post-id="{{ $post->id }}" onclick="toggleComments('{{ $commentId }}')"><i class="fi fi-rr-comment"></i> <span class="post-comment-count" @if((int)$post->comments_count < 1) style="display:none" @endif>{{ (int)$post->comments_count > 0 ? (int)$post->comments_count : '' }}</span></button>
+                        <button type="button" class="post-act-btn post-act-ml {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif title="Liked by"><i class="fi fi-rr-heart"></i></button>
                         {{-- <div class="post-act-sep"></div>
                         <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
                         <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button> --}}
@@ -383,9 +383,9 @@
                 <div class="post-actions">
                     <div class="inner">
                         <button type="button" class="post-act-btn post-like-btn {{ $likedByMe ? 'liked' : '' }}" data-post-id="{{ $post->id }}" onclick="toggleLike(this)"><i class="fi {{ $likedByMe ? 'fi-sr-heart' : 'fi-rr-heart' }}"></i> <span class="post-like-count" @if((int)$post->likes_count < 1) style="display:none" @endif>{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
-                        <button type="button" class="post-act-btn {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif><i class="fi fi-rr-heart"></i> <span class="post-like-count">{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
                         <div class="post-act-sep"></div>
                         <button type="button" class="post-act-btn post-comment-btn" data-post-id="{{ $post->id }}" onclick="toggleComments('{{ $commentId }}')"><i class="fi fi-rr-comment"></i> <span class="post-comment-count" @if((int)$post->comments_count < 1) style="display:none" @endif>{{ (int)$post->comments_count > 0 ? (int)$post->comments_count : '' }}</span></button>
+                        <button type="button" class="post-act-btn post-act-ml {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif title="Liked by"><i class="fi fi-rr-heart"></i></button>
                         {{-- <div class="post-act-sep"></div>
                         <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
                         <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button> --}}
@@ -453,9 +453,9 @@
                 <div class="post-actions">
                     <div class="inner">
                         <button type="button" class="post-act-btn post-like-btn {{ $likedByMe ? 'liked' : '' }}" data-post-id="{{ $post->id }}" onclick="toggleLike(this)"><i class="fi {{ $likedByMe ? 'fi-sr-heart' : 'fi-rr-heart' }}"></i> <span class="post-like-count" @if((int)$post->likes_count < 1) style="display:none" @endif>{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
-                        <button type="button" class="post-act-btn {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif><i class="fi fi-rr-heart"></i> <span class="post-like-count">{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
                         <div class="post-act-sep"></div>
                         <button type="button" class="post-act-btn post-comment-btn" data-post-id="{{ $post->id }}" onclick="toggleComments('{{ $commentId }}')"><i class="fi fi-rr-comment"></i> <span class="post-comment-count" @if((int)$post->comments_count < 1) style="display:none" @endif>{{ (int)$post->comments_count > 0 ? (int)$post->comments_count : '' }}</span></button>
+                        <button type="button" class="post-act-btn post-act-ml {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif title="Liked by"><i class="fi fi-rr-heart"></i></button>
                         {{-- <div class="post-act-sep"></div>
                         <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
                         <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button> --}}

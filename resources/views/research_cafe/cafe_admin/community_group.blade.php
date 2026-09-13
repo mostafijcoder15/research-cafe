@@ -1822,7 +1822,7 @@
                 }
             });
 
-            document.querySelectorAll('[data-post-id="' + postId + '"] .post-like-count').forEach(function (el) {
+            document.querySelectorAll('.post-like-btn[data-post-id="' + postId + '"] .post-like-count').forEach(function (el) {
                 if (count > 0) {
                     el.textContent = count;
                     el.style.display = '';
@@ -1851,9 +1851,7 @@
 
     // Do not open Liked By modal when there are no likes
     $(document).off('click.likedByGuard', '.post-liked-by-btn').on('click.likedByGuard', '.post-liked-by-btn', function (e) {
-        var countText = ($(this).find('.post-like-count').text() || '').trim();
-        var count = parseInt(countText, 10) || 0;
-        if (count < 1 || $(this).css('display') === 'none') {
+        if (!$(this).hasClass('open_modal_page') || $(this).css('display') === 'none') {
             e.preventDefault();
             e.stopImmediatePropagation();
             return false;
@@ -1892,15 +1890,14 @@
     /* ── COMMENTS ── */
     function toggleComments(id) {
         const el = document.getElementById(id);
+        if (!el) return;
 
-        if (el) {
-            el.style.display =
-                el.style.display === 'none'
-                    ? 'block'
-                    : 'none';
-            if (el.style.display === 'block') {
-                var input = el.querySelector('.comment-input');
-                if (input) input.focus();
+        el.style.display = '';
+        var input = el.querySelector('.comment-input');
+        if (input) {
+            input.focus();
+            if (typeof input.scrollIntoView === 'function') {
+                input.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }
     }
