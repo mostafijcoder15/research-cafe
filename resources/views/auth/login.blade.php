@@ -223,7 +223,7 @@
                                                     </div>
                                                     @endif
 
-                                                    @if ($message = Session::get('success'))
+                                                    @if ($message = Session::get('success') ?? request()->get('success'))
                                                         <div class="row mb-1">
                                                             <div class="col-md-12">
                                                                 <div class="alert alert-success">

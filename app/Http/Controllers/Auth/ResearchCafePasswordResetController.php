@@ -78,7 +78,11 @@ class ResearchCafePasswordResetController extends Controller
         
 
         if ($status === Password::PASSWORD_RESET) {   
-            return redirect()->route('all-login')->with('success', 'Cafe Password reset successful. Please login here.');
+            $message = 'Cafe Password reset successful. Please login here.';
+
+            return redirect()->away('https://researchadmission.com/login?' . http_build_query([
+                'success' => $message,
+            ]));
         } else { 
 
             return back()->withErrors(['email' => [__($status)]]);
