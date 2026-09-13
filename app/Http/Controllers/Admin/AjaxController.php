@@ -1960,6 +1960,89 @@ class AjaxController extends Controller
 
             return response(['msg' => $msg]);
 
+        }elseif($name=="community_post_update"){
+
+            $type = strtolower(trim((string) $req->type));
+            if (in_array($type, ['resourse', 'resources'], true)) {
+                $type = CommunityPost::TYPE_RESOURCE;
+            }
+            if (!in_array($type, [CommunityPost::TYPE_POST, CommunityPost::TYPE_RESOURCE], true)) {
+                $type = CommunityPost::TYPE_POST;
+            }
+            $req->merge(['type' => $type]);
+
+            $rules = [
+                'post_id'      => 'required|integer|exists:community_posts,id',
+                'community_id' => 'required|exists:communities,id',
+                'type'         => 'required|in:post,resource',
+                'title'        => 'nullable|string|max:255',
+                'body'         => 'nullable|string',
+                'link_url'     => 'nullable|url|max:500',
+                'file'         => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
+            ];
+
+            if ($type === CommunityPost::TYPE_RESOURCE) {
+                $rules['link_url'] = 'required|url|max:500';
+            }
+
+            $validator = \Validator::make($req->all(), $rules, [
+                'type.required'     => 'Please select Post or Resource.',
+                'link_url.required' => 'Resource link is required.',
+                'link_url.url'      => 'Please enter a valid URL.',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('admin')->user();
+            if (!$user) {
+                return response(['msg' => 'Unauthorized.'], 401);
+            }
+
+            $post = CommunityPost::active()
+                ->where('community_id', $req->community_id)
+                ->findOrFail($req->post_id);
+
+            $plainBody = trim(strip_tags($req->body ?? ''));
+            $hasExistingImage = !empty($post->image);
+            if (
+                $plainBody === ''
+                && !$req->filled('title')
+                && !$req->hasFile('file')
+                && !$hasExistingImage
+                && !$req->filled('link_url')
+            ) {
+                return response(['msg' => 'Please write something before updating.'], 422);
+            }
+
+            if ($req->hasFile('file')) {
+                $media = upload_aws_media($req->file('file'), [
+                    'model' => CommunityPost::class,
+                    'document_type' => 'community_post_image',
+                ]);
+                $post->image = $media->id;
+            }
+
+            $post->type = $type;
+            $post->title = $req->title;
+            $post->body = $req->body;
+            $post->link_url = $req->link_url;
+            $post->is_pinned = $type === CommunityPost::TYPE_POST
+                ? (int) ((bool) $req->is_pinned)
+                : 0;
+            $post->updated_by = $user->id;
+            $post->save();
+
+            $msg = $type === CommunityPost::TYPE_RESOURCE
+                ? 'Resource updated successfully.'
+                : 'Post updated successfully.';
+
+            return response([
+                'msg' => $msg,
+                'post_id' => (int) $post->id,
+            ]);
+
         }elseif($name=="community_post_like_toggle"){
 
             $validator = \Validator::make($req->all(), [
@@ -2120,6 +2203,37 @@ class AjaxController extends Controller
                 'comment_id' => (int) $comment->id,
                 'post_id' => (int) $comment->community_post_id,
                 'comments_count' => (int) ($post->comments_count ?? 0),
+            ]);
+
+        }elseif($name=="community_post_delete"){
+
+            $validator = \Validator::make($req->all(), [
+                'post_id' => 'required|integer|exists:community_posts,id',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('admin')->user();
+            if (!$user) {
+                return response(['msg' => 'Unauthorized.'], 401);
+            }
+
+            $post = CommunityPost::active()->findOrFail($req->post_id);
+
+            $post->status = CommunityPost::STATUS_HIDDEN;
+            $post->updated_by = $user->id;
+            $post->save();
+
+            CommunityPostComment::where('community_post_id', $post->id)
+                ->where('status', CommunityPostComment::STATUS_ACTIVE)
+                ->update(['status' => CommunityPostComment::STATUS_DELETED]);
+
+            return response([
+                'msg' => 'Post deleted successfully.',
+                'post_id' => (int) $post->id,
+                'community_id' => (int) $post->community_id,
             ]);
 
         }elseif($name=="community_member_approve"){

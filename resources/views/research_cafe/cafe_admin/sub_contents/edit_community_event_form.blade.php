@@ -293,12 +293,24 @@
     });
 
     $(function(){
-        $('.select2-multiple').select2({
-            theme: 'bootstrap-5',
-            placeholder: "Select Audiance",
-            allowClear: true
-        }); 
-    
+        if (typeof initCommunityEventAudienceSelect === 'function') {
+            initCommunityEventAudienceSelect('#edit-community-event-form');
+        } else {
+            var $audienceSelect = $('#edit-community-event-form .select2-multiple');
+            if ($audienceSelect.length) {
+                if ($audienceSelect.hasClass('select2-hidden-accessible')) {
+                    $audienceSelect.select2('destroy');
+                }
+                $audienceSelect.select2({
+                    theme: 'bootstrap-5',
+                    placeholder: 'Select Audience',
+                    allowClear: true,
+                    width: '100%',
+                    dropdownParent: $('#edit-community-event-form')
+                });
+            }
+        }
+
         var community_id = "{{ $editEvent->community_id }}";
 
          $('#edit-community-event-form').on('submit', function(event){
@@ -316,14 +328,21 @@
                 '#manage_event_list',
                     "{!! route('admin.sub-content', ['name'=>'manage_community_event_list']) !!}"+ "?community_id=" + community_id,
                 );
-                if (typeof refreshCommunityEventsTab === 'function') {
+                if (typeof afterCommunityEventUpdated === 'function') {
+                    afterCommunityEventUpdated();
+                } else if (typeof refreshCommunityEventsTab === 'function') {
                     refreshCommunityEventsTab();
                 }
             });
         });
 
-        $(document).on('click', '.close-edit-event-form-btn', function() {
-            $('.edit_data').addClass('d-none');
+        $(document).off('click.closeCommunityEventEdit').on('click.closeCommunityEventEdit', '.close-edit-event-form-btn', function() {
+            if (typeof closeCommunityEventEditForm === 'function') {
+                closeCommunityEventEditForm();
+            } else {
+                $('.edit_data').addClass('d-none');
+                $('#community-feed-edit-event-wrap').empty();
+            }
         });
 
     });

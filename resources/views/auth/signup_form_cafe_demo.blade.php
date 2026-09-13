@@ -1004,20 +1004,14 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step_2"></span>
-                        {{-- <i class="fi fi-rr-check-circle"></i> --}}
+                         
                     </div>
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
                         <strong>I'm a <span id="user_type_2"></span> </strong>
                     </div>
-                </div>
-
-                {{-- <div class="email_line mb-0">
-                    <span id="request_email_step_2"></span>
-                </div> --}}
-                {{-- <div class="try_other_email">
-                    <a href="{{ url('/applicant/sign-up') }}">Try a different email</a>
-                </div> --}}
+                </div> 
+                 
 
                 <p class="title_line">We’ve sent a 5-digit code to your above email. Please check your inbox or spam folder and enter it below.</p>
                 <form id="email_verification_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_email_verification_code_verify'])}}">
@@ -1059,11 +1053,7 @@
                 </div>
 
                 <div class="user_info">
-                    {{-- <div class="item">
-                        <i class="fi fi-rr-envelope" data-tooltip="User Email"></i>
-                        <span id="request_email_step"></span>
-                        <i class="fi fi-rr-check-circle"></i>
-                    </div> --}}
+                     
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
                         <strong>I'm a <span id="user_type_3"></span> </strong>
@@ -1094,6 +1084,16 @@
                                 </div>
                             </label>
                         </div>
+                        <div id="new_email_wrap" class="d-none mt-3">
+                            <input
+                                type="text"
+                                id="new_email"
+                                name="new_email"
+                                placeholder="Enter your new email address"
+                                autocomplete="off"
+                                disabled
+                            >
+                        </div>
                     </div>
                     <button class="login_button next_step_btn my-3">Continue</button>
                 </form>
@@ -1116,27 +1116,21 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step"></span>
-                        {{-- <i class="fi fi-rr-check-circle"></i> --}}
+                         
                         <span class="badge verified-badge">Verified</span>
                     </div>
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
                         <strong>I'm a <span id="user_type"></span> </strong>
                     </div>
-                </div>
-
-                {{-- <div class="email_line">
-                    <span id="request_email_step"></span>
-                </div> --}}
+                </div> 
 
                 <p class="title_line">Enter your password to access your account</p>
                 <form id="password_matching_check_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'verified_password_matching_form'])}}">
                     {{ csrf_field() }}
                     <input type="hidden" id="current_level" name="current_level" value="">
                     <input type="hidden" id="request_email_hidden" name="email">
-                    {{-- <div class="email_line">
-                        <span id="request_email_step_v2"></span>
-                    </div> --}}
+                     
                     <input type="password" id="password_check" name="password" placeholder="Enter Password" autocomplete="off">
                     <button  class="login_button my-3">Continue</button>
                 </form>
@@ -1159,7 +1153,7 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step_4"></span>
-                        {{-- <i class="fi fi-rr-check-circle"></i> --}}
+                         
                         <span class="badge verified-badge">Verified</span>
                     </div>
                     <div class="item">
@@ -1253,18 +1247,15 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step_5"></span>
-                        {{-- <i class="fi fi-rr-check-circle"></i> --}}
+                         
                         <span class="badge verified-badge">Verified</span>
                     </div>
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
                         <strong>I'm a <span id="user_type_5"></span> </strong>
                     </div>
-                </div>
-
-                {{-- <div class="email_line">
-                     <span id="request_email_step_5"></span>
-                </div> --}}
+                </div> 
+              
 
                 <p class="title_line">Provide below information to complete your account. Your email address wont be shared with any third-party. </p>
                 <form id="cafe_information_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_personal_information'])}}">
@@ -1337,19 +1328,15 @@
                     <div class="item">
                         <i class="fi fi-rr-envelope" data-tooltip="Member Email"></i>
                         <span id="request_email_step_6"></span>
-                        {{-- <i class="fi fi-rr-check-circle"></i> --}}
+                        
                         <span class="badge verified-badge">Verified</span>
                     </div>
                     <div class="item">
                         <i class="fi fi-rr-book-user" data-tooltip="Member Type"></i>
                         <strong>I'm a <span id="user_type_6"></span> </strong>
                     </div>
-                </div>
-
-
-                {{-- <div class="email_line">
-                     <span id="request_email_step_6"></span>
-                </div> --}}
+                </div> 
+                 
 
                 <p class="title_line">Provide below information to complete your account. Your email address wont be shared with any third-party. </p>
                 <form id="onboard_cafe_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'onboard_cafe_signup'])}}">
@@ -1783,6 +1770,17 @@
 
             $('#existing_email_address_form').on('submit', function(event){
                 event.preventDefault();
+
+                var selectedOption = $('input[name="check_exists_email"]:checked').val();
+                if (selectedOption == '2') {
+                    var newEmail = $.trim($('#new_email').val() || '');
+                    if (!newEmail) {
+                        pop_up_msg('Please enter a new email address.', 'error');
+                        $('#new_email').focus();
+                        return;
+                    }
+                }
+
                 ajax_form(this, function(form, res){
                     if(res.data.already_exists == 'yes'){
                         nextStep(3);
@@ -1808,6 +1806,10 @@
                         nextStep(1);
                         $("#request_email_step_2").html(res.data.req_email);
                         $('#current_level_2').val(res.data.current_level);
+                        $('#new_email').val('');
+                        $('#new_email_wrap').addClass('d-none');
+                        $('#new_email').prop('disabled', true);
+                        $('input[name="check_exists_email"][value="1"]').prop('checked', true);
                         var levelMap = {
                             1: 'Student',
                             2: 'PhD Applicant',
@@ -1822,6 +1824,16 @@
                         );
                     }
                 });
+            });
+
+            $(document).on('change', 'input[name="check_exists_email"]', function () {
+                if ($(this).val() == '2') {
+                    $('#new_email_wrap').removeClass('d-none');
+                    $('#new_email').prop('disabled', false).focus();
+                } else {
+                    $('#new_email_wrap').addClass('d-none');
+                    $('#new_email').prop('disabled', true).val('');
+                }
             });
 
             $('#password_matching_check_form').on('submit', function(event){

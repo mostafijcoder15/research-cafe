@@ -158,16 +158,25 @@
         $('.edit_info').on('click', function(){  
 
             $('.edit_form_load').empty();
+            $('#community-feed-edit-event-wrap').empty();
             var self = $(this);
             var id = self.attr("data-id"); 
             var edit_cls = "edit_cls_"+id; 
             $('.edit_data').addClass('d-none'); 
             $("."+edit_cls).removeClass('d-none'); 
-            var edit_form_load = self.closest('tbody').find('.edit_form_load');
+            var edit_form_load = self.closest('tr').next('.edit_data').find('.edit_form_load');
+            if (!edit_form_load.length) {
+                edit_form_load = self.closest('tbody').find('.' + edit_cls + ' .edit_form_load');
+            }
 
             fetch_sub_content(
                 edit_form_load,
-                "{!! route('admin.sub-content', ['name'=>'edit_community_event_form','action'=>'edit']) !!}&edit_id="+id
+                "{!! route('admin.sub-content', ['name'=>'edit_community_event_form','action'=>'edit']) !!}&edit_id="+id,
+                function () {
+                    if (typeof initCommunityEventAudienceSelect === 'function') {
+                        initCommunityEventAudienceSelect(edit_form_load);
+                    }
+                }
             );
         });
 

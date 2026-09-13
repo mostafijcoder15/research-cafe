@@ -1533,6 +1533,7 @@
                                 </div>
                             </form>
                         </div>
+                        <div id="community-feed-edit-event-wrap" class="mb-4"></div>
                         <!-- Filter Bar -->
                         <div class="filter-bar mb-4">
                             <span class="filter-label">Filter:</span>
@@ -1633,9 +1634,28 @@
         loadCommunityTab('events', community_id, true);
     }
 
+    function exitManageEventView() {
+        var tabContent = document.querySelector('.tab-content');
+        var manageEvent = document.querySelector('.manage-event');
+
+        if (manageEvent) {
+            manageEvent.classList.add('d-none');
+        }
+        if (tabContent) {
+            tabContent.classList.remove('d-none');
+        }
+
+        $('#community-create-event-wrap').hide();
+        $('#community-feed-edit-event-wrap').empty();
+        $('.edit_data').addClass('d-none');
+    }
+
     function switchTab(tab_status, btn) {
         var config = tabConfig[tab_status];
         if (!config) return;
+
+        // Leaving Manage Event must restore Feed/Events/Members/About/Approval tabs
+        exitManageEventView();
 
         $(".comm-tabs .ctab").removeClass("act");
         if (btn) {
@@ -2014,6 +2034,171 @@
         });
     }
 
+    function deleteCommunityPost(postId, el) {
+        swal({
+            title: "Are you sure?",
+            text: "You will not be able to recover this post!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            cancelButtonClass: "btn-info",
+            confirmButtonText: "Yes, delete!",
+            cancelButtonText: "No, cancel!",
+        }, function (isConfirm) {
+            if (!isConfirm) return;
+
+            $.post("{{ route('admin.ajax-post', ['name' => 'community_post_delete']) }}", {
+                _token: "{{ csrf_token() }}",
+                post_id: postId
+            })
+            .done(function (res) {
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg(res.msg);
+                }
+                if (typeof loadedCommunityTabs !== 'undefined') {
+                    delete loadedCommunityTabs['feed_' + community_id];
+                }
+                if (typeof loadCommunityTab === 'function') {
+                    loadCommunityTab('feed', community_id, true);
+                } else {
+                    var card = el && el.closest ? el.closest('.rc-card.post') : null;
+                    if (card) card.remove();
+                }
+            })
+            .fail(function (err) {
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg(typeof err_msg === 'function' ? err_msg(err) : 'Unable to delete post.', 'error');
+                }
+            });
+        });
+    }
+
+    function deleteCommunityEvent(eventId, el) {
+        swal({
+            title: "Are you sure?",
+            text: "You will not be able to recover this data!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            cancelButtonClass: "btn-info",
+            confirmButtonText: "Yes, delete!",
+            cancelButtonText: "No, cancel!",
+        }, function (isConfirm) {
+            if (!isConfirm) return;
+
+            $.post("{{ route('admin.ajax-post', ['name' => 'delete_community_event']) }}", {
+                _token: "{{ csrf_token() }}",
+                delete_id: eventId
+            })
+            .done(function (res) {
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg(res.msg);
+                }
+                if (typeof loadedCommunityTabs !== 'undefined') {
+                    delete loadedCommunityTabs['feed_' + community_id];
+                    delete loadedCommunityTabs['events_' + community_id];
+                }
+                if (typeof loadCommunityTab === 'function') {
+                    loadCommunityTab('feed', community_id, true);
+                } else {
+                    var card = el && el.closest ? el.closest('.rc-card.post') : null;
+                    if (card) card.remove();
+                }
+                if (typeof refreshCommunityEventsTab === 'function') {
+                    refreshCommunityEventsTab();
+                }
+            })
+            .fail(function (err) {
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg(typeof err_msg === 'function' ? err_msg(err) : 'Unable to delete event.', 'error');
+                }
+            });
+        });
+    }
+
+    function editCommunityEvent(eventId) {
+        if (!eventId) return;
+
+        const tabContent = document.querySelector('.tab-content');
+        const manageEvent = document.querySelector('.manage-event');
+        const composeExpanded = document.getElementById('composeExpanded');
+
+        if (composeExpanded) composeExpanded.classList.remove('open');
+
+        if (tabContent) tabContent.classList.add('d-none');
+        if (manageEvent) manageEvent.classList.remove('d-none');
+
+        document.querySelectorAll('.ctab').forEach(function (el) {
+            el.classList.remove('act');
+        });
+
+        $('#community-create-event-wrap').hide();
+        $('#community-feed-edit-event-wrap').empty();
+
+        fetch_sub_content(
+            '#manage_event_list',
+            "{!! route('admin.sub-content', ['name'=>'manage_community_event_list']) !!}"+ "?community_id=" + community_id
+        );
+
+        fetch_sub_content(
+            '#community-feed-edit-event-wrap',
+            "{!! route('admin.sub-content', ['name'=>'edit_community_event_form','action'=>'edit']) !!}&edit_id=" + eventId,
+            function () {
+                if (typeof initCommunityEventAudienceSelect === 'function') {
+                    initCommunityEventAudienceSelect('#community-feed-edit-event-wrap');
+                }
+                var wrap = document.getElementById('community-feed-edit-event-wrap');
+                if (wrap && typeof wrap.scrollIntoView === 'function') {
+                    wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        );
+    }
+
+    function closeCommunityEventEditForm() {
+        $('.edit_data').addClass('d-none');
+        $('#community-feed-edit-event-wrap').empty();
+    }
+
+    function initCommunityEventAudienceSelect(context) {
+        var $root = context ? $(context) : $(document);
+        var $form = $root.is('#edit-community-event-form')
+            ? $root
+            : $root.find('#edit-community-event-form').first();
+        if (!$form.length) {
+            $form = $('#edit-community-event-form').last();
+        }
+        if (!$form.length || typeof $.fn.select2 !== 'function') return;
+
+        var $audienceSelect = $form.find('.select2-multiple');
+        if (!$audienceSelect.length) return;
+
+        if ($audienceSelect.hasClass('select2-hidden-accessible')) {
+            try { $audienceSelect.select2('destroy'); } catch (e) {}
+        }
+
+        $audienceSelect.select2({
+            theme: 'bootstrap-5',
+            placeholder: 'Select Audience',
+            allowClear: true,
+            width: '100%',
+            dropdownParent: $form
+        });
+    }
+
+    function afterCommunityEventUpdated() {
+        if (typeof closeCommunityEventEditForm === 'function') {
+            closeCommunityEventEditForm();
+        }
+        if (typeof loadedCommunityTabs !== 'undefined') {
+            delete loadedCommunityTabs['feed_' + community_id];
+            delete loadedCommunityTabs['events_' + community_id];
+        }
+        if (typeof refreshCommunityEventsTab === 'function') {
+            refreshCommunityEventsTab();
+        }
+    }
+
     /* ── EVENT CREATE (Events tab → existing create form) ── */
     function openEventModal() {
         const tabContent = document.querySelector('.tab-content');
@@ -2169,16 +2354,7 @@
         }
         // IF MANAGE EVENT IS ALREADY OPEN
         else {
-
-            // hide manage section
-            manageEvent.classList.add('d-none');
-
-            // show tab section again
-            tabContent.classList.remove('d-none');
-
-            // back to default feed tab
             switchTab('feed');
-
         }
     });
 
@@ -2257,6 +2433,7 @@
     /* ── CREATE EVENT FORM ── */
     $("#community-create-event-wrap").hide();
     $(".create-event-btn").click(function(){
+        $('#community-feed-edit-event-wrap').empty();
         $("#community-create-event-wrap").slideToggle(200);
         setMinEndDate(document.querySelector('#community-create-event-wrap form'));
     });
@@ -2288,11 +2465,13 @@
     });
 
     /* ── SELECT 2 ── */
-    $('.select2-multiple').select2({
+    $('#community-create-event-wrap .select2-multiple').select2({
         theme: 'bootstrap-5',
-        placeholder: "Select Audiance",
-        allowClear: true
-    })
+        placeholder: "Select Audience",
+        allowClear: true,
+        width: '100%',
+        dropdownParent: $('#community-create-event-wrap')
+    });
 
     /* ── ADMISSION TYPE ── */
     const admissionType = document.getElementById('admissionType');

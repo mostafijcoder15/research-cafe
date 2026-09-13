@@ -286,30 +286,8 @@ class BasicController extends Controller
             if($validator->fails()){
                   $errors=$validator->errors()->all();
                   return response(['msg'=>$errors[0]], 422);
-            }
-
-            //  // Active OTP exists check
-            // $activeOtp = EmailVerificationOtp::where('email', $email)
-            //     ->where('user_type', 'new_supervisor')
-            //     ->where('expires_at', '>', now())
-            //     ->first();
-
-            // if ($activeOtp) {
-            //     return response([
-            //         'msg' => 'OTP already sent. Please wait before requesting again.'
-            //     ], 429);
-            // }
-
-            // // ⏱ Hourly limit (max 3)
-            // $hourlyCount = EmailVerificationOtp::where('email', $email)
-            //     ->where('created_at', '>=', now()->subHour())
-            //     ->count();
-
-            // if ($hourlyCount >= 2) {
-            //     return response([
-            //         'msg' => 'Too many OTP requests. Try again after 1 hour.'
-            //     ], 429);
-            // }
+            } 
+          
 
             $otp = $req->otp1 . $req->otp2 . $req->otp3 . $req->otp4 . $req->otp5;
 
@@ -406,17 +384,55 @@ class BasicController extends Controller
 
             if($req->check_exists_email == 2){
 
-                  $otp = random_int(10000, 99999);
+                  $validator=\Validator::make($req->all(), [
+                        'new_email' => [
+                              'required',
+                              'email',
+                              'regex:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/',
+                              'max:255',
+                        ],
+                        'email' => 'required|email',
+                        'current_level' => 'required',
+                  ], [
+                        'new_email.required' => 'Please enter a new email address.',
+                        'new_email.email' => 'Please enter a valid email address.',
+                        'new_email.regex' => 'Please enter a valid email address.',
+                  ]);
 
-                  $expiry = Carbon::now()->addMinutes(15); // OTP valid for 15 minutes
+                  if($validator->fails()){
+                        $errors=$validator->errors()->all();
+                        return response(['msg'=>$errors[0]], 422);
+                  }
+
+                  $newEmail = strtolower(trim($req->new_email));
+                  $oldEmail = strtolower(trim($req->email));
+
+                  if($newEmail === $oldEmail){
+                        return response(['msg'=>'Please enter a different email address from your existing one.'], 422);
+                  }
+
+                  if(ResearchCafe::where('email', $newEmail)->exists()){
+                        return response(['msg'=>'This email is already registered in cafe portal.'], 403);
+                  }
+
+                  if(in_array((int) $req->current_level, [2, 3], true) && User::where('email', $newEmail)->exists()){
+                        return response(['msg'=>'An account already exists in the applicant portal with this email address.'], 403);
+                  }
+
+                  if((int) $req->current_level === 5 && Supervisor::where('email', $newEmail)->exists()){
+                        return response(['msg'=>'An account already exists in the supervisor portal with this email address.'], 403);
+                  }
+
+                  $otp = random_int(10000, 99999);
+                  $expiry = Carbon::now()->addMinutes(15);
 
                   EmailVerificationOtp::updateOrCreate(
-                        ['email' => $req->email, 'user_type' => 'cafe_user'],
+                        ['email' => $newEmail, 'user_type' => 'cafe_user'],
                         ['otp' => $otp, 'expires_at' => $expiry]
                   );
 
                   $data['otp'] = $otp;
-                  $request_email = $req->email;
+                  $request_email = $newEmail;
                   $from = 'notification@researchadmission.com';
 
                   Mail::send('email.email_verification_code',$data, function ($message) use ($request_email,$from) {
@@ -427,9 +443,9 @@ class BasicController extends Controller
                   return response()->json([
                         'msg'=>'Please check your email. We have sent you a verification code your email address.',
                         'data' => [
-                        'req_email' => $req->email,
-                        'already_exists' => 'no',
-                        'current_level'=> $req->current_level
+                              'req_email' => $newEmail,
+                              'already_exists' => 'no',
+                              'current_level'=> $req->current_level
                         ]
                   ]);
             }

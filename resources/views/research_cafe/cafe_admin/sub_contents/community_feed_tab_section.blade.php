@@ -16,9 +16,12 @@
     method="post"
     enctype="multipart/form-data"
     action="{{ route('admin.ajax-post', ['name' => 'community_post_store']) }}"
+    data-store-action="{{ route('admin.ajax-post', ['name' => 'community_post_store']) }}"
+    data-update-action="{{ route('admin.ajax-post', ['name' => 'community_post_update']) }}"
 >
     @csrf
     <input type="hidden" name="community_id" value="{{ $community->id }}">
+    <input type="hidden" name="post_id" id="composePostId" value="">
     <input type="hidden" name="type" id="composeType" value="post">
     <input type="hidden" name="is_pinned" id="composeIsPinned" value="0">
 
@@ -100,8 +103,12 @@
     @if($item->kind === 'event')
         @php
             $event = $item->event;
-            $start = $event->start_date ? \Carbon\Carbon::parse($event->start_date) : null;
-            $end = $event->end_date ? \Carbon\Carbon::parse($event->end_date) : null;
+            $start = $event->start_date
+                ? \Carbon\Carbon::parse($event->start_date, 'UTC')->setTimezone($feedLocalTz)
+                : null;
+            $end = $event->end_date
+                ? \Carbon\Carbon::parse($event->end_date, 'UTC')->setTimezone($feedLocalTz)
+                : null;
             $authorName = optional($event->added_by)->name ?? 'Admin';
             $authorInitials = strtoupper(substr(preg_replace('/\s+/', '', $authorName), 0, 2));
             $goingCount = (int) ($event->event_reg_members_count ?? 0);
@@ -115,12 +122,12 @@
         <div class="rc-card post event" data-type="events">
             <div class="btns">
                 <div class="action_btn" data-tooltip="Edit">
-                    <a href="javascript:void(0)">
+                    <a href="javascript:void(0)" onclick="editCommunityEvent({{ $event->id }})">
                         <i class="fi fi-rr-pencil"></i>
                     </a>
                 </div>
                 <div class="action_btn" data-tooltip="Delete">
-                    <a href="javascript:void(0)">
+                    <a href="javascript:void(0)" onclick="deleteCommunityEvent({{ $event->id }}, this)">
                         <i class="fi fi-rr-trash"></i>
                     </a>
                 </div>
@@ -152,10 +159,12 @@
                         <span class="gen-badge {{ $isOnline ? 'orange' : 'green' }}">{{ $isOnline ? 'Online' : 'In Person' }}</span>
                         <span class="item">
                             <i class="fi fi-rr-clock"></i>
-                            @if($start && $end)
-                                {{ $start->format('H:i') }}–{{ $end->format('H:i') }}
-                            @elseif($start)
-                                {{ $start->format('H:i') }}
+                            @if($event->start_date && $event->end_date)
+                                {{ utc_to_ltz($event->start_date, 'g:i A', $feedLocalTz) }}
+                                –
+                                {{ utc_to_ltz($event->end_date, 'g:i A', $feedLocalTz) }}
+                            @elseif($event->start_date)
+                                {{ utc_to_ltz($event->start_date, 'g:i A', $feedLocalTz) }}
                             @else
                                 —
                             @endif
@@ -220,6 +229,22 @@
                 'name' => 'community_post_liked',
                 'id' => $post->id,
             ]);
+            $editPostType = strtolower(trim((string) $post->type));
+            if (in_array($editPostType, ['resourse', 'resources'], true)) {
+                $editPostType = 'resource';
+            }
+            if (!in_array($editPostType, ['post', 'resource'], true)) {
+                $editPostType = 'post';
+            }
+            $editPostPayload = [
+                'id' => (int) $post->id,
+                'type' => $editPostType,
+                'title' => (string) ($post->title ?? ''),
+                'body' => (string) ($post->body ?? ''),
+                'link_url' => (string) ($post->link_url ?? ''),
+                'is_pinned' => (int) ((bool) $post->is_pinned),
+                'has_image' => !empty($post->image),
+            ];
         @endphp
 
         @if($item->kind === 'resource')
@@ -227,12 +252,12 @@
             <div class="rc-card post" data-type="resources">
                 <div class="btns">
                     <div class="action_btn" data-tooltip="Edit">
-                        <a href="javascript:void(0)">
+                        <a href="javascript:void(0)" onclick='editCommunityPost(@json($editPostPayload))'>
                             <i class="fi fi-rr-pencil"></i>
                         </a>
                     </div>
                     <div class="action_btn" data-tooltip="Delete">
-                        <a href="javascript:void(0)">
+                        <a href="javascript:void(0)" onclick="deleteCommunityPost({{ $post->id }}, this)">
                             <i class="fi fi-rr-trash"></i>
                         </a>
                     </div>
@@ -309,12 +334,12 @@
             <div class="rc-card post" data-type="announcements">
                 <div class="btns">
                     <div class="action_btn" data-tooltip="Edit">
-                        <a href="javascript:void(0)">
+                        <a href="javascript:void(0)" onclick='editCommunityPost(@json($editPostPayload))'>
                             <i class="fi fi-rr-pencil"></i>
                         </a>
                     </div>
                     <div class="action_btn" data-tooltip="Delete">
-                        <a href="javascript:void(0)">
+                        <a href="javascript:void(0)" onclick="deleteCommunityPost({{ $post->id }}, this)">
                             <i class="fi fi-rr-trash"></i>
                         </a>
                     </div>
@@ -380,12 +405,12 @@
             <div class="rc-card post" data-type="posts">
                 <div class="btns">
                     <div class="action_btn" data-tooltip="Edit">
-                        <a href="javascript:void(0)">
+                        <a href="javascript:void(0)" onclick='editCommunityPost(@json($editPostPayload))'>
                             <i class="fi fi-rr-pencil"></i>
                         </a>
                     </div>
                     <div class="action_btn" data-tooltip="Delete">
-                        <a href="javascript:void(0)">
+                        <a href="javascript:void(0)" onclick="deleteCommunityPost({{ $post->id }}, this)">
                             <i class="fi fi-rr-trash"></i>
                         </a>
                     </div>
@@ -457,6 +482,8 @@
     $(function () {
         var $form = $('#composeBox');
         var community_id = "{{ $community->id }}";
+        var storeAction = $form.attr('data-store-action') || $form.attr('action');
+        var updateAction = $form.attr('data-update-action');
 
         window.filterFeed = function (type, btn) {
             document.querySelectorAll('.feed-filter .filter-chip').forEach(function (b) {
@@ -466,6 +493,47 @@
             document.querySelectorAll('#feedContainer .rc-card.post[data-type]').forEach(function (card) {
                 card.style.display = (type === 'all' || card.getAttribute('data-type') === type) ? '' : 'none';
             });
+        };
+
+        window.editCommunityPost = function (payload) {
+            if (!payload || !payload.id) return;
+
+            var type = payload.type === 'resource' ? 'resource' : 'post';
+            $('#composePostId').val(payload.id);
+            $('#composeType').val(type);
+            $('#composeTitle').val(payload.title || '');
+            $('#composeBody').val(payload.body || '');
+            $('#composeLinkUrl').val(payload.link_url || '');
+            $('#composeFile').val('');
+            $('#fileText').text(payload.has_image ? 'Current photo kept (choose new to replace)' : '');
+            $('#composePinCheck').prop('checked', type === 'post' && !!payload.is_pinned);
+            $('#composeIsPinned').val(type === 'post' && payload.is_pinned ? 1 : 0);
+
+            $form.find('.ctype-tab').removeClass('act');
+            $form.find('.ctype-tab[data-type="' + type + '"]').addClass('act');
+            if (type === 'resource') {
+                $('#composeLinkField').show();
+                $('#composePinWrap').hide();
+            } else {
+                $('#composeLinkField').toggle(!!payload.link_url);
+                $('#composePinWrap').show();
+            }
+
+            $form.attr('action', updateAction);
+            $form.find('.compose-submit').html('<i class="fi fi-rr-check me-1"></i> Update');
+            $form.find('.ctype-tab').prop('disabled', true).css('pointer-events', 'none');
+
+            if (typeof openCompose === 'function') {
+                openCompose();
+            } else {
+                $('#composeExpanded').addClass('open');
+                $form.addClass('focused');
+            }
+
+            var composeBox = document.getElementById('composeBox');
+            if (composeBox && typeof composeBox.scrollIntoView === 'function') {
+                composeBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         };
 
         $('#composePinCheck').off('change.composePin').on('change.composePin', function () {
@@ -487,12 +555,18 @@
 
         $form.off('submit.composeCreate').on('submit.composeCreate', function (e) {
             e.preventDefault();
+            var isEdit = !!$('#composePostId').val();
             var activeType = $form.find('.ctype-tab.act').attr('data-type') || 'post';
             if (activeType !== 'post' && activeType !== 'resource') {
                 activeType = 'post';
             }
             $('#composeType').val(activeType);
             $('#composeIsPinned').val($('#composePinCheck').is(':checked') && activeType === 'post' ? 1 : 0);
+            if (isEdit) {
+                $form.attr('action', updateAction);
+            } else {
+                $form.attr('action', storeAction);
+            }
             ajax_form($(this), function () {
                 resetComposeCreateForm();
                 if (typeof loadedCommunityTabs !== 'undefined') {
@@ -505,6 +579,7 @@
         });
 
         function resetComposeCreateForm() {
+            $('#composePostId').val('');
             $('#composeType').val('post');
             $('#composeIsPinned').val('0');
             $('#composePinCheck').prop('checked', false);
@@ -513,6 +588,8 @@
             $('#composeLinkUrl').val('');
             $('#composeFile').val('');
             $('#fileText').text('');
+            $form.attr('action', storeAction);
+            $form.find('.ctype-tab').prop('disabled', false).css('pointer-events', '');
             $form.find('.ctype-tab').removeClass('act');
             $form.find('.ctype-tab[data-type="post"]').addClass('act');
             $('#composeLinkField').hide();
