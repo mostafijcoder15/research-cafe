@@ -2,25 +2,16 @@
 @push('title') Consultant Agreement @endpush
 @push('css')
 <style>
-    .hero .hero-content .sec-eyebrow {
-        color: var(--text-muted);
-    }
-    .hero .hero-content .sec-eyebrow::before {
-        background: var(--text-muted);
-    }
-    .rc-card .card-header-rc .card-icon {
-        line-height: 30px;
-        font-weight: 600;
-    }
-    .rc-card p{
-        font-size: .85rem;
-    }
     .table-card{
         border-radius: 0;
     }
+    .table-card table tbody td{
+        font-size: .85rem;
+        font-weight: 300;
+    }
     .table-card table tbody td:first-child{
-        font-size: 13px;
-        font-weight: 600;
+        font-size: 0.825rem;
+        font-weight: 500;
         color: var(--navy);
     }
     ul.clause-list {
@@ -30,8 +21,6 @@
     ul.clause-list li {
         position: relative;
         padding: 9px 0 9px 20px;
-        font-size: 14px;
-        color: #3c3960;
         line-height: 1.6;
         border-bottom: 1px dashed var(--border);
     }
@@ -55,7 +44,7 @@
         background: var(--surface-alt);
         border-radius: var(--radius-sm);
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 500;
         color: #5a5780;
         font-style: italic;
         border-left: 3px solid var(--primary);
@@ -99,13 +88,12 @@
         color: #007474;
         background: #c4eded;
         margin-bottom: .75rem;
-        font-weight: 700;
+        font-weight: 600;
         border: 1px solid #b0f6f6;
         font-size: 13px;
         padding: 4px 10px;
     }
     .offer-msg-box p{
-        font-size: .825rem;
         color: #3c3960;
         margin-bottom: 0.25rem;
     }
@@ -135,8 +123,9 @@
         padding-left: 0;
         margin-top: .25rem;
         margin-bottom: 0;
-        font-size: .825rem;
-        font-weight: 600;
+        font-size: .8rem;
+        font-weight: 500;
+        line-height: 2;
     }
     .bg-table{
         background: #f3f3f5;

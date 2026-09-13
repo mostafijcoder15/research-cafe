@@ -2,25 +2,16 @@
 @push('title') Consultant Guide @endpush
 @push('css')
 <style>
-    .hero .hero-content .sec-eyebrow {
-        color: var(--text-muted);
-    }
-    .hero .hero-content .sec-eyebrow::before {
-        background: var(--text-muted);
-    }
-    .rc-card .card-header-rc .card-icon {
-        line-height: 30px;
-        font-weight: 600;
-    }
-    .rc-card p{
-        font-size: .85rem;
-    }
     .table-card{
         border-radius: 0;
     }
+    .table-card table tbody td{
+        font-size: .85rem;
+        font-weight: 300;
+    }
     .table-card table tbody td:first-child{
-        font-size: 13px;
-        font-weight: 600;
+        font-size: 0.825rem;
+        font-weight: 500;
         color: var(--navy);
     }
     .rc-card ul.clause-list {
@@ -30,8 +21,6 @@
     .rc-card ul.clause-list li {
         position: relative;
         padding: 9px 0 9px 20px;
-        font-size: 14px;
-        color: #3c3960;
         line-height: 1.6;
         border-bottom: 1px dashed var(--border);
     }
@@ -65,10 +54,10 @@
     .rc-card .msg-box .icon {
         flex-shrink: 0;
         margin-top: 2px;
-        font-size: 14px;
+        font-size: 13px;
     }
     .rc-card .msg-box strong {
-        font-weight: 700;
+        font-weight: 600;
     }
     .rc-card .msg-box.red{
         background: rgba(212, 71, 42, 0.09);
@@ -89,7 +78,6 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        font-size: 0.85rem;
         color: #3f4454;
         padding: 8px 0;
         border-bottom: 1px solid var(--border);

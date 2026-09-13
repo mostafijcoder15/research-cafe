@@ -825,15 +825,15 @@
         align-items: center;
     }
     .accordion .acc-title {
-        font-size: 15px;
-        font-weight: 700;
+        font-size: 13.5px;
+        font-weight: 600;
         color: var(--navy);
     }
     .accordion .acc-sub {
         font-size: 12.5px;
-        color: var(--text-muted);
-        margin-top: 3px;
-        font-weight: 500;
+        color: #8886aa;
+        margin-top: 0;
+        font-weight: 400;
     }
     .accordion .acc-toggle {
         width: 32px;
@@ -934,9 +934,9 @@
         margin-top: 4px;
     }
     .accordion .add-btn:hover {
-        background: var(--navy-mid);
+        background: #372580;
         color: #fff;
-        border-color: var(--navy-mid);
+        border-color: #372580;
         border-style: solid;
         box-shadow: 0 2px 12px rgba(30, 27, 58, 0.22);
     }
@@ -1702,10 +1702,10 @@
     }
 
     .guide-btn{
-        font-size: 15px;
-        font-weight: 300;
+        font-size: 12px;
+        font-weight: 400;
         color: #4e4b6e;
-        width: 10rem;
+        width: 11rem;
         margin-left: auto;
     }
     .sec-label .single-guide-btn{

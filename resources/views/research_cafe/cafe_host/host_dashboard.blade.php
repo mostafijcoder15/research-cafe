@@ -396,10 +396,6 @@
         gap: 8px;
         align-items: center;
     }
-    .list-view .item-card .item-card-body .item-card-head .gen-badge {
-        text-transform: uppercase;
-        font-weight: 400;
-    }
     .list-view .item-card .item-card-body .item-card-head .gen-badge.event {
         background: var(--primary-soft);
         color: var(--primary);
