@@ -1,10 +1,12 @@
 @extends('modal_pages.base')
 <style>
-.body-inner .rc-card p {
-    font-size: .85rem;
-}
 .body-inner .table-card {
     border-radius: 0;
+}
+.body-inner .table-card table tbody td:first-child {
+    font-size: 0.825rem;
+    font-weight: 500;
+    color: var(--navy);
 }
 </style>
 @section('main')

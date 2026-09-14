@@ -6,7 +6,7 @@
 	/* align-items: center; */
 	gap: 8px;
 	font-size: 12.5px;
-	font-weight: 600;
+	font-weight: 500;
 	color: var(--navy);
 	background: var(--surface-alt);
 	border: 1.5px solid var(--border);
@@ -54,7 +54,7 @@
     cursor: not-allowed;
 }
 #hostInterestGrid .rc-check-item .light-text {
-	font-weight: 400;
+	font-weight: 300;
 }
 #hostInterestGrid .rc-check-item.consultant .gen-badge {
 	margin-left: auto;

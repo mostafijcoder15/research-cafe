@@ -643,7 +643,7 @@
     }
     .create-modal .create-modal-content .create-modal-header .create-modal-title{
         font-size: 15px;
-        font-weight: 800;
+        font-weight: 300;
         color: var(--navy);
     }
     .create-modal .create-modal-content .create-modal-header .create-modal-close{
@@ -676,12 +676,12 @@
         margin-bottom: 8px;
     }
     .create-options .create-card .create-label{
-        font-size: 12px;
-        font-weight: 800;
+        font-size: 13px;
+        font-weight: 600;
     }
     .create-options .create-card .create-desc{
         margin-top: 2px;
-        font-size: 10px;
+        font-size: 12px;
         color: var(--text-muted);
     }
     .create-options .create-card.course-card .create-icon, .create-options .create-card.course-card .create-label{

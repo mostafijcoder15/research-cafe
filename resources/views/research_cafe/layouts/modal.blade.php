@@ -105,19 +105,20 @@
     gap: 8px;
 }
 .modal-footer-rc .btn-modal-rc {
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 0.825rem;
+    font-weight: 500;
     color: #fff;
-    background: #1e1b3a;
+    background: #372580;
     border: none;
     border-radius: 8px;
     padding: 8px 20px;
     cursor: pointer;
-    font-family: var(--font);
     transition: background .15s;
+    font-family: "Inter", sans-serif;
+    letter-spacing: .2px;
 }
 .modal-footer-rc .btn-modal-rc:hover {
-    background: #2d2a52;
+    background: #503d9d;
 }
 .modal-footer-rc .btn-rc-light .fi {
     top: 1.5px;
@@ -127,16 +128,16 @@
 }
 
 .body-inner .text-label {
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: .9px;
+    letter-spacing: .8px;
     color: var(--text-muted);
     margin-bottom: 4px;
 }
 .body-inner .text-value {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--navy);
     line-height: 1.35;
 }

@@ -57,15 +57,6 @@
         background: #372580;
         color: #fff;
     }
-    .body-inner .line-box .text-value {
-        font-weight: 700;
-    }
-    .line-box #confHost .host-name {
-        font-weight: 800;
-    }
-    .line-box #confHost .host-meta {
-        font-weight: 600;
-    }
     .line-box #confHost .avatar{
         width: 30px;
         height: 30px;
@@ -193,7 +184,7 @@
                             <div class="d-flex flex-column">
                                 <div class="text-value host-name">{{ $hostName }}</div>
                                 @if(!empty($hostMeta))
-                                    <div class="text-value host-meta mt-1 mb-0">{{ $hostMeta }}</div>
+                                    <div class="host-meta mb-0">{{ $hostMeta }}</div>
                                 @endif
                             </div>
                         </div>

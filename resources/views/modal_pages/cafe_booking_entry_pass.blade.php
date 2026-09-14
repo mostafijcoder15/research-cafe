@@ -1,13 +1,16 @@
 @extends('modal_pages.base')
 <style>
+    .body-inner .bold-line{
+        font-weight: 500;
+    }
     .pass-type-badge {
         z-index: 1;
-        border-radius: 20px;
+        border-radius: 8px;
         padding: 5px 14px;
         font-size: 11px;
-        font-weight: 800;
+        font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 1.2px;
+        letter-spacing: .9px;
         display: flex;
         align-items: center;
         gap: 6px;
@@ -16,6 +19,18 @@
         margin-bottom: 10px;
         width: fit-content;
         background: var(--primary-soft);
+    }
+    .pass-type-badge.event {
+        background: var(--primary-soft);
+        color: var(--primary);
+    }
+    .pass-type-badge.workshop {
+        background: var(--success-soft);
+        color: var(--success);
+    }
+    .pass-type-badge.course {
+        background: var(--accent-soft);
+        color: var(--accent-c);
     }
     .pass-type-badge-dot {
         width: 6px;
@@ -62,15 +77,15 @@
         display: flex;
         align-items: center;
         gap: 7px;
-        font-size: 11px;
-        font-weight: 600;
+        font-size: 12px;
+        font-weight: 400;
         color: var(--text-muted);
     }
     .pass-instruction i {
         font-size: 13px;
         color: var(--primary);
         flex-shrink: 0;
-        top: 2px;
+        top: 1px;
         position: relative;
     }
 </style>
@@ -96,6 +111,12 @@
                             'course' => 'Course',
                         ];
 
+                        $create_type_class = [
+                            'event' => 'event',
+                            'workshop' => 'workshop',
+                            'course' => 'course',
+                        ];
+
                         $hostName = null;
                         $hostMeta = null;
 
@@ -112,7 +133,7 @@
                         }
                         
                     @endphp
-                    <div class="pass-type-badge">
+                    <div class="pass-type-badge {{$create_type_class[$bookingEntryPass->create_type] ?? ''}}">
                         <span class="pass-type-badge-dot" id="passDot"></span>
                         <span id="passTypeBadge">{{ $isOnline ? 'Online' : 'In Person' }} {{$create_type[$bookingEntryPass->create_type] ?? ''}}</span>
                     </div>
