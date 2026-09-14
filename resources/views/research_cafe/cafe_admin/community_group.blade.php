@@ -166,6 +166,14 @@
         color: var(--primary);
         flex-shrink: 0;
         border-radius: var(--radius-sm);
+        overflow: hidden;
+    }
+    .compose-box .compose-head .compose-av img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: var(--radius-sm);
     }
     .compose-box .compose-head .compose-input {
         flex: 1;
@@ -301,6 +309,115 @@
         background: transparent;
         height: 100%;
         min-height: 32px;
+    }
+    .rc-card.post .post-body-edit .compose-box.post-inline-edit {
+        margin-bottom: 0;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        border-radius: 0;
+    }
+    .rc-card.post .post-body-edit .compose-box.post-inline-edit .compose-expanded {
+        padding: 0;
+        display: block;
+    }
+    .rc-card.post .post-body-edit .post-inline-toolbar {
+        flex-wrap: wrap;
+        row-gap: 10px;
+        align-items: center;
+    }
+    .rc-card.post .post-body-edit .compose-tool-photo {
+        max-width: 11rem;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+    .rc-card.post .post-body-edit .compose-tool-photo .compose-tool-label {
+        flex-shrink: 0;
+    }
+    .rc-card.post .post-body-edit .compose-tool-photo .compose-tool-hint {
+        display: none;
+        max-width: 5.5rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--primary);
+        background: var(--primary-soft);
+        border-radius: 999px;
+        padding: 1px 7px;
+        margin-left: 2px;
+        line-height: 1.4;
+    }
+    .rc-card.post .post-body-edit .compose-tool-photo .compose-tool-hint.is-visible {
+        display: inline-block;
+    }
+    .rc-card.post .post-body-edit .compose-tool-photo.has-existing {
+        border-color: #b2acc9;
+        background: #afaad659;
+        color: #50519e;
+    }
+    .rc-card.post .post-body-edit .compose-toolbar-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+    .rc-card.post .post-body-edit .compose-cancel-btn {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-sm);
+        line-height: 1;
+    }
+    .rc-card.post .post-body-edit .compose-cancel-btn .fi {
+        margin: 0;
+        position: static;
+        top: auto;
+        font-size: 12px;
+        line-height: 1;
+    }
+    .rc-card.post .post-body-edit .compose-submit {
+        height: 34px;
+        min-height: 34px;
+        padding: 0 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+        flex-direction: row;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1;
+        border-radius: var(--radius-sm);
+    }
+    .rc-card.post .post-body-edit .compose-submit .fi {
+        margin: 0 !important;
+        position: static;
+        top: auto;
+        font-size: 12px;
+        line-height: 1;
+    }
+    .rc-card.post .post-body-edit .compose-submit span {
+        line-height: 1;
+    }
+    .rc-card.post.event .event-body-edit .create-event-form.rc-card {
+        margin-bottom: 0;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        padding: 0;
+    }
+    .rc-card.post.event .event-body-edit .create-event-form .form-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-muted);
     }
     /* ── Feed Filter ── */
     .feed-filter {
@@ -560,6 +677,19 @@
         align-items: flex-start;
         gap: 14px;
         margin-top: 1rem;
+    }
+    .post.event .event-body .event-body-view {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+    }
+    .post.event .event-body .event-body-edit {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
     }
     .post.event .event-body .event-date-box {
         width: 52px;
@@ -1156,20 +1286,21 @@
                                 </div>
                                 <div class="hero-stats">
                                     <div class="stat-card">
-                                        <div class="stat-value">1,247</div>
+                                        <div class="stat-value">{{ ((int) ($community->approved_members_count ?? 0)) > 0 ? number_format((int) $community->approved_members_count) : '—' }}</div>
                                         <div class="stat-label">Members</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">34</div>
-                                        <div class="stat-label">Events Held</div>
+                                        <div class="stat-value">{{ ((int) ($community->upcoming_events_count ?? 0)) > 0 ? number_format((int) $community->upcoming_events_count) : '—' }}</div>
+                                        <div class="stat-label">Upcoming Events</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value">182</div>
+                                        <div class="stat-value">{{ ((int) ($community->community_posts_count ?? 0)) > 0 ? number_format((int) $community->community_posts_count) : '—' }}</div>
                                         <div class="stat-label">Posts</div>
                                     </div>
                                     <div class="stat-card">
-                                        <div class="stat-value stat-value-warn">5</div>
-                                        <div class="stat-label">Upcoming</div>
+                                        @php $resourcesSharedCount = (int) ($community->resources_shared_count ?? 0); @endphp
+                                        <div class="stat-value {{ $resourcesSharedCount > 0 ? 'stat-value-warn' : '' }}">{{ $resourcesSharedCount > 0 ? number_format($resourcesSharedCount) : '—' }}</div>
+                                        <div class="stat-label">Resource shared</div>
                                     </div>
                                 </div>
                             </div>
@@ -1250,7 +1381,7 @@
                                 <div class="stat-row">
                                     <i class="fi fi-rr-users"></i>
                                     <span class="stat-label">Members</span>
-                                    <span class="stat-val">{{ number_format($community->approved_members_count ?? 0) }}</span>
+                                    <span class="stat-val">{{ ((int) ($community->approved_members_count ?? 0)) > 0 ? number_format((int) $community->approved_members_count) : '—' }}</span>
                                 </div>
                                 <div class="stat-row">
                                     <i class="fi fi-rr-globe"></i>
@@ -2113,40 +2244,38 @@
         });
     }
 
-    function editCommunityEvent(eventId) {
+    function editCommunityEvent(eventId, btn) {
         if (!eventId) return;
 
-        const tabContent = document.querySelector('.tab-content');
-        const manageEvent = document.querySelector('.manage-event');
-        const composeExpanded = document.getElementById('composeExpanded');
+        var $card = btn ? $(btn).closest('.rc-card.post.event') : $();
+        if (!$card.length) {
+            $card = $('.rc-card.post.event[data-event-id="' + eventId + '"]').first();
+        }
+        if (!$card.length) return;
 
-        if (composeExpanded) composeExpanded.classList.remove('open');
+        if (window._activeEventEditCard && window._activeEventEditCard[0] === $card[0]) {
+            return;
+        }
 
-        if (tabContent) tabContent.classList.add('d-none');
-        if (manageEvent) manageEvent.classList.remove('d-none');
+        closeCommunityEventEditForm();
 
-        document.querySelectorAll('.ctab').forEach(function (el) {
-            el.classList.remove('act');
-        });
+        var $editSlot = $card.find('.event-body-edit').first();
+        if (!$editSlot.length) return;
 
-        $('#community-create-event-wrap').hide();
-        $('#community-feed-edit-event-wrap').empty();
+        $card.find('.event-body-view').hide();
+        $card.find('.event-actions-view').hide();
+        $editSlot.html('<div class="light-text p-2">Loading…</div>').show();
+        window._activeEventEditCard = $card;
 
         fetch_sub_content(
-            '#manage_event_list',
-            "{!! route('admin.sub-content', ['name'=>'manage_community_event_list']) !!}"+ "?community_id=" + community_id
-        );
-
-        fetch_sub_content(
-            '#community-feed-edit-event-wrap',
+            $editSlot,
             "{!! route('admin.sub-content', ['name'=>'edit_community_event_form','action'=>'edit']) !!}&edit_id=" + eventId,
             function () {
                 if (typeof initCommunityEventAudienceSelect === 'function') {
-                    initCommunityEventAudienceSelect('#community-feed-edit-event-wrap');
+                    initCommunityEventAudienceSelect($editSlot);
                 }
-                var wrap = document.getElementById('community-feed-edit-event-wrap');
-                if (wrap && typeof wrap.scrollIntoView === 'function') {
-                    wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (typeof initQuillEditors === 'function') {
+                    initQuillEditors();
                 }
             }
         );
@@ -2155,6 +2284,13 @@
     function closeCommunityEventEditForm() {
         $('.edit_data').addClass('d-none');
         $('#community-feed-edit-event-wrap').empty();
+
+        if (window._activeEventEditCard && window._activeEventEditCard.length) {
+            window._activeEventEditCard.find('.event-body-edit').hide().empty();
+            window._activeEventEditCard.find('.event-body-view').show();
+            window._activeEventEditCard.find('.event-actions-view').show();
+            window._activeEventEditCard = null;
+        }
     }
 
     function initCommunityEventAudienceSelect(context) {
@@ -2190,6 +2326,12 @@
         if (typeof loadedCommunityTabs !== 'undefined') {
             delete loadedCommunityTabs['feed_' + community_id];
             delete loadedCommunityTabs['events_' + community_id];
+        }
+        if (typeof loadCommunityTab === 'function') {
+            var $feed = $('#feedContainer');
+            if ($feed.length && $feed.is(':visible')) {
+                loadCommunityTab('feed', community_id, true);
+            }
         }
         if (typeof refreshCommunityEventsTab === 'function') {
             refreshCommunityEventsTab();

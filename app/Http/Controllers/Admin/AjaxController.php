@@ -1203,6 +1203,8 @@ class AjaxController extends Controller
                     ->unique()
                     ->values()
                     ->all(),
+                'secretary_id' => filled($req->input('secretary_id')) ? $req->input('secretary_id') : null,
+                'ambassador_id' => filled($req->input('ambassador_id')) ? $req->input('ambassador_id') : null,
             ]);
 
             $rules = [
@@ -1222,10 +1224,11 @@ class AjaxController extends Controller
 
                 'audience'          => 'required|array|min:1',
 
-                'advisor_id'        => 'required|array|min:1',
-                'advisor_id.*'      => 'required|integer|distinct|exists:research_cafes,id',
+                'advisor_id'        => 'nullable|array',
+                'advisor_id.*'      => 'nullable|integer|distinct|exists:research_cafes,id',
 
-                'secretary_id'      => 'required|integer|exists:research_cafes,id',
+                'secretary_id'      => 'nullable|integer|exists:research_cafes,id',
+                'ambassador_id'     => 'nullable|integer|exists:research_cafes,id',
 
                 'join_policy'       => 'required|in:request,open,invite',
             ];
@@ -1253,14 +1256,11 @@ class AjaxController extends Controller
                 'audience.required' => 'Please select at least one audience.',
                 'audience.min'      => 'Please select at least one audience.',
 
-                'advisor_id.required' => 'Please select at least one community advisor.',
-                'advisor_id.min'      => 'Please select at least one community advisor.',
-                'advisor_id.*.required' => 'Community advisor is required.',
                 'advisor_id.*.distinct' => 'This advisor has already been selected.',
                 'advisor_id.*.exists'   => 'Selected advisor is invalid.',
 
-                'secretary_id.required' => 'Community secretary is required.',
                 'secretary_id.exists'   => 'Selected secretary is invalid.',
+                'ambassador_id.exists'  => 'Selected ambassador is invalid.',
 
                 'join_policy.required' => 'Join policy is required.',
                 'join_policy.in'       => 'Invalid join policy selected.',
@@ -1288,10 +1288,6 @@ class AjaxController extends Controller
                 $advisorIds = $advisorIds->take(1)->values();
             }
 
-            if ($advisorIds->isEmpty()) {
-                return response(['msg' => 'Please select at least one community advisor.'], 422);
-            }
-
             \DB::beginTransaction();
             try {
                 $community = Community::create([
@@ -1304,8 +1300,8 @@ class AjaxController extends Controller
                     'institute' => $req->institute,
                     'city' => $req->city ?: null,
                     'advisor_id' => $advisorIds->first(),
-                    'secretary_id' => $req->secretary_id,
-                    'ambassador_id' => $req->ambassador_id,
+                    'secretary_id' => $req->filled('secretary_id') ? (int) $req->secretary_id : null,
+                    'ambassador_id' => $req->filled('ambassador_id') ? (int) $req->ambassador_id : null,
                     'join_policy' => $req->join_policy,
                     'visibility' => $req->visibility,
                     'welcome_msg' => $req->welcome_msg,
@@ -1358,6 +1354,8 @@ class AjaxController extends Controller
                     ->unique()
                     ->values()
                     ->all(),
+                'secretary_id' => filled($req->input('secretary_id')) ? $req->input('secretary_id') : null,
+                'ambassador_id' => filled($req->input('ambassador_id')) ? $req->input('ambassador_id') : null,
             ]);
 
             $rules = [
@@ -1370,9 +1368,10 @@ class AjaxController extends Controller
                 'institute'         => 'nullable|required_if:community_type,campus|string|max:255',
                 'city'              => 'nullable|required_if:community_type,campus|string|max:150',
                 'audience'          => 'required|array|min:1',
-                'advisor_id'        => 'required|array|min:1',
-                'advisor_id.*'      => 'required|integer|distinct|exists:research_cafes,id',
-                'secretary_id'      => 'required|integer|exists:research_cafes,id',
+                'advisor_id'        => 'nullable|array',
+                'advisor_id.*'      => 'nullable|integer|distinct|exists:research_cafes,id',
+                'secretary_id'      => 'nullable|integer|exists:research_cafes,id',
+                'ambassador_id'     => 'nullable|integer|exists:research_cafes,id',
                 'join_policy'       => 'required|in:request,open,invite',
             ];
 
@@ -1400,14 +1399,11 @@ class AjaxController extends Controller
                 'audience.required' => 'Please select at least one audience.',
                 'audience.min'      => 'Please select at least one audience.',
 
-                'advisor_id.required' => 'Please select at least one community advisor.',
-                'advisor_id.min'      => 'Please select at least one community advisor.',
-                'advisor_id.*.required' => 'Community advisor is required.',
                 'advisor_id.*.distinct' => 'This advisor has already been selected.',
                 'advisor_id.*.exists'   => 'Selected advisor is invalid.',
 
-                'secretary_id.required' => 'Community secretary is required.',
                 'secretary_id.exists'   => 'Selected secretary is invalid.',
+                'ambassador_id.exists'  => 'Selected ambassador is invalid.',
 
                 'join_policy.required' => 'Join policy is required.',
                 'join_policy.in'       => 'Invalid join policy selected.',
@@ -1435,10 +1431,6 @@ class AjaxController extends Controller
                 $advisorIds = $advisorIds->take(1)->values();
             }
 
-            if ($advisorIds->isEmpty()) {
-                return response(['msg' => 'Please select at least one community advisor.'], 422);
-            }
-
             $community = Community::findOrFail($req->community_id);
 
             \DB::beginTransaction();
@@ -1452,8 +1444,8 @@ class AjaxController extends Controller
                     'institute' => $req->institute,
                     'city' => $req->city ?: null,
                     'advisor_id' => $advisorIds->first(),
-                    'secretary_id' => $req->secretary_id,
-                    'ambassador_id' => $req->ambassador_id,
+                    'secretary_id' => $req->filled('secretary_id') ? (int) $req->secretary_id : null,
+                    'ambassador_id' => $req->filled('ambassador_id') ? (int) $req->ambassador_id : null,
                     'join_policy' => $req->join_policy,
                     'visibility' => $req->visibility,
                     'welcome_msg' => $req->welcome_msg,

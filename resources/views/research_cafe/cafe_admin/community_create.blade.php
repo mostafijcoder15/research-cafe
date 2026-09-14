@@ -991,7 +991,7 @@
                                             </div>
                                             <div class="fsec-body">
                                                 <div class="field">
-                                                    <label class="form-label">Community Advisor <span class="req">*</span></label>
+                                                    <label class="form-label">Community Advisor</label>
                                                     <div class="field-hint mb-2" id="advisorHint">A senior academic who will guide the community's direction and strategy</div>
                                                     <div class="advisor-rows" id="advisorRowsCountry" data-form="country"></div>
                                                     <button type="button" class="btn-rc btn-outline advisor-add-btn" data-target="advisorRowsCountry">
@@ -1001,7 +1001,7 @@
                                                 </div>
                                                 <hr class="hr-divider">
                                                 <div class="field">
-                                                    <div class="form-label">Community Secretary <span class="req">*</span></div>
+                                                    <div class="form-label">Community Secretary</div>
                                                     <div class="field-hint mb-2">Manages communications, records meetings and coordinates community operations</div>
                                                     {{-- Community Secretary Area --}}
                                                     <div class="search-area" id="secSearchArea">
@@ -1333,7 +1333,7 @@
                                             <div class="fsec-body">
                                                 <!-- Advisor -->
                                                 <div class="field">
-                                                    <label class="form-label">Community Advisor <span class="req">*</span></label>
+                                                    <label class="form-label">Community Advisor</label>
                                                     <div class="field-hint mb-2">A senior academic who will guide the community's direction and strategy</div>
                                                     <div class="search-area" id="searchArea2">
                                                         <div class="search-wrap">
@@ -1351,7 +1351,7 @@
                                                 <hr class="hr-divider">
                                                 <!-- Secretary -->
                                                 <div class="field">
-                                                    <div class="form-label">Community Secretary <span class="req">*</span></div>
+                                                    <div class="form-label">Community Secretary</div>
                                                     <div class="field-hint mb-2">Manages communications, records meetings and coordinates community operations</div>
                                                     <div class="search-area" id="secSearchArea2">
                                                         <div class="search-wrap">
@@ -1371,7 +1371,7 @@
                                                 <hr class="hr-divider">
                                                 <!-- Student Ambassador -->
                                                 <div class="field">
-                                                    <div class="form-label">Student Ambassador <span class="req">*</span></div>
+                                                    <div class="form-label">Student Ambassador</div>
                                                     <div class="field-hint mb-2">An active student who represents the community and recruits members on campus</div>
                                                     <div class="search-area" id="ambSearchArea2">
                                                         <div class="search-wrap">
@@ -2054,9 +2054,8 @@
         3: () => document.getElementById('fBio')?.value.trim().length > 0,
         4: () => document.getElementById('fCountry')?.value !== '',
 		5: () => document.querySelectorAll('#audienceGrid .aud-card.sel-i').length > 0,
-		6: () => document.querySelectorAll('#advisorRowsCountry .advisor-id-input').length > 0 &&
-            Array.from(document.querySelectorAll('#advisorRowsCountry .advisor-id-input')).some(el => el.value),
-		7: () => document.getElementById('secretary_id')?.value !== '',
+		6: () => true, // Advisor optional
+		7: () => true, // Secretary optional
     };
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -2431,9 +2430,9 @@
         4:  () => document.getElementById('fUniversity2')?.value !== '',
         5: () => document.getElementById('fCountry2')?.value !== '',
         6:  () => document.querySelectorAll('#audienceGrid2 .aud-card.sel-i').length > 0,
-        7:  () => document.getElementById('advisor_id2')?.value !== '',
-        8: () => document.getElementById('secretary_id2')?.value !== '',
-        9: () => document.getElementById('ambassador_id')?.value !== '',
+        7:  () => true, // Advisor optional
+        8: () => true, // Secretary optional
+        9: () => true, // Ambassador optional
     };
 
      document.addEventListener('DOMContentLoaded', function () {

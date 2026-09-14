@@ -14,9 +14,9 @@
         <div class="bold-line">Upcoming Events</div>
         <div class="light-text mt-0">{{ $allEventsCount }} {{ $allEventsCount === 1 ? 'event' : 'events' }} scheduled for this community</div>
     </div>
-    <button type="button" class="btn gen_btn" onclick="openEventModal()">
+    <!-- <button type="button" class="btn gen_btn" onclick="openEventModal()">
         Create Event
-    </button>
+    </button> -->
 </div>
 <!-- Feed filter -->
 <div class="feed-filter mb-4">

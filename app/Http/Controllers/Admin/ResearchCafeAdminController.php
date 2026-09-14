@@ -21,6 +21,7 @@ use App\Models\SeatReservationMembership;
 use App\Models\Company;
 use App\Models\Community;
 use App\Models\CommunityAudience;
+use App\Models\CommunityPost;
 use App\Models\HostManagement;
 use Auth;
 use DB;
@@ -1353,6 +1354,24 @@ class ResearchCafeAdminController extends Controller
                 // Feed tab = active posts + published community events
                 'posts as feed_posts_count' => function ($query) {
                     $query->where('status', 1);
+                },
+
+                'posts as community_posts_count' => function ($query) {
+                    $query->where('status', 1)
+                        ->where(function ($q) {
+                            $q->where('type', CommunityPost::TYPE_POST)
+                                ->orWhereNull('type')
+                                ->orWhere('type', '');
+                        });
+                },
+
+                'posts as resources_shared_count' => function ($query) {
+                    $query->where('status', 1)
+                        ->whereIn('type', [
+                            CommunityPost::TYPE_RESOURCE,
+                            'resourse',
+                            'resources',
+                        ]);
                 },
 
                 'events as feed_events_count' => function ($query) {

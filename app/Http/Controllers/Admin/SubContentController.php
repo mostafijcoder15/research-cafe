@@ -716,6 +716,7 @@ class SubContentController extends Controller
                 ->values();
 
             $announcementsCount = $feedItems->where('kind', 'announcement')->count();
+            $postsCount = $feedItems->where('kind', 'post')->count();
             $resourceCount = $feedItems->where('kind', 'resource')->count();
             $eventCount = $feedItems->where('kind', 'event')->count();
 
@@ -726,6 +727,7 @@ class SubContentController extends Controller
                 'adminUser' => $adminUser,
                 'allFeedCount' => $feedItems->count(),
                 'announcementsCount' => $announcementsCount,
+                'postsCount' => $postsCount,
                 'eventsCount' => $eventCount,
                 'resourcesCount' => $resourceCount,
             ];
