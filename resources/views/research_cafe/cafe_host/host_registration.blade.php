@@ -2,17 +2,11 @@
 @push('title') Register as Consultant @endpush
 @push('css')
 <style>
-.hero .hero-content .sec-eyebrow {
-    color: var(--text-muted);
-}
-.hero .hero-content .sec-eyebrow::before {
-    background: var(--text-muted);
-}
 .hero .hero-content .hero-sub {
     max-width: 650px;
 }
 .hero .hero-sub .bold {
-    font-weight: 700;
+    font-weight: 500;
 }
 .hero .hero-content .right-box{
     /* background: #fff;
@@ -21,7 +15,7 @@
     width: 10rem;
 }
 .hero .hero-content .right-box .join-consult{
-    font-weight: 700;
+    font-weight: 600;
     background: #a0c8c1;
 }
 .hero .hero-content .right-box .role-type{
@@ -58,7 +52,13 @@
 }
 
 
-
+.rc-card .card-header-rc.with-sub {
+    padding-bottom: 30px;
+}
+.rc-card .card-header-rc.with-sub .light-text {
+    line-height: 1.25;
+    margin-top: 8px;
+}
 .form-control[readonly] {
     background-color: #ede8ec;
 }
@@ -71,7 +71,7 @@
 	/* align-items: center; */
 	gap: 8px;
 	font-size: 12.5px;
-	font-weight: 600;
+	font-weight: 500;
 	color: var(--navy);
 	background: var(--surface-alt);
 	border: 1.5px solid var(--border);
@@ -115,7 +115,7 @@
     border: 1px solid rgba(13, 148, 136, 0.25);
 }
 #hostInterestGrid .rc-check-item .light-text {
-	font-weight: 400;
+	font-weight: 300;
 }
 #hostInterestGrid .rc-check-item.consultant .gen-badge {
 	margin-left: auto;
@@ -123,18 +123,17 @@
     height: fit-content;
 }
 .rc-hint {
-    font-size: 10.5px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 400;
     color: var(--text-muted);
-    margin-top: 4px;
+    margin-top: 8px;
 }
 /* ── Terms ── */
 .rc-terms {
 	display: flex;
 	align-items: flex-start;
 	gap: 10px;
-	font-size: 13px;
-	font-weight: 500;
+	font-weight: 400;
 	color: var(--text-muted);
 	line-height: 1.55;
 	margin-bottom: 22px;
@@ -144,19 +143,19 @@
 	width: 15px;
 	height: 15px;
 	flex-shrink: 0;
-	margin-top: 2px;
+	margin-top: 3px;
 	cursor: pointer;
 }
 .rc-terms .bold_text {
 	cursor: pointer;
-    font-weight: 700;
+    font-weight: 600;
 }
 .rc-free-note {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 500;
     color: #2e9e61;
 }
 .rc-free-note::before {
@@ -222,9 +221,9 @@
 }
 .rc-step .rc-step-text {
 	font-size: 13px;
-	font-weight: 500;
+	font-weight: 400;
 	line-height: 1.45;
-	padding-top: 2px;
+	padding-top: 1px;
 }
 .rc-step-connector {
 	width: 1px;
@@ -238,7 +237,7 @@
 	align-items: flex-start;
 	gap: 9px;
 	font-size: 13px;
-	font-weight: 500;
+	font-weight: 400;
 	line-height: 1.45;
 }
 .rc-perk-icon {

@@ -2,12 +2,6 @@
 @push('title') Host Earnings @endpush
 @push('css')
 <style>
-.hero .hero-content .sec-eyebrow {
-    color: var(--text-muted);
-}
-.hero .hero-content .sec-eyebrow::before {
-    background: var(--text-muted);
-}
 .hero .hero-sub .fi {
     font-size: .8rem;
     margin-right: 4px;
@@ -15,14 +9,14 @@
     position: relative;
 }
 .hero .hero-sub .bold {
-    font-weight: 700;
+    font-weight: 500;
 }
 .hero .hero-stats {
     flex-flow: wrap;
     justify-content: right;
 }
 .hero .stat-card {
-    min-width: 11.5rem;
+    min-width: 12.5rem;
 }
 .hero .stat-card.workshop {
     background: var(--success-soft);
@@ -60,8 +54,8 @@
 	gap: 16px;
 }
 .earn-breakdown .eb-inner .eb-top .eb-label {
-	font-size: 10px;
-    font-weight: 800;
+	font-size: 11px;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: .9px;
     color: var(--text-muted);
@@ -117,8 +111,8 @@
     line-height: 1;
 }
 .earn-breakdown .eb-inner .eb-top .eb-split-right .inner .part .stat-label {
-	font-size: 9.5px;
-    font-weight: 700;
+	font-size: 11px;
+    font-weight: 600;
     letter-spacing: .8px;
     text-transform: uppercase;
     color: var(--text-muted);
@@ -151,8 +145,8 @@
     background: #fff;
 }
 .earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-label {
-    font-size: 9.5px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 600;
     letter-spacing: .8px;
     text-transform: uppercase;
     color: var(--text-muted);
@@ -160,7 +154,7 @@
 }
 .earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-val {
 	font-size: 20px;
-	font-weight: 800;
+	font-weight: 600;
 	line-height: 1;
 }
 .earn-breakdown .eb-inner .eb-split-row .eb-split-cell .eb-split-cell-val.theme {
@@ -235,12 +229,12 @@
 }
 .data-card .card-header .card-header-right .table-toolbar .t-filter-sel {
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     border: none;
     border-radius: var(--radius-sm);
     padding: 8px 16px 8px 12px;
     background: var(--surface-alt);
-    color: var(--navy);
+    color: #5a5780;
     outline: none;
     cursor: pointer;
 }
@@ -304,7 +298,7 @@
 .notice-banner .notice-icon {
     font-size: 14px;
     flex-shrink: 0;
-    margin-top: 1px;
+    margin-top: 2px;
 }
 .notice-banner.warn .notice-icon {
     color: var(--warning);
@@ -316,13 +310,13 @@
     color: var(--success);
 }
 .notice-banner .notice-text {
-    font-size: 11.5px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 300;
     color: var(--navy);
     line-height: 1.5;
 }
 .notice-banner .notice-text strong {
-    font-weight: 700;
+    font-weight: 500;
 }
 .data-card .table-card .gen-badge.consultation {
     background: #e8b48f61;
@@ -434,9 +428,9 @@
 /* ── DONUT CHART CONTAINER ── */
 .donut-wrap {
 	position: relative;
-	width: 160px;
-	height: 160px;
-	margin: 0 auto 16px;
+	width: 120px;
+	height: 120px;
+	margin: 0 auto 4px;
 }
 .donut-wrap .donut-center {
 	position: absolute;
@@ -473,7 +467,7 @@
 	display: flex;
 	align-items: center;
 	gap: 7px;
-	font-weight: 600;
+	font-weight: 500;
 	color: var(--text);
 }
 .donut-legend .donut-legend-item .donut-legend-label .donut-legend-dot {
@@ -492,11 +486,11 @@
 	background: var(--success);
 }
 .donut-legend .donut-legend-item .donut-legend-val {
-	font-weight: 800;
+	font-weight: 600;
 	color: var(--navy);
 }
 .donut-legend .donut-legend-item .donut-legend-val .donut-legend-pct {
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: 500;
 	color: var(--text-muted);
 }
@@ -504,24 +498,24 @@
 .mini-stat-grid {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 10px;
+	gap: 4px;
 	margin-bottom: 16px;
 }
 .mini-stat-grid .mini-stat {
 	background: var(--surface-alt);
 	border-radius: var(--radius-sm);
-	padding: 14px 16px;
+	padding: 8px;
 }
 .mini-stat-grid .mini-stat .mini-stat-val {
-	font-size: 20px;
-	font-weight: 800;
+	font-size: 16px;
+	font-weight: 600;
 	color: var(--navy);
 	line-height: 1;
 	display: block;
 }
 .mini-stat-grid .mini-stat .mini-stat-lbl {
-	font-size: 9.5px;
-	font-weight: 700;
+	font-size: 9px;
+	font-weight: 600;
 	letter-spacing: .8px;
 	text-transform: uppercase;
 	color: var(--text-muted);
@@ -530,7 +524,7 @@
 }
 .mini-stat-grid .mini-stat .mini-stat-delta {
 	font-size: 10px;
-	font-weight: 600;
+	font-weight: 400;
 	color: var(--success);
 	display: flex;
 	align-items: center;
@@ -563,7 +557,7 @@
                                 <p class="hero-sub mb-0"><i class="fi fi-rr-duration me-2"></i><span class="bold">2 workshop sessions</span> delivered, payment awaiting</p>
                                 <p class="hero-sub"><i class="fi fi-rr-duration me-2"></i><span class="bold">10 consultations</span> delivered, payment awaiting</p>
                             </div>
-                            <div class="col-md-7">
+                            <div class="col-md-8">
                                 <div class="hero-stats">
                                     <div class="stat-card workshop">
                                         <div class="stat-value">10</div>
@@ -931,11 +925,10 @@
                                         <thead>
                                             <tr>
                                                 <th>&nbsp;</th>
-                                                <th style="width: 33%;">Session</th>
-                                                <th style="width: 17%;">Date</th>
+                                                <th style="width: 30%;">Session</th>
+                                                <th style="width: 15%;">Date</th>
                                                 <th class="text-center">Attendee</th>
                                                 <th class="text-end">Gross</th>
-                                                <th class="text-end">Platform (30%)</th>
                                                 <th class="text-end">Your Share (70%)</th>
                                                 <th class="text-center">Invoice</th>
                                                 <th class="text-center">Status</th>
@@ -949,7 +942,7 @@
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <a href="#" class="theme-bold hov_clr d-block">3rd Research Café Session</a>
+                                                    <a href="#" class="bold-line-sm hov_clr d-block">3rd Research Café Session</a>
                                                     <span class="gen-badge consultation mt-1">Consultation</span>
                                                 </td>
                                                 <td>
@@ -959,11 +952,10 @@
                                                 <td class="text-center">12</td>
                                                 <td class="text-end">£252</td>
                                                 <td class="text-end">
-                                                    − £75.60
+                                                    £176.40
                                                     <div class="light-text mt-1">15%</div>
                                                     <div class="gen-badge mt-1">15% Bonus</div>
                                                 </td>
-                                                <td class="text-end">£176.40</td>
                                                 <td class="text-center">
                                                     <div class="d-inline-flex gap-1">
                                                         <a href="javascript:void()" class="act-btn" title="Invoice">
@@ -983,7 +975,7 @@
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <a href="#" class="theme-bold hov_clr d-block">Academic Writing Fundamentals</a>
+                                                    <a href="#" class="bold-line-sm hov_clr d-block">Academic Writing Fundamentals</a>
                                                     <span class="gen-badge course mt-1">Course</span>
                                                 </td>
                                                 <td>
@@ -993,11 +985,10 @@
                                                 <td class="text-center">18</td>
                                                 <td class="text-end">£540</td>
                                                 <td class="text-end">
-                                                    − £162.00
+                                                    £378.00
                                                     <div class="light-text mt-1">15%</div>
                                                     <div class="gen-badge mt-1">15% Bonus</div>
                                                 </td>
-                                                <td class="text-end">£378.00</td>
                                                 <td class="text-center">
                                                     <div class="d-inline-flex gap-1">
                                                         <a href="javascript:void()" class="act-btn" title="Invoice">
@@ -1017,7 +1008,7 @@
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <a href="#" class="theme-bold hov_clr d-block">Academic CV &amp; Cover Letter</a>
+                                                    <a href="#" class="bold-line-sm hov_clr d-block">Academic CV &amp; Cover Letter</a>
                                                     <span class="gen-badge workshop mt-1">Workshop</span>
                                                 </td>
                                                 <td>
@@ -1027,11 +1018,10 @@
                                                 <td class="text-center">11</td>
                                                 <td class="text-end">£275</td>
                                                 <td class="text-end">
-                                                    − £82.50
+                                                    £192.50
                                                     <div class="light-text mt-1">15%</div>
                                                     <div class="gen-badge mt-1">15% Bonus</div>
                                                 </td>
-                                                <td class="text-end">£192.50</td>
                                                 <td class="text-center">
                                                     —
                                                 </td>
@@ -1047,7 +1037,7 @@
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <a href="#" class="theme-bold hov_clr d-block">2nd Research Café Session</a>
+                                                    <a href="#" class="bold-line-sm hov_clr d-block">2nd Research Café Session</a>
                                                     <span class="gen-badge consultation mt-1">Consultation</span>
                                                 </td>
                                                 <td>
@@ -1057,11 +1047,10 @@
                                                 <td class="text-center">9</td>
                                                 <td class="text-end">£189</td>
                                                 <td class="text-end">
-                                                    − £56.70
+                                                    £132.30
                                                     <div class="light-text mt-1">15%</div>
                                                     <div class="gen-badge mt-1">15% Bonus</div>
                                                 </td>
-                                                <td class="text-end">£132.30</td>
                                                 <td class="text-center">
                                                     <div class="d-inline-flex gap-1">
                                                         <a href="javascript:void()" class="act-btn" title="Invoice">
@@ -1081,7 +1070,7 @@
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <a href="#" class="theme-bold hov_clr d-block">Qualitative Research Methods</a>
+                                                    <a href="#" class="bold-line-sm hov_clr d-block">Qualitative Research Methods</a>
                                                     <span class="gen-badge course mt-1">Course</span>
                                                 </td>
                                                 <td>
@@ -1091,11 +1080,10 @@
                                                 <td class="text-center">14</td>
                                                 <td class="text-end">£420</td>
                                                 <td class="text-end">
-                                                    − £126.00
+                                                    £294.00
                                                     <div class="light-text mt-1">15%</div>
                                                     <div class="gen-badge mt-1">15% Bonus</div>
                                                 </td>
-                                                <td class="text-end">£294.00</td>
                                                 <td class="text-center">
                                                     —
                                                 </td>
@@ -1111,7 +1099,7 @@
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <a href="#" class="theme-bold hov_clr d-block">Intro to Academic Writing</a>
+                                                    <a href="#" class="bold-line-sm hov_clr d-block">Intro to Academic Writing</a>
                                                     <span class="gen-badge consultation mt-1">Consultation</span>
                                                 </td>
                                                 <td>
@@ -1121,11 +1109,10 @@
                                                 <td class="text-center">10</td>
                                                 <td class="text-end">£300</td>
                                                 <td class="text-end">
-                                                    − £90.00
+                                                    £210.00
                                                     <div class="light-text mt-1">15%</div>
                                                     <div class="gen-badge mt-1">15% Bonus</div>
                                                 </td>
-                                                <td class="text-end">£210.00</td>
                                                 <td class="text-center">
                                                     —
                                                 </td>
@@ -1140,7 +1127,7 @@
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <a href="#" class="theme-bold hov_clr d-block">Open Research Night</a>
+                                                    <a href="#" class="bold-line-sm hov_clr d-block">Open Research Night</a>
                                                     <span class="gen-badge consultation mt-1">Consultation</span>
                                                 </td>
                                                 <td>
@@ -1150,10 +1137,7 @@
                                                 <td class="text-center">3</td>
                                                 <td class="text-end">—</td>
                                                 <td class="text-end">—</td>
-                                                <td class="text-center">
-                                                    —
-                                                </td>
-                                                <td class="text-end">—</td>
+                                                <td class="text-center">—</td>
                                                 <td class="text-center">
                                                     <span class="gen-badge orange">Pending</span>
                                                 </td>
