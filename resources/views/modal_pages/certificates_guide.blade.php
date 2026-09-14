@@ -3,6 +3,11 @@
 .body-inner .table-card {
     border-radius: 0;
 }
+.body-inner .table-card table tbody td:first-child {
+    font-size: 0.825rem;
+    font-weight: 500;
+    color: var(--navy);
+}
 </style>
 @section('main')
 <div class="body-inner">

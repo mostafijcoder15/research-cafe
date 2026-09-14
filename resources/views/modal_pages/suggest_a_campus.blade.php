@@ -5,12 +5,6 @@
         padding: 1rem;
         margin-bottom: 1rem;
     }
-    .suggest-campus .text-value {
-        font-size: 13px;
-        font-weight: 500;
-        color: var(--navy);
-        line-height: 1.35;
-    }
     .suggest-campus .text-value .fi {
         color: #444c58c9;
         margin-right: 0.5rem;

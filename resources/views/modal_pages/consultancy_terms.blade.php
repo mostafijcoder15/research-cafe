@@ -20,11 +20,13 @@
         font-size: 14px;
         color: #d97706;
     }
+    .consultant-term .msg-box strong {
+        font-weight: 500;
+        color: var(--navy);
+        font-size: .825rem;
+    }
     .consultant-term .rc-card{
         border: 1px solid var(--border);
-    }
-    .consultant-term .rc-card p {
-        font-size: .85rem;
     }
     .consultant-term .rc-card .bold_text {
         font-weight: 700;
@@ -39,10 +41,7 @@
         display: flex;
         align-items: flex-start;
         gap: 10px;
-        font-weight: 400;
         line-height: 1.55;
-        font-size: .85rem;
-        color: #3c3960;
     }
     .consultant-term .rc-card .gl-list .gl-list-item b { 
         font-weight: 700;
@@ -112,8 +111,8 @@
         border-radius: 0;
     }
     .consultant-term .table-card table tbody td:first-child {
-        font-size: 13px;
-        font-weight: 600;
+        font-size: 0.825rem;
+        font-weight: 500;
         color: var(--navy);
     }
 </style>

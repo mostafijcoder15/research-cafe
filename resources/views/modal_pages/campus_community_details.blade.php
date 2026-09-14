@@ -1,9 +1,4 @@
 @extends('modal_pages.base')
-<style>
-.body-inner .rc-card p {
-    font-size: .85rem;
-}
-</style>
 @section('main')
 <div class="body-inner">
     <div class="row">

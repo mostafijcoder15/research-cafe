@@ -375,8 +375,8 @@ body{
 	padding: 12px 18px;
     vertical-align: top !important;
     border: none;
-    font-size: 13px;
-    font-weight: 400;
+    font-size: 0.8rem;
+    font-weight: 300;
     line-height: 1.15;
 }
 .table-card td:first-child {

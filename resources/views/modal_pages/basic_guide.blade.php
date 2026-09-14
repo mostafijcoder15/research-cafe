@@ -1,10 +1,12 @@
 @extends('modal_pages.base')
 <style>
-.body-inner .rc-card p {
-    font-size: .85rem;
-}
 .body-inner .table-card {
     border-radius: 0;
+}
+.body-inner .table-card table tbody td:first-child {
+    font-size: 0.825rem;
+    font-weight: 500;
+    color: var(--navy);
 }
 .body-inner .rc-card .msg-box {
     display: flex;
@@ -24,7 +26,7 @@
     font-size: 14px;
 }
 .body-inner .rc-card .msg-box strong {
-    font-weight: 700;
+    font-weight: 600;
 }
 </style>
 @section('main')
