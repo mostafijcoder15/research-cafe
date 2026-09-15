@@ -837,52 +837,77 @@ course-page
                                 <a href="{{ url('/event/details/'. $featuredEvent->id) }}">
                                     <h1 class="hov_clr">{{ $featuredEvent->title }}</h1>
                                 </a>
-                                <span class="hero-sub">
-                                    <i class="fi fi-rr-calendar"></i>
-                                    @php
-                                        $tz = 'UTC';
-                                        $eventStartDate = \Carbon\Carbon::parse($featuredEvent->start_date, $tz);
-                                        $eventEndDate = \Carbon\Carbon::parse($featuredEvent->end_date, $tz);
-                                        //$now = \Carbon\Carbon::now($tz);
-                                        //$isEnded = $now->greaterThan($eventEndDate);
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <span class="hero-sub">
+                                            <i class="fi fi-rr-calendar"></i>
+                                            @php
+                                                $tz = 'UTC';
+                                                $eventStartDate = \Carbon\Carbon::parse($featuredEvent->start_date, $tz);
+                                                $eventEndDate = \Carbon\Carbon::parse($featuredEvent->end_date, $tz);
+                                                //$now = \Carbon\Carbon::now($tz);
+                                                //$isEnded = $now->greaterThan($eventEndDate);
+        
+                                                $duration = $eventStartDate->diff($eventEndDate);
+        
+                                                $parts = [];
+        
+                                                if ($duration->d > 0) {
+                                                    $parts[] = $duration->d . ' day' . ($duration->d > 1 ? 's' : '');
+                                                }
+        
+                                                if ($duration->h > 0) {
+                                                    $parts[] = $duration->h . ' hour' . ($duration->h > 1 ? 's' : '');
+                                                }
+        
+                                                if ($duration->i > 0) {
+                                                    $parts[] = $duration->i . ' minute' . ($duration->i > 1 ? 's' : '');
+                                                }
+        
+                                                $isOnline = $featuredEvent->session_format == 'online';
+                                                $isInPerson = $featuredEvent->session_format == 'in_person';
+        
+                                            @endphp
+                                            Date : <span class="bold">{{ $eventStartDate->format('l') }}, {{ $eventStartDate->format('d M Y') }}</span>
+                                        </span>
+                                        <span class="hero-sub d-block mb-0">
+                                            <i class="fi fi-rr-clock"></i>
+                                            Time & Duration : <span class="bold">{{ $eventStartDate->format('g:i A') }} - {{ $eventEndDate->format('g:i A') }}
+                                                    ( {{ implode(' ', $parts) }} )</span>
+                                        </span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        @if($isOnline || $isInPerson)
+                                        <span class="hero-sub">
+                                            @if($isOnline)
+                                                <i class="fi fi-rr-computer"></i>
+                                            @elseif($isInPerson)
+                                                <i class="fi fi-rr-marker"></i>
+                                            @endif
+                                            Format : <span class="bold">{{ $isOnline ? 'Online' : 'In Person' }}</span>
+                                        </span>
+                                        @endif
 
-                                        $duration = $eventStartDate->diff($eventEndDate);
-
-                                        $parts = [];
-
-                                        if ($duration->d > 0) {
-                                            $parts[] = $duration->d . ' day' . ($duration->d > 1 ? 's' : '');
-                                        }
-
-                                        if ($duration->h > 0) {
-                                            $parts[] = $duration->h . ' hour' . ($duration->h > 1 ? 's' : '');
-                                        }
-
-                                        if ($duration->i > 0) {
-                                            $parts[] = $duration->i . ' minute' . ($duration->i > 1 ? 's' : '');
-                                        }
-
-                                        $isOnline = $featuredEvent->session_format == 'online';
-                                        $isInPerson = $featuredEvent->session_format == 'in_person';
-
-                                    @endphp
-                                    Date : <span class="bold">{{ $eventStartDate->format('l') }}, {{ $eventStartDate->format('d M Y') }}</span>
-                                </span>
-                                <span class="hero-sub d-block mb-0">
-                                    <i class="fi fi-rr-clock"></i>
-                                    Time & Duration : <span class="bold">{{ $eventStartDate->format('g:i A') }} - {{ $eventEndDate->format('g:i A') }}
-                                            ( {{ implode(' ', $parts) }} )</span>
-                                </span>
-                                @if($isOnline || $isInPerson)
-                                <span class="hero-sub">
-                                    @if($isOnline)
-                                        <i class="fi fi-rr-computer"></i>
-                                    @elseif($isInPerson)
-                                        <i class="fi fi-rr-marker"></i>
-                                    @endif
-                                    Format : <span class="bold">{{ $isOnline ? 'Online' : 'In Person' }}</span>
-                                </span>
-                                @endif
+                                        @if($isInPerson)
+                                            @php
+                                                $venueAddressParts = array_filter([
+                                                    $featuredEvent->venue_name,
+                                                    $featuredEvent->venue_address,
+                                                    $featuredEvent->venue_city,
+                                                    $featuredEvent->venue_post_code,
+                                                    optional($featuredEvent->venueCountry)->name,
+                                                ]);
+                                                $venueFullAddress = implode(', ', $venueAddressParts);
+                                            @endphp
+                                            @if($venueFullAddress)
+                                                <span class="hero-sub d-block">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                    Location : <span class="bold">{{ $venueFullAddress }}</span>
+                                                </span>
+                                            @endif
+                                        @endif
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-auto">
                                 {{-- <div class="hero-stats">

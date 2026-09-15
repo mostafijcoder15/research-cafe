@@ -827,7 +827,7 @@ input.form-control, select.form-control, textarea.form-control {
     bottom: -5.5rem;
     left: 50%;
     transform: translateX(-50%);
-    background: #fff;
+    background: #f4e8f2;
     padding: 10px;
     border-radius: 8px;
     min-width: 180px;
@@ -836,13 +836,14 @@ input.form-control, select.form-control, textarea.form-control {
     transition: .2s;
     z-index: 100;
     line-height: 1.25;
+	border: 1px solid #d1d1d3;
 }
 .drop-pop.active .drop-popup{
     opacity: 1;
     visibility: visible;
 }
 .drop-pop.active .drop-popup::after{
-    content: '';
+    /* content: '';
     position: absolute;
     top: -10%;
     left: 50%;
@@ -851,7 +852,19 @@ input.form-control, select.form-control, textarea.form-control {
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
-    border-bottom: 8px solid #fff;
+    border-bottom: 8px solid #fff; */
+	content: '';
+    position: absolute;
+    top: -10%;
+    left: 45%;
+    width: 16px;
+    height: 16px;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #f4e8f2;
+    background: #f4e8f2;
+    border-left: 1px solid #d1d1d3;
+    border-top: 1px solid #d1d1d3;
+    transform: rotate(45deg);
 }
 .dropdown.badge-drop .dropdown-toggle{
 	cursor: pointer;

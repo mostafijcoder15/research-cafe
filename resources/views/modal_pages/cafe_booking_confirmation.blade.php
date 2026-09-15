@@ -9,13 +9,17 @@
         padding: 10px 14px;
         margin-bottom: 18px;
     }
-    .conf-status-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--success);
+    .conf-status-bar .fi {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
         flex-shrink: 0;
-        animation: pulse 2s infinite;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        background: #2e9e61;
+        color: #fff;
     }
     .conf-status-text {
         font-size: 12px;
@@ -88,9 +92,9 @@
                     : '0';
             @endphp
             <div class="conf-status-bar">
-                <div class="conf-status-dot"></div>
+                <i class="fi fi-rr-check"></i>
                 <div>
-                    <div class="conf-status-text" id="confStatus">✓ Reserved @if($totalPaid > 0)& Paid @endif</div>
+                    <div class="conf-status-text" id="confStatus">Reserved @if($totalPaid > 0)& Paid @endif</div>
                     <div class="conf-status-sub" id="confStatusSub">Your place is secured. A confirmation was sent to your registered email.</div>
                 </div>
             </div>
