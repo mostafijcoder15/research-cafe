@@ -223,7 +223,7 @@
                     </div>
                     <div class="rc-card-body p-0">
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="col-md-5">
                                 <div class="table-card mt-2 bg-table">
                                     <div class="table-responsive">
                                         <table class="table mb-0">
@@ -259,7 +259,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-8">
+                            <div class="col-md-7">
                                 <div class="table-card mt-2">
                                     <div class="table-responsive">
                                         <table class="table mb-0">
@@ -380,7 +380,7 @@
                                     <tbody>
                                         <tr>
                                             <td>Compensation Model</td>
-                                            <td>Your share  {{ $consultantSharePercent }}% /  Research Café share {{ $platformSharePercent }}%</td>
+                                            <td>Your share <span class="gen-badge">{{ $consultantSharePercent }}%</span>  Research Café share <span class="gen-badge">{{ $platformSharePercent }}%</span></td>
                                         </tr>
                                         <!-- <tr>
                                             <td>All Consultants onboarded from the 51st onward</td>

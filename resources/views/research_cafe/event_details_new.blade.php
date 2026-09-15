@@ -1693,10 +1693,7 @@ course-page
                                         </div>
                                         <div>
                                             <div class="spk-name">{{ $spk->name}}</div>
-                                            <div class="spk-role">{{ $spk->designation }}</div>
-                                            <div class="spk-role mb-2">
-                                                {{ $spk->university}}
-                                            </div>
+                                            <div class="spk-role mb-2">{{ $spk->designation }}, {{ $spk->university}}</div>
                                             <div class="spk-bio">{{ $spk->bio }}</div>
                                         </div>
                                     </div>

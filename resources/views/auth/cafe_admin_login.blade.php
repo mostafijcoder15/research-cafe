@@ -325,7 +325,8 @@
                         </a>
                   </div>
             </div>
-         <div class="main_area centered" style="background: url('{{ asset('web/images/ra-bg-banner1.png') }}') center center;">
+         {{-- <div class="main_area centered" style="background: url('{{ asset('web/images/ra-bg-banner1.png') }}') center center;"> --}}
+         <div class="main_area centered">
 
             <div class="form_box">
                 <div class="top">

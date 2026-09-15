@@ -221,10 +221,10 @@
         justify-content: center;
         min-width: 18px;
         height: 18px;
-        padding: 0 5px;
-        margin-left: 6px;
-        border-radius: 999px;
-        font-size: 11px;
+        padding: 0 8px;
+        margin-left: 8px;
+        border-radius: 4px;
+        font-size: 13px;
         font-weight: 700;
         line-height: 1;
         background: var(--accent, #c0392b);

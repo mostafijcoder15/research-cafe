@@ -125,7 +125,7 @@
                         <span class="gen-bdg-semi">Booking ref. {{ $booking->ref_no ?? 'N/A'}}</span>
                     </div>
                     <a href="{{ url('/event/details/'.$booking->id) }}">
-                        <div class="bold-line-sm">{{ $booking->title }} </div>
+                        <div class="bold-line-sm hov_clr">{{ $booking->title }} </div>
                     </a>
                     
                     {{-- @if($hostName && ($booking->create_type === 'course' || $booking->create_type === 'workshop'))
