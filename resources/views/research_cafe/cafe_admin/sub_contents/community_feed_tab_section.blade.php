@@ -132,6 +132,8 @@
             $hostName = optional($event->hostMember)->full_name
                 ?: optional($event->hostCompany)->name
                 ?: $authorName;
+            $isFreeEvent = ($event->admission_type ?? '') === 'free';
+            $isEventRegistered = in_array((int) $event->id, ($bookedEventIds ?? []), true);
         @endphp
         <!-- EVENT PREVIEW POST -->
         <div class="rc-card post event" data-type="events" data-event-id="{{ $event->id }}">
@@ -213,8 +215,23 @@
                             <div class="attendee-av person-av--navy">—</div>
                         @endforelse
                     </div>
-                    <span class="event-rsvp-count">+{{ max(0, $goingCount) }} going</span>
-                    <button class="btn gen_btn rsvp" onclick="toggleRsvp(this)"><i class="fi fi-rr-check"></i> Register</button>
+                    <span class="event-rsvp-count" data-event-id="{{ $event->id }}">+{{ max(0, $goingCount) }} going</span>
+                    @if($isFreeEvent)
+                        <button type="button"
+                            class="btn gen_btn rsvp {{ $isEventRegistered ? 'going' : '' }}"
+                            data-event-id="{{ $event->id }}"
+                            data-admission-type="{{ $event->admission_type }}"
+                            data-member-id="{{ $registerMemberId ?? '' }}"
+                            onclick="registerCommunityEvent(this)"
+                            @if($isEventRegistered) disabled @endif
+                        >
+                            @if($isEventRegistered)
+                                <i class="fi fi-rr-check-circle"></i> Registered
+                            @else
+                                <i class="fi fi-rr-check"></i> Register
+                            @endif
+                        </button>
+                    @endif
                 </div>
             </div>
         </div>
@@ -309,7 +326,7 @@
                             <div class="post-text">{!! nl2br(e($post->body)) !!}</div>
                         @endif
                         @if($post->image)
-                            <div class="mt-2">
+                            <div class="mt-2 post-media">
                                 <img src="{{ tmp_aws_media($post->image) }}" class="img-fluid" alt="Post image">
                             </div>
                         @endif
@@ -325,18 +342,18 @@
                                 <a href="{{ $post->link_url }}" class="btn-rc-light-sm" target="_blank" rel="noopener noreferrer">Open →</a>
                             @endif
                         </div>
-                        <div class="resource-link-block post-responded-block" data-post-id="{{ $post->id }}" @if((int)$post->comments_count < 1) style="display:none" @endif>
+                        <!-- <div class="resource-link-block post-responded-block" data-post-id="{{ $post->id }}" @if((int)$post->comments_count < 1) style="display:none" @endif>
                             <span class="text-info post-responded-count" data-post-id="{{ $post->id }}" role="button" tabindex="0" onclick="toggleComments('{{ $commentId }}')">{{ (int)$post->comments_count }} {{ (int)$post->comments_count === 1 ? 'person' : 'people' }}</span> have responded to this discussion
-                        </div>
+                        </div> -->
                     </div>
                     <div class="post-body-edit" style="display:none;"></div>
                 </div>
                 <div class="post-actions">
                     <div class="inner">
-                        <button type="button" class="post-act-btn post-like-btn {{ $likedByMe ? 'liked' : '' }}" data-post-id="{{ $post->id }}" onclick="toggleLike(this)"><i class="fi {{ $likedByMe ? 'fi-sr-heart' : 'fi-rr-heart' }}"></i> <span class="post-like-count" @if((int)$post->likes_count < 1) style="display:none" @endif>{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
+                        <button type="button" class="post-act-btn post-like-btn {{ $likedByMe ? 'liked' : '' }}" data-post-id="{{ $post->id }}" onclick="toggleLike(this)"><i class="fi fi-rr-heart post-like-icon" @if($likedByMe) style="display:none" @endif></i><span class="post-like-count" @if(!$likedByMe || (int)$post->likes_count < 1) style="display:none" @endif>{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
                         <div class="post-act-sep"></div>
                         <button type="button" class="post-act-btn post-comment-btn" data-post-id="{{ $post->id }}" onclick="toggleComments('{{ $commentId }}')"><i class="fi fi-rr-comment"></i> <span class="post-comment-count" @if((int)$post->comments_count < 1) style="display:none" @endif>{{ (int)$post->comments_count > 0 ? (int)$post->comments_count : '' }}</span></button>
-                        <button type="button" class="post-act-btn post-act-ml {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif title="Liked by"><i class="fi fi-rr-heart"></i></button>
+                        <button type="button" class="post-act-btn post-act-ml {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif title="Liked by"><i class="fi fi-sr-heart"></i></button>
                         {{-- <div class="post-act-sep"></div>
                         <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
                         <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button> --}}
@@ -398,7 +415,7 @@
                             <div class="post-text">{!! nl2br(e($post->body)) !!}</div>
                         @endif
                         @if($post->image)
-                            <div class="mt-2">
+                            <div class="mt-2 post-media">
                                 <img src="{{ tmp_aws_media($post->image) }}" class="img-fluid" alt="Post image">
                             </div>
                         @endif
@@ -407,10 +424,10 @@
                 </div>
                 <div class="post-actions">
                     <div class="inner">
-                        <button type="button" class="post-act-btn post-like-btn {{ $likedByMe ? 'liked' : '' }}" data-post-id="{{ $post->id }}" onclick="toggleLike(this)"><i class="fi {{ $likedByMe ? 'fi-sr-heart' : 'fi-rr-heart' }}"></i> <span class="post-like-count" @if((int)$post->likes_count < 1) style="display:none" @endif>{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
+                        <button type="button" class="post-act-btn post-like-btn {{ $likedByMe ? 'liked' : '' }}" data-post-id="{{ $post->id }}" onclick="toggleLike(this)"><i class="fi fi-rr-heart post-like-icon" @if($likedByMe) style="display:none" @endif></i><span class="post-like-count" @if(!$likedByMe || (int)$post->likes_count < 1) style="display:none" @endif>{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
                         <div class="post-act-sep"></div>
                         <button type="button" class="post-act-btn post-comment-btn" data-post-id="{{ $post->id }}" onclick="toggleComments('{{ $commentId }}')"><i class="fi fi-rr-comment"></i> <span class="post-comment-count" @if((int)$post->comments_count < 1) style="display:none" @endif>{{ (int)$post->comments_count > 0 ? (int)$post->comments_count : '' }}</span></button>
-                        <button type="button" class="post-act-btn post-act-ml {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif title="Liked by"><i class="fi fi-rr-heart"></i></button>
+                        <button type="button" class="post-act-btn post-act-ml {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif title="Liked by"><i class="fi fi-sr-heart"></i></button>
                         {{-- <div class="post-act-sep"></div>
                         <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
                         <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button> --}}
@@ -468,22 +485,22 @@
                             <div class="post-text">{!! nl2br(e($post->body)) !!}</div>
                         @endif
                         @if($post->image)
-                            <div class="mt-2">
+                            <div class="mt-2 post-media">
                                 <img src="{{ tmp_aws_media($post->image) }}" class="img-fluid" alt="Post image">
                             </div>
                         @endif
-                        <div class="resource-link-block post-responded-block" data-post-id="{{ $post->id }}" @if((int)$post->comments_count < 1) style="display:none" @endif>
+                        <!-- <div class="resource-link-block post-responded-block" data-post-id="{{ $post->id }}" @if((int)$post->comments_count < 1) style="display:none" @endif>
                             <span class="text-info post-responded-count" data-post-id="{{ $post->id }}" role="button" tabindex="0" onclick="toggleComments('{{ $commentId }}')">{{ (int)$post->comments_count }} {{ (int)$post->comments_count === 1 ? 'person' : 'people' }}</span> have responded to this discussion
-                        </div>
+                        </div> -->
                     </div>
                     <div class="post-body-edit" style="display:none;"></div>
                 </div>
                 <div class="post-actions">
                     <div class="inner">
-                        <button type="button" class="post-act-btn post-like-btn {{ $likedByMe ? 'liked' : '' }}" data-post-id="{{ $post->id }}" onclick="toggleLike(this)"><i class="fi {{ $likedByMe ? 'fi-sr-heart' : 'fi-rr-heart' }}"></i> <span class="post-like-count" @if((int)$post->likes_count < 1) style="display:none" @endif>{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
+                        <button type="button" class="post-act-btn post-like-btn {{ $likedByMe ? 'liked' : '' }}" data-post-id="{{ $post->id }}" onclick="toggleLike(this)"><i class="fi fi-rr-heart post-like-icon" @if($likedByMe) style="display:none" @endif></i><span class="post-like-count" @if(!$likedByMe || (int)$post->likes_count < 1) style="display:none" @endif>{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
                         <div class="post-act-sep"></div>
                         <button type="button" class="post-act-btn post-comment-btn" data-post-id="{{ $post->id }}" onclick="toggleComments('{{ $commentId }}')"><i class="fi fi-rr-comment"></i> <span class="post-comment-count" @if((int)$post->comments_count < 1) style="display:none" @endif>{{ (int)$post->comments_count > 0 ? (int)$post->comments_count : '' }}</span></button>
-                        <button type="button" class="post-act-btn post-act-ml {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif title="Liked by"><i class="fi fi-rr-heart"></i></button>
+                        <button type="button" class="post-act-btn post-act-ml {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif title="Liked by"><i class="fi fi-sr-heart"></i></button>
                         {{-- <div class="post-act-sep"></div>
                         <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
                         <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button> --}}

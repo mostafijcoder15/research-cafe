@@ -43,6 +43,8 @@
                 ->values();
             $summaryText = $event->summary ?: trim(strip_tags($event->description ?? ''));
             $hostName = optional($event->added_by)->name;
+            $isFreeEvent = ($event->admission_type ?? '') === 'free';
+            $isEventRegistered = in_array((int) $event->id, ($bookedEventIds ?? []), true);
         @endphp
         <div class="rc-card post event {{ $isOnline ? '' : 'in-person' }} community-event-card" data-format="{{ $event->session_format }}">
             <div class="event-body mt-0">
@@ -93,8 +95,23 @@
                         <div class="attendee-av person-av--amber">DW</div>
                         <div class="attendee-av person-av--purple">KL</div>
                     </div>
-                    <span class="event-rsvp-count">+{{ $goingCount }} going</span>
-                    <button type="button" class="btn gen_btn rsvp" onclick="toggleRsvp(this)"><i class="fi fi-rr-check"></i> Register</button>
+                    <span class="event-rsvp-count" data-event-id="{{ $event->id }}">+{{ $goingCount }} going</span>
+                    @if($isFreeEvent)
+                        <button type="button"
+                            class="btn gen_btn rsvp {{ $isEventRegistered ? 'going' : '' }}"
+                            data-event-id="{{ $event->id }}"
+                            data-admission-type="{{ $event->admission_type }}"
+                            data-member-id="{{ $registerMemberId ?? '' }}"
+                            onclick="registerCommunityEvent(this)"
+                            @if($isEventRegistered) disabled @endif
+                        >
+                            @if($isEventRegistered)
+                                <i class="fi fi-rr-check-circle"></i> Registered
+                            @else
+                                <i class="fi fi-rr-check"></i> Register
+                            @endif
+                        </button>
+                    @endif
                 </div>
             </div>
         </div>

@@ -1401,10 +1401,24 @@ class ResearchCafeAdminController extends Controller
         $community->feed_count = (int) ($community->feed_posts_count ?? 0)
             + (int) ($community->feed_events_count ?? 0);
 
+        $registerMemberId = null;
+        if (Auth::guard('researchcafe')->check()) {
+            $registerMemberId = (int) Auth::guard('researchcafe')->id();
+        } else {
+            $adminUser = Auth::guard('admin')->user();
+            if ($adminUser && !empty($adminUser->email)) {
+                $linkedMember = ResearchCafe::where('email', $adminUser->email)->first();
+                if ($linkedMember) {
+                    $registerMemberId = (int) $linkedMember->id;
+                }
+            }
+        }
+
         $data = [
             'community'=> $community,
             'type'=> $type,
             'upcommingEvents'=> $upcommingEvents,
+            'registerMemberId' => $registerMemberId,
         ];
         return view('research_cafe.cafe_admin.community_group', $data);
     }

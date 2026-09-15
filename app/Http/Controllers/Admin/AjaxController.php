@@ -1755,6 +1755,99 @@ class AjaxController extends Controller
             return response(
                 ['msg'=>'Deleted successfully.']
             );
+        }elseif($name=="community_event_register_free"){
+
+            $validator = \Validator::make($req->all(), [
+                'event_id' => 'required|integer|exists:events,id',
+                'member_id' => 'nullable|integer|exists:research_cafes,id',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $adminUser = Auth::guard('admin')->user();
+            if (!$adminUser) {
+                return response(['msg' => 'Unauthorized.'], 401);
+            }
+
+            $event = Event::where('id', $req->event_id)
+                ->where('create_type', 'community_event')
+                ->where('status', 1)
+                ->where('action_type', 'publish')
+                ->first();
+
+            if (!$event) {
+                return response(['msg' => 'Event not found or not available.'], 404);
+            }
+
+            if (($event->admission_type ?? '') !== 'free') {
+                return response(['msg' => 'Paid events must be booked via Reserve a Seat.'], 422);
+            }
+
+            if (is_event_registration_closed($event)) {
+                return response(['msg' => 'Registration has closed for this event.'], 422);
+            }
+
+            $memberId = $req->filled('member_id') ? (int) $req->member_id : null;
+            $member = $memberId ? ResearchCafe::find($memberId) : null;
+
+            if ($memberId && !$member) {
+                return response(['msg' => 'Member not found.'], 404);
+            }
+
+            if ($member) {
+                $alreadyBooked = SeatReservationMembership::where('event_id', $event->id)
+                    ->where('member_id', $member->id)
+                    ->exists();
+
+                if ($alreadyBooked) {
+                    return response([
+                        'msg' => 'You are already registered for this event.',
+                        'registered' => true,
+                        'event_id' => (int) $event->id,
+                        'registrations_count' => (int) SeatReservationMembership::where('event_id', $event->id)->count(),
+                    ], 422);
+                }
+            }
+
+            $maxCapacity = (int) ($event->capacity ?? 0);
+            $currentReg = (int) SeatReservationMembership::where('event_id', $event->id)->count();
+            if ($maxCapacity > 0 && $currentReg >= $maxCapacity) {
+                return response(['msg' => 'This event is full.'], 422);
+            }
+
+            $refType = in_array($event->create_type, ['event', 'workshop', 'course'], true)
+                ? $event->create_type
+                : 'event';
+            $bookingRef = bookingRefNumber($refType, (int) ($member->current_level ?? 0), 'free');
+
+            SeatReservationMembership::create([
+                'event_id' => $event->id,
+                'member_id' => $member?->id,
+                'ref_no' => $bookingRef,
+                'quantity' => 1,
+                'currency' => null,
+                'total_amount' => null,
+                'paid_amount' => null,
+                'payment_status' => 'free',
+                'payment_method' => null,
+                'transaction_id' => null,
+                'inline_payment' => null,
+                'attendance_status' => 'pending',
+                'reserved_at' => Carbon::now(),
+                'created_by' => $adminUser->id,
+            ]);
+
+            $registrationsCount = (int) SeatReservationMembership::where('event_id', $event->id)->count();
+
+            return response([
+                'msg' => 'Successfully registered for this event.',
+                'registered' => true,
+                'event_id' => (int) $event->id,
+                'member_id' => $member?->id,
+                'registrations_count' => $registrationsCount,
+            ]);
         }elseif($name=="host_dashboard_approved"){
 
             $user = Auth::guard('admin')->user();
