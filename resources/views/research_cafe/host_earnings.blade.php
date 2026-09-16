@@ -534,6 +534,367 @@
 .mini-stat-grid .mini-stat .mini-stat-delta.down {
 	color: var(--accent);
 }
+
+.print-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(30,27,58,.55);
+    z-index:1000;
+    display:none;
+    align-items:flex-start;
+    justify-content:center;
+    padding:40px 20px;
+    overflow-y:auto;
+}
+.print-overlay.open{
+    display:flex;
+}
+.print-sheet{
+    background:#fff;
+    width:100%;
+    max-width:760px;
+    border-radius:var(--radius);
+    overflow:hidden;
+}
+.print-toolbar{
+    padding:14px 20px;
+    border-bottom:1px solid var(--border);
+    background:var(--surface-alt);
+}
+.print-toolbar-title{
+    font-size:13px;
+    font-weight:700;
+    color:var(--navy);
+}
+.print-btn{
+    font-size:12px;
+    font-weight:600;
+    border:none;
+    border-radius:var(--radius-sm);
+    padding:7px 14px;
+    margin-left:8px;
+    cursor:pointer;
+}
+.print-btn.close{
+    background:var(--surface);
+    color:var(--text-muted);
+    border:1px solid var(--border);
+}
+.print-btn.print{
+    background:var(--primary);
+    color:#fff;
+}
+.print-body{
+    padding:28px;
+}
+@media print{
+    /* body-এর সরাসরি চাইল্ডদের মধ্যে শুধু কনটেন্ট সেকশনটা রাখো, বাকি সব (header/footer/modal) হাইড */
+    body{
+        background: #fff !important;
+    }
+    body > *:not(.section.blur_profile){
+        display:none !important;
+    }
+    .section.blur_profile{
+        padding:0 !important;
+        margin:0 !important;
+        min-height:auto !important;
+    }
+    .section.blur_profile > .container{
+        padding:0 !important;
+        margin:0 !important;
+        max-width:none !important;
+    }
+    /* container-এর ভেতরে যা কিছু আছে, print-overlay ছাড়া সব হাইড */
+    .section.blur_profile > .container > *:not(.print-overlay){
+        display:none !important;
+    }
+    .print-overlay{
+        display:flex !important;
+        position:static !important;
+        height:auto !important;
+        max-height:none !important;
+        overflow:visible !important;
+        background:#fff !important;
+        padding:0 !important;
+    }
+    .print-toolbar{
+        display:none !important;
+    }
+    .print-sheet{
+        width:100% !important;
+        max-width:none !important;
+        border-radius:0 !important;
+        box-shadow:none !important;
+    }
+    .print-body{
+        padding:0 !important;
+    }
+}
+/* invoice-doc styles (needed since buildPreviewHTML renders these classes) */
+.inv-doc-header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    margin-bottom:28px;
+    gap:16px;
+}
+.inv-doc-logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.inv-doc-logo-mark{
+    width:36px;
+    height:36px;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+    font-weight:700;
+    background:var(--primary-soft);
+    color:var(--navy);
+}
+.inv-doc-brand{
+    font-size:16px;
+    font-weight:800;
+    color:var(--navy);
+    line-height:1.2;
+}
+.inv-doc-brand-sub{
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--text-muted);
+}
+.inv-doc-meta{
+    text-align:right;
+}
+.inv-doc-title{
+    font-family:var(--display);
+    font-size:22px;
+    font-weight:700;
+    color:var(--navy);
+    letter-spacing:-.3px;
+    line-height:1;
+}
+.inv-doc-ref{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-muted);
+    margin-top:4px;
+}
+.inv-doc-status-wrap{
+    margin-top:8px;
+}
+.inv-doc-status-wrap .status-pill{
+    display:inline-flex;
+    align-items:center;
+    padding:3px 10px;
+    border-radius:4px;
+    font-size:12px;
+    font-weight:400;
+    white-space:nowrap;
+    background:#e5e4f2;
+}
+.inv-doc-status-wrap .status-pill.overdue,.inv-doc-status-wrap .status-pill.void{
+    background:rgba(212,71,42,.09);
+    border-color:rgba(212,71,42,.25);
+    color:#d4472a;
+}
+.inv-doc-status-wrap .status-pill.paid{
+    background:rgba(42,158,138,.10);
+    border-color:rgba(42,158,138,.25);
+    color:#1e7a6a;
+}
+.inv-doc-status-wrap .status-pill.pending{
+    background:rgba(217,119,6,.1);
+    color:#d97706;
+}
+.paid-note{
+    font-size:10px;
+    color:var(--success);
+    margin-top:4px;
+    font-weight:600;
+}
+.inv-doc-parties{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-bottom:20px;
+}
+.inv-party-block{
+    background:var(--surface-alt);
+    border-radius:var(--radius-sm);
+    padding:12px 14px;
+}
+.inv-party-label{
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:6px;
+}
+.inv-party-name{
+    font-size:13px;
+    font-weight:800;
+    color:var(--navy);
+    line-height:1.3;
+}
+.inv-party-detail{
+    font-size:11px;
+    font-weight:500;
+    color:var(--text-muted);
+    line-height:1.6;
+    margin-top:2px;
+}
+.inv-doc-dates{
+    display:flex;
+    gap:8px;
+    margin-bottom:20px;
+}
+.inv-date-chip{
+    flex:1;
+    background:var(--surface-alt);
+    border-radius:var(--radius-sm);
+    padding:10px 12px;
+}
+.inv-date-chip-label{
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:3px;
+}
+.inv-date-chip-val{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--navy);
+}
+.inv-items-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:16px;
+}
+.inv-items-table th{
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    padding:7px 10px;
+    text-align:left;
+    background:var(--surface-alt);
+    border-bottom:2px solid var(--border);
+}
+.inv-items-table th:last-child,.inv-items-table td:last-child{
+    text-align:right;
+}
+.inv-items-table td{
+    padding:10px 10px;
+    font-size:12px;
+    font-weight:500;
+    color:var(--text);
+    border-bottom:1px solid var(--border);
+}
+.inv-items-table tbody tr:last-child td{
+    border-bottom:none;
+}
+.inv-items-table .item-name{
+    font-weight:700;
+    color:var(--navy);
+}
+.inv-items-table .item-desc{
+    font-size:10.5px;
+    color:var(--text-muted);
+    margin-top:1px;
+}
+.inv-items-table .item-amount{
+    font-weight:800;
+    font-family:var(--mono);
+}
+.inv-totals{
+    margin-left:auto;
+    width:220px;
+    margin-bottom:20px;
+}
+.inv-total-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    padding:5px 0;
+    border-bottom:1px solid var(--border);
+}
+.inv-total-row:last-child{
+    border-bottom:none;
+    padding-top:8px;
+    margin-top:4px;
+}
+.inv-total-row .lbl{
+    color:var(--text-muted);
+    font-weight:500;
+}
+.inv-total-row .val{
+    font-weight:700;
+    color:var(--navy);
+    font-family:var(--mono);
+}
+.inv-total-row .val.green{
+    color:var(--success);
+}
+.inv-total-row .val.red{
+    color:var(--danger);
+}
+.inv-total-final{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:10px 0 0;
+    margin-top:4px;
+    border-top:2px solid var(--navy);
+}
+.inv-total-final .lbl{
+    font-size:13px;
+    font-weight:800;
+    color:var(--navy);
+}
+.inv-total-final .val{
+    font-size:20px;
+    font-weight:800;
+    color:var(--navy);
+    font-family:var(--mono);
+}
+.inv-doc-footer{
+    border-top:1px solid var(--border);
+    padding-top:14px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+.inv-footer-block-label{
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:5px;
+}
+.inv-footer-block-text{
+    font-size:11px;
+    font-weight:500;
+    color:var(--text-muted);
+    line-height:1.6;
+}
+.inv-footer-block-text strong{
+    color:var(--navy);
+    font-weight:700;
+}
+
+
 </style>
 @endpush
 @section('content')
@@ -958,7 +1319,7 @@
                                                 </td>
                                                 <td class="text-center">
                                                     <div class="d-inline-flex gap-1">
-                                                        <a href="javascript:void()" class="act-btn" title="Invoice">
+                                                        <a href="javascript:void()" onclick="openPrintOverlay(this)" data-invoice='{"ref":"INV-2026-031","status":"paid","from":{"name":"Dr. Layla Mostafa","id":"#HOST-0038","email":"l.mostafa@researchu.ac.uk","address":"Research University, London, UK","bank":{"name":"HSBC Business","sort":"40-12-34","account":"98076521","ref":"INV-2026-031"}},"to":{"name":"Research Café Ltd","id":"Company No. 12345678","address":"42 Knowledge Row, London EC1A 1BB","email":"finance@researchcafe.io","vat":"GB 123 456 789"},"issueDate":"5 Mar 2026","dueDate":"19 Mar 2026","paidDate":"25 Feb 2026","session":"3rd Research Café Session","feeRate":0.30,"items":[{"desc":"Session hosting services","detail":"3rd Research Café Session · 12 attendees","qty":1,"unit":252.00,"type":"gross"},{"desc":"Platform fee deduction (30%)","detail":"Agreed commission retained by Research Café Ltd","qty":1,"unit":-75.60,"type":"deduction"}],"subtotal":252.00,"deduction":75.60,"total":176.40,"notes":"Payout confirmed and processed."}' class="act-btn" title="Invoice">
                                                             <i class="fi fi-rr-file-invoice-dollar"></i>
                                                         </a>
                                                     </div>
@@ -1166,12 +1527,131 @@
     </div>
 </div>
 
+<!-- ═══ PRINT OVERLAY ═══ -->
+<div class="print-overlay" id="printOverlay" onclick="closePrintOverlay()">
+    <div class="print-sheet" onclick="event.stopPropagation()">
+        <div class="print-toolbar d-flex align-items-center justify-content-between">
+            <div class="print-toolbar-title" id="printToolbarTitle">Invoice</div>
+            <div class="print-toolbar-actions d-flex">
+                <button class="print-btn close" onclick="closePrintOverlay()"><i class="fi fi-rr-cross fs-10"></i> Close</button>
+                <button class="print-btn print" onclick="window.print()"><i class="fi fi-rr-print fs-10"></i> Print / PDF</button>
+            </div>
+        </div>
+        <div class="print-body" id="printBody">
+            <!-- populated by JS -->
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('js')
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
 <script>
+
+function openPrintOverlay(btn) {
+    const data = JSON.parse(btn.dataset.invoice);
+    document.getElementById('printToolbarTitle').textContent = 'Invoice — ' + data.ref;
+    document.getElementById('printBody').innerHTML = buildPreviewHTML(data);
+    document.getElementById('printOverlay').classList.add('open');
+}
+
+function closePrintOverlay() {
+    document.getElementById('printOverlay').classList.remove('open');
+}
+
+function buildPreviewHTML(d) {
+    const itemRows = d.items.map(it => {
+        const isDeduction = it.type === 'deduction';
+        const amtStr = isDeduction
+            ? `<span class="txt-danger font-mono-bold">− £${Math.abs(it.unit).toFixed(2)}</span>`
+            : `<span class="font-mono-bold">£${it.unit.toFixed(2)}</span>`;
+        return `
+        <tr>
+            <td><div class="item-name ${isDeduction?'txt-danger':''}">${it.desc}</div><div class="item-desc">${it.detail||''}</div></td>
+            <td class="txt-center">${it.qty}</td>
+            <td class="txt-right">${isDeduction ? `<span class="txt-danger">−${Math.round((d.feeRate||0.30)*100)}%</span>` : `£${it.unit.toFixed(2)}`}</td>
+            <td class="txt-right">${amtStr}</td>
+        </tr>`;
+    }).join('');
+
+    const feeRate = Math.round((d.feeRate||0.30)*100);
+
+    return `
+        <div class="inv-doc-header">
+            <div class="inv-doc-logo">
+                <div class="inv-doc-logo-mark logo-mark-gold fs-12">${d.from.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+                <div>
+                    <div class="inv-doc-brand">${d.from.name}</div>
+                    <div class="inv-doc-brand-sub">${d.from.id} · Session Host</div>
+                </div>
+            </div>
+            <div class="inv-doc-meta">
+                <div class="inv-doc-title">Invoice</div>
+                <div class="inv-doc-ref">${d.ref}</div>
+                <div class="inv-doc-status-wrap"><span class="status-pill ${d.status}">${d.status}</span></div>
+                ${d.paidDate?`<div class="paid-note">Paid on ${d.paidDate}</div>`:''}
+            </div>
+        </div>
+
+        <div class="inv-doc-parties">
+            <div class="inv-party-block">
+                <div class="inv-party-label">Issued By (Host)</div>
+                <div class="inv-party-name">${d.from.name}</div>
+                <div class="inv-party-detail">${d.from.id}<br>${d.from.email}<br>${d.from.address}</div>
+            </div>
+            <div class="inv-party-block party-block-highlight">
+                <div class="inv-party-label party-label-primary">Billed To (Platform)</div>
+                <div class="inv-party-name">${d.to.name}</div>
+                <div class="inv-party-detail">${d.to.id}<br>${d.to.email}<br>${d.to.address}<br>VAT: ${d.to.vat}</div>
+            </div>
+        </div>
+
+        <div class="inv-doc-dates">
+            <div class="inv-date-chip"><div class="inv-date-chip-label">Issue Date</div><div class="inv-date-chip-val">${d.issueDate}</div></div>
+            <div class="inv-date-chip"><div class="inv-date-chip-label">Due Date</div><div class="inv-date-chip-val ${d.status==='overdue'?'txt-danger':'txt-navy'}">${d.dueDate}</div></div>
+            <div class="inv-date-chip"><div class="inv-date-chip-label">Session</div><div class="inv-date-chip-val fs-11">${d.session}</div></div>
+        </div>
+
+        <table class="inv-items-table">
+            <thead><tr><th>Description</th><th class="txt-center">Qty</th><th class="txt-right">Rate</th><th class="txt-right">Amount</th></tr></thead>
+            <tbody>${itemRows}</tbody>
+        </table>
+
+        <div class="flex-end">
+            <div class="inv-totals">
+                <div class="inv-total-row">
+                    <span class="lbl">Gross session revenue</span>
+                    <span class="val">£${d.subtotal.toFixed(2)}</span>
+                </div>
+                <div class="inv-total-row">
+                    <span class="lbl txt-danger">Platform fee (${feeRate}%)</span>
+                    <span class="val red">− £${d.deduction.toFixed(2)}</span>
+                </div>
+                <div class="inv-total-final">
+                    <span class="lbl">Net Payout Due</span>
+                    <span class="val txt-success">£${d.total.toFixed(2)}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="inv-doc-footer">
+            <div>
+                <div class="inv-footer-block-label">Notes</div>
+                <div class="inv-footer-block-text">${d.notes}</div>
+            </div>
+            <div>
+                <div class="inv-footer-block-label">Pay To (Host Bank Details)</div>
+                <div class="inv-footer-block-text">
+                    <strong>${d.from.bank.name}</strong><br>
+                    Sort Code: <strong>${d.from.bank.sort}</strong><br>
+                    Account: <strong>${d.from.bank.account}</strong><br>
+                    Reference: <strong>${d.from.bank.ref}</strong>
+                </div>
+            </div>
+        </div>`;
+}
+
 $(document).ready(function () { 
     $(".date_range").flatpickr({
         mode: "range",
