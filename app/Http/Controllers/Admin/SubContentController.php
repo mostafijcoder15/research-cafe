@@ -720,6 +720,8 @@ class SubContentController extends Controller
             $resourceCount = $feedItems->where('kind', 'resource')->count();
             $eventCount = $feedItems->where('kind', 'event')->count();
 
+            $registerContext = $this->communityEventRegisterContext();
+
             $data = [
                 'community' => $community,
                 'feedItems' => $feedItems,
@@ -730,6 +732,8 @@ class SubContentController extends Controller
                 'postsCount' => $postsCount,
                 'eventsCount' => $eventCount,
                 'resourcesCount' => $resourceCount,
+                'registerMemberId' => $registerContext['registerMemberId'],
+                'bookedEventIds' => $registerContext['bookedEventIds'],
             ];
         }elseif($name=="community_event_tab_section"){
             $community = Community::findOrFail($req->community_id);
@@ -744,12 +748,16 @@ class SubContentController extends Controller
                 ->orderBy('start_date', 'asc')
                 ->get();
 
+            $registerContext = $this->communityEventRegisterContext();
+
             $data = [
                 'community' => $community,
                 'communityEvents' => $communityEvents,
                 'allEventsCount' => $communityEvents->count(),
                 'onlineEventsCount' => $communityEvents->where('session_format', 'online')->count(),
                 'inPersonEventsCount' => $communityEvents->where('session_format', 'in_person')->count(),
+                'registerMemberId' => $registerContext['registerMemberId'],
+                'bookedEventIds' => $registerContext['bookedEventIds'],
             ];
         }elseif($name=="community_member_tab_section"){
 
@@ -973,4 +981,33 @@ class SubContentController extends Controller
 		return view("research_cafe.cafe_admin.sub_contents.{$name}", $data);
 
 	}
+
+    private function communityEventRegisterContext(): array
+    {
+        $memberId = null;
+
+        if (Auth::guard('researchcafe')->check()) {
+            $memberId = (int) Auth::guard('researchcafe')->id();
+        } elseif (Auth::guard('admin')->check()) {
+            $admin = Auth::guard('admin')->user();
+            if ($admin && !empty($admin->email)) {
+                $linked = ResearchCafe::where('email', $admin->email)->first();
+                if ($linked) {
+                    $memberId = (int) $linked->id;
+                }
+            }
+        }
+
+        $bookedEventIds = $memberId
+            ? SeatReservationMembership::where('member_id', $memberId)
+                ->pluck('event_id')
+                ->map(fn ($id) => (int) $id)
+                ->all()
+            : [];
+
+        return [
+            'registerMemberId' => $memberId,
+            'bookedEventIds' => $bookedEventIds,
+        ];
+    }
 }

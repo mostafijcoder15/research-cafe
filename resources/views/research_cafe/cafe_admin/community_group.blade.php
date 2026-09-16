@@ -496,6 +496,15 @@
         font-size: 14px;
         line-height: 1.7;
     }
+    .post .post-body .post-media {
+        border-radius: var(--radius);
+        overflow: hidden;
+    }
+    .post .post-body .post-media img {
+        display: block;
+        width: 100%;
+        border-radius: var(--radius);
+    }
     /* ── Coment Thread ── */
     .post .comment-thread {
         margin: 8px -18px;
@@ -634,6 +643,12 @@
     .post .post-actions .post-act-btn.liked {
         color: var(--accent);
         background: var(--accent-soft);
+    }
+    .post .post-actions .post-like-btn.liked .post-like-icon {
+        display: none;
+    }
+    .post .post-actions .post-like-btn:not(.liked) .post-like-count {
+        display: none;
     }
     .post .post-actions .post-act-sep {
         width: 1px;
@@ -1714,6 +1729,7 @@
 
 <script>
     var community_id = "{{ $community->id }}";
+    var communityRegisterMemberId = @json($registerMemberId ?? null);
 
     var tabConfig = {
         feed: { container: '#feedContainer', name: 'community_feed_tab_section' },
@@ -1947,18 +1963,19 @@
 
             document.querySelectorAll('.post-like-btn[data-post-id="' + postId + '"]').forEach(function (el) {
                 el.classList.toggle('liked', liked);
-                var icon = el.querySelector('i');
+                var icon = el.querySelector('.post-like-icon') || el.querySelector('i');
                 if (icon) {
-                    icon.className = liked ? 'fi fi-sr-heart' : 'fi fi-rr-heart';
+                    icon.className = 'fi fi-rr-heart post-like-icon';
+                    icon.style.display = liked ? 'none' : '';
                 }
             });
 
             document.querySelectorAll('.post-like-btn[data-post-id="' + postId + '"] .post-like-count').forEach(function (el) {
-                if (count > 0) {
+                if (liked && count > 0) {
                     el.textContent = count;
                     el.style.display = '';
                 } else {
-                    el.textContent = '';
+                    el.textContent = count > 0 ? count : '';
                     el.style.display = 'none';
                 }
             });
@@ -2004,18 +2021,74 @@
         }
     }
 
-    /* ── RSVP ── */
-    function toggleRsvp(btn) {
-        const isGoing = btn.classList.contains('going');
-        if (isGoing) {
-            btn.className = 'btn gen_btn rsvp';
-            btn.innerHTML = '<i class="fi fi-rr-check"></i> Register';
-            showToast('RSVP cancelled.');
-        } else {
-            btn.className = 'btn gen_btn rsvp going';
-            btn.innerHTML = '<i class="fi fi-rr-check-circle"></i> Going';
-            showToast("You're going! Event added to your calendar.");
+    /* ── FREE EVENT REGISTER (seat_reservation_memberships) ── */
+    function registerCommunityEvent(btn) {
+        if (!btn || btn.classList.contains('going') || btn.disabled) {
+            return;
         }
+
+        var eventId = btn.getAttribute('data-event-id');
+        var memberId = btn.getAttribute('data-member-id') || communityRegisterMemberId;
+        var admissionType = btn.getAttribute('data-admission-type') || '';
+
+        if (admissionType !== 'free') {
+            return;
+        }
+
+        if (!eventId) {
+            return;
+        }
+
+        swal({
+            title: 'Register for this event?',
+            text: 'Confirm to reserve your seat (free).',
+            type: 'warning',
+            showCancelButton: true,
+            confirmButtonClass: 'btn-success',
+            cancelButtonClass: 'btn-info',
+            confirmButtonText: 'Yes, register',
+            cancelButtonText: 'No, cancel',
+        }, function (isConfirm) {
+            if (!isConfirm) {
+                return;
+            }
+
+            var registerPayload = {
+                _token: "{{ csrf_token() }}",
+                event_id: eventId
+            };
+            if (memberId) {
+                registerPayload.member_id = memberId;
+            }
+
+            $.post("{{ route('admin.ajax-post', ['name' => 'community_event_register_free']) }}", registerPayload)
+            .done(function (res) {
+                btn.className = 'btn gen_btn rsvp going';
+                btn.innerHTML = '<i class="fi fi-rr-check-circle"></i> Registered';
+                btn.disabled = true;
+
+                var card = btn.closest('.rc-card');
+                if (card && typeof res.registrations_count !== 'undefined') {
+                    var countEl = card.querySelector('.event-rsvp-count[data-event-id="' + eventId + '"]')
+                        || card.querySelector('.event-rsvp-count');
+                    if (countEl) {
+                        countEl.textContent = '+' + res.registrations_count + ' going';
+                    }
+                }
+
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg(res.msg || 'Registered successfully.', 'success');
+                } else if (typeof showToast === 'function') {
+                    showToast(res.msg || 'Registered successfully.');
+                }
+            })
+            .fail(function (err) {
+                var msg = typeof err_msg === 'function' ? err_msg(err) : 'Unable to register for this event.';
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg(msg, 'error');
+                }
+            });
+        });
     }
 
     /* ── COMMENTS ── */
@@ -2023,7 +2096,23 @@
         const el = document.getElementById(id);
         if (!el) return;
 
+        // Keep the whole thread (and write-comment field) visible; only expand/collapse the list
         el.style.display = '';
+        var inputRow = el.querySelector('.comment-input-row');
+        if (inputRow) inputRow.style.display = '';
+
+        var list = el.querySelector('.comment-list');
+        if (list) {
+            var isHidden = list.style.display === 'none' || list.getAttribute('data-collapsed') === '1';
+            if (isHidden) {
+                list.style.display = '';
+                list.removeAttribute('data-collapsed');
+            } else {
+                list.style.display = 'none';
+                list.setAttribute('data-collapsed', '1');
+            }
+        }
+
         var input = el.querySelector('.comment-input');
         if (input) {
             input.focus();
@@ -2073,6 +2162,8 @@
         .done(function (res) {
             var list = thread.querySelector('.comment-list');
             if (list && res.html) {
+                list.style.display = '';
+                list.removeAttribute('data-collapsed');
                 list.insertAdjacentHTML('beforeend', res.html);
             }
             if (input) input.value = '';
@@ -2145,20 +2236,33 @@
         var commentId = row.getAttribute('data-comment-id');
         if (!commentId) return;
 
-        $.post("{{ route('admin.ajax-post', ['name' => 'community_post_comment_delete']) }}", {
-            _token: "{{ csrf_token() }}",
-            comment_id: commentId
-        })
-        .done(function (res) {
-            row.remove();
-            if (res.post_id) {
-                updateCommentCount(res.post_id, res.comments_count);
-            }
-        })
-        .fail(function (err) {
-            if (typeof pop_up_msg === 'function') {
-                pop_up_msg(typeof err_msg === 'function' ? err_msg(err) : 'Unable to delete comment.', 'error');
-            }
+        swal({
+            title: "Are you sure?",
+            text: "You will not be able to recover this comment!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            cancelButtonClass: "btn-info",
+            confirmButtonText: "Yes, delete!",
+            cancelButtonText: "No, cancel!",
+        }, function (isConfirm) {
+            if (!isConfirm) return;
+
+            $.post("{{ route('admin.ajax-post', ['name' => 'community_post_comment_delete']) }}", {
+                _token: "{{ csrf_token() }}",
+                comment_id: commentId
+            })
+            .done(function (res) {
+                row.remove();
+                if (res.post_id) {
+                    updateCommentCount(res.post_id, res.comments_count);
+                }
+            })
+            .fail(function (err) {
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg(typeof err_msg === 'function' ? err_msg(err) : 'Unable to delete comment.', 'error');
+                }
+            });
         });
     }
 
