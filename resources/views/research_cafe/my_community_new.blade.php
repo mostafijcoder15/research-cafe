@@ -589,10 +589,12 @@
     .suggesion-bar{
         display: flex;
         justify-content: flex-start;
-        border: 3px dotted #afaad64a;
         border-radius: var(--radius);
-        background: #ecddde;
+        /* border: 3px dotted #afaad64a;
+        background: #ecddde; */
         width: 100%;
+        border: 3px dotted #e0bdb6;
+        background: #ffffffa1;
     }
     .suggesion-bar .part:nth-child(1) {
         width: 82%;
