@@ -191,6 +191,15 @@
 #modal_page.consultancy-terms-modal .modal-dialog {
     max-width: 60rem;
 }
+html {
+    scrollbar-gutter: stable;
+}
+body.modal-open {
+    padding-right: 0 !important;
+}
+.modal-lg, .modal-xl {
+    max-width: 540px;
+}
 </style>
 
 @if(Request::is([
