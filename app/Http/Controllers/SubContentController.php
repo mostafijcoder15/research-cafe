@@ -9,6 +9,7 @@ use App\Models\ResearchCafe;
 use App\Models\Event;
 use App\Models\HostManagement;
 use App\Models\SeatReservationMembership;
+use App\Models\Community;
 use App\Country;
 use Carbon\Carbon;
 use Auth;
@@ -409,6 +410,64 @@ class SubContentController extends Controller
                 'paidCount' => $paidCount,
                 'waivedCount' => $waivedCount,
             ];
+        } elseif ($name === 'campus_community_search_results') {
+
+            $cafeUser = Auth::guard('researchcafe')->user();
+            $userLevel = (int) ($cafeUser->current_level ?? 0);
+            $search = trim((string) $req->input('search', ''));
+            $countryId = (int) $req->input('country_id', 0);
+
+            $campusCommunities = collect();
+
+            if ($search !== '') {
+                $campusCommunities = Community::query()
+                    ->with(['country:id,name,iso_3166_2'])
+                    ->withCount([
+                        'groupMembers as members_count' => function ($q) {
+                            $q->where('status', 1);
+                        },
+                        'events as upcoming_events_count' => function ($q) {
+                            $q->where('action_type', Event::ACTION_PUBLISH)
+                                ->where('status', 1)
+                                ->where('start_date', '>=', Carbon::now());
+                        },
+                    ])
+                    ->where('status', 'published')
+                    ->where('community_type', 'campus')
+                    ->where(function ($titleQ) use ($search) {
+                        $titleQ->where('community_name', 'like', '%' . $search . '%')
+                            ->orWhere('institute', 'like', '%' . $search . '%');
+                    })
+                    ->where(function ($policyQ) {
+                        $policyQ->whereNull('join_policy')
+                            ->orWhereIn('join_policy', ['request', 'open']);
+                    })
+                    ->whereDoesntHave('groupMembers', function ($memberQ) use ($cafeUser) {
+                        $memberQ->where('member_id', $cafeUser->id)
+                            ->whereIn('status', [0, 1]);
+                    })
+                    ->when($countryId > 0, function ($q) use ($countryId) {
+                        $q->where('country_id', $countryId);
+                    })
+                    ->where(function ($q) use ($userLevel) {
+                        $q->where('visibility', 'public')
+                            ->orWhere(function ($unlistedQ) use ($userLevel) {
+                                $unlistedQ->where('visibility', 'unlisted');
+
+                                if ($userLevel >= 1) {
+                                    $unlistedQ->whereHas('audiences', function ($audienceQ) use ($userLevel) {
+                                        $audienceQ->where('audience', $userLevel);
+                                    });
+                                } else {
+                                    $unlistedQ->whereRaw('1 = 0');
+                                }
+                            });
+                    })
+                    ->orderBy('community_name')
+                    ->get();
+            }
+
+            $data['campusCommunities'] = $campusCommunities;
         }
 
 		else $name='default';

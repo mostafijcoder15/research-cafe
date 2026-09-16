@@ -1033,11 +1033,8 @@ class ResearchCafeController extends Controller
             6 => 'Research Professional',
         ];
 
-        // Country / campus match is still required; audience filter depends on visibility.
-        if ($presentCountryId <= 0 && $userUniversity === '') {
-            $communities = collect();
-        } else {
-            $communities = Community::query()
+        // Country / campus profile match, plus campus communities the user already requested or joined.
+        $communities = Community::query()
                 ->with([
                     'country:id,name,iso_3166_2',
                     'advisor',
@@ -1065,7 +1062,7 @@ class ResearchCafeController extends Controller
                     },
                 ])
                 ->where('status', 'published')
-                ->where(function ($q) use ($presentCountryId, $userUniversity) {
+                ->where(function ($q) use ($presentCountryId, $userUniversity, $cafeUser) {
                     if ($presentCountryId > 0) {
                         $q->orWhere(function ($countryQ) use ($presentCountryId) {
                             $countryQ->where('community_type', 'country')
@@ -1079,6 +1076,14 @@ class ResearchCafeController extends Controller
                                 ->whereRaw('LOWER(TRIM(institute)) = ?', [strtolower($userUniversity)]);
                         });
                     }
+
+                    $q->orWhere(function ($requestedCampusQ) use ($cafeUser) {
+                        $requestedCampusQ->where('community_type', 'campus')
+                            ->whereHas('groupMembers', function ($memberQ) use ($cafeUser) {
+                                $memberQ->where('member_id', $cafeUser->id)
+                                    ->whereIn('status', [0, 1]);
+                            });
+                    });
                 })
                 // public → all users in matched country/campus
                 // unlisted → only users whose current_level is in selected audiences
@@ -1099,13 +1104,22 @@ class ResearchCafeController extends Controller
                 })
                 ->orderByRaw("FIELD(community_type, 'country', 'campus')")
                 ->orderBy('community_name')
-                ->get();
-        }
+                ->get()
+                ->unique('id')
+                ->values();
+
+        $countries = Country::where('status', 1)
+            ->orderBy('name', 'asc')
+            ->get(['id', 'name', 'iso_3166_2']);
+
+        $showCampusSearchSection = $communities->where('community_type', 'campus')->isEmpty();
 
         return view('research_cafe.my_community_new', [
             'cafeUser' => $cafeUser,
             'communities' => $communities,
             'audienceLabels' => $audienceLabels,
+            'countries' => $countries,
+            'showCampusSearchSection' => $showCampusSearchSection,
         ]);
     }
 

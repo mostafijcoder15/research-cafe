@@ -510,6 +510,21 @@
         font-size: .85rem;
         margin: 0 .75rem 0 1.5rem;
     }
+    .search-part .filter-box .filter .filter-actions {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        gap: .5rem;
+        margin-right: .75rem;
+    }
+    .search-part .filter-box .filter .filter-actions .gen_btn_cl {
+        padding: .5rem .65rem;
+        font-size: .85rem;
+        line-height: 1;
+    }
+    .search-part .filter-box .filter .filter-input input.is-invalid {
+        color: var(--danger, #e74c3c);
+    }
 
     .search-result{
         font-weight: 500;
@@ -691,7 +706,7 @@
                     </div>
                     <div class="hero-rule"></div>
                 </div>
-                <div class="invite-box mb-4">
+                <!-- <div class="invite-box mb-4">
                     <div class="row">
                         <div class="col-md-8">
                             <img src="{{ asset('web/images/community.png') }}" class="img-fluid" alt="">
@@ -704,7 +719,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> -->
                 <div class="row">
                     @forelse($communities as $community)
                         @php
@@ -961,7 +976,8 @@
                         </div>
                     </div>
                     @endforelse
-                    
+
+                    @if($showCampusSearchSection)
                     <div class="col-md-12 mt-4 search-part">
                         <div class="rc-card mb-4 filter-box">
                             <div class="row">
@@ -981,236 +997,24 @@
                             <div class="filter">
                                 <div class="filter-input">
                                     <i class="fi fi-rr-school input-icon"></i>
-                                    <input type="text" placeholder="Search your campus">
+                                    <input type="text" id="campus_search_input" name="campus_search" placeholder="Search your campus (required)" autocomplete="off" required aria-required="true">
                                 </div>
                                 <div class="filter-dropdown">
                                     <i class="fi fi-rr-marker input-icon"></i>
-                                    <select>
-                                        <option value="">All countries</option>
-                                        <option value="Austria">Austria</option>
-                                        <option value="Belgium">Belgium</option>
-                                        <option value="United Kingdom">United Kingdom</option>
+                                    <select name="country_id" id="campus_search_country">
+                                        <option value="" selected>All countries</option>
+                                        @foreach($countries as $country)
+                                            <option value="{{ $country->id }}">{{ $country->name }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
-                                <button type="button" class="btn gen_btn">Search</button>
+                                <div class="filter-actions">
+                                    <button type="button" class="btn gen_btn_cl" id="campus_search_clear" title="Clear filters"><i class="fi fi-rr-refresh"></i></button>
+                                    <button type="button" class="btn gen_btn" id="campus_search_btn">Search</button>
+                                </div>
                             </div>
                         </div>
-                        <div class="search-result mb-3">3 Communities found.</div>
-                        <div class="community-bar">
-                            <div class="part">
-                                <div class="flex-box">
-                                    <div class="flex-ava">
-                                        <i class="fi fi-rr-school"></i>
-                                    </div>
-                                    <div>
-                                        <div class="main-line open_modal_page hov_clr" data-url="{{ route('modal-get',['name'=>'campus_community_details'])}}" data-eye_brow="Community Details" data-title="Aston University Community">Aston University Community</div>
-                                        <div class="icon-text mt-0">
-                                            <div class="item">
-                                                Aston University
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="part">
-                                <div class="flex-box">
-                                    <div class="flex-ava">
-                                        <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
-                                    </div>
-                                    <div>
-                                        <div class="bold-line-sm">Birmingham</div>
-                                        <div class="icon-text mt-0">
-                                            <div class="item">
-                                                United Kingdom
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="part">
-                                <div class="flex-box">
-                                    <div class="flex-ava">
-                                        <i class="fi fi-rr-users"></i>
-                                    </div>
-                                    <div>
-                                        <div class="bold-line-sm">54</div>
-                                        <div class="icon-text mt-0">
-                                            <div class="item">
-                                                Members
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="part">
-                                <div class="flex-box">
-                                    <div class="flex-ava">
-                                        <i class="fi fi-rr-calendar"></i>
-                                    </div>
-                                    <div>
-                                        <div class="bold-line-sm">5</div>
-                                        <div class="icon-text mt-0">
-                                            <div class="item">
-                                                Upcoming Events
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="part">
-                                <button type="button" class="btn gen_btn mt-2">Request to Join</button>
-                            </div>
-                        </div>
-                        <div class="community-bar">
-                            <div class="part">
-                                <div class="flex-box">
-                                    <div class="flex-ava">
-                                        <i class="fi fi-rr-school"></i>
-                                    </div>
-                                    <div>
-                                        <div class="main-line open_modal_page hov_clr" data-url="{{ route('modal-get',['name'=>'campus_community_details'])}}" data-eye_brow="Community Details" data-title="Aston University Community">SOAS University Community</div>
-                                        <div class="icon-text mt-0">
-                                            <div class="item">
-                                                SOAS University of London
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="part">
-                                <div class="flex-box">
-                                    <div class="flex-ava">
-                                        <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
-                                    </div>
-                                    <div>
-                                        <div class="bold-line-sm">London</div>
-                                        <div class="icon-text mt-0">
-                                            <div class="item">
-                                                United Kingdom
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="part">
-                                <div class="flex-box">
-                                    <div class="flex-ava">
-                                        <i class="fi fi-rr-users"></i>
-                                    </div>
-                                    <div>
-                                        <div class="bold-line-sm">15</div>
-                                        <div class="icon-text mt-0">
-                                            <div class="item">
-                                                Members
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="part">
-                                <div class="flex-box">
-                                    <div class="flex-ava">
-                                        <i class="fi fi-rr-calendar"></i>
-                                    </div>
-                                    <div>
-                                        <div class="bold-line-sm">2</div>
-                                        <div class="icon-text mt-0">
-                                            <div class="item">
-                                                Upcoming Events
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="part">
-                                <button type="button" class="btn gen_btn mt-2">Request to Join</button>
-                            </div>
-                        </div>
-                        <div class="community-bar">
-                            <div class="part">
-                                <div class="flex-box">
-                                    <div class="flex-ava">
-                                        <i class="fi fi-rr-school"></i>
-                                    </div>
-                                    <div>
-                                        <div class="main-line open_modal_page hov_clr" data-url="{{ route('modal-get',['name'=>'campus_community_details'])}}" data-eye_brow="Community Details" data-title="Aston University Community">Liverpool University Community</div>
-                                        <div class="icon-text mt-0">
-                                            <div class="item">
-                                                University of Liverpool
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="part">
-                                <div class="flex-box">
-                                    <div class="flex-ava">
-                                        <img src="{{ asset('assets/img/flags/4x3/gb.svg') }}" class="img-fluid" alt="Flag">
-                                    </div>
-                                    <div>
-                                        <div class="bold-line-sm">Liverpool</div>
-                                        <div class="icon-text mt-0">
-                                            <div class="item">
-                                                United Kingdom
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="part">
-                                <div class="flex-box">
-                                    <div class="flex-ava">
-                                        <i class="fi fi-rr-users"></i>
-                                    </div>
-                                    <div>
-                                        <div class="bold-line-sm">54</div>
-                                        <div class="icon-text mt-0">
-                                            <div class="item">
-                                                Members
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="part">
-                                <div class="flex-box">
-                                    <div class="flex-ava">
-                                        <i class="fi fi-rr-calendar"></i>
-                                    </div>
-                                    <div>
-                                        <div class="bold-line-sm">13</div>
-                                        <div class="icon-text mt-0">
-                                            <div class="item">
-                                                Upcoming Events
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="part">
-                                <button type="button" class="btn gen_btn mt-2">Request to Join</button>
-                            </div>
-                        </div>
-                        <div class="suggesion-bar">
-                            <div class="part">
-                                <div class="flex-box">
-                                    <div class="flex-ava">
-                                        <i class="fi fi-rr-search"></i>
-                                    </div>
-                                    <div>
-                                        <div class="main-line">Your campus isn’t part of our community yet.</div>
-                                        <div class="icon-text mt-0">
-                                            <div class="item">
-                                                Suggest your campus, and we’ll work on bringing our community to you.
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="part">
-                                <button type="button" class="btn-rc-light open_modal_page" data-url="{{ route('modal-get',['name'=>'suggest_a_campus'])}}" data-eye_brow="Suggest a Campus" data-title="Bring Research Café to your University">Suggest a Campus</button>
-                            </div>
-                        </div>
+                        <div id="campus-search-results"></div>
                         {{-- <div class="box blank">
                             <div class="inner">
                                 <p class="text-danger">No campus community available</p>
@@ -1219,6 +1023,7 @@
                             </div>
                         </div> --}}
                     </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -1228,6 +1033,49 @@
 @push('js')
 <script>
 $(function () {
+    @if($showCampusSearchSection)
+    function runCampusCommunitySearch() {
+        var $input = $('#campus_search_input');
+        var search = $.trim($input.val());
+
+        if (!search) {
+            $input.addClass('is-invalid').focus();
+            pop_up_msg('Please type your campus name to search.', 'error');
+            return;
+        }
+
+        $input.removeClass('is-invalid');
+
+        var params = {
+            search: search,
+            country_id: $('#campus_search_country').val()
+        };
+        var url = "{{ route('cafe.sub-content', ['name' => 'campus_community_search_results']) }}?" + $.param(params);
+        fetch_sub_content('#campus-search-results', url);
+    }
+
+    function clearCampusCommunitySearch() {
+        var $input = $('#campus_search_input');
+        $input.val('').removeClass('is-invalid');
+        $('#campus_search_country').val('');
+        $('#campus-search-results').empty();
+    }
+
+    $('#campus_search_btn').on('click', runCampusCommunitySearch);
+    $('#campus_search_clear').on('click', clearCampusCommunitySearch);
+    $('#campus_search_input').on('input', function () {
+        if ($.trim($(this).val()) !== '') {
+            $(this).removeClass('is-invalid');
+        }
+    });
+    $('#campus_search_input').on('keydown', function (e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            runCampusCommunitySearch();
+        }
+    });
+    @endif
+
     $(document).on('click', '.js-request-join', function () {
         var $btn = $(this);
         var communityId = $btn.data('community-id');
@@ -1240,6 +1088,14 @@ $(function () {
             community_id: communityId
         })
         .done(function (res) {
+            if ($btn.closest('.community-bar').length) {
+                if (res && res.msg) {
+                    pop_up_msg(res.msg, 'success');
+                }
+                window.location.reload();
+                return;
+            }
+
             var $footer = $btn.closest('[data-community-actions]');
             if (res && Number(res.membership_status) === 1) {
                 $footer.html(
@@ -1254,19 +1110,15 @@ $(function () {
                     '</div>'
                 );
             }
-            if (res && res.msg && typeof toastr !== 'undefined') {
-                toastr.success(res.msg);
+            if (res && res.msg) {
+                pop_up_msg(res.msg, 'success');
             }
         })
         .fail(function (xhr) {
             var msg = (xhr.responseJSON && xhr.responseJSON.msg)
                 ? xhr.responseJSON.msg
                 : 'Unable to submit join request.';
-            if (typeof toastr !== 'undefined') {
-                toastr.error(msg);
-            } else {
-                alert(msg);
-            }
+            pop_up_msg(msg, 'error');
             $btn.prop('disabled', false).text('Request to Join');
         });
     });

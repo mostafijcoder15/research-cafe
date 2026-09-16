@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\HostManagement;
 use App\Models\Event;
 use App\Models\SeatReservationMembership;
+use App\Models\Community;
 use Hash;
 use DB;
 use Session;
@@ -78,6 +79,38 @@ class ModalController extends Controller{
         }elseif($name=="suggest_a_campus"){
             
         }elseif($name=="campus_community_details"){
+
+            $cafeUser = Auth::guard('researchcafe')->user();
+            $userLevel = (int) ($cafeUser->current_level ?? 0);
+            $userUniversity = trim((string) ($cafeUser->university ?? ''));
+
+            $community = Community::query()
+                ->with(['country:id,name,iso_3166_2'])
+                ->where('id', (int) $req->input('community_id'))
+                ->where('status', 'published')
+                ->where('community_type', 'campus')
+                ->when($userUniversity !== '', function ($q) use ($userUniversity) {
+                    $q->whereRaw('LOWER(TRIM(institute)) = ?', [strtolower($userUniversity)]);
+                }, function ($q) {
+                    $q->whereRaw('1 = 0');
+                })
+                ->where(function ($q) use ($userLevel) {
+                    $q->where('visibility', 'public')
+                        ->orWhere(function ($unlistedQ) use ($userLevel) {
+                            $unlistedQ->where('visibility', 'unlisted');
+
+                            if ($userLevel >= 1) {
+                                $unlistedQ->whereHas('audiences', function ($audienceQ) use ($userLevel) {
+                                    $audienceQ->where('audience', $userLevel);
+                                });
+                            } else {
+                                $unlistedQ->whereRaw('1 = 0');
+                            }
+                        });
+                })
+                ->firstOrFail();
+
+            $data['community'] = $community;
 
         }else $name='default';
 

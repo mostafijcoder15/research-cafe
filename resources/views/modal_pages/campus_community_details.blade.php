@@ -1,16 +1,22 @@
 @extends('modal_pages.base')
 @section('main')
+@php
+    $countryName = optional($community->country)->name ?? '';
+    $locationLine = collect([$community->city, $countryName])->filter()->implode(', ');
+@endphp
 <div class="body-inner">
     <div class="row">
         <div class="col-md-12">
             <div class="rc-card">
                 <div class="rc-card-body p-0">
                     <div class="sec-label">Short Description</div>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo, qui expedita. Iste laboriosam debitis eum.</p>
+                    <p>{{ $community->short_description ?: '—' }}</p>
                     <div class="sec-label">Community Bio</div>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis dicta autem modi deserunt eum tempore nesciunt aperiam, voluptatibus alias vel obcaecati delectus veritatis eos necessitatibus quas unde debitis. Doloremque odit quam, reprehenderit recusandae optio officia. Velit consequatur saepe deleniti, possimus tempora cum excepturi magni? Architecto dolor cum distinctio sint ullam.</p>
+                    <p>{!! nl2br(e($community->community_bio ?: '—')) !!}</p>
+                    <div class="sec-label">Institute</div>
+                    <p>{{ $community->institute ?: '—' }}</p>
                     <div class="sec-label">Location</div>
-                    <p>Birmingham, United Kingdom</p>
+                    <p>{{ $locationLine ?: '—' }}</p>
                 </div>
             </div>
         </div>
