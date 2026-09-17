@@ -154,14 +154,14 @@
                     {{ $authorInitials }}
                 </div>
                 <div class="right">
-                    <span class="bold-line-sm">{{ $authorName }}</span>
-                    <span class="gen-badge dark-blue ms-1">Research Café Official</span>
-                    <div class="icon-text mt-0">
-                        <span class="item">
+                    <div class="event-post-meta">
+                        <span class="bold-line-sm">{{ $authorName }}</span>
+                        <span class="item event-post-meta-time">
                             <i class="fi fi-rr-clock"></i>
                             {{ $event->created_at ? utc_to_ltz($event->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
-                        </span>
+                        </span> 
                     </div>
+                    <span class="gen-badge dark-blue">Research Café Official</span>
                 </div>
             </div>
             <div class="event-body">
@@ -191,10 +191,10 @@
                                 <i class="fi {{ $isOnline ? 'fi-rr-computer' : 'fi-rr-marker' }}"></i>
                                 {{ $isOnline ? ($event->venue_session_link ? 'Zoom (link on RSVP)' : 'Online') : ($event->venue_name ?: 'Venue TBA') }}
                             </span>
-                            <span class="item">
+                            <!-- <span class="item">
                                 <i class="fi fi-rr-user"></i>
                                 {{ $hostName }}
-                            </span>
+                            </span> -->
                         </div>
                         <div class="post-text">{!! nl2br(e($event->summary ?: strip_tags($event->description ?? ''))) !!}</div>
                     </div>
@@ -203,19 +203,25 @@
             </div>
             <div class="post-actions event-actions-view">
                 <div class="inner">
+                    @if($goingCount > 0)
                     <div class="event-attendees">
-                        @forelse($attendees->take(4) as $i => $reg)
+                        @foreach($attendees->take(4) as $i => $reg)
                             @php
                                 $m = $reg->member;
                                 $ini = $m ? $m->initials : 'NA';
                                 $color = $avatarColors[$i % count($avatarColors)];
                             @endphp
                             <div class="attendee-av {{ $color }}">{{ $ini }}</div>
-                        @empty
-                            <div class="attendee-av person-av--navy">—</div>
-                        @endforelse
+                        @endforeach
                     </div>
-                    <span class="event-rsvp-count" data-event-id="{{ $event->id }}">+{{ max(0, $goingCount) }} going</span>
+                    @endif
+                    <span class="event-rsvp-count" data-event-id="{{ $event->id }}">
+                        @if($goingCount > 0)
+                            +{{ $goingCount }} going
+                        @else
+                            No Registration
+                        @endif
+                    </span>
                     @if($isFreeEvent)
                         <button type="button"
                             class="btn gen_btn rsvp {{ $isEventRegistered ? 'going' : '' }}"

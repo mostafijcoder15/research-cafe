@@ -7,6 +7,7 @@
         5 => 'Academic Faculty',
         6 => 'Research Professional',
     ];
+    $avatarColors = ['person-av--navy', 'person-av--green', 'person-av--amber', 'person-av--purple'];
 @endphp
 
 <div class="tab-header">
@@ -34,6 +35,7 @@
             $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
             $isOnline = $event->session_format === 'online';
             $goingCount = (int) ($event->event_reg_members_count ?? 0);
+            $attendees = $event->event_reg_members ?? collect();
             $suitable = $event->audiences
                 ->pluck('audience')
                 ->map(function ($id) use ($audienceLabels) {
@@ -46,7 +48,7 @@
             $isFreeEvent = ($event->admission_type ?? '') === 'free';
             $isEventRegistered = in_array((int) $event->id, ($bookedEventIds ?? []), true);
         @endphp
-        <div class="rc-card post event {{ $isOnline ? '' : 'in-person' }} community-event-card" data-format="{{ $event->session_format }}">
+        <div class="rc-card post event {{ $isOnline ? '' : 'in-person' }} community-event-card" data-format="{{ $event->session_format }}" data-event-id="{{ $event->id }}">
             <div class="event-body mt-0">
                 <div class="event-date-box">
                     <div class="event-month">{{ $startDateTime->format('M') }}</div>
@@ -70,12 +72,12 @@
                                 {{ $event->venue_name ?: 'In Person' }}
                             @endif
                         </span>
-                        @if($hostName)
+                        <!-- @if($hostName)
                             <span class="item">
                                 <i class="fi fi-rr-user"></i>
                                 {{ $hostName }}
                             </span>
-                        @endif
+                        @endif -->
                     </div>
                     @if($summaryText)
                         <div class="post-text">{{ $summaryText }}</div>
@@ -89,13 +91,25 @@
             </div>
             <div class="post-actions">
                 <div class="inner">
+                    @if($goingCount > 0)
                     <div class="event-attendees">
-                        <div class="attendee-av person-av--navy">JM</div>
-                        <div class="attendee-av person-av--green">AM</div>
-                        <div class="attendee-av person-av--amber">DW</div>
-                        <div class="attendee-av person-av--purple">KL</div>
+                        @foreach($attendees->take(4) as $i => $reg)
+                            @php
+                                $m = $reg->member;
+                                $ini = $m ? $m->initials : 'NA';
+                                $color = $avatarColors[$i % count($avatarColors)];
+                            @endphp
+                            <div class="attendee-av {{ $color }}">{{ $ini }}</div>
+                        @endforeach
                     </div>
-                    <span class="event-rsvp-count" data-event-id="{{ $event->id }}">+{{ $goingCount }} going</span>
+                    @endif
+                    <span class="event-rsvp-count" data-event-id="{{ $event->id }}">
+                        @if($goingCount > 0)
+                            +{{ $goingCount }} going
+                        @else
+                            No Registration
+                        @endif
+                    </span>
                     @if($isFreeEvent)
                         <button type="button"
                             class="btn gen_btn rsvp {{ $isEventRegistered ? 'going' : '' }}"

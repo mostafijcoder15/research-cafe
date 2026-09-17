@@ -85,9 +85,9 @@
             <div class="col-md-3 form-group mb-3">
                 <label class="form-label">Admission Type <span class="req">*</span></label>
                 <select name="admission_type" class="form-control" id="admissionType2">
-                    <option value="">Select Type</option>
+                    <!-- <option value="">Select Type</option> -->
                     <option value="free" {{ $admissionType == 'free' ? 'selected' : ''}}>Free</option>
-                    <option value="paid" {{ $admissionType == 'paid' ? 'selected' : ''}}>Paid</option>
+                    <!-- <option value="paid" {{ $admissionType == 'paid' ? 'selected' : ''}}>Paid</option> -->
                 </select>
             </div>
             <div class="col-md-3 form-group mb-3 d-none" id="ticketPrice2">

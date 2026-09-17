@@ -1,5 +1,5 @@
 @extends('research_cafe.cafe_admin.layouts.master')
-@push('title') Community Group @endpush
+@push('title') {{ $community->community_name }} @endpush
 @push('css')
 <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
 
@@ -714,6 +714,29 @@
         border-radius: var(--radius-sm);
         padding: 8px 6px;
         border: 1px solid rgba(192,57,43,0.12);
+    }
+    .post.event .flex-item .event-post-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+    }
+    .post.event .flex-item .event-post-meta .bold-line-sm {
+        margin-bottom: 0;
+    }
+    .post.event .flex-item .event-post-meta-time {
+        display: inline-flex;
+        align-items: center;
+        font-size: 12px;
+        color: #75747e;
+        font-weight: 300;
+        white-space: nowrap;
+    }
+    .post.event .flex-item .event-post-meta-time .fi {
+        position: relative;
+        top: 1px;
+        margin-right: 6px;
+        font-size: 12px;
     }
     .post.event .event-body .event-date-box .event-month {
         font-size: 9px;
@@ -1653,9 +1676,9 @@
                                     <div class="col-md-3 form-group mb-3">
                                         <label class="form-label">Admission Type <span class="req">*</span></label>
                                         <select name="admission_type" class="form-control" id="admissionType">
-                                            <option value="">Select Type</option>
+                                            <!-- <option value="">Select Type</option> -->
                                             <option value="free">Free</option>
-                                            <option value="paid">Paid</option>
+                                            <!-- <option value="paid">Paid</option> -->
                                         </select>
                                     </div>
                                     <div class="col-md-3 form-group mb-3 d-none" id="ticketPrice">
@@ -1686,7 +1709,7 @@
                             <button class="filter-chip active filter_section" data-status="all">All <span class="filter-count-badge">{{ $community->all_events_count ?? 0 }}</span> </button>
                             <button class="filter-chip active-green filter_section" data-status="publish">Active <span class="filter-count-badge">{{ $community->active_events_count ?? 0 }}</span></button>
                             <button class="filter-chip filter_section" data-status="draft">Draft <span class="filter-count-badge">{{ $community->draft_events_count ?? 0 }}</span></button>
-                            <button class="filter-chip filter_section" data-status="paid">Paid <span class="filter-count-badge">{{ $community->paid_events_count ?? 0 }}</span></button>
+                            <!-- <button class="filter-chip filter_section" data-status="paid">Paid <span class="filter-count-badge">{{ $community->paid_events_count ?? 0 }}</span></button> -->
                             <button class="filter-chip filter_section" data-status="free">Free <span class="filter-count-badge">{{ $community->free_events_count ?? 0 }}</span></button>
                             <div class="filter-divider"></div>
                             <button class="filter-chip filter_section" data-status="in_person"><i class="fi fi-rr-users d-flex fi-2"></i>In Person <span class="filter-count-badge">{{ $community->online_events_count ?? 0 }}</span></button>
@@ -2021,6 +2044,11 @@
         }
     }
 
+    function formatEventRsvpCountLabel(count) {
+        var n = Math.max(0, parseInt(count, 10) || 0);
+        return n > 0 ? ('+' + n + ' going') : 'No Registration';
+    }
+
     /* ── FREE EVENT REGISTER (seat_reservation_memberships) ── */
     function registerCommunityEvent(btn) {
         if (!btn || btn.classList.contains('going') || btn.disabled) {
@@ -2072,7 +2100,7 @@
                     var countEl = card.querySelector('.event-rsvp-count[data-event-id="' + eventId + '"]')
                         || card.querySelector('.event-rsvp-count');
                     if (countEl) {
-                        countEl.textContent = '+' + res.registrations_count + ' going';
+                        countEl.textContent = formatEventRsvpCountLabel(res.registrations_count);
                     }
                 }
 

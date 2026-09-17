@@ -743,7 +743,13 @@ class SubContentController extends Controller
                 ->where('action_type', 'publish')
                 ->where('create_type', 'community_event')
                 ->where('end_date', '>=', now())
-                ->with(['audiences', 'added_by'])
+                ->with([
+                    'audiences',
+                    'added_by',
+                    'event_reg_members' => function ($q) {
+                        $q->with('member')->limit(4);
+                    },
+                ])
                 ->withCount('event_reg_members')
                 ->orderBy('start_date', 'asc')
                 ->get();
