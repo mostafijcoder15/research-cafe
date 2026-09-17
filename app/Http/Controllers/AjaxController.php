@@ -1492,7 +1492,14 @@ class AjaxController extends Controller
             return response([
                 'msg' => 'Service preferences updated successfully.',
             ]);
-        }elseif($name=="community_join_request"){
+        } else {
+            $communityHandler = new CafeCommunityGroupAjaxHandler();
+            if ($communityHandler->handles($name)) {
+                return $communityHandler->handle($name, $req);
+            }
+        }
+
+        if ($name == 'community_join_request') {
             $validator = \Validator::make($req->all(), [
                 'community_id' => 'required|integer|exists:communities,id',
             ]);
@@ -1570,6 +1577,7 @@ class AjaxController extends Controller
                 'membership_status' => $newStatus,
             ]);
         }
-           
+
+        return response(['msg' => 'No name argument found.'], 403);
     }
 }

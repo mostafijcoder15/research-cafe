@@ -10,6 +10,7 @@ use App\Models\Event;
 use App\Models\HostManagement;
 use App\Models\SeatReservationMembership;
 use App\Models\Community;
+use App\Models\CommunityPost;
 use App\Country;
 use Carbon\Carbon;
 use Auth;
@@ -410,6 +411,197 @@ class SubContentController extends Controller
                 'paidCount' => $paidCount,
                 'waivedCount' => $waivedCount,
             ];
+        } elseif ($name === 'manage_community_event_list') {
+
+            $cafeUser = Auth::guard('researchcafe')->user();
+
+            $community_events = Event::where('community_id', $req->community_id)
+                ->where('status', 1)
+                ->where('create_type', 'community_event')
+                ->when($req->filled('search_value'), function ($q) use ($req) {
+                    $q->where('title', 'like', '%' . $req->search_value . '%');
+                })
+                ->when($req->filter_status === 'publish', function ($q) {
+                    $q->where('action_type', 'publish');
+                })
+                ->when($req->filter_status === 'draft', function ($q) {
+                    $q->where('action_type', 'draft');
+                })
+                ->when($req->filter_status === 'paid', function ($q) {
+                    $q->where('admission_type', 'paid');
+                })
+                ->when($req->filter_status === 'free', function ($q) {
+                    $q->where('admission_type', 'free');
+                })
+                ->when($req->filter_status === 'in_person', function ($q) {
+                    $q->where('session_format', 'in_person');
+                })
+                ->when($req->filter_status === 'online', function ($q) {
+                    $q->where('session_format', 'online');
+                })
+                ->orderByDesc('created_at')
+                ->paginate(50);
+
+            $data = [
+                'community_events' => $community_events,
+                'page_sl' => new PageSL($community_events),
+                'cafeUser' => $cafeUser,
+            ];
+        } elseif ($name === 'edit_community_event_form') {
+
+            $data['editEvent'] = Event::find($req->edit_id);
+            $data['selectedAudiences'] = $data['editEvent']->audiences->pluck('audience')->toArray();
+        } elseif ($name === 'community_feed_tab_section') {
+            $community = Community::with(['advisor', 'advisors', 'ambassador', 'secretary'])
+                ->findOrFail($req->community_id);
+
+            $posts = CommunityPost::with([
+                'member',
+                'createdBy',
+                'activeComments.admin',
+                'activeComments.member',
+            ])
+                ->where('community_id', $community->id)
+                ->active()
+                ->get();
+
+            $cafeUser = Auth::guard('researchcafe')->user();
+            $likedPostIds = [];
+            if ($cafeUser && $posts->isNotEmpty()) {
+                $likedPostIds = \App\Models\CommunityPostLike::whereIn('community_post_id', $posts->pluck('id'))
+                    ->where('member_id', $cafeUser->id)
+                    ->pluck('community_post_id')
+                    ->all();
+            }
+
+            $communityEvents = Event::with([
+                'added_by',
+                'hostMember',
+                'hostCompany',
+                'event_reg_members' => function ($q) {
+                    $q->with('member')->limit(4);
+                },
+            ])
+                ->withCount('event_reg_members')
+                ->where('community_id', $community->id)
+                ->where('status', 1)
+                ->where('action_type', 'publish')
+                ->where('create_type', 'community_event')
+                ->get();
+
+            $feedItems = collect();
+
+            foreach ($posts as $post) {
+                $postType = strtolower(trim((string) $post->type));
+                if (in_array($postType, ['resourse', 'resources'], true)) {
+                    $postType = CommunityPost::TYPE_RESOURCE;
+                }
+
+                if ($postType === CommunityPost::TYPE_RESOURCE) {
+                    $kind = 'resource';
+                } elseif ($post->is_pinned) {
+                    $kind = 'announcement';
+                } else {
+                    $kind = 'post';
+                }
+
+                $feedItems->push((object) [
+                    'kind' => $kind,
+                    'sort_at' => $post->created_at,
+                    'post' => $post,
+                    'event' => null,
+                ]);
+            }
+
+            foreach ($communityEvents as $event) {
+                $feedItems->push((object) [
+                    'kind' => 'event',
+                    'sort_at' => $event->created_at ?? $event->start_date,
+                    'post' => null,
+                    'event' => $event,
+                ]);
+            }
+
+            $feedItems = $feedItems
+                ->sortByDesc(function ($item) {
+                    return optional($item->sort_at)->timestamp ?? 0;
+                })
+                ->values();
+
+            $registerContext = $this->communityEventRegisterContext();
+
+            $data = [
+                'community' => $community,
+                'feedItems' => $feedItems,
+                'likedPostIds' => $likedPostIds,
+                'cafeUser' => $cafeUser,
+                'allFeedCount' => $feedItems->count(),
+                'announcementsCount' => $feedItems->where('kind', 'announcement')->count(),
+                'postsCount' => $feedItems->where('kind', 'post')->count(),
+                'eventsCount' => $feedItems->where('kind', 'event')->count(),
+                'resourcesCount' => $feedItems->where('kind', 'resource')->count(),
+                'registerMemberId' => $registerContext['registerMemberId'],
+                'bookedEventIds' => $registerContext['bookedEventIds'],
+            ];
+        } elseif ($name === 'community_event_tab_section') {
+            $community = Community::findOrFail($req->community_id);
+
+            $communityEvents = Event::where('community_id', $community->id)
+                ->where('status', 1)
+                ->where('action_type', 'publish')
+                ->where('create_type', 'community_event')
+                ->where('end_date', '>=', now())
+                ->with([
+                    'audiences',
+                    'added_by',
+                    'event_reg_members' => function ($q) {
+                        $q->with('member')->limit(4);
+                    },
+                ])
+                ->withCount('event_reg_members')
+                ->orderBy('start_date', 'asc')
+                ->get();
+
+            $registerContext = $this->communityEventRegisterContext();
+
+            $data = [
+                'community' => $community,
+                'communityEvents' => $communityEvents,
+                'allEventsCount' => $communityEvents->count(),
+                'onlineEventsCount' => $communityEvents->where('session_format', 'online')->count(),
+                'inPersonEventsCount' => $communityEvents->where('session_format', 'in_person')->count(),
+                'registerMemberId' => $registerContext['registerMemberId'],
+                'bookedEventIds' => $registerContext['bookedEventIds'],
+            ];
+        } elseif ($name === 'community_member_tab_section') {
+            $community = Community::with([
+                'advisor',
+                'advisors.advisor',
+                'ambassador',
+                'secretary',
+                'groupMembers' => function ($q) {
+                    $q->where('status', 1)->with('member');
+                },
+            ])
+                ->findOrFail($req->community_id);
+
+            $data = [
+                'community' => $community,
+            ];
+        } elseif ($name === 'community_about_tab_section') {
+            $community = Community::findOrFail($req->community_id);
+            $data = [
+                'community' => $community,
+            ];
+        } elseif ($name === 'community_approval_tab_section') {
+            $community = Community::with(['groupMembers' => function ($q) {
+                $q->where('status', 0)->with('member');
+            }])
+                ->findOrFail($req->community_id);
+
+            $data = [
+                'community' => $community,
+            ];
         } elseif ($name === 'campus_community_search_results') {
 
             $cafeUser = Auth::guard('researchcafe')->user();
@@ -475,4 +667,23 @@ class SubContentController extends Controller
 		return view("research_cafe.sub_contents.{$name}", $data);
 
 	}
+
+    private function communityEventRegisterContext(): array
+    {
+        $memberId = Auth::guard('researchcafe')->check()
+            ? (int) Auth::guard('researchcafe')->id()
+            : null;
+
+        $bookedEventIds = $memberId
+            ? SeatReservationMembership::where('member_id', $memberId)
+                ->pluck('event_id')
+                ->map(fn ($id) => (int) $id)
+                ->all()
+            : [];
+
+        return [
+            'registerMemberId' => $memberId,
+            'bookedEventIds' => $bookedEventIds,
+        ];
+    }
 }

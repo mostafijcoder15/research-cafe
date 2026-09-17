@@ -954,7 +954,7 @@
                                                 Awaiting for Approval
                                             </div>
                                         @elseif($membershipStatus === 1 || $joinPolicy === 'open')
-                                            <a href="{{ route('cafe-my-community-details') }}">
+                                            <a href="{{ route('cafe-community-group', $community->id) }}">
                                                 <button type="button" class="btn gen_btn">View</button>
                                             </a>
                                         @elseif($joinPolicy === 'invite')

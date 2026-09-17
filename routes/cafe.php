@@ -120,6 +120,10 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyCommunityNew'])
                 ->name('cafe-my-community-new');
 
+        Route::get('community-group/{id}',
+                [App\Http\Controllers\ResearchCafeController::class,'researchCommunityGroup'])
+                ->name('cafe-community-group');
+
         Route::get('consultant-dashboard',
                 [App\Http\Controllers\ResearchCafeController::class,'researchHostDashboard'])
                 ->name('cafe-consultant-dashboard');

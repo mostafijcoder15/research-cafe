@@ -1,0 +1,659 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Community;
+use App\Models\CommunityGroupMember;
+use App\Models\CommunityPost;
+use App\Models\CommunityPostComment;
+use App\Models\CommunityPostLike;
+use App\Models\Event;
+use App\Models\EventAudience;
+use App\Models\ResearchCafe;
+use App\Models\SeatReservationMembership;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Auth;
+
+class CafeCommunityGroupAjaxHandler
+{
+    /** @var array<int, string> */
+    private const HANDLED = [
+        'community_event_store',
+        'community_event_update',
+        'delete_community_event',
+        'community_event_register_free',
+        'community_post_store',
+        'community_post_update',
+        'community_post_like_toggle',
+        'community_post_comment_store',
+        'community_post_comment_update',
+        'community_post_comment_delete',
+        'community_post_delete',
+        'community_member_approve',
+        'community_member_delete',
+    ];
+
+    public function handles(string $name): bool
+    {
+        return in_array($name, self::HANDLED, true);
+    }
+
+    public function handle(string $name, Request $req)
+    {
+        $member = Auth::guard('researchcafe')->user();
+        if (!$member) {
+            return response(['msg' => 'Unauthorized.'], 401);
+        }
+
+        if ($name === 'community_event_store') {
+            return $this->communityEventStore($req, $member);
+        }
+        if ($name === 'community_event_update') {
+            return $this->communityEventUpdate($req, $member);
+        }
+        if ($name === 'delete_community_event') {
+            return $this->deleteCommunityEvent($req);
+        }
+        if ($name === 'community_event_register_free') {
+            return $this->communityEventRegisterFree($req, $member);
+        }
+        if ($name === 'community_post_store') {
+            return $this->communityPostStore($req, $member);
+        }
+        if ($name === 'community_post_update') {
+            return $this->communityPostUpdate($req, $member);
+        }
+        if ($name === 'community_post_like_toggle') {
+            return $this->communityPostLikeToggle($req, $member);
+        }
+        if ($name === 'community_post_comment_store') {
+            return $this->communityPostCommentStore($req, $member);
+        }
+        if ($name === 'community_post_comment_update') {
+            return $this->communityPostCommentUpdate($req, $member);
+        }
+        if ($name === 'community_post_comment_delete') {
+            return $this->communityPostCommentDelete($req, $member);
+        }
+        if ($name === 'community_post_delete') {
+            return $this->communityPostDelete($req, $member);
+        }
+        if ($name === 'community_member_approve') {
+            return $this->communityMemberApprove($req);
+        }
+        if ($name === 'community_member_delete') {
+            return $this->communityMemberDelete($req);
+        }
+
+        return response(['msg' => 'No name argument found.'], 403);
+    }
+
+    private function communityEventStore(Request $req, ResearchCafe $member)
+    {
+        $rules = [
+            'title'              => 'required|string|max:255',
+            'summary'            => 'required|string',
+            'description'        => 'required|string',
+            'start_date_online'  => 'required|date',
+            'start_time_online'  => 'required',
+            'end_date_online'    => 'required|date|after_or_equal:start_date_online',
+            'end_time_online'    => 'required',
+            'registration_deadline_online' => 'nullable|date|before:start_date_online',
+            'session_format'     => 'required|in:online,in_person',
+            'admission_type'     => 'required|in:free,paid',
+        ];
+
+        if ($req->admission_type == 'paid') {
+            $rules['admission_amount'] = 'required|numeric';
+            $rules['admission_currency'] = 'required';
+        }
+
+        if ($req->session_format == 'online') {
+            $rules['venue_session_link'] = 'required|url';
+        } else {
+            $rules['venue_name'] = 'required';
+        }
+
+        $validator = \Validator::make($req->all(), $rules);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $start_datetime = Carbon::parse($req->start_date_online . ' ' . $req->start_time_online)->format('Y-m-d H:i:s');
+        $end_datetime = Carbon::parse($req->end_date_online . ' ' . $req->end_time_online)->format('Y-m-d H:i:s');
+
+        $reg_datetime = null;
+        if ($req->filled('registration_deadline_online')) {
+            $regTime = $req->registration_deadline_time_online ?: '23:59:59';
+            $reg_datetime = Carbon::parse($req->registration_deadline_online . ' ' . $regTime)->format('Y-m-d H:i:s');
+        }
+
+        $event = Event::create([
+            'create_type'  => $req->create_type,
+            'community_id' => $req->community_id,
+            'action_type'  => 'publish',
+            'title'        => $req->title,
+            'summary'      => $req->summary,
+            'description'  => $req->description,
+            'session_format' => $req->session_format,
+            'venue_session_link' => $req->venue_session_link,
+            'venue_name'   => $req->venue_name,
+            'start_date'   => $start_datetime,
+            'end_date'     => $end_datetime,
+            'registration_deadline' => $reg_datetime,
+            'capacity'     => $req->capacity,
+            'admission_type' => $req->admission_type,
+            'admission_currency' => $req->admission_currency,
+            'admission_amount' => $req->admission_amount,
+            'host_member_id' => $member->id,
+        ]);
+
+        if ($req->filled('audience') && is_array($req->audience)) {
+            foreach ($req->audience as $aud) {
+                if (empty(trim((string) $aud))) {
+                    continue;
+                }
+                EventAudience::create([
+                    'event_id' => $event->id,
+                    'audience' => $aud,
+                ]);
+            }
+        }
+
+        return response(['msg' => 'Community event saved successfully.']);
+    }
+
+    private function communityEventUpdate(Request $req, ResearchCafe $member)
+    {
+        $rules = [
+            'title'              => 'required|string|max:255',
+            'summary'            => 'required|string',
+            'description'        => 'required|string',
+            'start_date_online'  => 'required|date',
+            'start_time_online'  => 'required',
+            'end_date_online'    => 'required|date|after_or_equal:start_date_online',
+            'end_time_online'    => 'required',
+            'registration_deadline_online' => 'nullable|date|before:start_date_online',
+            'session_format'     => 'required|in:online,in_person',
+            'admission_type'     => 'required|in:free,paid',
+        ];
+
+        if ($req->admission_type == 'paid') {
+            $rules['admission_amount'] = 'required|numeric';
+            $rules['admission_currency'] = 'required';
+        }
+
+        if ($req->session_format == 'online') {
+            $rules['venue_session_link'] = 'required|url';
+        } else {
+            $rules['venue_name'] = 'required';
+        }
+
+        $validator = \Validator::make($req->all(), $rules);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $start_datetime = Carbon::parse($req->start_date_online . ' ' . $req->start_time_online)->format('Y-m-d H:i:s');
+        $end_datetime = Carbon::parse($req->end_date_online . ' ' . $req->end_time_online)->format('Y-m-d H:i:s');
+
+        $reg_datetime = null;
+        if ($req->filled('registration_deadline_online')) {
+            $regTime = $req->registration_deadline_time_online ?: '23:59:59';
+            $reg_datetime = Carbon::parse($req->registration_deadline_online . ' ' . $regTime)->format('Y-m-d H:i:s');
+        }
+
+        $editEvent = Event::findOrFail($req->id);
+
+        $editEvent->update([
+            'title'        => $req->title,
+            'summary'      => $req->summary,
+            'description'  => $req->description,
+            'session_format' => $req->session_format,
+            'venue_session_link' => $req->venue_session_link,
+            'venue_name'   => $req->venue_name,
+            'start_date'   => $start_datetime,
+            'end_date'     => $end_datetime,
+            'registration_deadline' => $reg_datetime,
+            'capacity'     => $req->capacity,
+            'admission_type' => $req->admission_type,
+            'admission_currency' => $req->admission_currency,
+            'admission_amount' => $req->admission_amount,
+            'host_member_id' => $member->id,
+        ]);
+
+        $eventId = $editEvent->id;
+        $newAudience = collect($req->audience ?? [])
+            ->filter(fn ($aud) => !empty(trim((string) $aud)))
+            ->map(fn ($aud) => trim((string) $aud))
+            ->unique()
+            ->values();
+
+        $existingAudience = EventAudience::where('event_id', $eventId)->pluck('audience');
+
+        EventAudience::where('event_id', $eventId)
+            ->whereNotIn('audience', $newAudience)
+            ->delete();
+
+        foreach ($newAudience as $aud) {
+            if (!$existingAudience->contains($aud)) {
+                EventAudience::create([
+                    'event_id' => $eventId,
+                    'audience' => $aud,
+                ]);
+            }
+        }
+
+        return response(['msg' => 'Community event updated successfully.']);
+    }
+
+    private function deleteCommunityEvent(Request $req)
+    {
+        $event = Event::findOrFail($req->delete_id);
+        $event->audiences()->delete();
+        $event->delete();
+
+        return response(['msg' => 'Deleted successfully.']);
+    }
+
+    private function communityEventRegisterFree(Request $req, ResearchCafe $member)
+    {
+        $validator = \Validator::make($req->all(), [
+            'event_id' => 'required|integer|exists:events,id',
+        ]);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $event = Event::where('id', $req->event_id)
+            ->where('create_type', 'community_event')
+            ->where('status', 1)
+            ->where('action_type', 'publish')
+            ->first();
+
+        if (!$event) {
+            return response(['msg' => 'Event not found or not available.'], 404);
+        }
+
+        if (($event->admission_type ?? '') !== 'free') {
+            return response(['msg' => 'Paid events must be booked via Reserve a Seat.'], 422);
+        }
+
+        if (is_event_registration_closed($event)) {
+            return response(['msg' => 'Registration has closed for this event.'], 422);
+        }
+
+        $alreadyBooked = SeatReservationMembership::where('event_id', $event->id)
+            ->where('member_id', $member->id)
+            ->exists();
+
+        if ($alreadyBooked) {
+            return response([
+                'msg' => 'You are already registered for this event.',
+                'registered' => true,
+                'event_id' => (int) $event->id,
+                'registrations_count' => (int) SeatReservationMembership::where('event_id', $event->id)->count(),
+            ], 422);
+        }
+
+        $maxCapacity = (int) ($event->capacity ?? 0);
+        $currentReg = (int) SeatReservationMembership::where('event_id', $event->id)->count();
+        if ($maxCapacity > 0 && $currentReg >= $maxCapacity) {
+            return response(['msg' => 'This event is full.'], 422);
+        }
+
+        $refType = in_array($event->create_type, ['event', 'workshop', 'course'], true)
+            ? $event->create_type
+            : 'event';
+        $bookingRef = bookingRefNumber($refType, (int) ($member->current_level ?? 0), 'free');
+
+        SeatReservationMembership::create([
+            'event_id' => $event->id,
+            'member_id' => $member->id,
+            'ref_no' => $bookingRef,
+            'quantity' => 1,
+            'currency' => null,
+            'total_amount' => null,
+            'paid_amount' => null,
+            'payment_status' => 'free',
+            'payment_method' => null,
+            'transaction_id' => null,
+            'inline_payment' => null,
+            'attendance_status' => 'pending',
+            'reserved_at' => Carbon::now(),
+        ]);
+
+        return response([
+            'msg' => 'Successfully registered for this event.',
+            'registered' => true,
+            'event_id' => (int) $event->id,
+            'member_id' => (int) $member->id,
+            'registrations_count' => (int) SeatReservationMembership::where('event_id', $event->id)->count(),
+        ]);
+    }
+
+    private function communityPostStore(Request $req, ResearchCafe $member)
+    {
+        $type = strtolower(trim((string) $req->type));
+        if (in_array($type, ['resourse', 'resources'], true)) {
+            $type = CommunityPost::TYPE_RESOURCE;
+        }
+        if (!in_array($type, [CommunityPost::TYPE_POST, CommunityPost::TYPE_RESOURCE], true)) {
+            $type = CommunityPost::TYPE_POST;
+        }
+        $req->merge(['type' => $type]);
+
+        $rules = [
+            'community_id' => 'required|exists:communities,id',
+            'type'         => 'required|in:post,resource',
+            'title'        => 'nullable|string|max:255',
+            'body'         => 'nullable|string',
+            'link_url'     => 'nullable|url|max:500',
+            'file'         => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
+        ];
+
+        if ($type === CommunityPost::TYPE_RESOURCE) {
+            $rules['link_url'] = 'required|url|max:500';
+        }
+
+        $validator = \Validator::make($req->all(), $rules);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $plainBody = trim(strip_tags($req->body ?? ''));
+        if ($plainBody === '' && !$req->filled('title') && !$req->hasFile('file') && !$req->filled('link_url')) {
+            return response(['msg' => 'Please write something before posting.'], 422);
+        }
+
+        $imageId = null;
+        if ($req->hasFile('file')) {
+            $media = upload_aws_media($req->file('file'), [
+                'model' => CommunityPost::class,
+                'document_type' => 'community_post_image',
+            ]);
+            $imageId = $media->id;
+        }
+
+        CommunityPost::create([
+            'community_id' => $req->community_id,
+            'member_id'    => $member->id,
+            'type'         => $type,
+            'title'        => $req->title,
+            'body'         => $req->body,
+            'image'        => $imageId,
+            'link_url'     => $req->link_url,
+            'is_pinned'    => 0,
+            'status'       => CommunityPost::STATUS_ACTIVE,
+        ]);
+
+        $msg = $type === CommunityPost::TYPE_RESOURCE
+            ? 'Resource shared successfully.'
+            : 'Posted successfully.';
+
+        return response(['msg' => $msg]);
+    }
+
+    private function communityPostUpdate(Request $req, ResearchCafe $member)
+    {
+        $type = strtolower(trim((string) $req->type));
+        if (in_array($type, ['resourse', 'resources'], true)) {
+            $type = CommunityPost::TYPE_RESOURCE;
+        }
+        if (!in_array($type, [CommunityPost::TYPE_POST, CommunityPost::TYPE_RESOURCE], true)) {
+            $type = CommunityPost::TYPE_POST;
+        }
+        $req->merge(['type' => $type]);
+
+        $rules = [
+            'post_id'      => 'required|integer|exists:community_posts,id',
+            'community_id' => 'required|exists:communities,id',
+            'type'         => 'required|in:post,resource',
+            'title'        => 'nullable|string|max:255',
+            'body'         => 'nullable|string',
+            'link_url'     => 'nullable|url|max:500',
+            'file'         => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
+        ];
+
+        if ($type === CommunityPost::TYPE_RESOURCE) {
+            $rules['link_url'] = 'required|url|max:500';
+        }
+
+        $validator = \Validator::make($req->all(), $rules);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $post = CommunityPost::active()
+            ->where('community_id', $req->community_id)
+            ->where('member_id', $member->id)
+            ->findOrFail($req->post_id);
+
+        if ($req->hasFile('file')) {
+            $media = upload_aws_media($req->file('file'), [
+                'model' => CommunityPost::class,
+                'document_type' => 'community_post_image',
+            ]);
+            $post->image = $media->id;
+        }
+
+        $post->type = $type;
+        $post->title = $req->title;
+        $post->body = $req->body;
+        $post->link_url = $req->link_url;
+        $post->is_pinned = 0;
+        $post->save();
+
+        $msg = $type === CommunityPost::TYPE_RESOURCE
+            ? 'Resource updated successfully.'
+            : 'Post updated successfully.';
+
+        return response([
+            'msg' => $msg,
+            'post_id' => (int) $post->id,
+        ]);
+    }
+
+    private function communityPostLikeToggle(Request $req, ResearchCafe $member)
+    {
+        $validator = \Validator::make($req->all(), [
+            'post_id' => 'required|integer|exists:community_posts,id',
+        ]);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $post = CommunityPost::active()->findOrFail($req->post_id);
+
+        $existing = CommunityPostLike::where('community_post_id', $post->id)
+            ->where('member_id', $member->id)
+            ->first();
+
+        if ($existing) {
+            $existing->delete();
+            $liked = false;
+        } else {
+            CommunityPostLike::create([
+                'community_post_id' => $post->id,
+                'admin_id' => null,
+                'member_id' => $member->id,
+            ]);
+            $liked = true;
+        }
+
+        $post->likes_count = CommunityPostLike::where('community_post_id', $post->id)->count();
+        $post->save();
+
+        return response([
+            'msg' => $liked ? 'Liked.' : 'Like removed.',
+            'liked' => $liked,
+            'likes_count' => (int) $post->likes_count,
+            'post_id' => (int) $post->id,
+        ]);
+    }
+
+    private function communityPostCommentStore(Request $req, ResearchCafe $member)
+    {
+        $validator = \Validator::make($req->all(), [
+            'post_id' => 'required|integer|exists:community_posts,id',
+            'body' => 'required|string|max:2000',
+        ]);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $post = CommunityPost::active()->findOrFail($req->post_id);
+
+        $comment = CommunityPostComment::create([
+            'community_post_id' => $post->id,
+            'admin_id' => null,
+            'member_id' => $member->id,
+            'body' => trim($req->body),
+            'status' => CommunityPostComment::STATUS_ACTIVE,
+        ]);
+
+        $post->comments_count = CommunityPostComment::where('community_post_id', $post->id)
+            ->active()
+            ->count();
+        $post->save();
+
+        $comment->load(['admin', 'member']);
+
+        $community = Community::with(['advisors'])->find($post->community_id);
+        $feedLocalTz = local_tz($member, 'Europe/London');
+        $feedDateFormat = 'd M Y, g:i A';
+
+        return response([
+            'msg' => 'Comment posted.',
+            'post_id' => (int) $post->id,
+            'comments_count' => (int) $post->comments_count,
+            'html' => view('research_cafe.sub_contents.partials.community_post_comment_row', [
+                'comment' => $comment,
+                'community' => $community,
+                'cafeUser' => $member,
+                'feedLocalTz' => $feedLocalTz,
+                'feedDateFormat' => $feedDateFormat,
+            ])->render(),
+        ]);
+    }
+
+    private function communityPostCommentUpdate(Request $req, ResearchCafe $member)
+    {
+        $validator = \Validator::make($req->all(), [
+            'comment_id' => 'required|integer|exists:community_post_comments,id',
+            'body' => 'required|string|max:2000',
+        ]);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $comment = CommunityPostComment::active()->findOrFail($req->comment_id);
+        if ((int) $comment->member_id !== (int) $member->id) {
+            return response(['msg' => 'You can only edit your own comments.'], 403);
+        }
+
+        $comment->body = trim($req->body);
+        $comment->save();
+
+        return response([
+            'msg' => 'Comment updated.',
+            'comment_id' => (int) $comment->id,
+            'body' => $comment->body,
+            'post_id' => (int) $comment->community_post_id,
+        ]);
+    }
+
+    private function communityPostCommentDelete(Request $req, ResearchCafe $member)
+    {
+        $validator = \Validator::make($req->all(), [
+            'comment_id' => 'required|integer|exists:community_post_comments,id',
+        ]);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $comment = CommunityPostComment::active()->findOrFail($req->comment_id);
+        if ((int) $comment->member_id !== (int) $member->id) {
+            return response(['msg' => 'You can only delete your own comments.'], 403);
+        }
+
+        $comment->status = CommunityPostComment::STATUS_DELETED;
+        $comment->save();
+
+        $post = CommunityPost::find($comment->community_post_id);
+        if ($post) {
+            $post->comments_count = CommunityPostComment::where('community_post_id', $post->id)
+                ->active()
+                ->count();
+            $post->save();
+        }
+
+        return response([
+            'msg' => 'Comment deleted.',
+            'comment_id' => (int) $comment->id,
+            'post_id' => (int) $comment->community_post_id,
+            'comments_count' => (int) ($post->comments_count ?? 0),
+        ]);
+    }
+
+    private function communityPostDelete(Request $req, ResearchCafe $member)
+    {
+        $validator = \Validator::make($req->all(), [
+            'post_id' => 'required|integer|exists:community_posts,id',
+        ]);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $post = CommunityPost::active()
+            ->where('member_id', $member->id)
+            ->findOrFail($req->post_id);
+
+        $post->status = CommunityPost::STATUS_HIDDEN;
+        $post->save();
+
+        CommunityPostComment::where('community_post_id', $post->id)
+            ->where('status', CommunityPostComment::STATUS_ACTIVE)
+            ->update(['status' => CommunityPostComment::STATUS_DELETED]);
+
+        return response([
+            'msg' => 'Post deleted successfully.',
+            'post_id' => (int) $post->id,
+            'community_id' => (int) $post->community_id,
+        ]);
+    }
+
+    private function communityMemberApprove(Request $req)
+    {
+        $groupMember = CommunityGroupMember::findOrFail($req->id);
+        $groupMember->status = $req->status;
+        if ((int) $req->status === 1) {
+            $groupMember->approved_at = now();
+            $groupMember->joined_at = $groupMember->joined_at ?? now();
+        }
+        $groupMember->save();
+
+        $statusLabel = (int) $req->status === 1 ? 'approved' : 'denied';
+
+        return response(['msg' => "Member {$statusLabel} successfully."]);
+    }
+
+    private function communityMemberDelete(Request $req)
+    {
+        $groupMember = CommunityGroupMember::findOrFail($req->id);
+        $groupMember->delete();
+
+        return response(['msg' => 'Member permanently deleted successfully.']);
+    }
+}

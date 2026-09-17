@@ -17,6 +17,7 @@ use App\Models\EventTag;
 use App\Models\SeatReservationMembership;
 use App\Models\HostManagement;
 use App\Models\Community;
+use App\Models\CommunityPost;
 use App\Country;
 use Auth;
 use DB;
@@ -1121,6 +1122,109 @@ class ResearchCafeController extends Controller
             'countries' => $countries,
             'showCampusSearchSection' => $showCampusSearchSection,
         ]);
+    }
+
+    public function researchCommunityGroup($id)
+    {
+        $community = Community::with(['advisor', 'advisors.advisor', 'secretary', 'ambassador'])
+            ->withCount([
+                'events as all_events_count' => function ($query) {
+                    $query->where('status', 1);
+                },
+                'events as active_events_count' => function ($query) {
+                    $query->where('action_type', 'publish');
+                    $query->where('status', 1);
+                },
+                'events as draft_events_count' => function ($query) {
+                    $query->where('action_type', 'draft');
+                    $query->where('status', 1);
+                },
+                'events as paid_events_count' => function ($query) {
+                    $query->where('admission_type', 'paid');
+                    $query->where('status', 1);
+                },
+                'events as free_events_count' => function ($query) {
+                    $query->where('admission_type', 'free');
+                    $query->where('status', 1);
+                },
+                'events as online_events_count' => function ($query) {
+                    $query->where('session_format', 'online');
+                    $query->where('status', 1);
+                },
+                'events as in_person_events_count' => function ($query) {
+                    $query->where('session_format', 'in_person');
+                    $query->where('status', 1);
+                },
+                'events as upcoming_events_count' => function ($query) {
+                    $query->where('status', 1)
+                        ->where('action_type', 'publish')
+                        ->where('create_type', 'community_event')
+                        ->where('end_date', '>=', now());
+                },
+                'groupMembers as approval_waiting_count' => function ($query) {
+                    $query->where('status', 0);
+                },
+                'groupMembers as approved_members_count' => function ($query) {
+                    $query->where('status', 1);
+                },
+                'posts as feed_posts_count' => function ($query) {
+                    $query->where('status', 1);
+                },
+                'posts as community_posts_count' => function ($query) {
+                    $query->where('status', 1)
+                        ->where(function ($q) {
+                            $q->where('type', CommunityPost::TYPE_POST)
+                                ->orWhereNull('type')
+                                ->orWhere('type', '');
+                        });
+                },
+                'posts as resources_shared_count' => function ($query) {
+                    $query->where('status', 1)
+                        ->whereIn('type', [
+                            CommunityPost::TYPE_RESOURCE,
+                            'resourse',
+                            'resources',
+                        ]);
+                },
+                'events as feed_events_count' => function ($query) {
+                    $query->where('status', 1)
+                        ->where('action_type', 'publish')
+                        ->where('create_type', 'community_event');
+                },
+            ])
+            ->findOrFail($id);
+
+        $community_type = $community->community_type;
+
+        if ($community_type == 'country') {
+            $type = 'Country';
+        } else {
+            $type = 'Campus';
+        }
+
+        $upcommingEvents = Event::where('community_id', $id)
+            ->where('status', 1)
+            ->where('action_type', 'publish')
+            ->where('create_type', 'community_event')
+            ->whereDate('start_date', '>=', Carbon::today())
+            ->orderBy('start_date', 'asc')
+            ->get();
+
+        $community->feed_count = (int) ($community->feed_posts_count ?? 0)
+            + (int) ($community->feed_events_count ?? 0);
+
+        $registerMemberId = Auth::guard('researchcafe')->check()
+            ? (int) Auth::guard('researchcafe')->id()
+            : null;
+
+        $data = [
+            'community' => $community,
+            'type' => $type,
+            'upcommingEvents' => $upcommingEvents,
+            'registerMemberId' => $registerMemberId,
+        ];
+
+        return view('research_cafe.my_community_group', $data);
     }
 
     public function researchHostDashboard(){

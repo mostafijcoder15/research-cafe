@@ -60,6 +60,24 @@ class ModalController extends Controller{
 
         }elseif($name=="manage_community_view"){
 
+        }elseif($name=="community_post_liked"){
+            $postId = (int) ($req->id ?: $req->post_id);
+            $likes = collect();
+
+            if ($postId > 0) {
+                $likes = \App\Models\CommunityPostLike::with(['admin', 'member'])
+                    ->where('community_post_id', $postId)
+                    ->orderByDesc('created_at')
+                    ->get();
+            }
+
+            $data['post_id'] = $postId;
+            $data['likes'] = $likes;
+
+        }elseif($name=="community_evant_details"){
+
+            $data['community_events'] = Event::find($req->id);
+
         }elseif($name=="basic_guide"){
 
         }elseif($name=="session_details_guide"){
