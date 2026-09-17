@@ -20,10 +20,20 @@
         <meta property="og:description" content="Join a global research community to level up your research skills, together." />
         <link rel="shortcut icon" href="{{asset('web/images/ra-square-logo.png') }}">
         <link href="{{ asset('web/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
+
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200..800&display=swap" rel="stylesheet">
         <link href="{{asset('assets/flaticon-2.6-0/css/uicons-regular-rounded.css')}}" rel="stylesheet" type="text/css" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
         <link href="{{ asset('css/noty/lib/noty.css') }}" rel="stylesheet" type="text/css">
         <link rel="stylesheet" href="{{ asset('css/pnotify/pnotify.min.css') }}">
         <link href="{{ asset('css/noty/lib/themes/sunset.css') }}" rel="stylesheet" type="text/css">
@@ -51,7 +61,6 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: "Assistant", serif;
         }
         html, body {
             height: 100%;
@@ -62,9 +71,19 @@
             flex-direction: column;
             min-height: 100vh;
             background: #afaad659;
-            font-size: .95rem;
-            color: #716979d9;
+            font-size: .9rem;
+            color: #585757;
             font-weight: 300;
+            letter-spacing: .2px;
+            font-family: "Inter", sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6{
+            font-family: "Host Grotesk", sans-serif;
+            letter-spacing: .35px;
+        }
+        button, input, optgroup, select, textarea {
+            letter-spacing: .2px;
+            font-family: "Inter", sans-serif;
         }
         *, *:after, *:before {
             box-sizing: border-box;
@@ -101,7 +120,7 @@
             font-size: .75rem;
             line-height: 2rem;
             padding: 0 .75rem;
-            font-weight: 500;
+            font-weight: 400;
         }
         .full_body .btn_item a .fi{
             margin-top: .1rem;
@@ -129,9 +148,6 @@
             font-weight: 500;
             position: relative;
             color: #372580;
-        }
-        .full_body p {
-            color: #867992;
         }
         .full_body .img {
             height: 100%;
@@ -183,18 +199,16 @@
                 height: 2.75rem;
                 border: 1px solid #afaad62e;
                 margin-top: 0.05rem;
-                border-radius: 0.375rem;
         }
         .full_body .order_left .title-box .right .bold_text{
                 color: #585757;
-                font-weight: 700;
+                font-weight: 500;
         }
         .full_body .order_left .title-box .right .light_text{
-                font-weight: 400;
+                font-weight: 300;
         }
         .full_body .order_left .title_line{
             margin-bottom: 2rem;
-            color: #372580;
         }
 
         .full_body .order_left .portion_title{
@@ -399,16 +413,12 @@
         }
         .full_body .order_left .user_info{
             margin-bottom: 2rem;
-            border: 1px solid #c2bedf52;
-            border-radius: .375rem;
         }
         .full_body .order_left .user_info .item{
             border-bottom: 1px solid #c2bedf52;
             padding: .5rem 1rem;
-            font-weight: 500;
             color: #372580;
-            font-size: .85rem;
-            background: #afaad626;
+            background: #afaad659;
         }
         .full_body .order_left .user_info .item .fi-rr-check-circle{
             color: #0fbf6d;
@@ -424,11 +434,13 @@
             border-bottom-left-radius: .375rem;
             border-bottom-right-radius: .375rem;
         }
-        .full_body .order_left .user_info .fi{
+        .full_body .order_left .user_info .item .fi{
             position: relative;
-            top: .15rem;
+            top: 2px;
             margin-right: .5rem;
-            color: #50519e;
+        }
+        .full_body .order_left .user_info .item strong{
+            font-weight: 400;
         }
         .full_body .order_left .otp_box {
             display: flex;
@@ -436,7 +448,7 @@
             align-items: center;
         }
         .full_body .order_left .otp_box .item input {
-            width: 2rem;
+            width: 2.1rem;
             height: 2rem;
             text-align: center;
             font-size: .85rem;
@@ -684,8 +696,8 @@
             border-radius: .375rem;
             box-sizing: border-box;
             background-color: #F6F5F7;
-            font-size: 0.875rem;
-            font-weight: 600;
+            font-size: 0.85rem;
+            font-weight: 500;
             color: #585757;
             text-align: left;
 
@@ -758,7 +770,7 @@
             padding: 10px 15px;
             background: #fff;
             border-top: 1px solid #e6e6e6;
-            font-size: 14px;
+            font-size: 0.85rem;
             line-height: 1.4;
             cursor: pointer;
             color: #616161;
@@ -785,8 +797,7 @@
             width: calc(100% - 2.05rem);
             align-self: center;
             line-height: 1.25;
-            font-size: .9rem;
-            font-weight: 600;
+            font-weight: 500;
         }
         .full_body .order_left .form_box .select_dropdown .flex_item .left .fi {
             background: #ddd2db;
@@ -821,10 +832,10 @@
         .verified-badge {
             background-color: #28a745;
             color: #fff;
-            padding: 4px 10px;
-            font-size: 12px;
+            padding: 6px 12px;
+            font-size: .75rem;
             border-radius: 20px;
-            font-weight: 500;
+            font-weight: 300;
             float: right;
         }
 
@@ -833,8 +844,7 @@
             width: 100%;
             border-radius: .375rem;
             padding: 0.75rem;
-            color: #585757;
-            font-size: .85rem;
+            font-size: .825rem;
             margin-top: 1.5rem;
             background: #f1effa;
         }
@@ -847,9 +857,8 @@
             line-height: 1.25;
         }
         .message_box .right .top_line {
-            font-size: 0.875rem;
-            font-weight: 700;
-            color: #585757;
+            font-size: 0.85rem;
+            font-weight: 500;
             display: block;
             margin-bottom: .25rem;
         }
@@ -886,7 +895,7 @@
 
                 <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
                         <span class="bold_text">Research Café - Become part of a global community</span> - 
@@ -992,7 +1001,7 @@
             <div class="form_box step" id="step2">
                 <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
                         <span class="bold_text">Research Café</span>
@@ -1044,7 +1053,7 @@
             <div class="form_box step" id="step3">
                 <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
                         <span class="bold_text">Research Café</span>
@@ -1104,7 +1113,7 @@
             <div class="form_box step" id="step4">
                 <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
                         <span class="bold_text">Research Café</span>
@@ -1141,7 +1150,7 @@
             <div class="form_box step" id="step5">
                 <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
                         <span class="bold_text">Research Café</span>
@@ -1235,7 +1244,7 @@
             <div class="form_box step" id="step6">
                 <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
                         <span class="bold_text">Research Café</span>
@@ -1307,7 +1316,7 @@
             <div class="form_box step" id="step7">
                 <div class="title-box">
                     <div class="left">
-                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
+                        <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
                         <span class="bold_text">Research Café</span>
@@ -1383,28 +1392,28 @@
                         <option value="05" class="show_only_faculty">Post PhD or Higher</option>
                     </select>
 
-                    <div class="col-md-12 mt-4 mb-3" id="joining_purpose_cafe">
-                        <label class="form-label" style="font-weight: 600;color: #585757;margin-bottom: 1rem;">What is the main purpose for becoming a member of Research Café?</label>
+                    <div class="col-md-12 mt-5 mb-3" id="joining_purpose_cafe">
+                        <label class="form-label" style="font-weight: 500;color: #585757;margin-bottom: 1rem;">What is the main purpose for becoming a member of Research Café?</label>
                         <div class="d-none" style="display: flex; text-align:center; margin-top:5px; margin-bottom: .25rem;" id="advance_research_skill">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="1" style="width: 12px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To advance research skill for my dissertation</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 300; margin-top: -1px;">To advance research skill for my dissertation</label>
                         </div>
                         <div class="d-none" style="display: flex; text-align:center; margin-bottom: .25rem;" id="insights_and_guidance">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="2" style="width: 13px; opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To prepare for a PhD with insights and guidance</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 300; margin-top: -1px;">To prepare for a PhD with insights and guidance</label>
                         </div>
                         <div style="display: flex; text-align:center; margin-bottom: .25rem;" id="freelancing_work">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="3" style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To learn research skills for freelancing work</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 300; margin-top: -1px;">To learn research skills for freelancing work</label>
                         </div>
 
                         <div class="d-none" style="display: flex; text-align:center; margin-bottom: .25rem;" id="PhD_Journey">
@@ -1412,35 +1421,35 @@
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="4" style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To support my PhD Journey</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 300; margin-top: -1px;">To support my PhD Journey</label>
                         </div>
                         <div class="d-none" style="display: flex; text-align:center; margin-bottom: .25rem;" id="academic_career">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="5" style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To support my academic career as a teacher</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 300; margin-top: -1px;">To support my academic career as a teacher</label>
                         </div>
                         <div class="d-none" style="display: flex; text-align:center; margin-bottom: .25rem;" id="non_academic_career">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="6" style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To gain research skills for a non-academic career.</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 300; margin-top: -1px;">To gain research skills for a non-academic career.</label>
                         </div>
                         <div class="d-none" style="display: flex; text-align:center; margin-bottom: .25rem;" id="advance_freelancing_work">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="7" style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To advance my research skills for freelancing work.</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 300; margin-top: -1px;">To advance my research skills for freelancing work.</label>
                         </div>
                         <div class="d-none" style="display: flex; text-align:center; margin-bottom: .25rem;" id="career_growth">
                             <div class="pretty p-default p-curve p-thick">
                                 <input type="checkbox" class="joining_purpose_cafe" name="joining_purpose[]" value="8" style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">To gain research skills for my career growth.</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 300; margin-top: -1px;">To gain research skills for my career growth.</label>
                         </div>
                         <div style="display: flex; text-align:center; margin-bottom: .25rem;" id="others">
                             <div class="pretty p-default p-curve p-thick">
@@ -1451,7 +1460,7 @@
                                     style="width: 13px;opacity:1;"/>
                                 <div class="state p-danger-o"></div>
                             </div>
-                            <label class="form-check-label ps-2" for="" style="font-weight: 400; margin-top: -1px;">Others - Pls write the reason</label>
+                            <label class="form-check-label ps-2" for="" style="font-weight: 300; margin-top: -1px;">Others - Pls write the reason</label>
                         </div>
                     </div>
 
