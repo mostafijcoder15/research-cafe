@@ -361,7 +361,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 3px dotted #afaad64a;
+        /* border: 3px dotted #afaad64a; */
         background: #f5f3f9;
         background: #fff;
     }
@@ -508,7 +508,7 @@
     .search-part .filter-box .filter .gen_btn{
         padding: .5rem .75rem;
         font-size: .85rem;
-        margin: 0 .75rem 0 1.5rem;
+        /* margin: 0 .75rem 0 1.5rem; */
     }
     .search-part .filter-box .filter .filter-actions {
         display: flex;
@@ -518,7 +518,7 @@
         margin-right: .75rem;
     }
     .search-part .filter-box .filter .filter-actions .gen_btn_cl {
-        padding: .5rem .65rem;
+        padding: .725rem .85rem;
         font-size: .85rem;
         line-height: 1;
     }
@@ -653,7 +653,7 @@
             <div class="col-md-12">
 
                 <!-- ── Hero Banner ── -->
-                <div class="hero mb-4 with-invite">
+                <div class="hero mb-4 with-invite2">
                     <div class="hero-bg"></div>
                     <div class="hero-dots"></div>
                     <div class="hero-stripes"></div>
