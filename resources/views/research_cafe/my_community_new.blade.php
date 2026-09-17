@@ -274,6 +274,11 @@
         letter-spacing: .8px;
         color: var(--text-muted);
     }
+    .box .upcoming-more-label {
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 500;
+    }
     .box .box-body .part .part-footer {
         position: absolute;
         bottom: 1.125rem;
@@ -738,8 +743,9 @@
                                 ->values();
                             $membership = $community->groupMembers->first();
                             $membershipStatus = $membership ? (int) $membership->status : null;
-                            $upcomingEvents = $community->events->take(2);
                             $upcomingCount = $community->events->count();
+                            $upcomingEvents = $community->events->take(2);
+                            $remainingUpcoming = max(0, $upcomingCount - 2);
 
                             if ($isCampus) {
                                 $campusAdvisor = $community->advisor
@@ -933,7 +939,10 @@
                                                 </div>
                                             </div>
                                         @endforeach
-                                        <a href="javascript:void(0)" class="act-link hov_clr mb-4 d-block">See all {{ $community->events_count ?? $upcomingCount }} events →</a>
+                                        @if($remainingUpcoming > 0)
+                                            <span class="upcoming-more-label mb-2 d-block">+{{ $remainingUpcoming }} More</span>
+                                            <!-- <a href="javascript:void(0)" class="act-link hov_clr mb-4 d-block">See all {{ $community->events_count ?? $upcomingCount }} events →</a> -->
+                                        @endif
                                     @else
                                         <span class="no-info text-danger">No event available</span>
                                     @endif
@@ -966,21 +975,21 @@
                         </div>
                     </div>
                     @empty
-                    <div class="col-md-12">
+                    <div class="col-md-12 mt-4">
                         <div class="box blank">
                             <div class="inner">
                                 <div class="blank-icon">
                                     <i class="fi fi-rr-not-found-magnifying-glass"></i>
                                 </div>
-                                <p class="text-danger mb-0">We don’t have a local community in <strong>Bangladesh</strong> yet.</p>
+                                <p class="text-danger mb-0">We don’t have a local community in <strong>{{ $cafeUser->presentLocation->name ?? 'your country' }}</strong> yet.</p>
                                 <p class="mb-0">Stay connected for future updates.</p>
                             </div>
                         </div>
                     </div>
                     @endforelse
 
-                    @if($showCampusSearchSection)
-                    <div class="col-md-12 mt-4 search-part">
+                    @if($showCampusSearchSection && in_array((int) ($cafeUser->current_level ?? 0), [1, 3], true))
+                    <div class="col-md-12 mt-5 search-part">
                         <div class="rc-card mb-4 filter-box">
                             <div class="row">
                                 <div class="col-md-7">
@@ -990,10 +999,10 @@
                                     </div>
                                 </div>
                                 <div class="col-md-5">
-                                    <div class="right-msg">
+                                    <!-- <div class="right-msg">
                                         <i class="fi fi-rr-marker"></i>
                                         We're now active across 10 campuses worldwide.
-                                    </div>
+                                    </div> -->
                                 </div>
                             </div>
                             <div class="filter">
@@ -1035,7 +1044,7 @@
 @push('js')
 <script>
 $(function () {
-    @if($showCampusSearchSection)
+    @if($showCampusSearchSection && in_array((int) ($cafeUser->current_level ?? 0), [1, 3], true))
     function runCampusCommunitySearch() {
         var $input = $('#campus_search_input');
         var search = $.trim($input.val());
