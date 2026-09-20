@@ -613,7 +613,8 @@
         background: var(--surface-alt);
         margin: 16px -16px -16px;
     }
-    .post .post-actions .inner {
+    .post .post-actions .inner,
+    .post .post-actions .post-actions-row {
         display: flex;
         align-items: center;
         gap: 4px;
@@ -644,11 +645,44 @@
         color: var(--accent);
         background: var(--accent-soft);
     }
-    .post .post-actions .post-like-btn.liked .post-like-icon {
-        display: none;
+    .post .post-actions .post-actions-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 12px;
     }
-    .post .post-actions .post-like-btn:not(.liked) .post-like-count {
-        display: none;
+    .post .post-actions .post-act-left {
+        display: inline-flex;
+        align-items: center;
+    }
+    .post .post-actions .post-liked-by-summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-muted);
+        background: none;
+        border: none;
+        padding: 6px 0;
+        margin-left: auto;
+    }
+    .post .post-actions .post-liked-by-summary .fi-sr-heart {
+        color: var(--accent);
+    }
+    .post .post-actions .post-liked-by-summary.open_modal_page {
+        cursor: pointer;
+    }
+    .post .post-actions .post-liked-by-summary.open_modal_page:hover {
+        color: var(--primary);
+    }
+    .post .post-actions .post-liked-by-summary--static {
+        cursor: default;
+        pointer-events: none;
+    }
+    .post .post-actions .post-like-btn.liked .post-like-icon {
+        color: var(--accent);
     }
     .post .post-actions .post-act-sep {
         width: 1px;
@@ -715,16 +749,16 @@
         padding: 8px 6px;
         border: 1px solid rgba(192,57,43,0.12);
     }
-    .post.event .flex-item .event-post-meta {
+    .post .flex-item .event-post-meta {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
         gap: 4px 12px;
     }
-    .post.event .flex-item .event-post-meta .bold-line-sm {
+    .post .flex-item .event-post-meta .bold-line-sm {
         margin-bottom: 0;
     }
-    .post.event .flex-item .event-post-meta-time {
+    .post .flex-item .event-post-meta-time {
         display: inline-flex;
         align-items: center;
         font-size: 12px;
@@ -732,7 +766,7 @@
         font-weight: 300;
         white-space: nowrap;
     }
-    .post.event .flex-item .event-post-meta-time .fi {
+    .post .flex-item .event-post-meta-time .fi {
         position: relative;
         top: 1px;
         margin-right: 6px;
@@ -1316,7 +1350,11 @@
                                 <div class="hero-badges text-end mb-3">
                                     <span class="gen-badge country">
                                         <i class="fi fi-rr-globe fi-sm"></i>
-                                        {{ $type ?? '' }}
+                                        @if (strtolower($type ?? '') === 'country')
+                                            Your local country community
+                                        @else
+                                            {{ $type ?? '' }}
+                                        @endif
                                     </span>
                                     <span class="gen-badge green ms-1">Active</span>
                                     {{-- <span class="gen-badge orange ms-1">Draft</span>
@@ -1351,17 +1389,17 @@
                             <button type="button" class="ctab switch_tab act" data-status="feed" onclick="switchTab('feed', this)">
                                 <i class="fi fi-rr-home"></i>
                                 Feed
-                                <span class="ctab-badge" id="feedTabCount">{{ $community->feed_count ?? 0 }}</span>
+                                <span class="ctab-badge" id="feedTabCount" @if((int)($community->feed_count ?? 0) < 1) style="display:none" @endif>{{ (int)($community->feed_count ?? 0) > 0 ? (int)$community->feed_count : '' }}</span>
                             </button>
                             <button type="button" class="ctab switch_tab" data-status="events" onclick="switchTab('events', this)">
                                 <i class="fi fi-rr-calendar"></i>
                                 Events
-                                <span class="ctab-badge" id="eventsTabCount">{{ $community->upcoming_events_count ?? 0 }}</span>
+                                <span class="ctab-badge" id="eventsTabCount" @if((int)($community->upcoming_events_count ?? 0) < 1) style="display:none" @endif>{{ (int)($community->upcoming_events_count ?? 0) > 0 ? (int)$community->upcoming_events_count : '' }}</span>
                             </button>
                             <button type="button" class="ctab switch_tab" data-status="members" onclick="switchTab('members', this)">
                                 <i class="fi fi-rr-users"></i>
                                 Members
-                                <span class="ctab-badge" id="membersCount">{{ $community->approved_members_count ?? 0 }}</span>
+                                <span class="ctab-badge" id="membersCount" @if((int)($community->approved_members_count ?? 0) < 1) style="display:none" @endif>{{ (int)($community->approved_members_count ?? 0) > 0 ? (int)$community->approved_members_count : '' }}</span>
                             </button>
                             <button type="button" class="ctab switch_tab" data-status="about" onclick="switchTab('about', this)">
                                 <i class="fi fi-rr-info"></i>
@@ -1370,7 +1408,7 @@
                             <button type="button" class="ctab switch_tab" data-status="approval_waiting" onclick="switchTab('approval_waiting', this)">
                                 <i class="fi fi-rr-info"></i>
                                 Approval Waiting
-                                <span class="ctab-badge" id="approvalWaitingCount">{{ $community->approval_waiting_count ?? 0 }}</span>
+                                <span class="ctab-badge" id="approvalWaitingCount" @if((int)($community->approval_waiting_count ?? 0) < 1) style="display:none" @endif>{{ (int)($community->approval_waiting_count ?? 0) > 0 ? (int)$community->approval_waiting_count : '' }}</span>
                             </button>
                         </div>
                         <button class="btn gen_btn manage-btn">
@@ -1429,12 +1467,18 @@
                                 <div class="stat-row">
                                     <i class="fi fi-rr-lock"></i>
                                     <span class="stat-label">Join Policy</span>
-                                    <span class="stat-val">{{ ucfirst($community->join_policy) }} to Join</span>
+                                    <span class="stat-val">
+                                        @if (strtolower($type ?? '') === 'country')
+                                            In country members only
+                                        @else
+                                            {{ ucfirst($community->join_policy) }} to Join
+                                        @endif
+                                    </span>
                                 </div>
                                 <div class="stat-row">
                                     <i class="fi fi-rr-calendar"></i>
                                     <span class="stat-label">Events</span>
-                                    <span class="stat-val">{{ ($community->all_events_count ?? 0) > 0 ? number_format($community->all_events_count) . ' hosted' : '—' }}</span>
+                                    <span class="stat-val">{{ ($community->all_events_count ?? 0) > 0 ? number_format($community->all_events_count) : '—' }}</span>
                                 </div>
                             </div>
                         </div>
@@ -1511,7 +1555,7 @@
                                         </div>
                                         <div class="right">
                                             <div class="bold-line-sm">
-                                                <a href="{{ '#' }}">
+                                                <a href="javascript:void(0)">
                                                     {{ $leaderAdvisor->first_name ?? ''}} {{ $leaderAdvisor->last_name ?? ''}}
                                                 </a>
                                             </div>
@@ -1538,7 +1582,7 @@
                                         </div>
                                         <div class="right">
                                             <div class="bold-line-sm">
-                                                <a href="{{ '#' }}">
+                                                <a href="javascript:void(0)">
                                                     {{ optional($community->ambassador)->first_name ?? ''}} {{ optional($community->ambassador)->last_name ?? ''}}
                                                 </a>
                                             </div>
@@ -1565,7 +1609,7 @@
                                         </div>
                                         <div class="right">
                                             <div class="bold-line-sm">
-                                                <a href="{{ '#' }}">
+                                                <a href="javascript:void(0)">
                                                     {{ optional($community->secretary)->full_name ?? ''}}
                                                 </a>
                                             </div>
@@ -1764,6 +1808,26 @@
 
     var loadedCommunityTabs = {};
 
+    window.getCommunityTabBadgeCount = function (selector) {
+        var $el = $(selector);
+        if (!$el.length) return 0;
+        var stored = parseInt($el.attr('data-count'), 10);
+        if (!isNaN(stored)) return stored;
+        return parseInt($el.text(), 10) || 0;
+    };
+
+    window.setCommunityTabBadge = function (selector, count) {
+        var $el = $(selector);
+        if (!$el.length) return;
+        count = parseInt(count, 10) || 0;
+        $el.attr('data-count', count);
+        if (count > 0) {
+            $el.text(count).show();
+        } else {
+            $el.text('').hide();
+        }
+    };
+
     function loadCommunityTab(tab_status, communityId, forceReload) {
         var config = tabConfig[tab_status];
         if (!config) return;
@@ -1787,15 +1851,11 @@
                     initQuillEditors();
                 }
                 var feedCountText = $('#feedContainer .feed-filter .filter-chip').first().find('.filter-count-badge').first().text();
-                if (feedCountText !== undefined && feedCountText !== '') {
-                    $('#feedTabCount').text(feedCountText.trim());
-                }
+                setCommunityTabBadge('#feedTabCount', feedCountText ? parseInt(feedCountText.trim(), 10) : 0);
             }
             if (tab_status === 'events') {
                 var countText = $('#eventContainer .events-tab-filter[data-format="all"] .filter-count-badge').first().text();
-                if (countText !== undefined && countText !== '') {
-                    $('#eventsTabCount').text(countText);
-                }
+                setCommunityTabBadge('#eventsTabCount', countText ? parseInt(countText.trim(), 10) : 0);
             }
         });
     }
@@ -1972,7 +2032,49 @@
     }
 
     /* ── LIKE ── */
-    function toggleLike(btn) {
+    function likeMembersLabel(count) {
+        count = parseInt(count, 10) || 0;
+        return count === 1 ? 'Member' : 'Members';
+    }
+
+    function syncPostLikeUi(postId, liked, count) {
+        count = parseInt(count, 10) || 0;
+        liked = !!liked;
+
+        document.querySelectorAll('.post-like-btn[data-post-id="' + postId + '"]').forEach(function (el) {
+            el.classList.toggle('liked', liked);
+            var icon = el.querySelector('.post-like-icon');
+            if (icon) {
+                icon.className = 'fi post-like-icon ' + (liked ? 'fi-sr-heart' : 'fi-rr-heart');
+            }
+            var label = el.querySelector('.post-like-label');
+            if (label) {
+                label.textContent = liked ? 'Loved it.' : 'Love it';
+            }
+        });
+
+        document.querySelectorAll('.post-liked-by-summary[data-post-id="' + postId + '"]').forEach(function (el) {
+            var countEl = el.querySelector('.post-liked-by-count');
+            var membersEl = el.querySelector('.post-liked-by-members-label');
+            if (count > 0) {
+                el.style.display = '';
+                if (countEl) countEl.textContent = count;
+                if (membersEl) membersEl.textContent = likeMembersLabel(count);
+                if (el.tagName === 'BUTTON') {
+                    el.classList.add('open_modal_page');
+                }
+            } else {
+                el.style.display = 'none';
+                if (countEl) countEl.textContent = '';
+                if (membersEl) membersEl.textContent = 'Members';
+                if (el.tagName === 'BUTTON') {
+                    el.classList.remove('open_modal_page');
+                }
+            }
+        });
+    }
+
+    window.toggleLike = function (btn) {
         var postId = btn.getAttribute('data-post-id');
         if (!postId) return;
 
@@ -1981,53 +2083,14 @@
             post_id: postId
         })
         .done(function (res) {
-            var liked = !!res.liked;
-            var count = parseInt(res.likes_count, 10) || 0;
-
-            document.querySelectorAll('.post-like-btn[data-post-id="' + postId + '"]').forEach(function (el) {
-                el.classList.toggle('liked', liked);
-                var icon = el.querySelector('.post-like-icon') || el.querySelector('i');
-                if (icon) {
-                    icon.className = 'fi fi-rr-heart post-like-icon';
-                    icon.style.display = liked ? 'none' : '';
-                }
-            });
-
-            document.querySelectorAll('.post-like-btn[data-post-id="' + postId + '"] .post-like-count').forEach(function (el) {
-                if (liked && count > 0) {
-                    el.textContent = count;
-                    el.style.display = '';
-                } else {
-                    el.textContent = count > 0 ? count : '';
-                    el.style.display = 'none';
-                }
-            });
-
-            document.querySelectorAll('.post-liked-by-btn[data-post-id="' + postId + '"]').forEach(function (el) {
-                if (count > 0) {
-                    el.style.display = '';
-                    el.classList.add('open_modal_page');
-                } else {
-                    el.style.display = 'none';
-                    el.classList.remove('open_modal_page');
-                }
-            });
+            syncPostLikeUi(postId, res.liked, res.likes_count);
         })
         .fail(function (err) {
             if (typeof pop_up_msg === 'function') {
                 pop_up_msg(typeof err_msg === 'function' ? err_msg(err) : 'Unable to update like.', 'error');
             }
         });
-    }
-
-    // Do not open Liked By modal when there are no likes
-    $(document).off('click.likedByGuard', '.post-liked-by-btn').on('click.likedByGuard', '.post-liked-by-btn', function (e) {
-        if (!$(this).hasClass('open_modal_page') || $(this).css('display') === 'none') {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            return false;
-        }
-    });
+    };
 
     /* ── JOIN ── */
     function toggleJoin() {
@@ -2046,7 +2109,7 @@
 
     function formatEventRsvpCountLabel(count) {
         var n = Math.max(0, parseInt(count, 10) || 0);
-        return n > 0 ? ('+' + n + ' going') : 'No Registration';
+        return n > 0 ? ('+' + n + ' going') : '';
     }
 
     /* ── FREE EVENT REGISTER (seat_reservation_memberships) ── */
@@ -2057,9 +2120,9 @@
 
         var eventId = btn.getAttribute('data-event-id');
         var memberId = btn.getAttribute('data-member-id') || communityRegisterMemberId;
-        var admissionType = btn.getAttribute('data-admission-type') || '';
+        var admissionType = (btn.getAttribute('data-admission-type') || 'free').toLowerCase();
 
-        if (admissionType !== 'free') {
+        if (admissionType === 'paid') {
             return;
         }
 
@@ -2100,7 +2163,9 @@
                     var countEl = card.querySelector('.event-rsvp-count[data-event-id="' + eventId + '"]')
                         || card.querySelector('.event-rsvp-count');
                     if (countEl) {
-                        countEl.textContent = formatEventRsvpCountLabel(res.registrations_count);
+                        var label = formatEventRsvpCountLabel(res.registrations_count);
+                        countEl.textContent = label;
+                        countEl.style.display = label ? '' : 'none';
                     }
                 }
 
@@ -2119,8 +2184,8 @@
         });
     }
 
-    /* ── COMMENTS ── */
-    function toggleComments(id) {
+    /* ── COMMENTS (window.* so feed tab AJAX markup can call them) ── */
+    window.toggleComments = function (id) {
         const el = document.getElementById(id);
         if (!el) return;
 
@@ -2148,18 +2213,26 @@
                 input.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }
-    }
+    };
 
-    function updateCommentCount(postId, count) {
+    window.updateCommentCount = function (postId, count) {
         count = parseInt(count, 10) || 0;
-        document.querySelectorAll('.post-comment-btn[data-post-id="' + postId + '"] .post-comment-count').forEach(function (el) {
+        document.querySelectorAll('.post-comment-btn[data-post-id="' + postId + '"]').forEach(function (btn) {
+            var el = btn.querySelector('.post-comment-count');
             if (count > 0) {
-                el.textContent = count;
-                el.style.display = '';
+                btn.style.display = '';
+                if (el) {
+                    el.textContent = count;
+                }
             } else {
-                el.textContent = '';
-                el.style.display = 'none';
+                btn.style.display = 'none';
+                if (el) {
+                    el.textContent = '';
+                }
             }
+        });
+        document.querySelectorAll('.post-comment-sep[data-post-id="' + postId + '"]').forEach(function (sep) {
+            sep.style.display = count > 0 ? '' : 'none';
         });
         document.querySelectorAll('.post-responded-block[data-post-id="' + postId + '"]').forEach(function (el) {
             el.style.display = count > 0 ? '' : 'none';
@@ -2167,9 +2240,9 @@
         document.querySelectorAll('.post-responded-count[data-post-id="' + postId + '"]').forEach(function (el) {
             el.textContent = count + (count === 1 ? ' person' : ' people');
         });
-    }
+    };
 
-    function submitComment(el) {
+    window.submitComment = function (el) {
         var row = el.closest('.comment-input-row');
         var thread = el.closest('.comment-thread');
         if (!row || !thread) return;
@@ -2195,7 +2268,7 @@
                 list.insertAdjacentHTML('beforeend', res.html);
             }
             if (input) input.value = '';
-            updateCommentCount(postId, res.comments_count);
+            window.updateCommentCount(postId, res.comments_count);
         })
         .fail(function (err) {
             if (typeof pop_up_msg === 'function') {
@@ -2205,9 +2278,9 @@
         .always(function () {
             if (btn) btn.disabled = false;
         });
-    }
+    };
 
-    function startCommentEdit(el) {
+    window.startCommentEdit = function (el) {
         var row = el.closest('.comment-row');
         if (!row) return;
         var text = row.querySelector('.comment-text');
@@ -2218,18 +2291,18 @@
         text.style.display = 'none';
         wrap.style.display = 'block';
         input.focus();
-    }
+    };
 
-    function cancelCommentEdit(el) {
+    window.cancelCommentEdit = function (el) {
         var row = el.closest('.comment-row');
         if (!row) return;
         var text = row.querySelector('.comment-text');
         var wrap = row.querySelector('.comment-edit-wrap');
         if (text) text.style.display = '';
         if (wrap) wrap.style.display = 'none';
-    }
+    };
 
-    function saveCommentEdit(el) {
+    window.saveCommentEdit = function (el) {
         var row = el.closest('.comment-row');
         if (!row) return;
         var commentId = row.getAttribute('data-comment-id');
@@ -2256,9 +2329,9 @@
                 pop_up_msg(typeof err_msg === 'function' ? err_msg(err) : 'Unable to update comment.', 'error');
             }
         });
-    }
+    };
 
-    function deleteComment(el) {
+    window.deleteComment = function (el) {
         var row = el.closest('.comment-row');
         if (!row) return;
         var commentId = row.getAttribute('data-comment-id');
@@ -2283,7 +2356,7 @@
             .done(function (res) {
                 row.remove();
                 if (res.post_id) {
-                    updateCommentCount(res.post_id, res.comments_count);
+                    window.updateCommentCount(res.post_id, res.comments_count);
                 }
             })
             .fail(function (err) {
@@ -2292,7 +2365,7 @@
                 }
             });
         });
-    }
+    };
 
     function deleteCommunityPost(postId, el) {
         swal({

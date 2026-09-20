@@ -190,8 +190,8 @@
                             '#memberContainer',
                                 "{!! route('admin.sub-content', ['name'=>'community_member_tab_section']) !!}"+ "?community_id=" + community_id,
                             );
-                            var membersBadge = $('#membersCount');
-                            membersBadge.text(Math.max(0, parseInt(membersBadge.text() || 0, 10) - 1));
+                            var nextMembers = Math.max(0, getCommunityTabBadgeCount('#membersCount') - 1);
+                            setCommunityTabBadge('#membersCount', nextMembers);
                         }, 1500); // 1.5 seconds delay
                     }).fail(function(err){
                         pop_up_msg(err_msg(err), 'error');

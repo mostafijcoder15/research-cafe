@@ -6,6 +6,10 @@
         @php
             $countryName = optional($community->country)->name ?? '';
             $flagCode = strtolower(optional($community->country)->iso_3166_2 ?? '');
+            $membersCount = (int) ($community->members_count ?? 0);
+            $upcomingEventsCount = (int) ($community->upcoming_events_count ?? 0);
+            $membersLabel = \Str::plural('Member', $membersCount);
+            $upcomingEventsLabel = 'Upcoming ' . \Str::plural('Event', $upcomingEventsCount);
         @endphp
         <div class="community-bar">
             <div class="part">
@@ -47,9 +51,9 @@
                         <i class="fi fi-rr-users"></i>
                     </div>
                     <div>
-                        <div class="bold-line-sm">{{ $community->members_count ?? 0 }}</div>
+                        <div class="bold-line-sm">{{ $membersCount }}</div>
                         <div class="icon-text mt-0">
-                            <div class="item">Members</div>
+                            <div class="item">{{ $membersLabel }}</div>
                         </div>
                     </div>
                 </div>
@@ -60,9 +64,9 @@
                         <i class="fi fi-rr-calendar"></i>
                     </div>
                     <div>
-                        <div class="bold-line-sm">{{ $community->upcoming_events_count ?? 0 }}</div>
+                        <div class="bold-line-sm">{{ $upcomingEventsCount }}</div>
                         <div class="icon-text mt-0">
-                            <div class="item">Upcoming Events</div>
+                            <div class="item">{{ $upcomingEventsLabel }}</div>
                         </div>
                     </div>
                 </div>

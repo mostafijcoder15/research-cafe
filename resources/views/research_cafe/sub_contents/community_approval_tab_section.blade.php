@@ -98,13 +98,11 @@
                                 "{!! route('cafe.sub-content', ['name'=>'community_approval_tab_section']) !!}"+ "?community_id=" + community_id,
                             );
                             // Refresh tab badges after approve/deny
-                            var waitingBadge = $('#approvalWaitingCount');
-                            var membersBadge = $('#membersCount');
                             if (status == 1) {
-                                waitingBadge.text(Math.max(0, parseInt(waitingBadge.text() || 0, 10) - 1));
-                                membersBadge.text(parseInt(membersBadge.text() || 0, 10) + 1);
+                                setCommunityTabBadge('#approvalWaitingCount', Math.max(0, getCommunityTabBadgeCount('#approvalWaitingCount') - 1));
+                                setCommunityTabBadge('#membersCount', getCommunityTabBadgeCount('#membersCount') + 1);
                             } else {
-                                waitingBadge.text(Math.max(0, parseInt(waitingBadge.text() || 0, 10) - 1));
+                                setCommunityTabBadge('#approvalWaitingCount', Math.max(0, getCommunityTabBadgeCount('#approvalWaitingCount') - 1));
                             }
                         }, 1500); // 1.5 seconds delay
                     }).fail(function(err){

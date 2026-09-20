@@ -99,6 +99,18 @@
     <button type="button" class="filter-chip" onclick="filterFeed('events',this)">Events @if(($eventsCount ?? 0) > 0)<span class="filter-count-badge">{{ $eventsCount }}</span>@endif</button>
     <button type="button" class="filter-chip" onclick="filterFeed('resources',this)">Resources @if(($resourcesCount ?? 0) > 0)<span class="filter-count-badge">{{ $resourcesCount }}</span>@endif</button>
 </div>
+<div class="feed-type-empty rc-card mb-4 text-center" data-feed-empty="announcements" style="display:none;">
+    <p class="text-danger mb-0">No Announcement available.</p>
+</div>
+<div class="feed-type-empty rc-card mb-4 text-center" data-feed-empty="posts" style="display:none;">
+    <p class="text-danger mb-0">No Post available.</p>
+</div>
+<div class="feed-type-empty rc-card mb-4 text-center" data-feed-empty="events" style="display:none;">
+    <p class="text-danger mb-0">No Event available.</p>
+</div>
+<div class="feed-type-empty rc-card mb-4 text-center" data-feed-empty="resources" style="display:none;">
+    <p class="text-danger mb-0">No Resource available.</p>
+</div>
 
 @php
     $advisorIds = ($community->advisors && $community->advisors->isNotEmpty())
@@ -132,7 +144,8 @@
             $hostName = optional($event->hostMember)->full_name
                 ?: optional($event->hostCompany)->name
                 ?: $authorName;
-            $isFreeEvent = ($event->admission_type ?? '') === 'free';
+            $eventAdmissionType = strtolower(trim((string) ($event->admission_type ?? 'free')));
+            $isFreeEvent = $eventAdmissionType !== 'paid';
             $isEventRegistered = in_array((int) $event->id, ($bookedEventIds ?? []), true);
         @endphp
         <!-- EVENT PREVIEW POST -->
@@ -226,7 +239,7 @@
                         <button type="button"
                             class="btn gen_btn rsvp {{ $isEventRegistered ? 'going' : '' }}"
                             data-event-id="{{ $event->id }}"
-                            data-admission-type="{{ $event->admission_type }}"
+                            data-admission-type="{{ $eventAdmissionType }}"
                             data-member-id="{{ $registerMemberId ?? '' }}"
                             onclick="registerCommunityEvent(this)"
                             @if($isEventRegistered) disabled @endif
@@ -313,14 +326,14 @@
                         @endif
                     </div>
                     <div class="right">
-                        <span class="bold-line-sm">{{ $authorName }}</span>
-                        <span class="gen-badge {{ $roleBadge['class'] }} ms-1">{{ $roleBadge['label'] }}</span>
-                        <div class="icon-text mt-0">
-                            <span class="item">
+                        <div class="event-post-meta">
+                            <span class="bold-line-sm">{{ $authorName }}</span>
+                            <span class="item event-post-meta-time">
                                 <i class="fi fi-rr-clock"></i>
                                 {{ $post->created_at ? utc_to_ltz($post->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
                             </span>
                         </div>
+                        <span class="gen-badge {{ $roleBadge['class'] }}">{{ $roleBadge['label'] }}</span>
                     </div>
                 </div>
                 <div class="post-body">
@@ -355,15 +368,12 @@
                     <div class="post-body-edit" style="display:none;"></div>
                 </div>
                 <div class="post-actions">
-                    <div class="inner">
-                        <button type="button" class="post-act-btn post-like-btn {{ $likedByMe ? 'liked' : '' }}" data-post-id="{{ $post->id }}" onclick="toggleLike(this)"><i class="fi fi-rr-heart post-like-icon" @if($likedByMe) style="display:none" @endif></i><span class="post-like-count" @if(!$likedByMe || (int)$post->likes_count < 1) style="display:none" @endif>{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
-                        <div class="post-act-sep"></div>
-                        <button type="button" class="post-act-btn post-comment-btn" data-post-id="{{ $post->id }}" onclick="toggleComments('{{ $commentId }}')"><i class="fi fi-rr-comment"></i> <span class="post-comment-count" @if((int)$post->comments_count < 1) style="display:none" @endif>{{ (int)$post->comments_count > 0 ? (int)$post->comments_count : '' }}</span></button>
-                        <button type="button" class="post-act-btn post-act-ml {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif title="Liked by"><i class="fi fi-sr-heart"></i></button>
-                        {{-- <div class="post-act-sep"></div>
-                        <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
-                        <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button> --}}
-                    </div>
+                    @include('research_cafe.cafe_admin.sub_contents.partials.community_post_feed_actions', [
+                        'post' => $post,
+                        'likedByMe' => $likedByMe,
+                        'commentId' => $commentId,
+                        'likedModalUrl' => $likedModalUrl,
+                    ])
                     @include('research_cafe.cafe_admin.sub_contents.partials.community_post_comment_thread', [
                         'commentId' => $commentId,
                         'post' => $post,
@@ -398,18 +408,18 @@
                         @endif
                     </div>
                     <div class="right">
-                        <span class="bold-line-sm">{{ $authorName }}</span>
-                        <span class="gen-badge {{ $roleBadge['class'] }} ms-1">{{ $roleBadge['label'] }}</span>
-                        <span class="gen-badge orange ms-1">
-                            <i class="fi fi-rr-thumbtack"></i>
-                            Pinned
-                        </span>
-                        <div class="icon-text mt-0">
-                            <span class="item">
+                        <div class="event-post-meta">
+                            <span class="bold-line-sm">{{ $authorName }}</span>
+                            <span class="item event-post-meta-time">
                                 <i class="fi fi-rr-clock"></i>
                                 {{ $post->created_at ? utc_to_ltz($post->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
                             </span>
                         </div>
+                        <span class="gen-badge {{ $roleBadge['class'] }}">{{ $roleBadge['label'] }}</span>
+                        <span class="gen-badge orange ms-1">
+                            <i class="fi fi-rr-thumbtack"></i>
+                            Pinned
+                        </span>
                     </div>
                 </div>
                 <div class="post-body">
@@ -429,15 +439,12 @@
                     <div class="post-body-edit" style="display:none;"></div>
                 </div>
                 <div class="post-actions">
-                    <div class="inner">
-                        <button type="button" class="post-act-btn post-like-btn {{ $likedByMe ? 'liked' : '' }}" data-post-id="{{ $post->id }}" onclick="toggleLike(this)"><i class="fi fi-rr-heart post-like-icon" @if($likedByMe) style="display:none" @endif></i><span class="post-like-count" @if(!$likedByMe || (int)$post->likes_count < 1) style="display:none" @endif>{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
-                        <div class="post-act-sep"></div>
-                        <button type="button" class="post-act-btn post-comment-btn" data-post-id="{{ $post->id }}" onclick="toggleComments('{{ $commentId }}')"><i class="fi fi-rr-comment"></i> <span class="post-comment-count" @if((int)$post->comments_count < 1) style="display:none" @endif>{{ (int)$post->comments_count > 0 ? (int)$post->comments_count : '' }}</span></button>
-                        <button type="button" class="post-act-btn post-act-ml {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif title="Liked by"><i class="fi fi-sr-heart"></i></button>
-                        {{-- <div class="post-act-sep"></div>
-                        <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
-                        <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button> --}}
-                    </div>
+                    @include('research_cafe.cafe_admin.sub_contents.partials.community_post_feed_actions', [
+                        'post' => $post,
+                        'likedByMe' => $likedByMe,
+                        'commentId' => $commentId,
+                        'likedModalUrl' => $likedModalUrl,
+                    ])
                     @include('research_cafe.cafe_admin.sub_contents.partials.community_post_comment_thread', [
                         'commentId' => $commentId,
                         'post' => $post,
@@ -472,14 +479,14 @@
                         @endif
                     </div>
                     <div class="right">
-                        <span class="bold-line-sm">{{ $authorName }}</span>
-                        <span class="gen-badge {{ $roleBadge['class'] }} ms-1">{{ $roleBadge['label'] }}</span>
-                        <div class="icon-text mt-0">
-                            <span class="item">
+                        <div class="event-post-meta">
+                            <span class="bold-line-sm">{{ $authorName }}</span>
+                            <span class="item event-post-meta-time">
                                 <i class="fi fi-rr-clock"></i>
                                 {{ $post->created_at ? utc_to_ltz($post->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
                             </span>
                         </div>
+                        <span class="gen-badge {{ $roleBadge['class'] }}">{{ $roleBadge['label'] }}</span>
                     </div>
                 </div>
                 <div class="post-body">
@@ -502,15 +509,12 @@
                     <div class="post-body-edit" style="display:none;"></div>
                 </div>
                 <div class="post-actions">
-                    <div class="inner">
-                        <button type="button" class="post-act-btn post-like-btn {{ $likedByMe ? 'liked' : '' }}" data-post-id="{{ $post->id }}" onclick="toggleLike(this)"><i class="fi fi-rr-heart post-like-icon" @if($likedByMe) style="display:none" @endif></i><span class="post-like-count" @if(!$likedByMe || (int)$post->likes_count < 1) style="display:none" @endif>{{ (int)$post->likes_count > 0 ? (int)$post->likes_count : '' }}</span></button>
-                        <div class="post-act-sep"></div>
-                        <button type="button" class="post-act-btn post-comment-btn" data-post-id="{{ $post->id }}" onclick="toggleComments('{{ $commentId }}')"><i class="fi fi-rr-comment"></i> <span class="post-comment-count" @if((int)$post->comments_count < 1) style="display:none" @endif>{{ (int)$post->comments_count > 0 ? (int)$post->comments_count : '' }}</span></button>
-                        <button type="button" class="post-act-btn post-act-ml {{ (int)$post->likes_count > 0 ? 'open_modal_page' : '' }} post-liked-by-btn" data-url="{{ $likedModalUrl }}" data-title="LIKED BY" data-post-id="{{ $post->id }}" @if((int)$post->likes_count < 1) style="display:none" @endif title="Liked by"><i class="fi fi-sr-heart"></i></button>
-                        {{-- <div class="post-act-sep"></div>
-                        <button class="post-act-btn"><i class="fi fi-rr-share"></i> Share</button>
-                        <button class="post-act-btn post-act-ml"><i class="fi fi-rr-bookmark"></i> Save</button> --}}
-                    </div>
+                    @include('research_cafe.cafe_admin.sub_contents.partials.community_post_feed_actions', [
+                        'post' => $post,
+                        'likedByMe' => $likedByMe,
+                        'commentId' => $commentId,
+                        'likedModalUrl' => $likedModalUrl,
+                    ])
                     @include('research_cafe.cafe_admin.sub_contents.partials.community_post_comment_thread', [
                         'commentId' => $commentId,
                         'post' => $post,
@@ -524,8 +528,8 @@
         @endif
     @endif
 @empty
-    <div class="rc-card mb-4">
-        <p class="light-text text-danger mb-0">No feed items yet.</p>
+    <div class="rc-card mb-4 feed-global-empty text-center">
+        <p class="text-danger mb-0">No feed items yet.</p>
     </div>
 @endforelse
 
@@ -609,13 +613,32 @@
         var $activeEditCard = null;
 
         window.filterFeed = function (type, btn) {
+            var container = document.getElementById('feedContainer');
+            if (!container) return;
+
             document.querySelectorAll('.feed-filter .filter-chip').forEach(function (b) {
                 b.classList.remove('act');
             });
             if (btn) btn.classList.add('act');
-            document.querySelectorAll('#feedContainer .rc-card.post[data-type]').forEach(function (card) {
-                card.style.display = (type === 'all' || card.getAttribute('data-type') === type) ? '' : 'none';
+
+            var visibleCount = 0;
+            container.querySelectorAll('.rc-card.post[data-type]').forEach(function (card) {
+                var show = type === 'all' || card.getAttribute('data-type') === type;
+                card.style.display = show ? '' : 'none';
+                if (show) visibleCount++;
             });
+
+            container.querySelectorAll('.feed-type-empty').forEach(function (el) {
+                el.style.display = 'none';
+            });
+            var globalEmpty = container.querySelector('.feed-global-empty');
+            if (globalEmpty) {
+                globalEmpty.style.display = type === 'all' ? '' : 'none';
+            }
+            if (type !== 'all' && visibleCount === 0) {
+                var emptyEl = container.querySelector('.feed-type-empty[data-feed-empty="' + type + '"]');
+                if (emptyEl) emptyEl.style.display = '';
+            }
         };
 
         function closeInlinePostEdit() {

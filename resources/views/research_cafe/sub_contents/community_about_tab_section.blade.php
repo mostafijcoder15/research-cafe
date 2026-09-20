@@ -12,7 +12,7 @@
         <div class="stat-row">
             <i class="fi fi-rr-marker"></i>
             <span class="stat-label">Location</span>
-            <span class="stat-val">{{ optional($community->country)->name ?? '' }}m</span>
+            <span class="stat-val">{{ optional($community->country)->name ?? '' }}</span>
         </div>
         {{-- <div class="stat-row">
             <i class="fi fi-rr-clock"></i>

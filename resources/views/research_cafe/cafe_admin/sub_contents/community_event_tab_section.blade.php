@@ -22,9 +22,9 @@
 <!-- Feed filter -->
 <div class="feed-filter mb-4">
     <span class="filter-label">Type:</span>
-    <button type="button" class="filter-chip act events-tab-filter" data-format="all">All <span class="filter-count-badge">{{ $allEventsCount }}</span></button>
-    <button type="button" class="filter-chip events-tab-filter" data-format="online">Online <span class="filter-count-badge">{{ $onlineEventsCount }}</span></button>
-    <button type="button" class="filter-chip events-tab-filter" data-format="in_person">In-Person <span class="filter-count-badge">{{ $inPersonEventsCount }}</span></button>
+    <button type="button" class="filter-chip act events-tab-filter" data-format="all">All @if((int)($allEventsCount ?? 0) > 0)<span class="filter-count-badge">{{ (int)$allEventsCount }}</span>@endif</button>
+    <button type="button" class="filter-chip events-tab-filter" data-format="online">Online @if((int)($onlineEventsCount ?? 0) > 0)<span class="filter-count-badge">{{ (int)$onlineEventsCount }}</span>@endif</button>
+    <button type="button" class="filter-chip events-tab-filter" data-format="in_person">In-Person @if((int)($inPersonEventsCount ?? 0) > 0)<span class="filter-count-badge">{{ (int)$inPersonEventsCount }}</span>@endif</button>
 </div>
 
 @if($communityEvents->isNotEmpty())
@@ -45,7 +45,8 @@
                 ->values();
             $summaryText = $event->summary ?: trim(strip_tags($event->description ?? ''));
             $hostName = optional($event->added_by)->name;
-            $isFreeEvent = ($event->admission_type ?? '') === 'free';
+            $eventAdmissionType = strtolower(trim((string) ($event->admission_type ?? 'free')));
+            $isFreeEvent = $eventAdmissionType !== 'paid';
             $isEventRegistered = in_array((int) $event->id, ($bookedEventIds ?? []), true);
         @endphp
         <div class="rc-card post event {{ $isOnline ? '' : 'in-person' }} community-event-card" data-format="{{ $event->session_format }}" data-event-id="{{ $event->id }}">
@@ -114,7 +115,7 @@
                         <button type="button"
                             class="btn gen_btn rsvp {{ $isEventRegistered ? 'going' : '' }}"
                             data-event-id="{{ $event->id }}"
-                            data-admission-type="{{ $event->admission_type }}"
+                            data-admission-type="{{ $eventAdmissionType }}"
                             data-member-id="{{ $registerMemberId ?? '' }}"
                             onclick="registerCommunityEvent(this)"
                             @if($isEventRegistered) disabled @endif

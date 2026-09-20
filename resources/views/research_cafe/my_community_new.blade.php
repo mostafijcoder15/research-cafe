@@ -746,6 +746,10 @@
                             $upcomingCount = $community->events->count();
                             $upcomingEvents = $community->events->take(2);
                             $remainingUpcoming = max(0, $upcomingCount - 2);
+                            $membersCount = (int) ($community->members_count ?? 0);
+                            $eventsCount = (int) ($community->events_count ?? 0);
+                            $membersLabel = \Str::plural('Member', $membersCount);
+                            $eventsLabel = \Str::plural('Event', $eventsCount);
 
                             if ($isCampus) {
                                 $campusAdvisor = $community->advisor
@@ -798,12 +802,12 @@
                                     <p>{{ $community->short_description }}</p>
                                     <div class="counter-box">
                                         <div class="item">
-                                            <div class="counter">{{ $community->members_count ?? 0 }}</div>
-                                            <div class="label">Members</div>
+                                            <div class="counter">{{ $membersCount }}</div>
+                                            <div class="label">{{ $membersLabel }}</div>
                                         </div>
                                         <div class="item">
-                                            <div class="counter">{{ $community->events_count ?? 0 }}</div>
-                                            <div class="label">Events</div>
+                                            <div class="counter">{{ $eventsCount }}</div>
+                                            <div class="label">{{ $eventsLabel }}</div>
                                         </div>
                                         <div class="item">
                                             <div class="counter">{{ optional($community->created_at)->format('Y') }}</div>

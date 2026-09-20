@@ -12,7 +12,9 @@
         $cPhoto = null;
         $cRole = 'Admin';
         if ($community) {
-            $advisorIds = ($community->advisors ?? collect())->pluck('id')->map(fn ($id) => (int) $id)->all();
+            $advisorIds = ($community->advisors && $community->advisors->isNotEmpty())
+                ? $community->advisors->pluck('advisor_id')->filter()->map(fn ($id) => (int) $id)->all()
+                : array_filter([(int) ($community->advisor_id ?? 0)]);
             if (in_array((int) $commenterAdmin->id, $advisorIds, true) || (int) $community->advisor_id === (int) $commenterAdmin->id) {
                 $cRole = 'Advisor';
             } elseif ((int) $community->ambassador_id === (int) $commenterAdmin->id) {

@@ -1,5 +1,6 @@
 @php
-    $adminName = $adminUser->name ?? 'Admin';
+    $threadAdmin = $adminUser ?? auth('admin')->user();
+    $adminName = $threadAdmin->name ?? 'Admin';
     $adminInitials = strtoupper(substr(preg_replace('/\s+/', '', $adminName), 0, 2)) ?: 'AD';
 @endphp
 <div class="comment-thread" id="{{ $commentId }}" data-post-id="{{ $post->id }}">

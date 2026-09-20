@@ -1781,7 +1781,8 @@ class AjaxController extends Controller
                 return response(['msg' => 'Event not found or not available.'], 404);
             }
 
-            if (($event->admission_type ?? '') !== 'free') {
+            $admissionType = strtolower(trim((string) ($event->admission_type ?? 'free')));
+            if ($admissionType === 'paid') {
                 return response(['msg' => 'Paid events must be booked via Reserve a Seat.'], 422);
             }
 
