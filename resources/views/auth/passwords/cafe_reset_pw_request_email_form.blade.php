@@ -18,10 +18,20 @@
       <meta property="og:description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many" />
       <link rel="shortcut icon" href="{{asset('web/images/ra-square-logo.png') }}">
       <link href="{{ asset('web/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
+
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
       <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200..800&display=swap" rel="stylesheet">
       <link href="{{asset('assets/flaticon-2.6-0/css/uicons-regular-rounded.css')}}" rel="stylesheet" type="text/css" />
+
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
       <link href="{{ asset('css/noty/lib/noty.css') }}" rel="stylesheet" type="text/css">
       <link href="{{ asset('css/noty/lib/themes/sunset.css') }}" rel="stylesheet" type="text/css">
       <link href="{{ asset('css/wait-me/waitMe.min.css') }}" rel="stylesheet" type="text/css">
@@ -34,7 +44,6 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: "Assistant", serif;
       }
       html, body {
             height: 100%;
@@ -45,9 +54,19 @@
             flex-direction: column;
             min-height: 100vh;
             background: #afaad659;
-            font-size: .95rem;
-            color: #716979d9;
+            font-size: .9rem;
+            color: #585757;
             font-weight: 300;
+            letter-spacing: .2px;
+            font-family: "Inter", sans-serif;
+      }
+      h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6{
+            font-family: "Host Grotesk", sans-serif;
+            letter-spacing: .35px;
+      }
+      button, input, optgroup, select, textarea {
+            letter-spacing: .2px;
+            font-family: "Inter", sans-serif;
       }
       *, *:after, *:before {
             box-sizing: border-box;
@@ -84,7 +103,7 @@
             font-size: .75rem;
             line-height: 2rem;
             padding: 0 .75rem;
-            font-weight: 500;
+            font-weight: 400;
       }
       .full_body .btn_item a .fi{
             margin-top: .1rem;
@@ -106,13 +125,10 @@
             overflow: hidden;
       }
       .full_body h5 {
-            font-size: 1.25rem !important;
-            font-weight: 500;
+            font-size: 1.15rem !important;
+            font-weight: 400;
             position: relative;
             color: #372580;
-      }
-      .full_body p {
-            color: #867992;
       }
       .full_body .img {
             height: 100%;
@@ -146,6 +162,32 @@
       /* .full_body .order_left .form_box.active {
             display: block;
       } */
+      .full_body .order_left .title-box {
+            display: flex;
+            width: 100%;
+            padding-bottom: 2rem;
+      }
+      .full_body .order_left .title-box .left {
+            width: 3.5rem;
+      }
+      .full_body .order_left .title-box .right {
+            width: calc(100% - 3.5rem);
+            align-self: center;
+            line-height: 1.25;
+      }
+      .full_body .order_left .title-box .left img {
+            width: 2.75rem;
+            height: 2.75rem;
+            border: 1px solid #afaad62e;
+            margin-top: 0.05rem;
+      }
+      .full_body .order_left .title-box .right .bold_text{
+            color: #585757;
+            font-weight: 500;
+      }
+      .full_body .order_left .title-box .right .light_text{
+            font-weight: 300;
+      }
       .full_body .order_left .title_box {
             display: flex;
             width: 100%;
@@ -171,7 +213,6 @@
       }
       .full_body .order_left .title_line{
             margin-bottom: 2rem;
-            color: #372580;
       }
       .full_body .order_left input[type=text], .full_body .order_left input[type=password], .full_body .order_left select, .full_body .order_left input[type=email] {
             width: 100%;
@@ -199,6 +240,9 @@
             color: #A29CA8;
       } ::placeholder {
             color: #A29CA8;
+      }
+      .full_body .order_left a {
+            color: #50519e;
       }
       .full_body .order_left a {
             color: #50519e;
@@ -301,7 +345,7 @@
             margin-bottom: 0;
       }
       .full_body .order_right .banner p{
-            color: #e3e2e2;
+            color: #ffffffa6;
             font-size: .8rem;
             margin-right: 5rem;
       }
@@ -309,10 +353,9 @@
             width: fit-content;
             background: #fff;
             color: #372580;
-            /* border: 1px solid #e67431; */
-            padding: 0.1rem .5rem 0.2rem;
+            padding: .25rem .75rem;
             font-size: .8rem;
-            font-weight: 600;
+            font-weight: 400;
             cursor: default;
       }
       .full_body .order_right .banner .login_button:hover {
@@ -435,7 +478,16 @@
          <div class="order_left centered">
 
             <div class="form_box">
-               <div class="title_box mt-0">
+                  <div class="title-box main_parent_title">
+                        <div class="left">
+                              <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
+                        </div>
+                        <div class="right">
+                              <span class="bold_text">Forgot your password?</span> <br>
+                              <span class="light_text">You can reset it below</span>
+                        </div>
+                  </div>
+               {{-- <div class="title_box mt-0">
                   <div class="left">
                      <img class="img-responsive" src="{{ asset('web/images/ra-square-logo-blue.png') }}" alt="Logo">
                   </div>
@@ -443,7 +495,7 @@
                      <span class="light_text">Forgot your password?</span>
                      <h5 class="mb-0">You can reset it below</h5>
                   </div>
-               </div>
+               </div> --}}
                <p class="title_line">Enter the email address associated with your account, and we'll send you a link to reset your password.</p>
                @if ($message = Session::get('error'))
                   <div class="alert alert-danger">
