@@ -210,6 +210,11 @@
         .full_body .order_left .title_line{
             margin-bottom: 2rem;
         }
+        .full_body .order_left .title_line .fi{
+            position: relative;
+            top: 2px;
+            margin-right: .5rem;
+        }
 
         .full_body .order_left .portion_title{
             margin-bottom: .75rem;
@@ -898,11 +903,12 @@
                         <img class="img-responsive" src="{{ asset('web/images/ra-square-logo.png') }}" alt="Logo">
                     </div>
                     <div class="right">
-                        <span class="bold_text">Research Café - Become part of a global community</span> - 
-                        <span class="light_text">Membership is always free.</span>
+                        <span class="bold_text">Research Café</span>
+                        <span class="light_text d-block">Become part of a global research community</span>
                     </div>
                 </div>
 
+                <p class="title_line mb-3"><i class="fi fi-rr-playing-cards"></i>Membership is always free.</p>
                 <p class="title_line">Please choose the option that best describes your current academic or professional status. This helps us personalize your experience.</p>
 
                 {{-- <form action="#" method="get"> --}}
@@ -1046,7 +1052,7 @@
 
                     <button  class="login_button my-3">Verify</button>
                 </form>
-                <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
+                <p>Already have an account? <a href="https://researchadmission.com/login" class="link">Log In</a></p>
             </div>
 
             <!-- STEP 3 Existing Email Check 2-->
@@ -1106,7 +1112,7 @@
                     </div>
                     <button class="login_button next_step_btn my-3">Continue</button>
                 </form>
-                <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
+                <p>Already have an account? <a href="https://researchadmission.com/login" class="link">Log In</a></p>
             </div>
 
             <!-- STEP 4 Password Match 3 -->
@@ -1143,7 +1149,7 @@
                     <input type="password" id="password_check" name="password" placeholder="Enter Password" autocomplete="off">
                     <button  class="login_button my-3">Continue</button>
                 </form>
-                <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
+                <p>Already have an account? <a href="https://researchadmission.com/login" class="link">Log In</a></p>
             </div>
 
             <!-- STEP 5 Password 4-->
@@ -1237,7 +1243,7 @@
 
                     <button  class="login_button my-3">Continue</button>
                 </form>
-                <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
+                <p>Already have an account? <a href="https://researchadmission.com/login" class="link">Log In</a></p>
             </div>
 
             <!-- STEP 6 Personal Information 5-->
@@ -1309,7 +1315,7 @@
                     </select>
                     <button class="login_button my-3">Next</button>
                 </form>
-                <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
+                <p>Already have an account? <a href="https://researchadmission.com/login" class="link">Log In</a></p>
             </div>
 
              <!-- STEP 7 Onboard 6-->
@@ -1468,7 +1474,7 @@
 
                     <button class="login_button my-3">Complete</button>
                 </form>
-                <p>Already have an account? <a href="{{ url('/login') }}" class="link">Log In</a></p>
+                <p>Already have an account? <a href="https://researchadmission.com/login" class="link">Log In</a></p>
             </div>
 
         </div>
