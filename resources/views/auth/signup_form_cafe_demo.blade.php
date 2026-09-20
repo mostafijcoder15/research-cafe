@@ -523,6 +523,17 @@
             background: #50519e;
             color: #fff;
         }
+        .full_body .order_left .input-box {
+            position: relative;
+        }
+        .full_body .order_left .input-box .fi {
+            position: absolute;
+            top: .6rem;
+            left: 0.75rem;
+        }
+        .full_body .order_left .input-box input[type=text], .full_body .order_left .input-box input[type=password], .full_body .order_left .input-box select, .full_body .order_left .input-box input[type=email] {
+            padding-left: 2.25rem;
+        }
 
         .full_body .order_right .logo_box {
             margin-bottom: 1.25rem;
@@ -1182,8 +1193,14 @@
                     {{ csrf_field() }}
                     <input type="hidden" id="request_email_hidden_4" name="email" value="">
                     <input type="hidden" id="current_level_4" name="current_level" value="">
-                    <input type="password" id="password" name="password" placeholder="Enter Password" autocomplete="off">
-                    <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Confirm Password" autocomplete="off">
+                    <div class="input-box">
+                        <input type="password" id="password" name="password" placeholder="Enter Password" autocomplete="off">
+                        <i class="fi fi-rr-lock"></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Confirm Password" autocomplete="off">
+                        <i class="fi fi-rr-padlock-check"></i>
+                    </div>
                     <div class="row mb-4 d-none" id="sugg_div">
                         <span>
                             <span class="text-success character-success">
@@ -1280,13 +1297,19 @@
                     <input type="hidden" id="current_level_5" name="current_level" value="">
                     <input type="text" id="given_name" name="first_name" value="" placeholder="Given Name" autocomplete="off">
                     <input type="text" id="family_name" name="last_name" value="" placeholder="Family Name" autocomplete="off">
-                    <select name="nationality" id="nationality">
-                        <option disabled="" selected="" value="">Nationality</option>
-                        @foreach($countries as $country)
-                            <option value="{{ $country->id }}">{{ $country->name }}</option>
-                        @endforeach
-                    </select>
-                    <input name="dob" value="" type="text" class="birth_date" id="birth_date" placeholder="Birth Date" autocomplete="off">
+                    <div class="input-box">
+                        <select name="nationality" id="nationality">
+                            <option disabled="" selected="" value="">Nationality</option>
+                            @foreach($countries as $country)
+                                <option value="{{ $country->id }}">{{ $country->name }}</option>
+                            @endforeach
+                        </select>
+                        <i class="fi fi-rr-marker"></i>
+                    </div>
+                    <div class="input-box">
+                        <input name="dob" value="" type="text" class="birth_date" id="birth_date" placeholder="Birth Date" autocomplete="off">
+                        <i class="fi fi-rr-calendar"></i>
+                    </div>
                     <div class="gender_box mt-1">
                         <div class="pretty p-default p-round">
                             <input type="radio" class="gender" name="gender" value="male">
@@ -1366,16 +1389,20 @@
                     <input type="hidden" id="dob_6" name="dob" value="">
                     <input type="hidden" id="gender_6" name="gender" value="">
 
-
-                    <input type="text" class="form-control d-none" name="university" id="university" placeholder="Write the name of your institute" autocomplete="off">
+                    <div class="input-box d-none" id="university">
+                        <input type="text" class="form-control" name="university" placeholder="Write the name of your institute" autocomplete="off">
+                        <i class="fi fi-rr-school"></i>
+                    </div>
                     <input type="text" class="form-control d-none" name="designation" id="designation" placeholder="Your designation at the institute" autocomplete="off">
-
-                    <select class="d-none" name="institute_country" id="institute_country">
-                        <option disabled="" selected="" value="">Country where your institute is located</option>
-                        @foreach($countries as $country)
-                            <option value="{{ $country->id }}">{{ $country->name }}</option>
-                        @endforeach
-                    </select>
+                    <div class="input-box d-none" id="institute_country">
+                        <select class="" name="institute_country">
+                            <option disabled="" selected="" value="">Country where your institute is located</option>
+                            @foreach($countries as $country)
+                                <option value="{{ $country->id }}">{{ $country->name }}</option>
+                            @endforeach
+                        </select>
+                        <i class="fi fi-rr-marker"></i>
+                    </div>
 
                     <select class="height_academic_level d-none" name="height_academic_level" id="academic_level">
                         <option selected disabled>Select your highest academic level</option>
