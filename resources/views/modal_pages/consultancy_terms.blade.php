@@ -49,18 +49,18 @@
         font-size: .825rem;
     }
     .consultant-term .rc-card .gl-list .gl-list-item .gl-icon {
-        width: 19px; 
-        height: 19px; 
-        border-radius: 6px; 
-        flex-shrink: 0; 
-        margin-top: 1px;
-        background: var(--primary-soft); 
+        width: 19px;
+        height: 19px;
+        border-radius: 6px;
+        flex-shrink: 0;
+        margin-top: 3px;
+        background: var(--primary-soft);
         color: var(--primary);
-        display: flex; 
-        align-items: center; 
+        display: flex;
+        align-items: center;
         justify-content: center;
-        font-size: 10px; 
-        font-weight: 900;
+        font-size: 13px;
+        font-weight: 300;
     }
     .consultant-term .rc-card .gl-list .gl-list-item .gl-icon.tick {
         background: var(--success-soft); 
