@@ -1036,12 +1036,12 @@
                                         @if((int) $registeredMember->host_dashboard_access === 2)
                                             <span class="gen-badge consultant">Host</span>
                                         @endif
-                                        @if((int) ($registeredMember->has_community_ambassador_advisor_access ?? 0) === 1)
+                                        <!-- @if((int) ($registeredMember->has_community_ambassador_advisor_access ?? 0) === 1)
                                             <span class="gen-badge dark-blue">Ambassador/Advisor</span>
                                         @endif
                                         @if((int) ($registeredMember->has_community_secretary_access ?? 0) === 1)
                                             <span class="gen-badge country">Secretary</span>
-                                        @endif
+                                        @endif -->
                                     </div>
                                 </div>
                                 <!-- Actions -->
