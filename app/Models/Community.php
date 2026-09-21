@@ -9,6 +9,10 @@ class Community extends Model
 {
     use HasFactory;
 
+    public const VIEW_BTN_ACCESS_ACTIVE = 1;
+
+    public const VIEW_BTN_ACCESS_SUSPENDED = 0;
+
     protected $fillable = [
         'community_type',
         'community_name',
@@ -25,6 +29,7 @@ class Community extends Model
         'visibility',
         'welcome_msg',
         'status',
+        'view_btn_access',
     ];
 
     public function country()
@@ -70,6 +75,15 @@ class Community extends Model
     public function posts()
     {
         return $this->hasMany(CommunityPost::class, 'community_id');
+    }
+
+    public function allowsMemberViewAccess(): bool
+    {
+        if (($this->status ?? '') !== 'published') {
+            return false;
+        }
+
+        return (int) ($this->view_btn_access ?? self::VIEW_BTN_ACCESS_ACTIVE) === self::VIEW_BTN_ACCESS_ACTIVE;
     }
 
 }

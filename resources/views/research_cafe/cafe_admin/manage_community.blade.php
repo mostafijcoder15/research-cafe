@@ -51,6 +51,28 @@
 	color: #7a779a;
 	margin-top: 4px;
 }
+.community-view-btn-access-select {
+	min-width: 118px;
+	font-size: 12px;
+	font-weight: 600;
+	border-radius: 6px;
+	padding: 4px 28px 4px 10px;
+	border: 1.5px solid #e2e8f0;
+	background: #fff;
+	color: #1e1b3a;
+	outline: none;
+	cursor: pointer;
+}
+.community-view-btn-access-select.is-active {
+	border-color: rgba(42, 158, 138, 0.45);
+	background: rgba(42, 158, 138, 0.10);
+	color: #1e7a6a;
+}
+.community-view-btn-access-select.is-suspended {
+	border-color: rgba(212, 71, 42, 0.35);
+	background: rgba(212, 71, 42, 0.08);
+	color: #c0392b;
+}
 .summary-meta {
 	font-size: 11px;
 	font-weight: 600;
@@ -174,6 +196,14 @@
 .table-card .avatar.on-campus {
     background: #eaeaf9;
     color: inherit;
+}
+.table-card .community-list-activity .gen-badge {
+    font-size: 11px;
+    white-space: nowrap;
+}
+.table-card .community-list-activity .bold_text {
+    font-size: 12px;
+    line-height: 1.35;
 }
 </style>
 @endpush

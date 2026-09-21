@@ -44,6 +44,8 @@ class ResearchCafe extends Authenticatable
         'has_moderator_portal_access',
         'has_ambassador_portal_access',
         'host_dashboard_access',
+        'has_community_ambassador_advisor_access',
+        'has_community_secretary_access',
         'host_approved_at',
         // 'is_research_cafe_consultant',
         // 'is_research_cafe_peer',

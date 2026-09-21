@@ -9,8 +9,9 @@
                     <th>Ambassador</th>
                     <th class="text-center">Type</th>
                     <th class="text-center">Members</th>
-                    <th class="text-center">communities</th>
+                    <th class="text-center">Activity</th>
                     <th class="text-center">Status</th>
+                    <th class="text-center">View btn access</th>
                     <th class="text-center">Actions</th>
                 </tr>
             </thead>
@@ -85,23 +86,58 @@
                                 </span>
                             </td>
                             <td class="text-center">
-                                <span class="bold_text">150</span>
+                                @php $membersCount = (int) ($community->members_count ?? 0); @endphp
+                                @if($membersCount > 0)
+                                    <span class="gen-badge country">{{ $membersCount }}</span> 
+                                @endif
                             </td>
                             <td class="text-center">
-                                <span class="bold_text">12</span>
-                                <span class="text-success d-block">2 this week</span>
+                                @php
+                                    $activityEvents = (int) ($community->feed_events_count ?? 0);
+                                    $activityPosts = (int) ($community->community_posts_count ?? 0);
+                                    $activityResources = (int) ($community->resources_shared_count ?? 0);
+                                @endphp
+                                <div class="d-inline-flex flex-column gap-1 align-items-center community-list-activity">
+                                    @if($activityEvents > 0)
+                                        <span class="gen-badge orange">{{ $activityEvents }} Events</span> 
+                                    @endif
+                                    @if($activityPosts > 0)
+                                        <span class="gen-badge dark-blue">{{ $activityPosts }} Posts</span> 
+                                    @endif
+                                    @if($activityResources > 0)
+                                        <span class="gen-badge green">{{ $activityResources }} Resources</span> 
+                                    @endif
+                                </div>
                             </td>
                             <td class="text-center">
                                 @php
                                     $status = [
-                                        'published' =>['color'=>'green', 'label' => 'Active'],
-                                        'draft' =>['color'=>'orange', 'label' => 'Draft'],
+                                        'published' => ['color' => 'green', 'label' => 'Published'],
+                                        'draft' => ['color' => 'orange', 'label' => 'Draft'],
                                     ];
-
                                     $type = $status[$community->status] ?? null;
-
                                 @endphp
-                                <span class="gen-badge {{ $type['color'] }}">{{ $type['label'] }}</span>
+                                @if($type)
+                                    <span class="gen-badge {{ $type['color'] }}">{{ $type['label'] }}</span>
+                                @endif
+                            </td>
+                            <td class="text-center">
+                                @php
+                                    $isPublished = ($community->status ?? '') === 'published';
+                                    $viewAccessActive = (int) ($community->view_btn_access ?? \App\Models\Community::VIEW_BTN_ACCESS_ACTIVE)
+                                        === \App\Models\Community::VIEW_BTN_ACCESS_ACTIVE;
+                                @endphp
+                                @if(!$isPublished)
+                                    <span class="text-muted">—</span>
+                                @else
+                                    <select
+                                        class="community-view-btn-access-select {{ $viewAccessActive ? 'is-active' : 'is-suspended' }}"
+                                        data-community-id="{{ $community->id }}"
+                                        aria-label="View button access">
+                                        <option value="1" {{ $viewAccessActive ? 'selected' : '' }}>Active</option>
+                                        <option value="0" {{ !$viewAccessActive ? 'selected' : '' }}>Suspend</option>
+                                    </select>
+                                @endif
                             </td>
                             <td class="text-center">
                                 <div class="d-inline-flex gap-1">
@@ -284,7 +320,7 @@
                     @endforeach
                 @else
                     <tr>
-                        <td colspan="7" class="text-center text-danger">No Community available</td>
+                        <td colspan="9" class="text-center text-danger">No Community available</td>
                     </tr>
                 @endif
 
@@ -344,6 +380,62 @@
                         pop_up_msg(err_msg(err), 'error');
                     });
                 }
+            });
+        });
+
+        function viewBtnAccessIsActive(value) {
+            return String(value) === '1';
+        }
+
+        $('.community-view-btn-access-select').each(function(){
+            $(this).data('prev', $(this).val());
+        });
+
+        $('.community-view-btn-access-select').on('change', function(){
+            var $select = $(this);
+            var communityId = $select.data('community-id');
+            var prev = String($select.data('prev'));
+            var viewBtnAccess = String($select.val());
+
+            if (!communityId || viewBtnAccess === prev) {
+                return;
+            }
+
+            var isActive = viewBtnAccessIsActive(viewBtnAccess);
+            var form_data = {
+                _token: "{{ csrf_token() }}",
+                community_id: communityId,
+                view_btn_access: viewBtnAccess,
+            };
+
+            swal({
+                title: "Are you sure?",
+                text: isActive
+                    ? "Members will see the View button again when eligible."
+                    : "Members will lose the View button and cannot open the community page.",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: isActive ? "btn-success" : "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: isActive ? "Yes, activate!" : "Yes, suspend!",
+                cancelButtonText: "No, cancel!",
+            }, function(isConfirm){
+                if(!isConfirm){
+                    $select.val(prev);
+                    return;
+                }
+
+                $.post("{{ route('admin.ajax-post', ['name'=>'update_community_view_btn_access']) }}", form_data)
+                .done(function(res){
+                    pop_up_msg(res.msg);
+                    $select.data('prev', viewBtnAccess);
+                    $select.toggleClass('is-active', isActive)
+                        .toggleClass('is-suspended', !isActive);
+                })
+                .fail(function(err){
+                    pop_up_msg(err_msg(err), 'error');
+                    $select.val(prev);
+                });
             });
         });
     });

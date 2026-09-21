@@ -1036,6 +1036,12 @@
                                         @if((int) $registeredMember->host_dashboard_access === 2)
                                             <span class="gen-badge consultant">Host</span>
                                         @endif
+                                        @if((int) ($registeredMember->has_community_ambassador_advisor_access ?? 0) === 1)
+                                            <span class="gen-badge dark-blue">Ambassador/Advisor</span>
+                                        @endif
+                                        @if((int) ($registeredMember->has_community_secretary_access ?? 0) === 1)
+                                            <span class="gen-badge country">Secretary</span>
+                                        @endif
                                     </div>
                                 </div>
                                 <!-- Actions -->
@@ -1398,6 +1404,21 @@
                                     <button class="tog {{ in_array($registeredMember->host_dashboard_access,[0,1]) ? 'active-no' : '' }}" onclick="host_toggle(this,'no')" data-id="{{ $registeredMember->id }}"  data-group="g2" >No</button>
                                     </div>
                                 </div>
+                                <div class="toggle-row">
+                                    <span class="toggle-label">Ambassador/Advisor Access to Communities?</span>
+                                    <div class="toggle-group">
+                                        <button class="tog {{ (int) ($registeredMember->has_community_ambassador_advisor_access ?? 0) === 1 ? 'active-yes' : '' }}" onclick="toggle_community_ambassador_advisor(this,'yes')" data-id="{{ $registeredMember->id }}" data-group="g2">Yes</button>
+                                        <button class="tog {{ (int) ($registeredMember->has_community_ambassador_advisor_access ?? 0) === 0 ? 'active-no' : '' }}" onclick="toggle_community_ambassador_advisor(this,'no')" data-id="{{ $registeredMember->id }}" data-group="g2">No</button>
+                                    </div>
+                                </div>
+                                <div class="toggle-row">
+                                    <span class="toggle-label">Secretary Access to Communities?</span>
+                                    <div class="toggle-group">
+                                        <button class="tog {{ (int) ($registeredMember->has_community_secretary_access ?? 0) === 1 ? 'active-yes' : '' }}" onclick="toggle_community_secretary(this,'yes')" data-id="{{ $registeredMember->id }}" data-group="g2">Yes</button>
+                                        <button class="tog {{ (int) ($registeredMember->has_community_secretary_access ?? 0) === 0 ? 'active-no' : '' }}" onclick="toggle_community_secretary(this,'no')" data-id="{{ $registeredMember->id }}" data-group="g2">No</button>
+                                    </div>
+                                </div>
+                                
                                 <div class="inner-heading" style="margin-top:4px;">Admin Note</div>
                                 <div class="note-wrap">
                                     <div class="note-display" id="noteDisplay" onclick="openNoteEditor()" data-note="{{ $registeredMember->admin_notes }}" title="Click to add a note">{{ $registeredMember->admin_notes ?: 'No admin notes added for this member yet.' }}</div>
@@ -2115,7 +2136,6 @@ $(function(){
                 .done(function(res){
                     pop_up_msg(res.msg);
 
-                    // // Optional reload
                     setTimeout(function(){
                         window.location.reload();
                     }, 1000);
@@ -2128,6 +2148,119 @@ $(function(){
         });
     }
 
+    function toggle_community_ambassador_advisor(clicked, val) {
+
+        const isYes = val === 'yes';
+        if (
+            (isYes && clicked.classList.contains('active-yes')) ||
+            (!isYes && clicked.classList.contains('active-no'))
+        ) {
+            return;
+        }
+
+        var id = $(clicked).data("id");
+        var status = isYes ? 1 : 0;
+
+        var form_data = {
+            _token: "{{ csrf_token() }}",
+            id: id,
+            status: status,
+        };
+
+        swal({
+            title: "Are you sure?",
+            text: isYes
+                ? "Enable community Ambassador/Advisor access for this member?"
+                : "Disable community Ambassador/Advisor access for this member?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: isYes ? "btn-success" : "btn-danger",
+            cancelButtonClass: "btn-info",
+            confirmButtonText: "Yes!",
+            cancelButtonText: "No!",
+        }, function(isConfirm){
+
+            if(isConfirm){
+
+                const group = clicked.closest('.toggle-group');
+
+                group.querySelectorAll('.tog').forEach(b => {
+                    b.classList.remove('active-yes','active-no');
+                });
+
+                clicked.classList.add(isYes ? 'active-yes' : 'active-no');
+
+                $.post("{{ route('admin.ajax-post', ['name'=>'community_ambassador_advisor_settings']) }}", form_data)
+                .done(function(res){
+                    pop_up_msg(res.msg);
+                    setTimeout(function(){
+                        window.location.reload();
+                    }, 800);
+                })
+                .fail(function(err){
+                    pop_up_msg(err_msg(err), 'error');
+                });
+
+            }
+        });
+    }
+
+    function toggle_community_secretary(clicked, val) {
+
+        const isYes = val === 'yes';
+        if (
+            (isYes && clicked.classList.contains('active-yes')) ||
+            (!isYes && clicked.classList.contains('active-no'))
+        ) {
+            return;
+        }
+
+        var id = $(clicked).data("id");
+        var status = isYes ? 1 : 0;
+
+        var form_data = {
+            _token: "{{ csrf_token() }}",
+            id: id,
+            status: status,
+        };
+
+        swal({
+            title: "Are you sure?",
+            text: isYes
+                ? "Enable community Secretary access for this member?"
+                : "Disable community Secretary access for this member?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: isYes ? "btn-success" : "btn-danger",
+            cancelButtonClass: "btn-info",
+            confirmButtonText: "Yes!",
+            cancelButtonText: "No!",
+        }, function(isConfirm){
+
+            if(isConfirm){
+
+                const group = clicked.closest('.toggle-group');
+
+                group.querySelectorAll('.tog').forEach(b => {
+                    b.classList.remove('active-yes','active-no');
+                });
+
+                clicked.classList.add(isYes ? 'active-yes' : 'active-no');
+
+                $.post("{{ route('admin.ajax-post', ['name'=>'community_secretary_settings']) }}", form_data)
+                .done(function(res){
+                    pop_up_msg(res.msg);
+                    setTimeout(function(){
+                        window.location.reload();
+                    }, 800);
+                })
+                .fail(function(err){
+                    pop_up_msg(err_msg(err), 'error');
+                });
+
+            }
+        });
+    }
 
     function host_toggle(clicked, val) {
 

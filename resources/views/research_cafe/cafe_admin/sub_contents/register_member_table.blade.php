@@ -11,6 +11,7 @@
                             <th>User Type</th>
                             <th>Email</th>
                             <th>Role</th>
+                            <th class="text-center">Permissions</th>
                             <th class="text-center">Actions</th>
                         </tr>
                     </thead>
@@ -146,6 +147,19 @@
                                             </div>
                                         @endif
                                         
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-inline-flex flex-column gap-1 align-items-center">
+                                            @if((int) ($row->has_community_ambassador_advisor_access ?? 0) === 1)
+                                                <span class="gen-badge dark-blue">Ambassador/Advisor</span>
+                                            @endif
+                                            @if((int) ($row->has_community_secretary_access ?? 0) === 1)
+                                                <span class="gen-badge country">Secretary</span>
+                                            @endif
+                                            @if((int) ($row->has_community_ambassador_advisor_access ?? 0) !== 1 && (int) ($row->has_community_secretary_access ?? 0) !== 1)
+                                                <span class="text-muted">—</span>
+                                            @endif
+                                        </div>
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex gap-1">

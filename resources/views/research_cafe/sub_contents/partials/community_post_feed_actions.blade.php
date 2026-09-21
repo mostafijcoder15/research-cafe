@@ -27,14 +27,14 @@
             title="Liked by"
             @if(!$showLikesSummary) style="display:none" @endif
         >
-            <i class="fi fi-sr-heart"></i>
+            <i class="fi fi-sr-heart post-liked-by-heart"></i>
             <span class="post-liked-by-count">{{ $showLikesSummary ? $likesCount : '' }}</span>
             <span class="post-liked-by-members-label">{{ $membersLabel }}</span>
         </button>
     @else
         {{-- Member portal: display only — no open_modal_page, no click popup --}}
         <span class="post-liked-by-summary post-liked-by-summary--static post-act-ml" data-post-id="{{ $post->id }}" @if(!$showLikesSummary) style="display:none" @endif>
-            <i class="fi fi-sr-heart"></i>
+            <i class="fi fi-sr-heart post-liked-by-heart"></i>
             <span class="post-liked-by-count">{{ $showLikesSummary ? $likesCount : '' }}</span>
             <span class="post-liked-by-members-label">{{ $membersLabel }}</span>
         </span>

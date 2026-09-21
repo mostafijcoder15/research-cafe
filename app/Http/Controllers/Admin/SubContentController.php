@@ -517,6 +517,32 @@ class SubContentController extends Controller
                 'ambassador:id,first_name,last_name',
                 'country:id,name,iso_3166_2',
             ])
+            ->withCount([
+                'groupMembers as members_count' => function ($q) {
+                    $q->where('status', 1);
+                },
+                'events as feed_events_count' => function ($q) {
+                    $q->where('status', 1)
+                        ->where('action_type', Event::ACTION_PUBLISH)
+                        ->where('create_type', 'community_event');
+                },
+                'posts as community_posts_count' => function ($q) {
+                    $q->where('status', CommunityPost::STATUS_ACTIVE)
+                        ->where(function ($typeQ) {
+                            $typeQ->where('type', CommunityPost::TYPE_POST)
+                                ->orWhereNull('type')
+                                ->orWhere('type', '');
+                        });
+                },
+                'posts as resources_shared_count' => function ($q) {
+                    $q->where('status', CommunityPost::STATUS_ACTIVE)
+                        ->whereIn('type', [
+                            CommunityPost::TYPE_RESOURCE,
+                            'resourse',
+                            'resources',
+                        ]);
+                },
+            ])
 
             ->when($req->filled('search_value'), function ($q) use ($req) {
                 $q->where('community_name', 'like', '%' . $req->search_value . '%');

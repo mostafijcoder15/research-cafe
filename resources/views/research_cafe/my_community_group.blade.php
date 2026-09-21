@@ -1,6 +1,7 @@
 @extends('research_cafe.layouts.master')
 @push('title') {{ $community->community_name }} @endpush
 @push('css')
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css">
 <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
 
 <style>
@@ -668,7 +669,7 @@
         padding: 6px 0;
         margin-left: auto;
     }
-    .post .post-actions .post-liked-by-summary .fi-sr-heart {
+    .post .post-actions .post-liked-by-summary .post-liked-by-heart {
         color: var(--accent);
     }
     .post .post-actions .post-liked-by-summary.open_modal_page {
@@ -1376,7 +1377,7 @@
                                     <div class="stat-card">
                                         @php $resourcesSharedCount = (int) ($community->resources_shared_count ?? 0); @endphp
                                         <div class="stat-value {{ $resourcesSharedCount > 0 ? 'stat-value-warn' : '' }}">{{ $resourcesSharedCount > 0 ? number_format($resourcesSharedCount) : '—' }}</div>
-                                        <div class="stat-label">Resource shared</div>
+                                        <div class="stat-label">Resource</div>
                                     </div>
                                 </div>
                             </div>

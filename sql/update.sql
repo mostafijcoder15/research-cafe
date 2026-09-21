@@ -612,3 +612,13 @@ CREATE TABLE IF NOT EXISTS `community_advisors` (
   KEY `community_advisors_advisor_id_index` (`advisor_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+ALTER TABLE `research_cafes`
+  ADD COLUMN `has_community_ambassador_advisor_access` TINYINT UNSIGNED NOT NULL DEFAULT 0
+  COMMENT '1 = Yes community Ambassador/Advisor tools; 0 = No'
+  AFTER `host_dashboard_access`;
+
+ALTER TABLE `research_cafes`
+  ADD COLUMN `has_community_secretary_access` TINYINT UNSIGNED NOT NULL DEFAULT 0
+  COMMENT '1 = Yes community Secretary tools; 0 = No'
+  AFTER `has_community_ambassador_advisor_access`;
+

@@ -1194,6 +1194,12 @@ class ResearchCafeController extends Controller
             ])
             ->findOrFail($id);
 
+        if (!$community->allowsMemberViewAccess()) {
+            return redirect()
+                ->route('cafe-my-community-new')
+                ->with('error', 'This community is not available right now.');
+        }
+
         $community_type = $community->community_type;
 
         if ($community_type == 'country') {

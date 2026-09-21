@@ -1368,7 +1368,7 @@
                                     <div class="stat-card">
                                         @php $resourcesSharedCount = (int) ($community->resources_shared_count ?? 0); @endphp
                                         <div class="stat-value {{ $resourcesSharedCount > 0 ? 'stat-value-warn' : '' }}">{{ $resourcesSharedCount > 0 ? number_format($resourcesSharedCount) : '—' }}</div>
-                                        <div class="stat-label">Resource shared</div>
+                                        <div class="stat-label">Resource</div>
                                     </div>
                                 </div>
                             </div>

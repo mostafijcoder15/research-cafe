@@ -390,6 +390,14 @@
         display: flex;
         line-height: 1;
     }
+    .box.blank .blank-icon img{
+        width: auto;
+        height: 1.25rem;
+        max-width: calc(100% - 8px);
+        border-radius: 4px;
+        display: block;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
     .box.blank .blank-icon.hidden{
         visibility: hidden;
     }
@@ -950,7 +958,7 @@
                                     @else
                                         <span class="no-info text-danger">No event available</span>
                                     @endif
-                                    <div class="part-footer" data-community-actions data-community-id="{{ $community->id }}">
+                                    <div class="part-footer" data-community-actions data-community-id="{{ $community->id }}" data-member-view-allowed="{{ $community->allowsMemberViewAccess() ? '1' : '0' }}">
                                         @php $joinPolicy = $community->join_policy ?? 'request'; @endphp
                                         @if($membershipStatus === 0 && $joinPolicy !== 'open')
                                             <div class="info-box">
@@ -958,9 +966,11 @@
                                                 Awaiting for Approval
                                             </div>
                                         @elseif($membershipStatus === 1 || $joinPolicy === 'open')
-                                            <a href="{{ route('cafe-community-group', $community->id) }}">
-                                                <button type="button" class="btn gen_btn">View</button>
-                                            </a>
+                                            @if($community->allowsMemberViewAccess())
+                                                <a href="{{ route('cafe-community-group', $community->id) }}">
+                                                    <button type="button" class="btn gen_btn">View</button>
+                                                </a>
+                                            @endif
                                         @elseif($joinPolicy === 'invite')
                                             <div class="info-box">
                                                 <i class="fi fi-rr-lock"></i>
@@ -983,7 +993,10 @@
                         <div class="box blank">
                             <div class="inner">
                                 <div class="blank-icon">
-                                    <i class="fi fi-rr-not-found-magnifying-glass"></i>
+                                    @php
+                                        $emptyStateFlagCode = strtolower(optional($cafeUser->presentLocation)->iso_3166_2 ?? 'gb');
+                                    @endphp
+                                    <img src="{{ asset('assets/img/flags/4x3/'.$emptyStateFlagCode.'.svg') }}" class="img-fluid" alt="{{ optional($cafeUser->presentLocation)->name ?? 'Country' }} flag" onerror="this.style.display='none';">
                                 </div>
                                 <p class="text-danger mb-0">We don’t have a local community in <strong>{{ $cafeUser->presentLocation->name ?? 'your country' }}</strong> yet.</p>
                                 <p class="mb-0">Stay connected for future updates.</p>
@@ -993,13 +1006,24 @@
                     @endforelse
 
                     @if($showCampusSearchSection && in_array((int) ($cafeUser->current_level ?? 0), [1, 3], true))
+                    @php
+                        $memberLevelMap = [
+                            1 => 'Student',
+                            2 => 'PhD Applicant',
+                            3 => 'PhD Student',
+                            4 => 'Postdoctoral Researcher',
+                            5 => 'Academic Faculty',
+                            6 => 'Research Professional',
+                        ];
+                        $campusPeerLevelLabel = $memberLevelMap[(int) ($cafeUser->current_level ?? 0)] ?? 'Student';
+                    @endphp
                     <div class="col-md-12 mt-5 search-part">
                         <div class="rc-card mb-4 filter-box">
                             <div class="row">
                                 <div class="col-md-7">
                                     <div class="bold-line">
                                         Join our Research Café community at your campus <br>
-                                        <span>Students like you are joining our on-campus communities across the world <br> to learn, practice and exchange research skills.</span>
+                                        <span>{{ $campusPeerLevelLabel }} like you are joining our on-campus communities across the world <br> to learn, practice and exchange research skills.</span>
                                     </div>
                                 </div>
                                 <div class="col-md-5">
@@ -1091,6 +1115,8 @@ $(function () {
     });
     @endif
 
+    var communityGroupUrlBase = @json(url('community-group'));
+
     $(document).on('click', '.js-request-join', function () {
         var $btn = $(this);
         var communityId = $btn.data('community-id');
@@ -1113,11 +1139,13 @@ $(function () {
 
             var $footer = $btn.closest('[data-community-actions]');
             if (res && Number(res.membership_status) === 1) {
-                $footer.html(
-                    '<a href="{{ route('cafe-my-community-details') }}">' +
-                        '<button type="button" class="btn gen_btn">View</button>' +
-                    '</a>'
-                );
+                if (String($footer.data('member-view-allowed')) === '1') {
+                    $footer.html(
+                        '<a href="' + communityGroupUrlBase + '/' + communityId + '">' +
+                            '<button type="button" class="btn gen_btn">View</button>' +
+                        '</a>'
+                    );
+                }
             } else {
                 $footer.html(
                     '<div class="info-box">' +

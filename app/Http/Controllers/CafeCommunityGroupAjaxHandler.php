@@ -46,6 +46,11 @@ class CafeCommunityGroupAjaxHandler
             return response(['msg' => 'Unauthorized.'], 401);
         }
 
+        $deny = $this->denyUnlessCommunityPublished($req, $name);
+        if ($deny) {
+            return $deny;
+        }
+
         if ($name === 'community_event_store') {
             return $this->communityEventStore($req, $member);
         }
@@ -656,5 +661,58 @@ class CafeCommunityGroupAjaxHandler
         $groupMember->delete();
 
         return response(['msg' => 'Member permanently deleted successfully.']);
+    }
+
+    private function denyUnlessCommunityPublished(Request $req, string $name)
+    {
+        $communityId = null;
+
+        if ($req->filled('community_id')) {
+            $communityId = (int) $req->community_id;
+        }
+
+        if (!$communityId && $name === 'community_event_update' && $req->filled('id')) {
+            $event = Event::find($req->id);
+            $communityId = $event ? (int) $event->community_id : null;
+        }
+
+        if (!$communityId && $name === 'delete_community_event' && $req->filled('delete_id')) {
+            $event = Event::find($req->delete_id);
+            $communityId = $event ? (int) $event->community_id : null;
+        }
+
+        if (!$communityId && $req->filled('event_id')) {
+            $event = Event::find($req->event_id);
+            $communityId = $event ? (int) $event->community_id : null;
+        }
+
+        if (!$communityId && $req->filled('post_id')) {
+            $post = CommunityPost::find($req->post_id);
+            $communityId = $post ? (int) $post->community_id : null;
+        }
+
+        if (!$communityId && $req->filled('comment_id')) {
+            $comment = CommunityPostComment::find($req->comment_id);
+            if ($comment) {
+                $post = CommunityPost::find($comment->community_post_id);
+                $communityId = $post ? (int) $post->community_id : null;
+            }
+        }
+
+        if (!$communityId && in_array($name, ['community_member_approve', 'community_member_delete'], true) && $req->filled('id')) {
+            $groupMember = CommunityGroupMember::find($req->id);
+            $communityId = $groupMember ? (int) $groupMember->community_id : null;
+        }
+
+        if (!$communityId) {
+            return null;
+        }
+
+        $community = Community::find($communityId);
+        if (!$community || !$community->allowsMemberViewAccess()) {
+            return response(['msg' => 'This community is not available right now.'], 403);
+        }
+
+        return null;
     }
 }

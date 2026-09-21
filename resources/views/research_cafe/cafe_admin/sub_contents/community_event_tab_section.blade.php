@@ -19,13 +19,27 @@
         Create Event
     </button> -->
 </div>
+@php
+    $allEventsCountInt = (int) ($allEventsCount ?? 0);
+    $onlineEventsCountInt = (int) ($onlineEventsCount ?? 0);
+    $inPersonEventsCountInt = (int) ($inPersonEventsCount ?? 0);
+    $showEventsTypeFilter = $allEventsCountInt > 0 || $onlineEventsCountInt > 0 || $inPersonEventsCountInt > 0;
+@endphp
 <!-- Feed filter -->
+@if($showEventsTypeFilter)
 <div class="feed-filter mb-4">
     <span class="filter-label">Type:</span>
-    <button type="button" class="filter-chip act events-tab-filter" data-format="all">All @if((int)($allEventsCount ?? 0) > 0)<span class="filter-count-badge">{{ (int)$allEventsCount }}</span>@endif</button>
-    <button type="button" class="filter-chip events-tab-filter" data-format="online">Online @if((int)($onlineEventsCount ?? 0) > 0)<span class="filter-count-badge">{{ (int)$onlineEventsCount }}</span>@endif</button>
-    <button type="button" class="filter-chip events-tab-filter" data-format="in_person">In-Person @if((int)($inPersonEventsCount ?? 0) > 0)<span class="filter-count-badge">{{ (int)$inPersonEventsCount }}</span>@endif</button>
+    @if($allEventsCountInt > 0)
+        <button type="button" class="filter-chip act events-tab-filter" data-format="all">All <span class="filter-count-badge">{{ $allEventsCountInt }}</span></button>
+    @endif
+    @if($onlineEventsCountInt > 0)
+        <button type="button" class="filter-chip events-tab-filter" data-format="online">Online <span class="filter-count-badge">{{ $onlineEventsCountInt }}</span></button>
+    @endif
+    @if($inPersonEventsCountInt > 0)
+        <button type="button" class="filter-chip events-tab-filter" data-format="in_person">In-Person <span class="filter-count-badge">{{ $inPersonEventsCountInt }}</span></button>
+    @endif
 </div>
+@endif
 
 @if($communityEvents->isNotEmpty())
     @foreach($communityEvents as $event)

@@ -1119,6 +1119,52 @@ class AjaxController extends Controller
             return response()->json([
                 'msg' => 'Ambassador updated successfully.'
             ]);
+        }elseif($name=="community_ambassador_advisor_settings"){
+
+            $member = ResearchCafe::find($req->id);
+
+            if (!$member) {
+                return response()->json([
+                    'msg' => 'Member not found!'
+                ], 404);
+            }
+
+            $status = (int) $req->status;
+            if (!in_array($status, [0, 1], true)) {
+                return response(['msg' => 'Invalid permission value.'], 422);
+            }
+
+            $member->has_community_ambassador_advisor_access = $status;
+            $member->save();
+
+            return response()->json([
+                'msg' => $status === 1
+                    ? 'Ambassador/Advisor access enabled.'
+                    : 'Ambassador/Advisor access disabled.',
+            ]);
+        }elseif($name=="community_secretary_settings"){
+
+            $member = ResearchCafe::find($req->id);
+
+            if (!$member) {
+                return response()->json([
+                    'msg' => 'Member not found!'
+                ], 404);
+            }
+
+            $status = (int) $req->status;
+            if (!in_array($status, [0, 1], true)) {
+                return response(['msg' => 'Invalid permission value.'], 422);
+            }
+
+            $member->has_community_secretary_access = $status;
+            $member->save();
+
+            return response()->json([
+                'msg' => $status === 1
+                    ? 'Secretary access enabled.'
+                    : 'Secretary access disabled.',
+            ]);
         }elseif($name=="host_dashboard_settings"){
 
             $host = ResearchCafe::find($req->id);
@@ -1345,6 +1391,34 @@ class AjaxController extends Controller
             return response(
                 ['msg'=>'Deleted successfully.']
             );
+        }elseif($name=="update_community_view_btn_access"){
+
+            $validator = \Validator::make($req->all(), [
+                'community_id'    => 'required|integer|exists:communities,id',
+                'view_btn_access' => 'required|in:1,0',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $community = Community::findOrFail($req->community_id);
+
+            if (($community->status ?? '') !== 'published') {
+                return response(['msg' => 'View access can only be changed for published communities.'], 422);
+            }
+
+            $community->view_btn_access = (int) $req->view_btn_access;
+            $community->save();
+
+            $isActive = (int) $community->view_btn_access === Community::VIEW_BTN_ACCESS_ACTIVE;
+
+            return response([
+                'msg' => $isActive
+                    ? 'View button access set to Active.'
+                    : 'View button access suspended for members.',
+                'view_btn_access' => (int) $community->view_btn_access,
+            ]);
         }elseif($name=="update_community"){
 
             $req->merge([

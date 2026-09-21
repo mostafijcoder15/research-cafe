@@ -1366,7 +1366,7 @@ course-page
                                             <img src="{{ asset('/web/images/ra-square-logo-blue.png') }}" height="32" alt="">
                                         </div>
                                         <div class="right">
-                                            <div class="light-text">Event By</div>
+                                            <div class="light-text">{{ ($type[$featuredEvent->create_type] ?? 'Event') }} By</div>
                                             <div class="bold-line-sm">Research Café</div>
                                         </div>
                                     </div>
