@@ -215,6 +215,9 @@
             top: 2px;
             margin-right: .5rem;
         }
+        .full_body .order_left .title_line.free-line{
+            color: #d97706;
+        }
 
         .full_body .order_left .portion_title{
             margin-bottom: .75rem;
@@ -919,7 +922,7 @@
                     </div>
                 </div>
 
-                <p class="title_line mb-3"><i class="fi fi-rr-playing-cards"></i>Membership is always free.</p>
+                <p class="title_line mb-3 free-line"><i class="fi fi-rr-playing-cards"></i>Membership is always free.</p>
                 <p class="title_line">Please choose the option that best describes your current academic or professional status. This helps us personalize your experience.</p>
 
                 {{-- <form action="#" method="get"> --}}
@@ -999,7 +1002,10 @@
                 </div>
                 <form id="cafe_email_form" method="POST" action="{{ route('basic.ajax-post',['name'=>'cafe_email_verification_code_sent'])}}">
                         {{ csrf_field() }}
-                    <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off">
+                        <div class="input-box">
+                            <input type="text" id="email" name="email" placeholder="Enter your Email address" autocomplete="off">
+                            <i class="fi fi-rr-envelope"></i>
+                        </div>
                     <input type="hidden" class="current_level_1" name="current_level" value="">
                     <button class="login_button my-3">Get Started</button>
                 </form>
