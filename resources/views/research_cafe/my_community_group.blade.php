@@ -5,6 +5,13 @@
 <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
 
 <style>
+    .hero .hero-content .sec-eyebrow::before{
+        display: none;
+    }
+    .hero .hero-content .sec-eyebrow .fi{
+        top: 1px;
+        position: relative;
+    }
     .hero{
         padding-bottom: 0;
     }
@@ -35,7 +42,7 @@
     .comm-tabs .ctab {
         padding: 14px 18px;
         font-size: 13px;
-        font-weight: 700;
+        font-weight: 500;
         color: var(--text-muted);
         cursor: pointer;
         border-bottom: 3px solid transparent;
@@ -65,8 +72,8 @@
     .comm-tabs .ctab .ctab-badge {
         background: var(--primary-soft);
         color: #50519e;
-        font-size: 10px;
-        font-weight: 800;
+        font-size: 11px;
+        font-weight: 500;
         padding: 2px 7px;
         border-radius: 4px;
         line-height: 1.4;
@@ -162,8 +169,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 12px;
-        font-weight: 800;
+        font-size: 13px;
+        font-weight: 600;
         color: var(--primary);
         flex-shrink: 0;
         border-radius: var(--radius-sm);
@@ -234,7 +241,7 @@
     .compose-box .compose-expanded .compose-type-tabs .ctype-tab {
         font-family: var(--font);
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 500;
         padding: 6px 14px;
         border-radius: 20px;
         border: 1.5px solid var(--border);
@@ -279,7 +286,7 @@
         padding: 7px 11px;
         font-family: var(--font);
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--text-muted);
         cursor: pointer;
         transition: all .14s;
@@ -415,11 +422,6 @@
         background: transparent;
         padding: 0;
     }
-    .rc-card.post.event .event-body-edit .create-event-form .form-label {
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--text-muted);
-    }
     /* ── Feed Filter ── */
     .feed-filter {
         margin-bottom: 20px;
@@ -430,7 +432,7 @@
     }
     .feed-filter .filter-label {
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 600;
         color: var(--text-muted);
         text-transform: uppercase;
         letter-spacing: 0.8px;
@@ -494,8 +496,7 @@
         padding: 12px 18px 14px 45px;
     }
     .post .post-text {
-        font-size: 14px;
-        line-height: 1.7;
+        line-height: 1.6;
     }
     .post .post-body .post-media {
         border-radius: var(--radius);
@@ -556,13 +557,14 @@
     }
     .post .comment-thread .comment-row .comment-bubble .comment-author {
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 400;
         color: var(--navy);
         margin-bottom: 2px;
     }
     .post .comment-thread .comment-row .comment-bubble .comment-author .role-member {
-        font-size: 9px;
+        font-size: .725rem;
         margin-left: 4px;
+        font-weight: 300;
     }
     .post .comment-thread .comment-row .comment-bubble .comment-author .light-text {
         font-weight: 400;
@@ -570,7 +572,7 @@
         margin-left: 4px;
     }
     .post .comment-thread .comment-row .comment-bubble .comment-text {
-        font-size: 12.5px;
+        font-size: .8rem;
         line-height: 1.55;
     }
     .post .comment-thread .comment-row .btns {
@@ -593,7 +595,7 @@
         align-items: center;
         justify-content: center;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 500;
         flex-shrink: 0;
         background: var(--surface);
     }
@@ -607,6 +609,9 @@
         border-radius: 20px;
         padding: 4px 16px;
         margin: 4px;
+    }
+    .post .comment-thread .comment-input-row .btn-outline:hover {
+        color: var(--primary);
     }
     .post .post-actions {
         padding: 10px 18px;
@@ -622,7 +627,7 @@
     }
     .post .post-actions .post-act-btn {
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 500;
         color: var(--text-muted);
         background: none;
         border: none;
@@ -662,7 +667,7 @@
         align-items: center;
         gap: 6px;
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 500;
         color: var(--text-muted);
         background: none;
         border: none;
@@ -742,19 +747,22 @@
         width: 100%;
     }
     .post.event .event-body .event-date-box {
-        width: 52px;
         text-align: center;
         flex-shrink: 0;
-        background: var(--accent-soft);
         border-radius: var(--radius-sm);
-        padding: 8px 6px;
-        border: 1px solid rgba(192,57,43,0.12);
+        padding: .6rem .5rem;
+        border: 1px solid;
+        min-width: 58px;
+        background: var(--primary-soft);
+        border-color: #c8c8f0;
+        line-height: 1.25;
     }
     .post .flex-item .event-post-meta {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
         gap: 4px 12px;
+        margin-bottom: 2px;
     }
     .post .flex-item .event-post-meta .bold-line-sm {
         margin-bottom: 0;
@@ -762,7 +770,7 @@
     .post .flex-item .event-post-meta-time {
         display: inline-flex;
         align-items: center;
-        font-size: 12px;
+        font-size: 11px;
         color: #75747e;
         font-weight: 300;
         white-space: nowrap;
@@ -771,29 +779,26 @@
         position: relative;
         top: 1px;
         margin-right: 6px;
-        font-size: 12px;
+        font-size: 11px;
     }
     .post.event .event-body .event-date-box .event-month {
-        font-size: 9px;
+        font-size: 10px;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 1px;
-        color: var(--accent);
-        margin-bottom: 2px;
+        letter-spacing: .8px;
+        color: var(--primary);
     }
     .post.event .event-body .event-date-box .event-day {
         font-size: 22px;
         font-weight: 800;
-        color: var(--accent);
-        line-height: 1;
+        color: var(--primary);
     }
     .post.event .event-body .event-date-box .event-weekday {
-        font-size: 9px;
-        font-weight: 700;
+        font-size: 10px;
+        font-weight: 600;
         color: var(--text-muted);
-        margin-top: 2px;
+        margin-top: 1px;
         text-transform: uppercase;
-        letter-spacing: .5px;
     }
     .post.event .event-body .event-info {
         flex: 1;
@@ -805,10 +810,18 @@
     .post.event .event-body .event-info .suitable {
         font-size: 13px;
         font-weight: 500;
+        color: var(--navy);
     }
     .post.event .event-body .event-info .suitable span {
-        color: #8886aa;
+        color: #4e4b6e;
         margin-right: 4px;
+    }
+    .post.event .event-body .event-info .suitable i {
+        color: var(--primary);
+        font-size: 14px;
+        top: 2px;
+        position: relative;
+        margin-right: 6px;
     }
     .post.event .post-actions .event-attendees {
         display: flex;
@@ -856,7 +869,7 @@
         color: var(--success);
         border: 1.5px solid rgba(46, 158, 97, 0.3);
     }
-    .post.event.in-person .event-body .event-date-box{
+    /* .post.event.in-person .event-body .event-date-box{
         background: var(--success-soft);
         border-color: rgba(46, 158, 97, 0.12);
     }
@@ -865,7 +878,7 @@
     }
     .post.event.in-person .event-body .event-date-box .event-day{
         color: var(--success);
-    }
+    } */
     /* Member Tab */
     .members-search {
         font-size: 13px;
@@ -885,11 +898,6 @@
         margin-top: 4px;
     }
     /* About Tab */
-    .about-description {
-        font-size: 14px;
-        line-height: 1.75;
-        margin-bottom: 16px;
-    }
     .guideline-item {
         display: flex;
         gap: 10px;
@@ -910,8 +918,7 @@
     }
     .guideline-item .guideline-text {
         font-size: 13px;
-        line-height: 1.55;
-            align-content: center;
+        align-content: center;
     }
     /* ════════════════════════════════════════════
     COMMON
@@ -951,11 +958,11 @@
     }
     .stat-list .stat-row .stat-label {
         color: var(--text-muted);
-        font-weight: 500;
+        font-weight: 400;
     }
     .stat-list .stat-row .stat-val {
         color: var(--navy);
-        font-weight: 700;
+        font-weight: 400;
         margin-left: auto;
     }
     /* flex item */
@@ -982,7 +989,7 @@
         line-height: 30px;
         text-align: center;
         font-size: 13px;
-        font-weight: 600;
+        font-weight: 500;
     }
     .flex-item .left .fi {
         font-size: 14px;
@@ -1015,8 +1022,7 @@
     RIGHT SIDE
     ════════════════════════════════════════════ */
     .right-side .about-text {
-        font-size: 13px;
-        line-height: 1.65;
+        line-height: 1.6;
         margin: .75rem 0;
     }
     /* Events */
@@ -1030,13 +1036,20 @@
         border-bottom: none;
     }
     .event-list .event-item .date {
-        width: 38px;
-        text-align: center;
-        background: var(--primary-soft);
-        border-radius: 6px;
-        padding: 5px 4px;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 800;
         flex-shrink: 0;
-        border: 1px solid rgb(91 91 214 / 13%);
+        background: var(--primary-soft);
+        display: block;
+        text-align: center;
+        line-height: 1;
+        align-content: space-around;
     }
     .event-list .event-item .date .month {
         font-size: 8px;
@@ -1050,6 +1063,12 @@
         font-weight: 800;
         color: var(--primary);
         line-height: 1;
+    }
+    .event-list .event-item .date .year {
+        font-size: 10px;
+        color: var(--text-muted);
+        margin-top: 1px;
+        font-weight: 600;
     }
     .event-list .event-item .info {
         flex: 1;
@@ -1340,7 +1359,8 @@
                     <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
                             <div class="col">
-                                <div class="sec-eyebrow">{{ $type ?? '' }} Community · {{ optional($community->country)->name ?? '' }}</div>
+                                <div class="sec-eyebrow"><i class="fi fi-rr-marker"></i> {{ optional($community->country)->name ?? '' }}</div>
+                                {{-- <div class="sec-eyebrow">{{ $type ?? '' }} Community · {{ optional($community->country)->name ?? '' }}</div> --}}
                                 <h1>
                                     <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($community,'country.iso_3166_2','')).'.svg' }}" alt="">
                                     {{ $community->community_name }}
@@ -1504,12 +1524,13 @@
                                         @endphp
                                         <div class="event-item">
                                             <div class="date">
-                                                <div class="month">{{ $month }}</div>
                                                 <div class="day">{{ $day }}</div>
+                                                <div class="month">{{ $month }}</div>
+                                                <div class="year">{{ $startDateTime->format('Y') }}</div>
                                             </div>
                                             <div class="info">
                                                 <div class="bold-line-sm">{{ $event->title}} </div>
-                                                <div class="light-text">
+                                                <div class="light-text mt-0">
                                                     {{ $startDateTime->format('g:i A') }} ·
                                                     {{ $event->session_format == 'in_person' ? 'In Person' : 'Online' }}
                                                     @if($event->venueCountry)
