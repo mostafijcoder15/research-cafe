@@ -18,6 +18,8 @@ use App\Models\SeatReservationMembership;
 use App\Models\HostManagement;
 use App\Models\Community;
 use App\Models\CommunityPost;
+use App\Models\CommunityViewTrack;
+use App\Models\CampusSuggestion;
 use App\Country;
 use Auth;
 use DB;
@@ -1109,11 +1111,57 @@ class ResearchCafeController extends Controller
                 ->unique('id')
                 ->values();
 
+        $communityIds = $communities->pluck('id')->all();
+        $lastViewedByCommunity = collect();
+        if (!empty($communityIds)) {
+            $lastViewedByCommunity = CommunityViewTrack::query()
+                ->where('member_id', $cafeUser->id)
+                ->whereIn('community_id', $communityIds)
+                ->selectRaw('community_id, MAX(viewed_at) as last_viewed_at')
+                ->groupBy('community_id')
+                ->get()
+                ->keyBy('community_id');
+        }
+
+        $communities->each(function (Community $community) use ($lastViewedByCommunity) {
+            $lastViewed = optional($lastViewedByCommunity->get($community->id))->last_viewed_at;
+
+            $postsQuery = CommunityPost::query()
+                ->where('community_id', $community->id)
+                ->where('status', CommunityPost::STATUS_ACTIVE)
+                ->where(function ($typeQ) {
+                    $typeQ->where('type', CommunityPost::TYPE_POST)
+                        ->orWhereNull('type')
+                        ->orWhere('type', '');
+                });
+
+            if ($lastViewed) {
+                $postsQuery->where('created_at', '>', $lastViewed);
+            }
+
+            $community->new_posts_count = (int) $postsQuery->count();
+        });
+
         $countries = Country::where('status', 1)
             ->orderBy('name', 'asc')
             ->get(['id', 'name', 'iso_3166_2']);
 
         $showCampusSearchSection = $communities->where('community_type', 'campus')->isEmpty();
+
+        $pendingCampusSuggestion = CampusSuggestion::query()
+            ->where('member_id', $cafeUser->id)
+            ->where('status', CampusSuggestion::STATUS_PENDING)
+            ->latest('id')
+            ->first();
+
+        // Hide campus search while suggestion is pending or approved; show again only if denied / none
+        $blockCampusSearchBySuggestion = CampusSuggestion::query()
+            ->where('member_id', $cafeUser->id)
+            ->whereIn('status', [
+                CampusSuggestion::STATUS_PENDING,
+                CampusSuggestion::STATUS_APPROVED,
+            ])
+            ->exists();
 
         return view('research_cafe.my_community_new', [
             'cafeUser' => $cafeUser,
@@ -1121,6 +1169,8 @@ class ResearchCafeController extends Controller
             'audienceLabels' => $audienceLabels,
             'countries' => $countries,
             'showCampusSearchSection' => $showCampusSearchSection,
+            'pendingCampusSuggestion' => $pendingCampusSuggestion,
+            'blockCampusSearchBySuggestion' => $blockCampusSearchBySuggestion,
         ]);
     }
 

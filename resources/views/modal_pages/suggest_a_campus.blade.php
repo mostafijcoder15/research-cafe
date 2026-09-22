@@ -50,71 +50,79 @@
     }
 </style>
 @section('main')
-<form class="" action="" method="POST" enctype="multipart/form-data">
+@php
+    $member = $cafeUser ?? null;
+    $universityName = trim((string) optional($member)->university);
+    $countryName = optional(optional($member)->presentLocation)->name ?? '';
+    $memberName = trim((string) optional($member)->full_name);
+    $memberEmail = trim((string) optional($member)->email);
+@endphp
+<form class="suggest_campus_form" action="{{ route('ajax-post', ['name' => 'suggest_a_campus']) }}" method="POST" enctype="multipart/form-data">
+{{ csrf_field() }}
 <div class="body-inner suggest-campus">
     <div class="box">
         <div class="row">
             <div class="col-md-6 mb-3">
                 <label class="form-label">University Name</label>
-                <div class="text-value"><i class="fi fi-rr-school"></i>Aston University</div>
+                <div class="text-value"><i class="fi fi-rr-school"></i>{{ $universityName !== '' ? $universityName : '—' }}</div>
             </div>
             <div class="col-md-6 mb-3">
                 <label class="form-label">Country</label>
-                <div class="text-value"><i class="fi fi-rr-marker"></i>United Kingdom</div>
+                <div class="text-value"><i class="fi fi-rr-marker"></i>{{ $countryName !== '' ? $countryName : '—' }}</div>
             </div>
             <div class="col-md-6">
                 <label class="form-label">Your Name</label>
-                <div class="text-value"><i class="fi fi-rr-user"></i>John Smith</div>
+                <div class="text-value"><i class="fi fi-rr-user"></i>{{ $memberName !== '' ? $memberName : '—' }}</div>
             </div>
             <div class="col-md-6">
                 <label class="form-label">Your Email</label>
-                <div class="text-value"><i class="fi fi-rr-envelope"></i>johnsmith@gmail.com</div>
+                <div class="text-value"><i class="fi fi-rr-envelope"></i>{{ $memberEmail !== '' ? $memberEmail : '—' }}</div>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12 mb-3">
-            <label for="" class="form-label">Which programme does your university offer</label>
+            <label class="form-label">Which programme does your university offer</label>
             <div class="radio_box">
                 <label>
-                    <input type="checkbox" name="subject" value="bachelor" checked="">
+                    <input type="checkbox" name="programmes[]" value="bachelor" checked>
                     <span>Bachelor</span>
                 </label>
                 <label class="ms-3">
-                    <input type="checkbox" name="subject" value="masters">
+                    <input type="checkbox" name="programmes[]" value="masters">
                     <span>Masters</span>
                 </label>
                 <label class="ms-3">
-                    <input type="checkbox" name="subject" value="mphil">
+                    <input type="checkbox" name="programmes[]" value="mphil">
                     <span>MPhil</span>
                 </label>
                 <label class="ms-3">
-                    <input type="checkbox" name="subject" value="phd">
+                    <input type="checkbox" name="programmes[]" value="phd">
                     <span>PhD</span>
                 </label>
             </div>
         </div>
         <div class="col-md-12 mb-3">
-            <label for="" class="form-label">Can you recommend a faculty who may show interest to join as Advisor ?</label>
+            <label class="form-label">Can you recommend a faculty who may show interest to join as Advisor ?</label>
             <div class="row">
                 <div class="col-md-12 mb-3">
-                    <input type="text" class="form-control" placeholder="Faculty name">
+                    <input type="text" name="faculty_name" class="form-control" placeholder="Faculty name">
                 </div>
                 <div class="col-md-6">
-                    <input type="text" class="form-control" placeholder="Faculty designation">
+                    <input type="text" name="faculty_designation" class="form-control" placeholder="Faculty designation">
                 </div>
                 <div class="col-md-6">
-                    <input type="text" class="form-control" placeholder="Faculty email">
+                    <input type="email" name="faculty_email" class="form-control" placeholder="Faculty email">
                 </div>
             </div>
         </div>
         <div class="col-md-12 mb-3">
-            <label for="" class="form-label">How many students are currently showing interest to join the community ?</label>
-            <input type="text" class="form-control" placeholder="e.g. 10">
+            <label class="form-label">How many students are currently showing interest to join the community ?</label>
+            <input type="number" name="interested_students" class="form-control" min="0" placeholder="e.g. 10">
         </div>
         <div class="col-md-12">
-            <label for="" class="form-label">Additional else you think we should know?</label>
-            <textarea name="" class="form-control" id="" rows="3" placeholder="e.g. Any additional notes that you think would help to review your request"></textarea>
+            <label class="form-label">Additional else you think we should know?</label>
+            <textarea name="additional_notes" class="form-control" rows="3" placeholder="e.g. Any additional notes that you think would help to review your request"></textarea>
         </div>
     </div>
 </div>
@@ -126,3 +134,17 @@
 </div>
 </form>
 @endsection
+
+<script>
+    $(document).ready(function(){
+        $('.suggest_campus_form').on('submit', function(event){
+            event.preventDefault();
+            var self = $(this);
+
+            ajax_form(self, function(){
+                $('#modal_page').modal('hide');
+                window.location.reload();
+            });
+        });
+    });
+</script>

@@ -756,6 +756,7 @@
                             $remainingUpcoming = max(0, $upcomingCount - 2);
                             $membersCount = (int) ($community->members_count ?? 0);
                             $eventsCount = (int) ($community->events_count ?? 0);
+                            $newPostsCount = (int) ($community->new_posts_count ?? 0);
                             $membersLabel = \Str::plural('Member', $membersCount);
                             $eventsLabel = \Str::plural('Event', $eventsCount);
 
@@ -818,8 +819,8 @@
                                             <div class="label">{{ $eventsLabel }}</div>
                                         </div>
                                         <div class="item">
-                                            <div class="counter">{{ optional($community->created_at)->format('Y') }}</div>
-                                            <div class="label">Established</div>
+                                            <div class="counter">{{ $newPostsCount > 0 ? $newPostsCount : '—' }}</div>
+                                            <div class="label">New Posts</div>
                                         </div>
                                     </div>
                                     <div class="part-footer">
@@ -967,7 +968,9 @@
                                             </div>
                                         @elseif($membershipStatus === 1 || $joinPolicy === 'open')
                                             @if($community->allowsMemberViewAccess())
-                                                <a href="{{ route('cafe-community-group', $community->id) }}">
+                                                <a href="{{ route('cafe-community-group', $community->id) }}"
+                                                    class="js-community-view-link"
+                                                    data-community-id="{{ $community->id }}">
                                                     <button type="button" class="btn gen_btn">View</button>
                                                 </a>
                                             @endif
@@ -1005,7 +1008,32 @@
                     </div>
                     @endforelse
 
-                    @if($showCampusSearchSection && in_array((int) ($cafeUser->current_level ?? 0), [1, 3], true))
+                    @if(!empty($pendingCampusSuggestion))
+                    <div class="col-md-12 mt-5 search-part">
+                        <div class="suggesion-bar">
+                            <div class="part">
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <i class="fi fi-rr-search"></i>
+                                    </div>
+                                    <div>
+                                        <div class="main-line">You have submitted a campus request for your campus - {{ $pendingCampusSuggestion->university_name ?: 'your university' }}</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                             We're reviewing your request and aiming to notify you the decision as soon as possible. 
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part d-flex align-items-center justify-content-end">
+                                <span class="gen-badge orange"><i class="fi fi-rr-duration"></i>Decision Awaiting</span>
+                            </div>
+                        </div>
+                   </div>
+                    @endif
+
+                    @if($showCampusSearchSection && empty($blockCampusSearchBySuggestion) && in_array((int) ($cafeUser->current_level ?? 0), [1, 3], true))
                     @php
                         $memberLevelMap = [
                             1 => 'Student',
@@ -1072,7 +1100,7 @@
 @push('js')
 <script>
 $(function () {
-    @if($showCampusSearchSection && in_array((int) ($cafeUser->current_level ?? 0), [1, 3], true))
+    @if($showCampusSearchSection && empty($blockCampusSearchBySuggestion) && in_array((int) ($cafeUser->current_level ?? 0), [1, 3], true))
     function runCampusCommunitySearch() {
         var $input = $('#campus_search_input');
         var search = $.trim($input.val());
@@ -1116,6 +1144,22 @@ $(function () {
     @endif
 
     var communityGroupUrlBase = @json(url('community-group'));
+    var communityViewTrackUrl = @json(route('ajax-post', ['name' => 'community_view_track']));
+
+    $(document).on('click', 'a.js-community-view-link', function (e) {
+        var href = this.getAttribute('href');
+        var communityId = $(this).data('community-id');
+        if (!href || !communityId) {
+            return;
+        }
+        e.preventDefault();
+        $.post(communityViewTrackUrl, {
+            _token: "{{ csrf_token() }}",
+            community_id: communityId
+        }).always(function () {
+            window.location.href = href;
+        });
+    });
 
     $(document).on('click', '.js-request-join', function () {
         var $btn = $(this);
@@ -1141,7 +1185,7 @@ $(function () {
             if (res && Number(res.membership_status) === 1) {
                 if (String($footer.data('member-view-allowed')) === '1') {
                     $footer.html(
-                        '<a href="' + communityGroupUrlBase + '/' + communityId + '">' +
+                        '<a href="' + communityGroupUrlBase + '/' + communityId + '" class="js-community-view-link" data-community-id="' + communityId + '">' +
                             '<button type="button" class="btn gen_btn">View</button>' +
                         '</a>'
                     );

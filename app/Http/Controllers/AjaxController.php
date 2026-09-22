@@ -1492,11 +1492,96 @@ class AjaxController extends Controller
             return response([
                 'msg' => 'Service preferences updated successfully.',
             ]);
+
+        }elseif($name=="suggest_a_campus"){
+
+            $validator = \Validator::make($req->all(), [
+                'programmes' => 'required|array|min:1',
+                'programmes.*' => 'in:bachelor,masters,mphil,phd',
+                'faculty_name' => 'nullable|string|max:255',
+                'faculty_designation' => 'nullable|string|max:255',
+                'faculty_email' => 'nullable|email|max:255',
+                'interested_students' => 'nullable|integer|min:0|max:999999',
+                'additional_notes' => 'nullable|string|max:5000',
+            ], [
+                'programmes.required' => 'Please select at least one programme.',
+                'programmes.min' => 'Please select at least one programme.',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+            if (!$user) {
+                return response(['msg' => 'Please login to submit a campus suggestion.'], 401);
+            }
+
+            $user->loadMissing('presentLocation:id,name');
+
+            $pendingExists = \App\Models\CampusSuggestion::where('member_id', $user->id)
+                ->where('status', \App\Models\CampusSuggestion::STATUS_PENDING)
+                ->exists();
+
+            if ($pendingExists) {
+                return response([
+                    'msg' => 'You already have a pending campus suggestion under review.',
+                ], 422);
+            }
+
+            \App\Models\CampusSuggestion::create([
+                'member_id' => $user->id,
+                'university_name' => trim((string) $user->university) ?: null,
+                'country_id' => $user->present_location ?: null,
+                'country_name' => optional($user->presentLocation)->name,
+                'member_name' => trim("{$user->first_name} {$user->last_name}") ?: null,
+                'member_email' => $user->email,
+                'programmes' => array_values($req->input('programmes', [])),
+                'faculty_name' => $req->input('faculty_name'),
+                'faculty_designation' => $req->input('faculty_designation'),
+                'faculty_email' => $req->input('faculty_email'),
+                'interested_students' => $req->filled('interested_students') ? (int) $req->interested_students : null,
+                'additional_notes' => $req->input('additional_notes'),
+                'status' => \App\Models\CampusSuggestion::STATUS_PENDING,
+            ]);
+
+            return response([
+                'msg' => 'Campus suggestion submitted successfully. Our team will review it shortly.',
+            ]);
+
         } else {
             $communityHandler = new CafeCommunityGroupAjaxHandler();
             if ($communityHandler->handles($name)) {
                 return $communityHandler->handle($name, $req);
             }
+        }
+
+        if ($name == 'community_view_track') {
+            $validator = \Validator::make($req->all(), [
+                'community_id' => 'required|integer|exists:communities,id',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['ok' => false], 422);
+            }
+
+            $user = Auth::guard('researchcafe')->user();
+            if (!$user) {
+                return response(['ok' => false], 401);
+            }
+
+            $community = \App\Models\Community::find($req->community_id);
+            if (!$community || !$community->allowsMemberViewAccess()) {
+                return response(['ok' => false], 403);
+            }
+
+            \App\Models\CommunityViewTrack::create([
+                'community_id' => (int) $community->id,
+                'member_id' => (int) $user->id,
+                'viewed_at' => now(),
+            ]);
+
+            return response(['ok' => true]);
         }
 
         if ($name == 'community_join_request') {

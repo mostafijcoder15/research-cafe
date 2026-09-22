@@ -95,7 +95,12 @@ class ModalController extends Controller{
         }elseif($name=="consultancy_terms"){
             
         }elseif($name=="suggest_a_campus"){
-            
+            $cafeUser = Auth::guard('researchcafe')->user();
+            if ($cafeUser) {
+                $cafeUser->load('presentLocation:id,name');
+            }
+            $data['cafeUser'] = $cafeUser;
+
         }elseif($name=="campus_community_details"){
 
             $cafeUser = Auth::guard('researchcafe')->user();

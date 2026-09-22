@@ -622,3 +622,39 @@ ALTER TABLE `research_cafes`
   COMMENT '1 = Yes community Secretary tools; 0 = No'
   AFTER `has_community_ambassador_advisor_access`;
 
+CREATE TABLE IF NOT EXISTS `community_view_tracks` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `community_id` BIGINT UNSIGNED NOT NULL,
+  `member_id` BIGINT UNSIGNED NOT NULL,
+  `viewed_at` TIMESTAMP NOT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `community_view_tracks_community_id_member_id_index` (`community_id`, `member_id`),
+  KEY `community_view_tracks_viewed_at_index` (`viewed_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `campus_suggestions` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `member_id` BIGINT UNSIGNED NOT NULL,
+  `university_name` VARCHAR(255) NULL,
+  `country_id` INT UNSIGNED NULL,
+  `country_name` VARCHAR(150) NULL,
+  `member_name` VARCHAR(255) NULL,
+  `member_email` VARCHAR(255) NULL,
+  `programmes` JSON NULL,
+  `faculty_name` VARCHAR(255) NULL,
+  `faculty_designation` VARCHAR(255) NULL,
+  `faculty_email` VARCHAR(255) NULL,
+  `interested_students` INT UNSIGNED NULL,
+  `additional_notes` TEXT NULL,
+  `status` TINYINT NOT NULL DEFAULT 0 COMMENT '0 = pending, 1 = approved, 2 = denied',
+  `reviewed_by` BIGINT UNSIGNED NULL,
+  `reviewed_at` TIMESTAMP NULL DEFAULT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `campus_suggestions_member_id_index` (`member_id`),
+  KEY `campus_suggestions_status_index` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
