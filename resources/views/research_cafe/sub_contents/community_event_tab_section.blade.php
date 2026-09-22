@@ -12,7 +12,7 @@
 
 <div class="tab-header">
     <div>
-        <div class="bold-line">Upcoming Events</div>
+        <div class="sec-label">Upcoming Events</div>
         <div class="light-text mt-0">{{ $allEventsCount }} {{ $allEventsCount === 1 ? 'event' : 'events' }} scheduled for this community</div>
     </div>
     <!-- <button type="button" class="btn gen_btn" onclick="openEventModal()">
@@ -66,12 +66,12 @@
         <div class="rc-card post event {{ $isOnline ? '' : 'in-person' }} community-event-card" data-format="{{ $event->session_format }}" data-event-id="{{ $event->id }}">
             <div class="event-body mt-0">
                 <div class="event-date-box">
-                    <div class="event-month">{{ $startDateTime->format('M') }}</div>
                     <div class="event-day">{{ $startDateTime->format('d') }}</div>
+                    <div class="event-month">{{ $startDateTime->format('M') }}</div>
                     <div class="event-weekday">{{ $startDateTime->format('D') }}</div>
                 </div>
                 <div class="event-info">
-                    <div class="bold-line">{{ $event->title }}</div>
+                    <div class="theme-bold">{{ $event->title }}</div>
                     <div class="icon-text mt-0 mb-3">
                         <span class="gen-badge {{ $isOnline ? 'orange' : 'green' }}">{{ $isOnline ? 'Online' : 'In-Person' }}</span>
                         <span class="item">
@@ -99,6 +99,7 @@
                     @endif
                     @if($suitable->isNotEmpty())
                         <div class="suitable mt-3">
+                            <i class="fi fi-rr-users"></i>
                             <span>Suitable for:</span> {{ $suitable->implode(', ') }}
                         </div>
                     @endif

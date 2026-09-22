@@ -177,18 +177,18 @@
                             {{ $event->created_at ? utc_to_ltz($event->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
                         </span> 
                     </div>
-                    <span class="gen-badge dark-blue">Research Café Official</span>
+                    <span class="gen-badge dark-blue"><i class="fi fi-rr-admin"></i>Research café official</span>
                 </div>
             </div>
             <div class="event-body">
                 <div class="event-body-view">
                     <div class="event-date-box">
-                        <div class="event-month">{{ $start ? $start->format('M') : '—' }}</div>
                         <div class="event-day">{{ $start ? $start->format('d') : '—' }}</div>
+                        <div class="event-month">{{ $start ? $start->format('M') : '—' }}</div>
                         <div class="event-weekday">{{ $start ? $start->format('D') : '—' }}</div>
                     </div>
                     <div class="event-info">
-                        <div class="bold-line">{{ $event->title }}</div>
+                        <div class="theme-bold">{{ $event->title }}</div>
                         <div class="icon-text mt-0 mb-3">
                             <span class="gen-badge {{ $isOnline ? 'orange' : 'green' }}">{{ $isOnline ? 'Online' : 'In Person' }}</span>
                             <span class="item">
@@ -261,13 +261,13 @@
             $author = $post->member;
             $authorName = $author
                 ? $author->full_name
-                : (optional($post->createdBy)->name ?? 'Research Café Official');
+                : (optional($post->createdBy)->name ?? 'Research café official');
             $authorNameParts = preg_split('/\s+/', trim($authorName), -1, PREG_SPLIT_NO_EMPTY) ?: ['A'];
             $authorInitials = $author
                 ? $author->initials
                 : name_initials($authorNameParts[0], $authorNameParts[count($authorNameParts) - 1]);
             $hasPhoto = $author && !empty($author->profile_photo);
-            $roleBadge = ['label' => 'Research Café Official', 'class' => 'dark-blue'];
+            $roleBadge = ['label' => 'Research café official', 'class' => 'dark-blue'];
             if ($author) {
                 if (in_array($author->id, $advisorIds, true) || (int) $community->advisor_id === (int) $author->id) {
                     $roleBadge = ['label' => 'Advisor', 'class' => 'dark-blue'];
@@ -334,13 +334,13 @@
                                 {{ $post->created_at ? utc_to_ltz($post->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
                             </span>
                         </div>
-                        <span class="gen-badge {{ $roleBadge['class'] }}">{{ $roleBadge['label'] }}</span>
+                        <span class="gen-badge {{ $roleBadge['class'] }}"><i class="fi fi-rr-user"></i>{{ $roleBadge['label'] }}</span>
                     </div>
                 </div>
                 <div class="post-body">
                     <div class="post-body-view">
                         @if($post->title)
-                          <div class="bold-line">📚 {{ $post->title }}</div>
+                          <div class="theme-bold">📚 {{ $post->title }}</div>
                         @endif
                         @if($post->body)
                             <div class="post-text">{!! nl2br(e($post->body)) !!}</div>
@@ -417,7 +417,7 @@
                                 {{ $post->created_at ? utc_to_ltz($post->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
                             </span>
                         </div>
-                        <span class="gen-badge {{ $roleBadge['class'] }}">{{ $roleBadge['label'] }}</span>
+                        <span class="gen-badge {{ $roleBadge['class'] }}"><i class="fi fi-rr-user"></i>{{ $roleBadge['label'] }}</span>
                         <span class="gen-badge orange ms-1">
                             <i class="fi fi-rr-thumbtack"></i>
                             Pinned
@@ -427,7 +427,7 @@
                 <div class="post-body">
                     <div class="post-body-view">
                         @if($post->title)
-                            <div class="bold-line">📣 {{ $post->title }}</div>
+                            <div class="theme-bold">📣 {{ $post->title }}</div>
                         @endif
                         @if($post->body)
                             <div class="post-text">{!! nl2br(e($post->body)) !!}</div>
@@ -489,13 +489,13 @@
                                 {{ $post->created_at ? utc_to_ltz($post->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
                             </span>
                         </div>
-                        <span class="gen-badge {{ $roleBadge['class'] }}">{{ $roleBadge['label'] }}</span>
+                        <span class="gen-badge {{ $roleBadge['class'] }}"><i class="fi fi-rr-user"></i>{{ $roleBadge['label'] }}</span>
                     </div>
                 </div>
                 <div class="post-body">
                     <div class="post-body-view">
                         @if($post->title)
-                            <div class="bold-line">{{ $post->title }}</div>
+                            <div class="theme-bold mb-2">{{ $post->title }}</div>
                         @endif
                         @if($post->body)
                             <div class="post-text">{!! nl2br(e($post->body)) !!}</div>

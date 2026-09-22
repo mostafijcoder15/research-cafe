@@ -1,18 +1,38 @@
 <style>
-    .approve-btn, .deny-btn {
-        border: 1px solid;
-        background: transparent;
-        padding: 4px 12px;
-        border-radius: 6px;
-        font-size: 13px;
-        cursor: pointer;
-        margin-left: 6px;
+    .approve-btn { 
+        background: #2eca8b;
+        border-color: #2eca8b; 
     }
-    .approve-btn { border-color: #1D9E75; color: #0F6E56; }
-    .deny-btn { border-color: #E24B4A; color: #A32D2D; }
-
-    .status-approved { background: #EAF3DE; color: #27500A; padding: 5px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; }
-    .status-denied   { background: #FCEBEB; color: #791F1F; padding: 5px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; }
+    .approve-btn:hover { 
+        background: #fff;
+        color: #2eca8b;
+        border-color: #2eca8b;
+    }
+    .deny-btn { 
+        background: #e43f52;
+        border-color: #e43f52; 
+    }
+    .deny-btn:hover { 
+        background: #fff;
+        color: #e43f52;
+        border-color: #e43f52;
+    }
+    .status-approved { 
+        background: #EAF3DE; 
+        color: #27500A; 
+        padding: 5px 14px; 
+        border-radius: 6px; 
+        font-size: 13px; 
+        font-weight: 500; 
+    }
+    .status-denied { 
+        background: #FCEBEB; 
+        color: #791F1F; 
+        padding: 5px 14px; 
+        border-radius: 6px; 
+        font-size: 13px; 
+        font-weight: 500; 
+    }
 </style>
 
 <div class="tab-header">
@@ -25,9 +45,9 @@
 <div class="rc-card mb-4">
     <div class="card-header-rc with-sub">
         <div class="card-icon">
-            <i class="fi fi-rr-star"></i>
+            <i class="fi fi-rr-triangle-warning"></i>
         </div>
-        <span class="card-title-rc">Approval Waiting Members</span>
+        <span class="card-title-rc">Members - Awaiting Approval</span>
         <span class="light-text">{{ $community->groupMembers->count() }} members waiting for approval</span>
     </div>
     <div class="flex-item-list mt-4">
@@ -56,8 +76,8 @@
                     <div class="light-text mt-0">{{ $member->designation }} · {{ $member->university }}</div>
                 </div>
                 <div class="action-area" data-id="{{ $groupMember->id }}"> 
-                    <button class="gen-badge approve-btn approve-deny-btn" data-id="{{ $groupMember->id }}" data-val="1">Approve</button>
-                    <button class="gen-badge deny-btn approve-deny-btn" data-id="{{ $groupMember->id }}" data-val="2">Deny</button>
+                    <button class="gen_btn approve-btn approve-deny-btn" data-id="{{ $groupMember->id }}" data-val="1">Approve</button>
+                    <button class="gen_btn deny-btn approve-deny-btn" data-id="{{ $groupMember->id }}" data-val="2">Deny</button>
                 </div>
             </div>
         @empty

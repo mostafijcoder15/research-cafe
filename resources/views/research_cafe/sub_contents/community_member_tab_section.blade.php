@@ -1,7 +1,7 @@
 <div class="tab-header">
     <div>
-        <div class="bold-line">Community Members</div>
-        <div class="light-text">{{ $community->groupMembers->count() }} members across the United Kingdom</div>
+        <div class="sec-label">Community Members</div>
+        <div class="light-text mt-0">{{ $community->groupMembers->count() }} members across the United Kingdom</div>
     </div>
     <input class="members-search" placeholder="Search members…"/>
 </div>
