@@ -523,8 +523,14 @@ class SubContentController extends Controller
             }
 
             $feedItems = $feedItems
-                ->sortByDesc(function ($item) {
-                    return optional($item->sort_at)->timestamp ?? 0;
+                ->sort(function ($a, $b) {
+                    $aPinned = $a->kind === 'announcement' ? 1 : 0;
+                    $bPinned = $b->kind === 'announcement' ? 1 : 0;
+                    if ($aPinned !== $bPinned) {
+                        return $bPinned <=> $aPinned;
+                    }
+
+                    return (optional($b->sort_at)->timestamp ?? 0) <=> (optional($a->sort_at)->timestamp ?? 0);
                 })
                 ->values();
 

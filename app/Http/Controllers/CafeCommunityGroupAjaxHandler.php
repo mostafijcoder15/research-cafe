@@ -394,7 +394,9 @@ class CafeCommunityGroupAjaxHandler
             'body'         => $req->body,
             'image'        => $imageId,
             'link_url'     => $req->link_url,
-            'is_pinned'    => 0,
+            'is_pinned'    => $type === CommunityPost::TYPE_POST
+                ? (int) ((bool) $req->is_pinned)
+                : 0,
             'status'       => CommunityPost::STATUS_ACTIVE,
         ]);
 
@@ -453,7 +455,9 @@ class CafeCommunityGroupAjaxHandler
         $post->title = $req->title;
         $post->body = $req->body;
         $post->link_url = $req->link_url;
-        $post->is_pinned = 0;
+        $post->is_pinned = $type === CommunityPost::TYPE_POST
+            ? (int) ((bool) $req->is_pinned)
+            : 0;
         $post->save();
 
         $msg = $type === CommunityPost::TYPE_RESOURCE
