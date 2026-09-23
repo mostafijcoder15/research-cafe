@@ -2,10 +2,10 @@
     <div class="table-responsive">
         <table class="table mb-0">
             <thead>
-                <tr>
+                <tr style="width: 100%;">
                     <th>#</th>
-                    <th>Event Title</th>
-                    <th>Date / Time</th>
+                    <th style="width: 40%;">Event Title</th>
+                    <th style="width: 14%;">Date / Time</th>
                     <th>Admission</th>
                     <th>Registered</th>
                     <th class="text-center">Status</th>
@@ -18,7 +18,7 @@
                         <tr>
                             <td><span class="sl-num">{{ $page_sl->sl($key)}}</span></td>
                             <td>
-                                <a href="{{ url('admin/manage-event/details/'.$event->id) }}" class="bold_text hov_clr d-block me-2">{{ $event->title }}</a>
+                                <a href="javascript:void()" class="bold-line-sm hov_clr d-block me-2">{{ $event->title }}</a>
                                 <div class="icon-text">
                                     {{-- <span class="item">
                                         <i class="fi fi-rr-marker"></i>
@@ -100,7 +100,7 @@
                             </td>
                             <td class="text-center">
                                 <div class="d-inline-flex gap-1">
-                                    <a href="{{ url('admin/event-registered-member/' . $event->id) }}" class="act-btn" title="Registered Members">
+                                    <a href="javascript:void()" class="act-btn" title="Registered Members">
                                         <i class="fi fi-rr-users"></i>
                                     </a>
                                     <span class="act-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'community_evant_details','id'=>$event->id])}}" data-title="Event Details">

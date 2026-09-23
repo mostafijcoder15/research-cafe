@@ -3,12 +3,13 @@
     $commenterMember = $comment->member;
     if ($commenterMember) {
         $cName = $commenterMember->full_name;
-        $cInitials = $commenterMember->initials;
+        // $cInitials = $commenterMember->initials;
+        $cInitials = strtoupper(substr($commenterMember->initials, 0, 1));
         $cPhoto = $commenterMember->profile_photo ?? null;
         $cRole = 'Member';
     } elseif ($commenterAdmin) {
         $cName = $commenterAdmin->name ?? 'Admin';
-        $cInitials = strtoupper(substr(preg_replace('/\s+/', '', $cName), 0, 2)) ?: 'AD';
+        $cInitials = strtoupper(substr(preg_replace('/\s+/', '', $cName), 0, 1)) ?: 'AD';
         $cPhoto = null;
         $cRole = 'Admin';
         if ($community) {

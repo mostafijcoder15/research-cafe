@@ -435,8 +435,11 @@ body{
 }
 .pagination-info {
 	font-size: 12px;
-	font-weight: 500;
+	font-weight: 400;
 	color: var(--text-muted);
+}
+.pagination-info strong {
+	font-weight: 500;
 }
 .pagination-controls {
 	display: flex;
@@ -542,7 +545,7 @@ body{
 }
 .data-card .card-header .card-header-title {
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 500;
     color: #1e1b3a;
     display: flex;
     align-items: center;

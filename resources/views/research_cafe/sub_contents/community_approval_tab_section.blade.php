@@ -40,7 +40,7 @@
         <div class="bold-line">Approval Waiting Members</div>
         <div class="light-text">{{ $community->groupMembers->count() }} members waiting for approval</div>
     </div> -->
-    <input class="members-search" placeholder="Search members…"/>
+    {{-- <input class="members-search" placeholder="Search members…"/> --}}
 </div>
 <div class="rc-card mb-4">
     <div class="card-header-rc with-sub">
@@ -49,6 +49,7 @@
         </div>
         <span class="card-title-rc">Members - Awaiting Approval</span>
         <span class="light-text">{{ $community->groupMembers->count() }} members waiting for approval</span>
+        <input class="members-search ms-auto" placeholder="Search members…"/>
     </div>
     <div class="flex-item-list mt-4">
         @forelse($community->groupMembers as $groupMember)

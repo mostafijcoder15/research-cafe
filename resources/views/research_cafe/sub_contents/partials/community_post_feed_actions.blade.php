@@ -10,7 +10,7 @@
     <div class="post-act-left">
         <button type="button" class="post-act-btn post-like-btn {{ $likedByMe ? 'liked' : '' }}" data-post-id="{{ $post->id }}" onclick="toggleLike(this)">
             <i class="fi {{ $likedByMe ? 'fi-sr-heart' : 'fi-rr-heart' }} post-like-icon"></i>
-            <span class="post-like-label">{{ $likedByMe ? 'Loved it.' : 'Love it' }}</span>
+            <span class="post-like-label">{{ $likedByMe ? 'Liked it.' : 'Like it' }}</span>
         </button>
         <div class="post-act-sep post-comment-sep" data-post-id="{{ $post->id }}" @if($commentsCount < 1) style="display:none" @endif></div>
         <button type="button" class="post-act-btn post-comment-btn" data-post-id="{{ $post->id }}" onclick="toggleComments('{{ $commentId }}')" @if($commentsCount < 1) style="display:none" @endif>

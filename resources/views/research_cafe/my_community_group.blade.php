@@ -24,6 +24,33 @@
         background: var(--primary-soft);
         color: var(--primary);
     }
+    .hero .restricted-box{
+        display: flex;
+        gap: 11px;
+    }
+    .hero .restricted-box .left {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+        border-radius: 8px;
+        background: var(--primary-soft);
+        line-height: 32px;
+        text-align: center;
+        border: 1px solid #c6c2d8;
+    }
+    .hero .restricted-box .right {
+        line-height: 1.25;
+        font-size: 12.5px;
+        font-weight: 500;
+    }
+    .hero .restricted-box .right .label {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .9px;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+    }
     /* ════════════════════════════════════════════
     COMMUNITY TABS
     ════════════════════════════════════════════ */
@@ -498,7 +525,7 @@
     .post .post-text {
         line-height: 1.6;
     }
-    .post .post-body .post-media {
+    /* .post .post-body .post-media {
         border-radius: var(--radius);
         overflow: hidden;
     }
@@ -506,6 +533,16 @@
         display: block;
         width: 100%;
         border-radius: var(--radius);
+    } */
+    .post .post-body .post-image {
+        width: 100%;
+        max-height: 150px;
+        height: auto;
+        display: block;
+        object-fit: cover;
+        border-radius: .75rem;
+        margin-bottom: 1rem;
+        margin-top: .5rem;
     }
     /* ── Coment Thread ── */
     .post .comment-thread {
@@ -627,7 +664,7 @@
     }
     .post .post-actions .post-act-btn {
         font-size: 12px;
-        font-weight: 500;
+        font-weight: 400;
         color: var(--text-muted);
         background: none;
         border: none;
@@ -667,7 +704,7 @@
         align-items: center;
         gap: 6px;
         font-size: 12px;
-        font-weight: 500;
+        font-weight: 400;
         color: var(--text-muted);
         background: none;
         border: none;
@@ -675,7 +712,9 @@
         margin-left: auto;
     }
     .post .post-actions .post-liked-by-summary .post-liked-by-heart {
-        color: var(--accent);
+        color: #50519e;
+        top: 1.5px;
+        position: relative;
     }
     .post .post-actions .post-liked-by-summary.open_modal_page {
         cursor: pointer;
@@ -836,7 +875,7 @@
         align-items: center;
         justify-content: center;
         font-size: 9px;
-        font-weight: 800;
+        font-weight: 500;
         color: #fff;
         background: #50519e;
     }
@@ -845,7 +884,7 @@
     }
     .post.event .post-actions .event-rsvp-count {
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 500;
         color: var(--text-muted);
         margin-left: 8px;
     }
@@ -1119,6 +1158,10 @@
         background-color: #e5e4f2;
     }
     /* ── Filter Bar ── */
+    .manage-event .create-event-btn{
+        text-transform: none;
+        letter-spacing: .2px;
+    }
     .manage-event .filter-bar {
         background: var(--surface);
         border-radius: var(--radius);
@@ -1131,7 +1174,7 @@
     }
     .manage-event .filter-bar .filter-label {
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 600;
         color: var(--text-muted);
         text-transform: uppercase;
         letter-spacing: 0.8px;
@@ -1233,7 +1276,7 @@
     }
     .manage-event .data-card .type-tab {
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 500;
         padding: 6px 16px;
         border-radius: 8px;
         border: 1.5px solid transparent;
@@ -1298,12 +1341,11 @@
     }
     .manage-event .data-card .reg-label {
         font-size: 12px;
-        font-weight: 700;
-        color: #1e1b3a;
+        font-weight: 500;
     }
     .manage-event .data-card .reg-pct-muted {
-        font-size: 10px;
-        font-weight: 600;
+        font-size: 11px;
+        font-weight: 300;
         color: #7a779a;
     }
     .manage-event .data-card .reg-pct-crimson {
@@ -1366,6 +1408,15 @@
                                     {{ $community->community_name }}
                                 </h1>
                                 <p class="hero-sub">{{ $community->community_bio }}</p>
+                                <div class="restricted-box">
+                                    <div class="left">
+                                        <i class="fi fi-rr-lock"></i>
+                                    </div>
+                                    <div class="right">
+                                        <div class="label">Restricted To</div>
+                                        Student, PhD Applicant, PhD Candidate, Post Doctoral Researcher, Academic Faculty, Research Professional
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-auto">
                                 <div class="hero-badges text-end mb-3">
@@ -2071,7 +2122,7 @@
             }
             var label = el.querySelector('.post-like-label');
             if (label) {
-                label.textContent = liked ? 'Loved it.' : 'Love it';
+                label.textContent = liked ? 'Liked it.' : 'Like it';
             }
         });
 

@@ -1,3 +1,50 @@
+<style>
+    .post.event.new{
+        overflow: inherit;
+    }
+    .post.event.new .flex-item .event-post-meta{
+        gap: 4px 6px;
+        align-items: start;
+    }
+    .post.event.new .flex-item .right {
+        line-height: 1.25;
+    }
+    .post.event.new .banner-box {
+        width: 100%;
+        height: 150px;
+        overflow: hidden;
+        border-radius: 0.75rem;
+        margin: 1rem 0;
+    }
+    .post.event.new .banner-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
+    .post.event.new .event-body .event-date-box {
+        padding: .25rem .5rem;
+        line-height: 1;
+        border: none;
+    }
+    .post.event.new .event-body .event-date-box .event-day {
+        font-size: 20px;
+    }
+    .post.event.new .event-body .event-date-box .event-month {
+        font-size: 9px;
+        font-weight: 700;
+    }
+    .post.event.new .post-actions {
+        border-bottom-left-radius: var(--radius);
+        border-bottom-right-radius: var(--radius);
+    }
+    .post.event.new .event-body .event-info .suitable {
+        font-size: inherit;
+        font-weight: inherit;
+    }
+</style>
+
 @php
     $audienceLabels = [
         1 => 'Student',
@@ -40,6 +87,93 @@
     @endif
 </div>
 @endif
+
+<div class="rc-card post event new">
+    <div class="flex-item">
+        <div class="left">CU</div>
+        <div class="right">
+            <div class="event-post-meta">
+                <span class="bold-line-sm">Cafe User</span>
+                created an event.
+            </div>
+            <span class="item event-post-meta-time">
+                22 Sep 2026, 4:06 PM
+            </span>
+        </div>
+        <div class="dropdown action_btn custom_drop">
+            <a class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fi fi-rr-menu-dots-vertical"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Edit</a></li>
+                <li><a class="dropdown-item" href="#">Delete</a></li>
+            </ul>
+        </div>
+    </div>
+    {{-- <div class="btns">
+        <div class="action_btn" data-tooltip="Edit">
+            <a href="javascript:void(0)">
+                <i class="fi fi-rr-pencil"></i>
+            </a>
+        </div>
+        <div class="action_btn" data-tooltip="Delete">
+            <a href="javascript:void(0)">
+                <i class="fi fi-rr-trash"></i>
+            </a>
+        </div>
+    </div> --}}
+    <div class="banner-box">
+        <img src="{{ asset('web/images/1200360.png') }}" classs="img-fluid" alt="Banner Image">
+    </div>
+    <div class="event-body mt-0">
+        <div class="event-date-box">
+            <div class="event-weekday">Sat</div>
+            <div class="event-day">03</div>
+            <div class="event-month">Oct</div>
+        </div>
+        <div class="event-info">
+            <div class="theme-bold">The standard Lorem Ipsum passage, used since 1966</div>
+            <div class="icon-text mt-0 mb-3">
+                <span class="gen-badge green">In-Person</span>
+                <span class="item">
+                    <i class="fi fi-rr-clock"></i>
+                    19:00–20:00 UTC
+                </span>
+                <span class="item">
+                    <i class="fi fi-rr-marker"></i>
+                    Sydney, Australia
+                </span>
+                <!--  -->
+            </div>
+            <div class="post-text">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
+                ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+                nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit
+                anim id est laborum.
+            </div>
+            <div class="suitable mt-3">
+                <i class="fi fi-rr-users"></i>
+                <span>Suitable for:</span> PhD Applicant, PhD Candidate, Academic Faculty
+            </div>
+        </div>
+    </div>
+    <div class="post-actions event-actions-view">
+        <div class="inner">
+            <div class="event-attendees">
+                <div class="attendee-av">J</div>
+                <div class="attendee-av">A</div>
+                <div class="attendee-av">K</div>
+            </div>
+            <span class="event-rsvp-count">
+                +7 going
+            </span>
+            <button type="button" class="btn gen_btn rsvp">
+                <i class="fi fi-rr-check"></i> Register
+            </button>
+        </div>
+    </div>
+</div>
 
 @if($communityEvents->isNotEmpty())
     @foreach($communityEvents as $event)

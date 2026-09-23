@@ -183,9 +183,9 @@
             <div class="event-body">
                 <div class="event-body-view">
                     <div class="event-date-box">
+                        <div class="event-weekday">{{ $start ? $start->format('D') : '—' }}</div>
                         <div class="event-day">{{ $start ? $start->format('d') : '—' }}</div>
                         <div class="event-month">{{ $start ? $start->format('M') : '—' }}</div>
-                        <div class="event-weekday">{{ $start ? $start->format('D') : '—' }}</div>
                     </div>
                     <div class="event-info">
                         <div class="theme-bold">{{ $event->title }}</div>
@@ -339,16 +339,16 @@
                 </div>
                 <div class="post-body">
                     <div class="post-body-view">
+                        @if($post->image)
+                            <div class="post-media">
+                                <img src="{{ tmp_aws_media($post->image) }}" class="img-fluid post-image" alt="Post image">
+                            </div>
+                        @endif
                         @if($post->title)
-                          <div class="theme-bold">📚 {{ $post->title }}</div>
+                          <div class="theme-bold">{{ $post->title }}</div>
                         @endif
                         @if($post->body)
                             <div class="post-text">{!! nl2br(e($post->body)) !!}</div>
-                        @endif
-                        @if($post->image)
-                            <div class="mt-2 post-media">
-                                <img src="{{ tmp_aws_media($post->image) }}" class="img-fluid" alt="Post image">
-                            </div>
                         @endif
                         <div class="resource-link-block">
                             <div class="resource-link-icon">📄</div>
@@ -426,16 +426,16 @@
                 </div>
                 <div class="post-body">
                     <div class="post-body-view">
+                        @if($post->image)
+                            <div class="post-media">
+                                <img src="{{ tmp_aws_media($post->image) }}" class="img-fluid post-image" alt="Post image">
+                            </div>
+                        @endif
                         @if($post->title)
                             <div class="theme-bold">📣 {{ $post->title }}</div>
                         @endif
                         @if($post->body)
                             <div class="post-text">{!! nl2br(e($post->body)) !!}</div>
-                        @endif
-                        @if($post->image)
-                            <div class="mt-2 post-media">
-                                <img src="{{ tmp_aws_media($post->image) }}" class="img-fluid" alt="Post image">
-                            </div>
                         @endif
                     </div>
                     <div class="post-body-edit" style="display:none;"></div>
@@ -494,16 +494,16 @@
                 </div>
                 <div class="post-body">
                     <div class="post-body-view">
+                        @if($post->image)
+                            <div class="post-media">
+                                <img src="{{ tmp_aws_media($post->image) }}" class="img-fluid" alt="Post image">
+                            </div>
+                        @endif
                         @if($post->title)
                             <div class="theme-bold mb-2">{{ $post->title }}</div>
                         @endif
                         @if($post->body)
                             <div class="post-text">{!! nl2br(e($post->body)) !!}</div>
-                        @endif
-                        @if($post->image)
-                            <div class="mt-2 post-media">
-                                <img src="{{ tmp_aws_media($post->image) }}" class="img-fluid" alt="Post image">
-                            </div>
                         @endif
                         <!-- <div class="resource-link-block post-responded-block" data-post-id="{{ $post->id }}" @if((int)$post->comments_count < 1) style="display:none" @endif>
                             <span class="text-info post-responded-count" data-post-id="{{ $post->id }}" role="button" tabindex="0" onclick="toggleComments('{{ $commentId }}')">{{ (int)$post->comments_count }} {{ (int)$post->comments_count === 1 ? 'person' : 'people' }}</span> have responded to this discussion

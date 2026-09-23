@@ -57,8 +57,13 @@
     .post.event.in-person .event-body .event-date-box .event-day{
         color: var(--success);
     }
+    .post.event .event-body .event-info .post-text span{
+        font-size: .85rem !important;
+        color: inherit !important;
+    }
 </style>
 @section('main') 
+<div class="body-inner">
     <div class="post event">
         <div class="event-body">
             @php
@@ -89,8 +94,8 @@
             </div>
            
             <div class="event-info">
-                <div class="bold-line">{{ $community_events->title }}</div>
-                <div class="icon-text mt-0 mb-3"> 
+                <div class="bold-line-sm">{{ $community_events->title }}</div>
+                <div class="icon-text mt-1 mb-3"> 
                      
                      @if($format)
                         <span class="gen-badge {{ $format['icon'] }}"> 
@@ -115,6 +120,6 @@
                 <div class="post-text">{!! $community_events->description !!}</div>
             </div>
         </div>
-            
-    </div> 
+    </div>
+</div>
 @endsection

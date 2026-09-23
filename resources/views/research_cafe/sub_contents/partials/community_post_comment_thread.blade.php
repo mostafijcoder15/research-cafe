@@ -1,7 +1,7 @@
 @php
     $threadUser = $cafeUser ?? auth('researchcafe')->user();
     $adminName = trim(($threadUser->first_name ?? '') . ' ' . ($threadUser->last_name ?? '')) ?: 'Member';
-    $adminInitials = strtoupper(substr(preg_replace('/\s+/', '', $adminName), 0, 2)) ?: 'AD';
+    $adminInitials = strtoupper(substr(preg_replace('/\s+/', '', $adminName), 0, 1)) ?: 'AD';
 @endphp
 <div class="comment-thread" id="{{ $commentId }}" data-post-id="{{ $post->id }}">
     <div class="comment-list" style="display:none;" data-collapsed="1">

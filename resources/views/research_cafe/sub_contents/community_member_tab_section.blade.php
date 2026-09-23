@@ -145,10 +145,17 @@
                             </span>
                         </div>
                     </div>
-                    <div class="action_btn delete-member-btn" data-tooltip="Delete" data-id="{{ $groupMember->id }}">
-                        <a href="javascript:void(0)">
-                            <i class="fi fi-rr-trash"></i>
-                        </a>
+                    <div class="d-flex">
+                        <div class="action_btn suspend-btn" data-tooltip="Suspend" data-id="">
+                            <a href="javascript:void(0)">
+                                <i class="fi fi-rr-user-forbidden"></i>
+                            </a>
+                        </div>
+                        <div class="action_btn delete-member-btn" data-tooltip="Delete" data-id="{{ $groupMember->id }}">
+                            <a href="javascript:void(0)">
+                                <i class="fi fi-rr-trash"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
