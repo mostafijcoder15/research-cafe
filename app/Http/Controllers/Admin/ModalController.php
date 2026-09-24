@@ -9,6 +9,7 @@ use App\Models\ReferUser;
 use App\Models\ResearchCafe; 
 use App\Models\Event; 
 use App\Models\HostManagement; 
+use App\Models\CampusSuggestion;
 use App\Models\CommunityPost;
 use Hash;
 use DB;
@@ -45,6 +46,10 @@ class ModalController extends Controller{
 
         }elseif($name=="host_management"){
             $data['host_user'] = HostManagement::with('user')->find($req->id);
+
+        }elseif($name=="campus_suggestion_review"){
+            $data['campusSuggestion'] = CampusSuggestion::with(['member.presentLocation'])->findOrFail($req->id);
+            $data['openRejectionPanel'] = $req->input('focus') === 'rejection';
 
         }elseif($name=="host_profile_edit"){
             $data['hostUser'] = HostManagement::with('user')->find($req->id);

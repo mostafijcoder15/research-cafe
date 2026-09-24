@@ -1,5 +1,5 @@
 <div class="create-event-form rc-card mb-4">
-    <form method="POST" action="{{route('admin.ajax-post', ['name'=>'community_event_update'])}}" id="edit-community-event-form" class="event_form">
+    <form method="POST" action="{{route('admin.ajax-post', ['name'=>'community_event_update'])}}" enctype="multipart/form-data" id="edit-community-event-form" class="event_form">
         <input type="hidden" name="_token" value="{{ csrf_token() }}" /> 
         <input type="hidden" name="id" value="{{ $editEvent->id }}"/> 
         <div class="row">
@@ -7,10 +7,17 @@
                 <label class="form-label">Event Title <span class="req">*</span></label>
                 <input type="text" name="title" value="{{$editEvent->title}}" class="form-control" id="eTitle" placeholder="e.g. Research Methods Workshop">
             </div>
-            <div class="col-md-12 form-group mb-3">
+            @php
+                $communityEventBannerUrl = !empty($editEvent->banner) ? tmp_aws_media($editEvent->banner) : '';
+            @endphp
+            <div class="col-md-6 form-group mb-3">
                 <label class="form-label">Summary <span class="req">*</span></label>
-                <textarea id="summary-input" name="summary" class="form-control" placeholder="Brief overview of what attendees can expect…" oninput="updateSummaryCount(this)" style="resize:none; min-height:50px;">{{$editEvent->summary}}</textarea>
+                <textarea id="summary-input" name="summary" class="form-control" placeholder="Brief overview of what attendees can expect…" oninput="updateSummaryCount(this)" style="resize:none; min-height:140px;">{{$editEvent->summary}}</textarea>
             </div>
+            @include('research_cafe.sub_contents.partials.community_event_banner_field', [
+                'bannerFieldKey' => 'edit',
+                'existingBannerUrl' => $communityEventBannerUrl,
+            ])
             <div class="col-md-12 form-group mb-3">
                 <label class="form-label">Description <span class="req">*</span></label>
                 <textarea

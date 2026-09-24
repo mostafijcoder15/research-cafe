@@ -24,6 +24,7 @@ class CampusSuggestion extends Model
         'interested_students',
         'additional_notes',
         'status',
+        'rejection_remarks',
         'reviewed_by',
         'reviewed_at',
     ];

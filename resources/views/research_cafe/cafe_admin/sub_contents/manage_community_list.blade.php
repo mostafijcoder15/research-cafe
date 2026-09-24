@@ -1,18 +1,115 @@
-<div class="table-card">
-    <div class="table-responsive">
+<style>
+    .manage-community-table-card.table-card {
+        overflow: visible;
+        max-width: 100%;
+    }
+    .manage-community-table-card .manage-community-table-wrap.table-responsive {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    .manage-community-table {
+        width: 100%;
+        table-layout: fixed;
+        min-width: 1120px;
+    }
+    .manage-community-table .col-community {
+        width: 24%;
+        min-width: 220px;
+    }
+    .manage-community-table .col-ambassador {
+        width: 14%;
+        min-width: 150px;
+    }
+    .manage-community-table .col-actions {
+        width: 120px;
+        min-width: 120px;
+    }
+    .manage-community-table .col-view-access {
+        width: 92px;
+        min-width: 92px;
+        max-width: 92px;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+    .manage-community-table th.col-view-access {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+        line-height: 1.25;
+        white-space: normal;
+    }
+    .manage-community-table .community-view-btn-access-select {
+        min-width: 0;
+        width: 100%;
+        max-width: 84px;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 20px 3px 7px;
+        border-radius: 5px;
+    }
+    .community-list-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .community-list-line {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        max-width: 100%;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: #75747e;
+        line-height: 1.35;
+    }
+    .community-list-line .fi {
+        flex-shrink: 0;
+        font-size: 12px;
+        line-height: 1;
+    }
+    .community-list-line > span {
+        display: inline-block;
+        max-width: min(240px, 100%);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        vertical-align: top;
+    }
+    .community-list-col {
+        min-width: 0;
+        flex: 1 1 auto;
+        max-width: calc(100% - 52px);
+    }
+    .community-list-col .community-name-row {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+    .col-ambassador .community-list-line > span {
+        max-width: min(160px, 100%);
+    }
+</style>
+<div class="table-card manage-community-table-card">
+    <div class="table-responsive manage-community-table-wrap">
 
-        <table class="table mb-0">
+        <table class="table mb-0 manage-community-table">
             <thead>
                 <tr>
                     <th>#</th>
-                    <th>Community</th>
-                    <th>Ambassador</th>
+                    <th class="col-community">Community</th>
+                    <th class="col-ambassador">Ambassador</th>
                     <th class="text-center">Type</th>
                     <th class="text-center">Members</th>
                     <th class="text-center">Activity</th>
                     <th class="text-center">Status</th>
-                    <th class="text-center">View btn access</th>
-                    <th class="text-center">Actions</th>
+                    <th class="text-center col-view-access">View access</th>
+                    <th class="text-center col-actions">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -22,29 +119,43 @@
                             <td>
                                 <span class="sl-num">{{ $page_sl->sl($key)}}</span>
                             </td>
-                            <td>
-                                <div class="d-flex gap-3">
+                            <td class="col-community">
+                                <div class="d-flex gap-3 align-items-start">
                                     @if($community->community_type === 'country')
-                                        <div class="avatar">
+                                        <div class="avatar flex-shrink-0">
                                             <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($community,'country.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{ optional($community->country)->name ?? ''}}" onerror="this.style.display='none';">
                                         </div>
                                     @else
-                                        <div class="avatar on-campus">
+                                        <div class="avatar on-campus flex-shrink-0">
                                             <i class="fi fi-rr-bank"></i>
                                         </div>
                                     @endif
-                                    <div class="d-flex flex-column">
-                                        <span class="theme-bold">{{ $community->community_name }}</span>
-                                        <div class="icon-text">
-                                            <span class="item">
-                                                <i class="fi fi-rr-marker"></i>
-                                                {{ $community->city }}, {{ optional($community->country)->name ?? ''}}
-                                            </span>
-                                        </div>
+                                    @php
+                                        $communityCity = trim((string) ($community->city ?? ''));
+                                        $communityCountry = trim((string) (optional($community->country)->name ?? ''));
+                                    @endphp
+                                    <div class="d-flex flex-column community-list-col">
+                                        <span class="theme-bold community-name-row" title="{{ $community->community_name }}">{{ $community->community_name }}</span>
+                                        @if($communityCity !== '' || $communityCountry !== '')
+                                            <div class="community-list-stack mt-1">
+                                                @if($communityCity !== '')
+                                                    <div class="community-list-line">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                        <span title="{{ $communityCity }}">{{ $communityCity }}</span>
+                                                    </div>
+                                                @endif
+                                                @if($communityCountry !== '')
+                                                    <div class="community-list-line">
+                                                        <i class="fi fi-rr-marker"></i>
+                                                        <span title="{{ $communityCountry }}">{{ $communityCountry }}</span>
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
-                            <td>
+                            <td class="col-ambassador">
                                 @php
 
                                     $advisor = trim(
@@ -66,11 +177,26 @@
 
                                 @endphp
 
-                                <span>{{ $advisor ?? '' }}</span><br>
-                                <span>{{ $secretary ?? '' }}</span><br>
-                                <span>{{ $ambassador ?? '' }}</span>
-
-
+                                <div class="community-list-stack">
+                                    @if(filled($advisor))
+                                        <div class="community-list-line">
+                                            <i class="fi fi-rr-user"></i>
+                                            <span title="{{ $advisor }}">{{ $advisor }}</span>
+                                        </div>
+                                    @endif
+                                    @if(filled($secretary))
+                                        <div class="community-list-line">
+                                            <i class="fi fi-rr-user"></i>
+                                            <span title="{{ $secretary }}">{{ $secretary }}</span>
+                                        </div>
+                                    @endif
+                                    @if(filled($ambassador))
+                                        <div class="community-list-line">
+                                            <i class="fi fi-rr-user"></i>
+                                            <span title="{{ $ambassador }}">{{ $ambassador }}</span>
+                                        </div>
+                                    @endif
+                                </div>
                             </td>
                             <td class="text-center">
                                 @php
@@ -121,7 +247,7 @@
                                     <span class="gen-badge {{ $type['color'] }}">{{ $type['label'] }}</span>
                                 @endif
                             </td>
-                            <td class="text-center">
+                            <td class="text-center col-view-access">
                                 @php
                                     $isPublished = ($community->status ?? '') === 'published';
                                     $viewAccessActive = (int) ($community->view_btn_access ?? \App\Models\Community::VIEW_BTN_ACCESS_ACTIVE)
@@ -139,8 +265,8 @@
                                     </select>
                                 @endif
                             </td>
-                            <td class="text-center">
-                                <div class="d-inline-flex gap-1">
+                            <td class="text-center col-actions">
+                                <div class="d-inline-flex gap-1 flex-nowrap">
                                     {{-- <a href="javascript:void()" class="act-btn open_sidebar_modal" data-url="{{route('admin.modal-get',['name'=>'manage_community_view'])}}" title="View">
                                         <i class="fi fi-rr-eye"></i>
                                     </a> --}}

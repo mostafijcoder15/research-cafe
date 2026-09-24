@@ -522,6 +522,7 @@ class ResearchCafeController extends Controller
             'audiences',
             'audienceCountry',
             'hostMember.host_member',
+            'hostMember.instituteCountry',
             'hostCompany',
             'learnings',
             'skills',
@@ -1154,7 +1155,16 @@ class ResearchCafeController extends Controller
             ->latest('id')
             ->first();
 
-        // Hide campus search while suggestion is pending or approved; show again only if denied / none
+        $declinedCampusSuggestion = null;
+        if (!$pendingCampusSuggestion) {
+            $declinedCampusSuggestion = CampusSuggestion::query()
+                ->where('member_id', $cafeUser->id)
+                ->where('status', CampusSuggestion::STATUS_DENIED)
+                ->latest('id')
+                ->first();
+        }
+
+        // Hide campus search while suggestion is pending or approved; show again if denied / none
         $blockCampusSearchBySuggestion = CampusSuggestion::query()
             ->where('member_id', $cafeUser->id)
             ->whereIn('status', [
@@ -1170,6 +1180,7 @@ class ResearchCafeController extends Controller
             'countries' => $countries,
             'showCampusSearchSection' => $showCampusSearchSection,
             'pendingCampusSuggestion' => $pendingCampusSuggestion,
+            'declinedCampusSuggestion' => $declinedCampusSuggestion,
             'blockCampusSearchBySuggestion' => $blockCampusSearchBySuggestion,
         ]);
     }

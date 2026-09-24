@@ -191,6 +191,10 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchHostVerification'])
                 ->name('admin-cafe-host-verification');
 
+        Route::get('community-request',
+                [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchCommunityRequest'])
+                ->name('admin-cafe-community-request');
+
         Route::get('host-tracker',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchHostTracker'])
                 ->name('admin-cafe-host-tracker');

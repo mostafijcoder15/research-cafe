@@ -648,7 +648,8 @@ CREATE TABLE IF NOT EXISTS `campus_suggestions` (
   `faculty_email` VARCHAR(255) NULL,
   `interested_students` INT UNSIGNED NULL,
   `additional_notes` TEXT NULL,
-  `status` TINYINT NOT NULL DEFAULT 0 COMMENT '0 = pending, 1 = approved, 2 = denied',
+  `status` TINYINT NOT NULL DEFAULT 0 COMMENT '0 = pending, 1 = approved, 2 = declined',
+  `rejection_remarks` TEXT NULL,
   `reviewed_by` BIGINT UNSIGNED NULL,
   `reviewed_at` TIMESTAMP NULL DEFAULT NULL,
   `created_at` TIMESTAMP NULL DEFAULT NULL,
@@ -657,4 +658,7 @@ CREATE TABLE IF NOT EXISTS `campus_suggestions` (
   KEY `campus_suggestions_member_id_index` (`member_id`),
   KEY `campus_suggestions_status_index` (`status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `campus_suggestions`
+  ADD COLUMN `rejection_remarks` TEXT NULL AFTER `status`;
 
