@@ -909,7 +909,11 @@
     .post.event .post-actions .rsvp.going {
         background: var(--success-soft);
         color: var(--success);
-        border: 1.5px solid rgba(46, 158, 97, 0.3);
+        border: 1.5px solid transparent;
+    }
+    .post.event .post-actions .rsvp.going .fi {
+        top: 1px;
+        position: relative;
     }
     /* .post.event.in-person .event-body .event-date-box{
         background: var(--success-soft);

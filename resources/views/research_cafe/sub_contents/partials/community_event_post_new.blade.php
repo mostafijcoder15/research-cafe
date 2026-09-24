@@ -27,7 +27,7 @@
         height: 150px;
         overflow: hidden;
         border-radius: 0.75rem;
-        margin: 1rem 0;
+        margin: 1rem 0 0 !important;
     }
     .post.event.new .body-box .banner-box img {
         width: 100%;
@@ -54,6 +54,9 @@
     .post.event.new .body-box .event-body .event-info {
         align-self: center;
     }
+    .post.event.new .body-box .event-body .event-info .theme-bold.open_modal_page{
+        cursor: pointer;
+    }
     .post.event.new .body-box .suitable {
         font-size: inherit;
         font-weight: 400;
@@ -74,6 +77,15 @@
     }
     .post.event.new .event-body-edit {
         padding: 0 1rem 1rem;
+    }
+    .post.event .post-actions .inner .cancel-btn{
+        background: #e43f52;
+        border-color: #e43f52;
+    }
+    .post.event .post-actions .inner .cancel-btn:hover{
+        background: #fff;
+        color: #e43f52;
+        border-color: #e43f52;
     }
 </style>
 @endonce
@@ -163,14 +175,14 @@
                         <img src="{{ $eventBannerUrl }}" class="img-fluid" alt="Banner Image">
                     </div>
                 @endif
-                <div class="event-body mt-0">
+                <div class="event-body">
                     <div class="event-date-box">
                         <div class="event-weekday">{{ $start ? $start->format('D') : '—' }}</div>
                         <div class="event-day">{{ $start ? $start->format('d') : '—' }}</div>
                         <div class="event-month">{{ $start ? $start->format('M') : '—' }}</div>
                     </div>
                     <div class="event-info">
-                        <div class="theme-bold">{{ $event->title }}</div>
+                        <div class="theme-bold open_modal_page hov_clr" data-url="{{ route('modal-get',['name'=>'my_community_event_details'])}}" data-eye_brow="United Kingdom" data-title="United Kingdom Community">{{ $event->title }}</div>
                         <div class="icon-text mt-0">
                             <span class="gen-badge {{ $isOnline ? 'orange' : 'green' }}">{{ $isOnline ? 'Online' : 'In-Person' }}</span>
                             <span class="item">
@@ -239,12 +251,13 @@
                     @if($isEventRegistered) disabled @endif
                 >
                     @if($isEventRegistered)
-                        <i class="fi fi-rr-check-circle"></i> Registered
+                        <i class="fi fi-rr-badge-check"></i> You've Registered
                     @else
                         <i class="fi fi-rr-check"></i> Register
                     @endif
                 </button>
             @endif
+            <button class="gen_btn cancel-btn ms-1">Cancel</button>
         </div>
     </div>
 </div>

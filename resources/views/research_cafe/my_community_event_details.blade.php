@@ -162,9 +162,7 @@
                 </nav>
             </div>
             <div class="col-md-3 text-end">
-                <button type="button" class="preference-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'my_community_event_details'])}}" data-eye_brow="United Kingdom" data-title="United Kingdom Community">
-                    <i class="fi fi-rr-settings" data-tooltip="Update your preference"></i>
-                </button>
+                
             </div>
             <div class="col-md-12">
                 <!-- ── HERO ── -->
