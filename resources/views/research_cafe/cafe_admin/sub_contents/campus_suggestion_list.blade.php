@@ -7,18 +7,33 @@
     ];
 @endphp
 <style>
-    .community-request-actions {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 8px;
-        min-width: 148px;
+    .community-request-table .col-actions {
+        width: 1%;
+        min-width: 248px;
+        white-space: nowrap;
+        vertical-align: middle;
+        text-align: right;
     }
-    .community-request-actions .action-row {
-        display: flex;
-        flex-wrap: wrap;
+    .community-request-table thead th.col-actions {
+        text-align: right;
+    }
+    .community-request-actions {
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
         justify-content: flex-end;
+        flex-wrap: nowrap;
         gap: 6px;
+    }
+    .community-request-actions .btn-rc-light-sm,
+    .community-request-actions .act-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+    .community-request-actions .review-btn {
+        position: static;
+        top: auto;
+        margin-left: 0;
     }
     .community-request-actions .btn-reject-list {
         border-color: rgba(192, 57, 43, 0.4);
@@ -105,7 +120,7 @@
                     <th>Programmes</th>
                     <th class="col-submitted">Submitted</th>
                     <th style="width: 16%;">Status</th>
-                    <th style="width: 160px;">Action</th>
+                    <th class="col-actions">Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -173,37 +188,35 @@
                                     </div>
                                 @endif
                             </td>
-                            <td>
+                            <td class="col-actions">
                                 <div class="community-request-actions">
-                                    <div class="action-row">
+                                    <button type="button"
+                                        class="act-btn danger delete_campus_suggestion"
+                                        data-id="{{ $row->id }}"
+                                        title="Delete request">
+                                        <i class="fi fi-rr-trash"></i>
+                                    </button>
+                                    @if((int) $row->status === \App\Models\CampusSuggestion::STATUS_PENDING)
                                         <button type="button"
-                                            class="act-btn danger delete_campus_suggestion"
-                                            data-id="{{ $row->id }}"
-                                            title="Delete request">
-                                            <i class="fi fi-rr-trash"></i>
+                                            class="btn-rc-light-sm btn-reject-list open_modal_page"
+                                            data-url="{{ $rejectUrl }}"
+                                            data-title="COMMUNITY REQUEST — REJECTION">
+                                            Reject
                                         </button>
-                                        @if((int) $row->status === \App\Models\CampusSuggestion::STATUS_PENDING)
-                                            <button type="button"
-                                                class="btn-rc-light-sm btn-reject-list open_modal_page"
-                                                data-url="{{ $rejectUrl }}"
-                                                data-title="COMMUNITY REQUEST — REJECTION">
-                                                Reject
-                                            </button>
-                                            <button type="button"
-                                                class="btn-rc-light-sm open_modal_page review-btn"
-                                                data-url="{{ $reviewUrl }}"
-                                                data-title="COMMUNITY REQUEST">
-                                                Review →
-                                            </button>
-                                        @else
-                                            <button type="button"
-                                                class="btn-rc-light-sm open_modal_page review-btn"
-                                                data-url="{{ $reviewUrl }}"
-                                                data-title="COMMUNITY REQUEST">
-                                                View details →
-                                            </button>
-                                        @endif
-                                    </div>
+                                        <button type="button"
+                                            class="btn-rc-light-sm open_modal_page review-btn"
+                                            data-url="{{ $reviewUrl }}"
+                                            data-title="COMMUNITY REQUEST">
+                                            Review →
+                                        </button>
+                                    @else
+                                        <button type="button"
+                                            class="btn-rc-light-sm open_modal_page review-btn"
+                                            data-url="{{ $reviewUrl }}"
+                                            data-title="COMMUNITY REQUEST">
+                                            View details →
+                                        </button>
+                                    @endif
                                 </div>
                             </td>
                         </tr>

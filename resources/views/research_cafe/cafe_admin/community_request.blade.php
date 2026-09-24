@@ -71,9 +71,10 @@
         font-size: 13px;
         pointer-events: none;
     }
-    .table-card td .review-btn {
-        top: 0;
-        position: relative;
+    .community-request-table td.col-actions .review-btn {
+        position: static;
+        top: auto;
+        margin-left: 0;
     }
 </style>
 @endpush
