@@ -1057,6 +1057,9 @@
         justify-content: space-between;
         margin-bottom: 20px;
     }
+    .tab-header .sec-label::before, .tab-header .sec-label::after{
+        display: none;
+    }
     /* ════════════════════════════════════════════
     RIGHT SIDE
     ════════════════════════════════════════════ */

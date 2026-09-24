@@ -88,8 +88,8 @@
 
 <div class="tab-header">
     <div>
-        <div class="sec-label">Upcoming Events</div>
-        <div class="light-text mt-0">{{ $allEventsCount }} {{ $allEventsCount === 1 ? 'event' : 'events' }} scheduled for this community</div>
+        <div class="sec-label mb-0">Upcoming Events</div>
+        {{-- <div class="light-text mt-0">{{ $allEventsCount }} {{ $allEventsCount === 1 ? 'event' : 'events' }} scheduled for this community</div> --}}
     </div>
     <!-- <button type="button" class="btn gen_btn" onclick="openEventModal()">
         Create Event
