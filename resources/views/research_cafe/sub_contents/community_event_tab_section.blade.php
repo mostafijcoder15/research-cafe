@@ -154,7 +154,7 @@
                     <div class="event-month">Oct</div>
                 </div>
                 <div class="event-info">
-                    <div class="theme-bold">The standard Lorem Ipsum passage, used since 1966</div>
+                    <a href="javascript:void" class="theme-bold hov_clr">The standard Lorem Ipsum passage, used since 1966</a>
                     <div class="icon-text mt-0">
                         <span class="gen-badge green">In-Person</span>
                         <span class="item">

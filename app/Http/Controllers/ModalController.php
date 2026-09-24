@@ -135,6 +135,8 @@ class ModalController extends Controller{
 
             $data['community'] = $community;
 
+        }elseif($name=="my_community_event_details"){
+
         }else $name='default';
 
         return view("modal_pages.{$name}", $data);

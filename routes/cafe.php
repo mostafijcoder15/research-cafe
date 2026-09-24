@@ -124,6 +124,10 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'researchCommunityGroup'])
                 ->name('cafe-community-group');
 
+        Route::get('community-event-details',
+                [App\Http\Controllers\ResearchCafeController::class,'researchCommunityEventDetails'])
+                ->name('cafe-community-event-details');
+
         Route::get('consultant-dashboard',
                 [App\Http\Controllers\ResearchCafeController::class,'researchHostDashboard'])
                 ->name('cafe-consultant-dashboard');

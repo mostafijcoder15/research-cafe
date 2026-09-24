@@ -1283,6 +1283,11 @@ class ResearchCafeController extends Controller
         return view('research_cafe.my_community_group', $data);
     }
 
+    public function researchCommunityEventDetails()
+    {
+        return view('research_cafe.my_community_event_details');
+    }
+
     public function researchHostDashboard(){
 
         $user = Auth::guard('researchcafe')->user();
