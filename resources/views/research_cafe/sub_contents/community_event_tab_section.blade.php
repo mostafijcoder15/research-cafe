@@ -2,47 +2,76 @@
     .post.event.new{
         overflow: inherit;
     }
-    .post.event.new .flex-item .event-post-meta{
-        gap: 4px 6px;
-        align-items: start;
+    .post.event.new .flex-item {
+        align-items: flex-start;
     }
     .post.event.new .flex-item .right {
         line-height: 1.25;
     }
-    .post.event.new .banner-box {
+    .post.event.new .flex-item .event-post-meta{
+        gap: 4px 6px;
+        align-items: start;
+    }
+    .post.event.new .body-box {
+        display: flex;
+    }
+    .post.event.new .body-box .left {
+        width: 47px;
+    }
+    .post.event.new .body-box .right {
+        width: calc(100% - 47px);
+    }
+    .post.event.new .body-box .banner-box {
         width: 100%;
         height: 150px;
         overflow: hidden;
         border-radius: 0.75rem;
         margin: 1rem 0;
     }
-    .post.event.new .banner-box img {
+    .post.event.new .body-box .banner-box img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         object-position: center;
         display: block;
     }
-    .post.event.new .event-body .event-date-box {
+    .post.event.new .body-box .event-body {
+        margin: 1.25rem 0 .85rem;
+    }
+    .post.event.new .body-box .event-body .event-date-box {
         padding: .25rem .5rem;
         line-height: 1;
         border: none;
     }
-    .post.event.new .event-body .event-date-box .event-day {
+    .post.event.new .body-box .event-body .event-date-box .event-day {
         font-size: 20px;
     }
-    .post.event.new .event-body .event-date-box .event-month {
+    .post.event.new .body-box .event-body .event-date-box .event-month {
         font-size: 9px;
         font-weight: 700;
+    }
+    .post.event.new .body-box .event-body .event-info {
+        align-self: center;
+    }
+    .post.event.new .body-box .suitable {
+        font-size: inherit;
+        font-weight: 400;
+    }
+    .post.event.new .body-box .suitable span {
+        font-weight: 300;
+    }
+    .post.event.new .body-box .suitable i {
+        color: var(--primary);
+        font-size: 14px;
+        top: 2px;
+        position: relative;
+        margin-right: 6px;
     }
     .post.event.new .post-actions {
         border-bottom-left-radius: var(--radius);
         border-bottom-right-radius: var(--radius);
     }
-    .post.event.new .event-body .event-info .suitable {
-        font-size: inherit;
-        font-weight: inherit;
-    }
+    
 </style>
 
 @php
@@ -110,40 +139,35 @@
             </ul>
         </div>
     </div>
-    {{-- <div class="btns">
-        <div class="action_btn" data-tooltip="Edit">
-            <a href="javascript:void(0)">
-                <i class="fi fi-rr-pencil"></i>
-            </a>
+    <div class="body-box">
+        <div class="left">
+
         </div>
-        <div class="action_btn" data-tooltip="Delete">
-            <a href="javascript:void(0)">
-                <i class="fi fi-rr-trash"></i>
-            </a>
-        </div>
-    </div> --}}
-    <div class="banner-box">
-        <img src="{{ asset('web/images/1200360.png') }}" classs="img-fluid" alt="Banner Image">
-    </div>
-    <div class="event-body mt-0">
-        <div class="event-date-box">
-            <div class="event-weekday">Sat</div>
-            <div class="event-day">03</div>
-            <div class="event-month">Oct</div>
-        </div>
-        <div class="event-info">
-            <div class="theme-bold">The standard Lorem Ipsum passage, used since 1966</div>
-            <div class="icon-text mt-0 mb-3">
-                <span class="gen-badge green">In-Person</span>
-                <span class="item">
-                    <i class="fi fi-rr-clock"></i>
-                    19:00–20:00 UTC
-                </span>
-                <span class="item">
-                    <i class="fi fi-rr-marker"></i>
-                    Sydney, Australia
-                </span>
-                <!--  -->
+        <div class="right">
+            <div class="banner-box">
+                <img src="{{ asset('web/images/1200360.png') }}" classs="img-fluid" alt="Banner Image">
+            </div>
+            <div class="event-body mt-0">
+                <div class="event-date-box">
+                    <div class="event-weekday">Sat</div>
+                    <div class="event-day">03</div>
+                    <div class="event-month">Oct</div>
+                </div>
+                <div class="event-info">
+                    <div class="theme-bold">The standard Lorem Ipsum passage, used since 1966</div>
+                    <div class="icon-text mt-0">
+                        <span class="gen-badge green">In-Person</span>
+                        <span class="item">
+                            <i class="fi fi-rr-clock"></i>
+                            19:00–20:00 UTC
+                        </span>
+                        <span class="item">
+                            <i class="fi fi-rr-marker"></i>
+                            Sydney, Australia
+                        </span>
+                        <!--  -->
+                    </div>
+                </div>
             </div>
             <div class="post-text">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
@@ -157,7 +181,7 @@
                 <span>Suitable for:</span> PhD Applicant, PhD Candidate, Academic Faculty
             </div>
         </div>
-    </div>
+    </div>    
     <div class="post-actions event-actions-view">
         <div class="inner">
             <div class="event-attendees">
