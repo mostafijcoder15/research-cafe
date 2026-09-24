@@ -1758,7 +1758,7 @@ course-page
                                                     @if($eventDetails->host_member_id && $member)
                                                         <div class="spk-role">{{ $member->designation ?? '' }}</div>
                                                         <span class="spk-role">{{ $member->university ?? '' }} &bull; </span>
-                                                        <span class="spk-role">{{ $member->country->name ?? '' }}</span>
+                                                        <span class="spk-role">{{ optional($member->instituteCountry)->name ?? '' }}</span>
                                                     @endif
                                                     @if($eventDetails->host_member_id && $member && $host)
                                                         <div class="d-flex social">

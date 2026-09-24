@@ -1033,6 +1033,34 @@
                    </div>
                     @endif
 
+                    @if(!empty($declinedCampusSuggestion))
+                    <div class="col-md-12 mt-5 search-part">
+                        <div class="suggesion-bar">
+                            <div class="part">
+                                <div class="flex-box">
+                                    <div class="flex-ava">
+                                        <i class="fi fi-rr-cross-circle"></i>
+                                    </div>
+                                    <div>
+                                        <div class="main-line">You have submitted a community request for your campus - {{ $declinedCampusSuggestion->university_name ?: 'your university' }}</div>
+                                        <div class="icon-text mt-0">
+                                            <div class="item">
+                                                <strong>Declined.</strong> Reason: {{ $declinedCampusSuggestion->rejection_remarks ?: '—' }}
+                                            </div>
+                                            <div class="item mt-1">
+                                                You can search for an existing campus community or submit a new request below.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="part d-flex align-items-center justify-content-end">
+                                <span class="gen-badge red"><i class="fi fi-rr-cross"></i>Rejection</span>
+                            </div>
+                        </div>
+                    </div>
+                    @endif
+
                     @if($showCampusSearchSection && empty($blockCampusSearchBySuggestion) && in_array((int) ($cafeUser->current_level ?? 0), [1, 3], true))
                     @php
                         $memberLevelMap = [

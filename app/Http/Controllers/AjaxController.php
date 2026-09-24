@@ -1519,13 +1519,16 @@ class AjaxController extends Controller
 
             $user->loadMissing('presentLocation:id,name');
 
-            $pendingExists = \App\Models\CampusSuggestion::where('member_id', $user->id)
-                ->where('status', \App\Models\CampusSuggestion::STATUS_PENDING)
+            $activeRequestExists = \App\Models\CampusSuggestion::where('member_id', $user->id)
+                ->whereIn('status', [
+                    \App\Models\CampusSuggestion::STATUS_PENDING,
+                    \App\Models\CampusSuggestion::STATUS_APPROVED,
+                ])
                 ->exists();
 
-            if ($pendingExists) {
+            if ($activeRequestExists) {
                 return response([
-                    'msg' => 'You already have a pending campus suggestion under review.',
+                    'msg' => 'You already have a community request under review or approved.',
                 ], 422);
             }
 

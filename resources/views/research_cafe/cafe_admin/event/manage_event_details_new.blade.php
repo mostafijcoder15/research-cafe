@@ -1885,6 +1885,8 @@
                                     $filledPercent = round($percentage);
 
                                     $remaining = max($maxCapacity - $totalReg, 0);
+                                    $hasCapacityLimit = $maxCapacity > 0;
+                                    $isFullyBooked = $hasCapacityLimit && $totalReg >= $maxCapacity;
                                 @endphp
 
                                 <div class="info-row info-row--block">
@@ -1892,21 +1894,31 @@
                                         <i class="fi fi-rr-users info-icon"></i>
                                         <span class="info-key">Capacity</span>
                                         <span class="info-val ms-auto">
-                                            {{ $totalReg }} / {{ $maxCapacity }}
+                                            @if($hasCapacityLimit)
+                                                {{ $totalReg }} / {{ $maxCapacity }}
+                                            @else
+                                                No limit
+                                            @endif
                                         </span>
                                     </div>
 
-                                    <div class="capacity-bar-wrap">
-                                        <div class="capacity-bar-track">
-                                            <div class="capacity-bar-fill"
-                                                style="width: {{  $filledPercent }}%;">
+                                    @if($hasCapacityLimit)
+                                        <div class="capacity-bar-wrap">
+                                            <div class="capacity-bar-track">
+                                                <div class="capacity-bar-fill"
+                                                    style="width: {{ $filledPercent }}%;">
+                                                </div>
+                                            </div>
+
+                                            <div class="capacity-remaining">
+                                                @if($isFullyBooked)
+                                                    Fully booked
+                                                @else
+                                                    {{ $remaining }} seats remaining
+                                                @endif
                                             </div>
                                         </div>
-
-                                        <div class="capacity-remaining">
-                                            {{ $remaining > 0 ? $remaining . ' seats remaining' : 'Fully booked' }}
-                                        </div>
-                                    </div>
+                                    @endif
                                 </div>
                                 @if(!empty($eventDetails->registration_deadline))
                                     <div class="info-row info-row--block-sm">
@@ -2050,7 +2062,7 @@
                                         <div class="org-role">{{ $member->membership_number ?? '' }}</div>
                                         <div class="org-role">{{ $member->designation ?? '' }}</div>
                                         <div class="org-role">{{ $member->university ?? '' }}</div>
-                                        <div class="org-role">{{ $member->country->name ?? '' }}</div>
+                                        <div class="org-role">{{ optional($member->instituteCountry)->name ?? '' }}</div>
                                         </div>
                                     </div>
                                 @endif
@@ -2078,7 +2090,13 @@
                             <div class="stat-card">
                                 <div class="stat-num">{{ $eventDetails->event_reg_members_count ?? 0 }}</div>
                                 <div class="stat-lbl">Registered Members</div>
-                                <div class="stat-sub">of {{ $eventDetails->capacity  }} capacity</div>
+                                <div class="stat-sub">
+                                    @if((int) ($eventDetails->capacity ?? 0) > 0)
+                                        of {{ (int) $eventDetails->capacity }} capacity
+                                    @else
+                                        No limit
+                                    @endif
+                                </div>
                             </div>
                         </div>
                         <div class="col-6 col-lg-3">

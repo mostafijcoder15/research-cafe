@@ -186,10 +186,10 @@
                 <!-- CONTROLS -->
                 <div class="controls-bar">
                     <div class="tab-group" id="tabGroup">
-                        <button class="tab-btn active filter_section" data-status="all">All <span class="count" id="count-all">{{ $totalCount ?? 0}}</span></button>
-                        <button class="tab-btn filter_section" data-status="pending">Pending <span class="count" id="count-pending">{{ $pendingCount ?? 0}}</span></button>
-                        <button class="tab-btn filter_section" data-status="approved">Approved <span class="count" id="count-approved">{{ $approvedCount ?? 0}}</span></button>
-                        <button class="tab-btn filter_section" data-status="rejected">Rejected <span class="count" id="count-rejected">{{ $rejectedCount ?? 0}}</span></button>
+                        <button class="tab-btn active filter_section" data-status="all">All @if(($totalCount ?? 0) > 0)<span class="count" id="count-all">{{ $totalCount }}</span>@endif</button>
+                        <button class="tab-btn filter_section" data-status="pending">Pending @if(($pendingCount ?? 0) > 0)<span class="count" id="count-pending">{{ $pendingCount }}</span>@endif</button>
+                        <button class="tab-btn filter_section" data-status="approved">Approved @if(($approvedCount ?? 0) > 0)<span class="count" id="count-approved">{{ $approvedCount }}</span>@endif</button>
+                        <button class="tab-btn filter_section" data-status="rejected">Rejected @if(($rejectedCount ?? 0) > 0)<span class="count" id="count-rejected">{{ $rejectedCount }}</span>@endif</button>
                     </div>
                     <div class="search-wrap">
                         <i class="fi fi-rr-search"></i>

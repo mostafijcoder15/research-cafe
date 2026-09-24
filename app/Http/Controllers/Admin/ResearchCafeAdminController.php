@@ -23,6 +23,7 @@ use App\Models\Community;
 use App\Models\CommunityAudience;
 use App\Models\CommunityPost;
 use App\Models\HostManagement;
+use App\Models\CampusSuggestion;
 use Auth;
 use DB;
 use Carbon\Carbon;
@@ -421,6 +422,7 @@ class ResearchCafeAdminController extends Controller
             'audiences',
             'audienceCountry',
             'hostMember',
+            'hostMember.instituteCountry',
             'hostCompany',
             'learnings',
             'skills',
@@ -976,6 +978,7 @@ class ResearchCafeAdminController extends Controller
             'audiences',
             'audienceCountry',
             'hostMember',
+            'hostMember.instituteCountry',
             'hostCompany',
             'learnings',
             'skills',
@@ -1171,6 +1174,7 @@ class ResearchCafeAdminController extends Controller
             'audiences',
             'audienceCountry',
             'hostMember',
+            'hostMember.instituteCountry',
             'hostCompany',
             'learnings',
             'skills',
@@ -1449,6 +1453,23 @@ class ResearchCafeAdminController extends Controller
         ];
 
         return view('research_cafe.cafe_admin.host_verfication', $data);
+    }
+
+    public function researchCommunityRequest()
+    {
+        $baseQuery = CampusSuggestion::query();
+
+        $totalCount = (clone $baseQuery)->count();
+        $pendingCount = (clone $baseQuery)->where('status', CampusSuggestion::STATUS_PENDING)->count();
+        $approvedCount = (clone $baseQuery)->where('status', CampusSuggestion::STATUS_APPROVED)->count();
+        $deniedCount = (clone $baseQuery)->where('status', CampusSuggestion::STATUS_DENIED)->count();
+
+        return view('research_cafe.cafe_admin.community_request', [
+            'totalCount' => $totalCount,
+            'pendingCount' => $pendingCount,
+            'approvedCount' => $approvedCount,
+            'deniedCount' => $deniedCount,
+        ]);
     }
 
     public function researchHostTracker(){ 

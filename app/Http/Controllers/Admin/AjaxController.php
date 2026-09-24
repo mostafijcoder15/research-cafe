@@ -47,6 +47,7 @@ use App\Models\CommunityPost;
 use App\Models\CommunityPostComment;
 use App\Models\CommunityPostLike;
 use App\Models\HostManagement;
+use App\Models\CampusSuggestion;
 use App\Country;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
@@ -1923,6 +1924,82 @@ class AjaxController extends Controller
                 'member_id' => $member?->id,
                 'registrations_count' => $registrationsCount,
             ]);
+        }elseif($name=="campus_suggestion_review"){
+
+            $admin = Auth::guard('admin')->user();
+            if (!$admin) {
+                return response(['msg' => 'Unauthorized.'], 401);
+            }
+
+            $decision = (int) $req->status;
+
+            $rules = [
+                'id' => 'required|integer|exists:campus_suggestions,id',
+                'status' => 'required|in:1,2',
+            ];
+
+            if ($decision === 2) {
+                $rules['rejection_remarks'] = 'required|string|max:2000';
+            }
+
+            $validator = \Validator::make($req->all(), $rules, [
+                'rejection_remarks.required' => 'Please add rejection remarks.',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $suggestion = CampusSuggestion::findOrFail($req->id);
+
+            if ((int) $suggestion->status !== CampusSuggestion::STATUS_PENDING) {
+                return response(['msg' => 'This request has already been reviewed.'], 422);
+            }
+
+            if ($decision === 2) {
+                $suggestion->status = CampusSuggestion::STATUS_DENIED;
+                $suggestion->rejection_remarks = trim((string) $req->rejection_remarks);
+                $suggestion->reviewed_by = $admin->id;
+                $suggestion->reviewed_at = now();
+                $suggestion->save();
+
+                return response([
+                    'msg' => 'Community request declined successfully.',
+                    'status' => CampusSuggestion::STATUS_DENIED,
+                ]);
+            }
+
+            $suggestion->status = CampusSuggestion::STATUS_APPROVED;
+            $suggestion->reviewed_by = $admin->id;
+            $suggestion->reviewed_at = now();
+            $suggestion->save();
+
+            return response([
+                'msg' => 'Community request approved successfully.',
+                'status' => CampusSuggestion::STATUS_APPROVED,
+            ]);
+
+        }elseif($name=="delete_campus_suggestion"){
+
+            $admin = Auth::guard('admin')->user();
+            if (!$admin) {
+                return response(['msg' => 'Unauthorized.'], 401);
+            }
+
+            $validator = \Validator::make($req->all(), [
+                'delete_id' => 'required|integer|exists:campus_suggestions,id',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            CampusSuggestion::whereKey($req->delete_id)->delete();
+
+            return response([
+                'msg' => 'Community request deleted successfully.',
+            ]);
+
         }elseif($name=="host_dashboard_approved"){
 
             $user = Auth::guard('admin')->user();

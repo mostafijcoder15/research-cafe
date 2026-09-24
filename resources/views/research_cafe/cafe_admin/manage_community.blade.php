@@ -205,6 +205,14 @@
     font-size: 12px;
     line-height: 1.35;
 }
+#community_list {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+#community_list .manage-community-table-card .manage-community-table-wrap {
+    overflow-x: auto !important;
+}
 </style>
 @endpush
 @section('content')

@@ -11,6 +11,7 @@ use App\Models\SeatReservationMembership;
 use App\Models\Community;
 use App\Models\CommunityPost;
 use App\Models\HostManagement;
+use App\Models\CampusSuggestion;
 use App\Country;
 use Carbon\Carbon;
 use Auth;
@@ -663,6 +664,37 @@ class SubContentController extends Controller
             $data =[
                 'adminUser'=> $adminUser,
                 'registeredHostMember'=> $registeredHostMember
+            ];
+        }elseif($name=="campus_suggestion_list"){
+
+            $adminUser = Auth::guard('admin')->user();
+
+            $campusSuggestions = CampusSuggestion::with(['member.presentLocation'])
+                ->when($req->filled('search'), function ($q) use ($req) {
+                    $search = $req->search;
+                    $q->where(function ($query) use ($search) {
+                        $query->where('university_name', 'like', "%{$search}%")
+                            ->orWhere('member_name', 'like', "%{$search}%")
+                            ->orWhere('member_email', 'like', "%{$search}%")
+                            ->orWhere('country_name', 'like', "%{$search}%")
+                            ->orWhere('faculty_name', 'like', "%{$search}%");
+                    });
+                })
+                ->when($req->filter_status === 'pending', function ($q) {
+                    $q->where('status', CampusSuggestion::STATUS_PENDING);
+                })
+                ->when($req->filter_status === 'approved', function ($q) {
+                    $q->where('status', CampusSuggestion::STATUS_APPROVED);
+                })
+                ->when(in_array($req->filter_status, ['denied', 'declined'], true), function ($q) {
+                    $q->where('status', CampusSuggestion::STATUS_DENIED);
+                })
+                ->orderByDesc('created_at')
+                ->paginate(50);
+
+            $data = [
+                'adminUser' => $adminUser,
+                'campusSuggestions' => $campusSuggestions,
             ];
         }elseif($name=="community_feed_tab_section"){
             $community = Community::with(['advisor', 'advisors', 'ambassador', 'secretary'])

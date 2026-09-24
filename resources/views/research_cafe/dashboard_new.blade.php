@@ -2678,7 +2678,7 @@
                                                 @if($seatsLeft == 0)
                                                     <span class="seats-left">
                                                         <i class="fi fi-rr-ticket me-1"></i>
-                                                        Fully booked
+                                                        No limit
                                                     </span>
                                                 @elseif($remainingPercentage < 20)
                                                     <span class="seats-left">

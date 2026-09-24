@@ -1791,7 +1791,7 @@
                                                     <div class="spk-role my-1">{{ $member->membership_number ?? '' }}</div>
                                                     <div class="spk-role">{{ $member->designation ?? '' }}</div>
                                                     <span class="spk-role">{{ $member->university ?? '' }} &bull; </span>
-                                                    <span class="spk-role">{{ $member->country->name ?? '' }}</span>
+                                                    <span class="spk-role">{{ optional($member->instituteCountry)->name ?? '' }}</span>
                                                     @if($host)
                                                         <div class="d-flex social"> 
                                                             @if($host->university_profile_link)
@@ -1959,7 +1959,8 @@
                                     $filledPercent = round($percentage);
 
                                     $remaining = max($maxCapacity - $totalReg, 0);
-                                     
+                                    $hasCapacityLimit = $maxCapacity > 0;
+                                    $isFullyBooked = $hasCapacityLimit && $totalReg >= $maxCapacity;
                                 @endphp
 
                                 <div class="info-row info-row--block">
@@ -1967,21 +1968,31 @@
                                         <i class="fi fi-rr-users info-icon"></i>
                                         <span class="info-key">Capacity</span>
                                         <span class="info-val ms-auto">
-                                            {{ $totalReg }} / {{ $maxCapacity }}
+                                            @if($hasCapacityLimit)
+                                                {{ $totalReg }} / {{ $maxCapacity }}
+                                            @else
+                                                No limit
+                                            @endif
                                         </span>
                                     </div>
 
-                                    <div class="capacity-bar-wrap">
-                                        <div class="capacity-bar-track">
-                                            <div class="capacity-bar-fill" 
-                                                style="width: {{  $filledPercent }}%;">
+                                    @if($hasCapacityLimit)
+                                        <div class="capacity-bar-wrap">
+                                            <div class="capacity-bar-track">
+                                                <div class="capacity-bar-fill"
+                                                    style="width: {{ $filledPercent }}%;">
+                                                </div>
+                                            </div>
+
+                                            <div class="capacity-remaining">
+                                                @if($isFullyBooked)
+                                                    Fully booked
+                                                @else
+                                                    {{ $remaining }} seats remaining
+                                                @endif
                                             </div>
                                         </div>
-
-                                        <div class="capacity-remaining">
-                                            {{ $remaining > 0 ? $remaining . ' seats remaining' : 'Fully booked' }}
-                                        </div>
-                                    </div>
+                                    @endif
                                 </div>
                                 @if(!empty($workshopDetails->registration_deadline))
                                     <div class="info-row info-row--block-sm"> 
@@ -2103,7 +2114,13 @@
                             <div class="stat-card">
                                 <div class="stat-num">{{ $workshopDetails->event_reg_members_count ?? 0 }}</div>
                                 <div class="stat-lbl">Registered Members</div>
-                                <div class="stat-sub">of {{ $workshopDetails->capacity  }} capacity</div>
+                                <div class="stat-sub">
+                                    @if((int) ($workshopDetails->capacity ?? 0) > 0)
+                                        of {{ (int) $workshopDetails->capacity }} capacity
+                                    @else
+                                        No limit
+                                    @endif
+                                </div>
                             </div>
                         </div>
                         <div class="col-6 col-lg-3">

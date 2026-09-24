@@ -169,7 +169,7 @@
                         </li>
 
                         <li class="list-inline-item mb-0">
-                            <a href="{{ url('admin/manage-community') }}" class="{{ request()->is(['admin/manage-community', 'admin/community-group/*', 'admin/community-create']) ? 'current' : '' }}">
+                            <a href="{{ url('admin/manage-community') }}" class="{{ request()->is(['admin/manage-community', 'admin/my-community', 'admin/my-community-details', 'admin/community-group/*', 'admin/community-create', 'admin/community/edit/*', 'admin/community-request', 'admin/community-request/*']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
                                 Community
                             </a>
@@ -352,8 +352,20 @@
                 @elseif (Request::is(['admin/host-verification', 'admin/host-tracker', 'admin/manage-session-details/*']))
                     <li><a href="{{ url('/admin/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li>
                     <li><a href="{{ url('/admin/host-tracker') }}" class="sub-menu-item">Host Tracker</a></li>
+                @elseif (Request::is([
+                    'admin/manage-community',
+                    'admin/my-community',
+                    'admin/my-community-details',
+                    'admin/community-create',
+                    'admin/community/edit/*',
+                    'admin/community-group/*',
+                    'admin/community-request',
+                    'admin/community-request/*',
+                ]))
+                    <li><a href="{{ url('/admin/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li>
+                    <li class="{{ request()->is(['admin/community-request', 'admin/community-request/*']) ? 'active' : '' }}"><a href="{{ url('/admin/community-request') }}" class="sub-menu-item">Community Request</a></li>
                 @else
-                    <li><a href="{{ url('/admin/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
+                    <li class="{{ request()->is(['admin/dashboard', 'admin/dashboard-new']) ? 'active' : '' }}"><a href="{{ url('/admin/dashboard') }}" class="sub-menu-item">Dashboard</a></li>
                     {{-- <li><a href="{{ url('/admin/question-category') }}" class="sub-menu-item">Q&A</a></li> --}}
                     {{-- <li class="has-submenu parent-menu-item">
                         <a href="javascript:void(0)">My Account</a><span class="menu-arrow"></span>

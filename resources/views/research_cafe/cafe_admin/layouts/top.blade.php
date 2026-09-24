@@ -265,11 +265,17 @@
             color: #fff;
             border: 1px solid #afaad62e;
             text-transform: none;
-            padding: 4px 12px;
+            padding: 4px 16px;
             font-family: "Assistant", serif;
             letter-spacing: .5px;
-            width: 9rem;
+            width: auto;
+            min-width: 9rem;
+            white-space: nowrap;
             text-align: center;
+            line-height: 1.35;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
         #topnav .navigation-menu.nav-light > li:hover > a{
             color: #f57629 !important;
@@ -324,7 +330,9 @@
 
         #topnav.nav-sticky .navigation-menu.nav-light > li > a{
             color: #fff;
-            width: 9rem;
+            width: auto;
+            min-width: 9rem;
+            white-space: nowrap;
             text-align: center;
         }
         #topnav.nav-sticky .navigation-menu.nav-light > li > a:hover{
