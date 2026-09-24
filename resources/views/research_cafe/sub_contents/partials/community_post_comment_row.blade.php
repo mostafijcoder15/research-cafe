@@ -8,10 +8,10 @@
         $cPhoto = $commenterMember->profile_photo ?? null;
         $cRole = 'Member';
     } elseif ($commenterAdmin) {
-        $cName = $commenterAdmin->name ?? 'Admin';
-        $cInitials = strtoupper(substr(preg_replace('/\s+/', '', $cName), 0, 1)) ?: 'AD';
+        $cName = community_official_author_name();
+        $cInitials = community_official_author_initials();
         $cPhoto = null;
-        $cRole = 'Admin';
+        $cRole = '';
         if ($community) {
             $advisorIds = ($community->advisors && $community->advisors->isNotEmpty())
                 ? $community->advisors->pluck('advisor_id')->filter()->map(fn ($id) => (int) $id)->all()

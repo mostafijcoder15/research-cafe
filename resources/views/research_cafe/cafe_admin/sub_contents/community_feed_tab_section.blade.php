@@ -124,149 +124,28 @@
 
 @forelse(($feedItems ?? collect()) as $item)
     @if($item->kind === 'event')
-        @php
-            $event = $item->event;
-            $start = $event->start_date
-                ? \Carbon\Carbon::parse($event->start_date, 'UTC')->setTimezone($feedLocalTz)
-                : null;
-            $end = $event->end_date
-                ? \Carbon\Carbon::parse($event->end_date, 'UTC')->setTimezone($feedLocalTz)
-                : null;
-            $authorName = optional($event->added_by)->name ?? 'Admin';
-            $authorNameParts = preg_split('/\s+/', trim($authorName), -1, PREG_SPLIT_NO_EMPTY) ?: ['A'];
-            $authorInitials = name_initials(
-                $authorNameParts[0],
-                $authorNameParts[count($authorNameParts) - 1]
-            );
-            $goingCount = (int) ($event->event_reg_members_count ?? 0);
-            $attendees = $event->event_reg_members ?? collect();
-            $isOnline = $event->session_format === 'online';
-            $hostName = optional($event->hostMember)->full_name
-                ?: optional($event->hostCompany)->name
-                ?: $authorName;
-            $eventAdmissionType = strtolower(trim((string) ($event->admission_type ?? 'free')));
-            $isFreeEvent = $eventAdmissionType !== 'paid';
-            $isEventRegistered = in_array((int) $event->id, ($bookedEventIds ?? []), true);
-        @endphp
-        <!-- EVENT PREVIEW POST -->
-        <div class="rc-card post event" data-type="events" data-event-id="{{ $event->id }}">
-            <div class="btns">
-                <div class="action_btn" data-tooltip="Edit">
-                    <a href="javascript:void(0)" onclick="editCommunityEvent({{ $event->id }}, this)">
-                        <i class="fi fi-rr-pencil"></i>
-                    </a>
-                </div>
-                <div class="action_btn" data-tooltip="Delete">
-                    <a href="javascript:void(0)" onclick="deleteCommunityEvent({{ $event->id }}, this)">
-                        <i class="fi fi-rr-trash"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="flex-item">
-                <div class="left">
-                    {{ $authorInitials }}
-                </div>
-                <div class="right">
-                    <div class="event-post-meta">
-                        <span class="bold-line-sm">{{ $authorName }}</span>
-                        <span class="item event-post-meta-time">
-                            <i class="fi fi-rr-clock"></i>
-                            {{ $event->created_at ? utc_to_ltz($event->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
-                        </span> 
-                    </div>
-                    <span class="gen-badge dark-blue">Research Café Official</span>
-                </div>
-            </div>
-            <div class="event-body">
-                <div class="event-body-view">
-                    <div class="event-date-box">
-                        <div class="event-month">{{ $start ? $start->format('M') : '—' }}</div>
-                        <div class="event-day">{{ $start ? $start->format('d') : '—' }}</div>
-                        <div class="event-weekday">{{ $start ? $start->format('D') : '—' }}</div>
-                    </div>
-                    <div class="event-info">
-                        <div class="bold-line">{{ $event->title }}</div>
-                        <div class="icon-text mt-0 mb-3">
-                            <span class="gen-badge {{ $isOnline ? 'orange' : 'green' }}">{{ $isOnline ? 'Online' : 'In Person' }}</span>
-                            <span class="item">
-                                <i class="fi fi-rr-clock"></i>
-                                @if($event->start_date && $event->end_date)
-                                    {{ utc_to_ltz($event->start_date, 'g:i A', $feedLocalTz) }}
-                                    –
-                                    {{ utc_to_ltz($event->end_date, 'g:i A', $feedLocalTz) }}
-                                @elseif($event->start_date)
-                                    {{ utc_to_ltz($event->start_date, 'g:i A', $feedLocalTz) }}
-                                @else
-                                    —
-                                @endif
-                            </span>
-                            <span class="item">
-                                <i class="fi {{ $isOnline ? 'fi-rr-computer' : 'fi-rr-marker' }}"></i>
-                                {{ $isOnline ? ($event->venue_session_link ? 'Zoom (link on RSVP)' : 'Online') : ($event->venue_name ?: 'Venue TBA') }}
-                            </span>
-                            <!-- <span class="item">
-                                <i class="fi fi-rr-user"></i>
-                                {{ $hostName }}
-                            </span> -->
-                        </div>
-                        <div class="post-text">{!! nl2br(e($event->summary ?: strip_tags($event->description ?? ''))) !!}</div>
-                    </div>
-                </div>
-                <div class="event-body-edit" style="display:none;"></div>
-            </div>
-            <div class="post-actions event-actions-view">
-                <div class="inner">
-                    @if($goingCount > 0)
-                    <div class="event-attendees">
-                        @foreach($attendees->take(4) as $i => $reg)
-                            @php
-                                $m = $reg->member;
-                                $ini = $m ? $m->initials : 'NA';
-                                $color = $avatarColors[$i % count($avatarColors)];
-                            @endphp
-                            <div class="attendee-av {{ $color }}">{{ $ini }}</div>
-                        @endforeach
-                    </div>
-                    @endif
-                    <span class="event-rsvp-count" data-event-id="{{ $event->id }}">
-                        @if($goingCount > 0)
-                            +{{ $goingCount }} going
-                        @else
-                            No Registration
-                        @endif
-                    </span>
-                    @if($isFreeEvent)
-                        <button type="button"
-                            class="btn gen_btn rsvp {{ $isEventRegistered ? 'going' : '' }}"
-                            data-event-id="{{ $event->id }}"
-                            data-admission-type="{{ $eventAdmissionType }}"
-                            data-member-id="{{ $registerMemberId ?? '' }}"
-                            onclick="registerCommunityEvent(this)"
-                            @if($isEventRegistered) disabled @endif
-                        >
-                            @if($isEventRegistered)
-                                <i class="fi fi-rr-check-circle"></i> Registered
-                            @else
-                                <i class="fi fi-rr-check"></i> Register
-                            @endif
-                        </button>
-                    @endif
-                </div>
-            </div>
-        </div>
+        @include('research_cafe.sub_contents.partials.community_event_post_new', [
+            'event' => $item->event,
+            'feedLocalTz' => $feedLocalTz,
+            'feedDateFormat' => $feedDateFormat,
+            'avatarColors' => $avatarColors,
+            'bookedEventIds' => $bookedEventIds ?? [],
+            'registerMemberId' => $registerMemberId ?? '',
+            'feedFilterDataType' => 'events',
+        ])
     @else
         @php
             $post = $item->post;
             $author = $post->member;
             $authorName = $author
                 ? $author->full_name
-                : (optional($post->createdBy)->name ?? 'Research Café Official');
+                : (optional($post->createdBy)->name ?? community_official_author_name());
             $authorNameParts = preg_split('/\s+/', trim($authorName), -1, PREG_SPLIT_NO_EMPTY) ?: ['A'];
             $authorInitials = $author
                 ? $author->initials
                 : name_initials($authorNameParts[0], $authorNameParts[count($authorNameParts) - 1]);
             $hasPhoto = $author && !empty($author->profile_photo);
-            $roleBadge = ['label' => 'Research Café Official', 'class' => 'dark-blue'];
+            $roleBadge = ['label' => community_official_author_name(), 'class' => 'dark-blue'];
             if ($author) {
                 if (in_array($author->id, $advisorIds, true) || (int) $community->advisor_id === (int) $author->id) {
                     $roleBadge = ['label' => 'Advisor', 'class' => 'dark-blue'];

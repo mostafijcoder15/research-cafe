@@ -1597,6 +1597,7 @@ class AjaxController extends Controller
                 'registration_deadline_online' => 'nullable|date|before:start_date_online',
                 'session_format'     => 'required|in:online,in_person',
                 'admission_type'     => 'required|in:free,paid',
+                'banner'             => 'nullable|image|dimensions:min_width=1200,min_height=630',
             ];
 
             if($req->admission_type == 'paid'){
@@ -1631,6 +1632,8 @@ class AjaxController extends Controller
                 'admission_type.required' => 'Admission type is required.',
                 'admission_amount.required' => 'Ticket price field is required.',
                 'admission_currency.required' => 'Currency field is required.',
+                'banner.image' => 'Banner must be an image file.',
+                'banner.dimensions' => 'Banner must be at least 1200×630 pixels.',
 
             ]);
 
@@ -1692,6 +1695,15 @@ class AjaxController extends Controller
                 }
             }
 
+            if ($req->banner instanceof \Illuminate\Http\UploadedFile) {
+                $media = upload_aws_media($req->banner, [
+                    'model' => get_class($event),
+                    'model_id' => $event->id,
+                    'document_type' => 'event_banner',
+                ]);
+                $event->update(['banner' => $media->id]);
+            }
+
             return response([
                 'msg'=>'Community event saved successfully.',
             ]);
@@ -1709,6 +1721,8 @@ class AjaxController extends Controller
                 'registration_deadline_online' => 'nullable|date|before:start_date_online',
                 'session_format'     => 'required|in:online,in_person',
                 'admission_type'     => 'required|in:free,paid',
+                'banner'             => 'nullable|image|dimensions:min_width=1200,min_height=630',
+                'remove_banner'      => 'nullable|in:0,1',
             ];
 
             if($req->admission_type == 'paid'){
@@ -1743,6 +1757,8 @@ class AjaxController extends Controller
                 'admission_type.required' => 'Admission type is required.',
                 'admission_amount.required' => 'Ticket price field is required.',
                 'admission_currency.required' => 'Currency field is required.',
+                'banner.image' => 'Banner must be an image file.',
+                'banner.dimensions' => 'Banner must be at least 1200×630 pixels.',
 
             ]);
 
@@ -1816,6 +1832,25 @@ class AjaxController extends Controller
                 }
             }
 
+            if ($req->banner instanceof \Illuminate\Http\UploadedFile) {
+                if ($editEvent->banner) {
+                    delete_aws_media($editEvent->banner);
+                }
+
+                $media = upload_aws_media($req->banner, [
+                    'model' => get_class($editEvent),
+                    'model_id' => $editEvent->id,
+                    'document_type' => 'event_banner',
+                ]);
+
+                $editEvent->update(['banner' => $media->id]);
+            } elseif ((string) $req->input('remove_banner') === '1') {
+                if ($editEvent->banner) {
+                    delete_aws_media($editEvent->banner);
+                }
+
+                $editEvent->update(['banner' => null]);
+            }
 
             return response([
                 'msg'=>'Community event updated successfully.',

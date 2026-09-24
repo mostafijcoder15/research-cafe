@@ -67,6 +67,112 @@ if(!function_exists('name_initials')){
 	}
 }
 
+if (!function_exists('community_official_author_name')) {
+    function community_official_author_name(): string
+    {
+        return 'Research Café';
+    }
+}
+
+if (!function_exists('community_official_author_initials')) {
+    function community_official_author_initials(): string
+    {
+        return 'RC';
+    }
+}
+
+if (!function_exists('community_official_author_badge_label')) {
+    function community_official_author_badge_label(): string
+    {
+        return 'Research Admission';
+    }
+}
+
+if (!function_exists('community_member_role_badge')) {
+    /**
+     * @param \App\Models\ResearchCafe $member
+     * @param \App\Models\Community|null $community
+     * @return array{label: string, class: string}
+     */
+    function community_member_role_badge($member, $community = null): array
+    {
+        if (!$community) {
+            return ['label' => 'Member', 'class' => ''];
+        }
+
+        $advisorIds = ($community->advisors && $community->advisors->isNotEmpty())
+            ? $community->advisors->pluck('advisor_id')->filter()->all()
+            : array_filter([$community->advisor_id]);
+
+        if (in_array($member->id, $advisorIds, true) || (int) $community->advisor_id === (int) $member->id) {
+            return ['label' => 'Advisor', 'class' => 'dark-blue'];
+        }
+        if ((int) $community->ambassador_id === (int) $member->id) {
+            return ['label' => 'Ambassador', 'class' => 'red'];
+        }
+        if ((int) $community->secretary_id === (int) $member->id) {
+            return ['label' => 'Secretary', 'class' => ''];
+        }
+
+        return ['label' => 'Member', 'class' => ''];
+    }
+}
+
+if (!function_exists('community_post_author_display')) {
+    /**
+     * @param \App\Models\ResearchCafe|null $member
+     * @return array{name: string, initials: string, is_official: bool}
+     */
+    function community_post_author_display($member = null): array
+    {
+        if ($member) {
+            return [
+                'name' => $member->full_name,
+                'initials' => $member->initials,
+                'is_official' => false,
+            ];
+        }
+
+        return [
+            'name' => community_official_author_name(),
+            'initials' => community_official_author_initials(),
+            'is_official' => true,
+        ];
+    }
+}
+
+if (!function_exists('community_event_author_display')) {
+    /**
+     * @param \App\Models\Event $event
+     * @return array{name: string, initials: string, is_official: bool}
+     */
+    function community_event_author_display($event): array
+    {
+        if (!empty($event->created_by)) {
+            return [
+                'name' => community_official_author_name(),
+                'initials' => community_official_author_initials(),
+                'is_official' => true,
+            ];
+        }
+
+        $host = $event->hostMember ?? null;
+        if ($host) {
+            return [
+                'name' => $host->full_name,
+                'initials' => $host->initials,
+                'is_official' => false,
+            ];
+        }
+
+        return [
+            'name' => community_official_author_name(),
+            'initials' => community_official_author_initials(),
+            'is_official' => true,
+        ];
+    }
+}
+
  
 
 if(!function_exists('profile_permission')){
@@ -100,9 +206,13 @@ function utc_to_ltz($time_str, $format='d M Y g:i A', $tz=NULL){
 
     if(empty($tz)) $tz=local_tz();
 
-    return \Carbon\Carbon::parse(
-        $time_str, 'UTC'
-    )->setTimezone($tz)->format($format);
+    if ($time_str instanceof \Carbon\CarbonInterface) {
+        $time = $time_str->copy()->utc();
+    } else {
+        $time = \Carbon\Carbon::parse($time_str, 'UTC');
+    }
+
+    return $time->setTimezone($tz)->format($format);
 
 }
 

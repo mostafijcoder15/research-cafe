@@ -721,6 +721,7 @@ class SubContentController extends Controller
 
             $communityEvents = Event::with([
                     'added_by',
+                    'audiences',
                     'hostMember',
                     'hostCompany',
                     'event_reg_members' => function ($q) {

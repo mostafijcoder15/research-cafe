@@ -476,6 +476,7 @@ class SubContentController extends Controller
 
             $communityEvents = Event::with([
                 'added_by',
+                'audiences',
                 'hostMember',
                 'hostCompany',
                 'event_reg_members' => function ($q) {
@@ -551,6 +552,7 @@ class SubContentController extends Controller
             ];
         } elseif ($name === 'community_event_tab_section') {
             $community = Community::findOrFail($req->community_id);
+            $cafeUser = Auth::guard('researchcafe')->user();
 
             $communityEvents = Event::where('community_id', $community->id)
                 ->where('status', 1)
@@ -560,6 +562,7 @@ class SubContentController extends Controller
                 ->with([
                     'audiences',
                     'added_by',
+                    'hostMember',
                     'event_reg_members' => function ($q) {
                         $q->with('member')->limit(4);
                     },
@@ -572,6 +575,7 @@ class SubContentController extends Controller
 
             $data = [
                 'community' => $community,
+                'cafeUser' => $cafeUser,
                 'communityEvents' => $communityEvents,
                 'allEventsCount' => $communityEvents->count(),
                 'onlineEventsCount' => $communityEvents->where('session_format', 'online')->count(),

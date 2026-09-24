@@ -107,6 +107,7 @@ class CafeCommunityGroupAjaxHandler
             'registration_deadline_online' => 'nullable|date|before:start_date_online',
             'session_format'     => 'required|in:online,in_person',
             'admission_type'     => 'required|in:free,paid',
+            'banner'             => 'nullable|image|dimensions:min_width=1200,min_height=630',
         ];
 
         if ($req->admission_type == 'paid') {
@@ -120,7 +121,10 @@ class CafeCommunityGroupAjaxHandler
             $rules['venue_name'] = 'required';
         }
 
-        $validator = \Validator::make($req->all(), $rules);
+        $validator = \Validator::make($req->all(), $rules, [
+            'banner.image' => 'Banner must be an image file.',
+            'banner.dimensions' => 'Banner must be at least 1200×630 pixels.',
+        ]);
 
         if ($validator->fails()) {
             return response(['msg' => $validator->errors()->first()], 422);
@@ -167,6 +171,8 @@ class CafeCommunityGroupAjaxHandler
             }
         }
 
+        $this->syncCommunityEventBanner($req, $event);
+
         return response(['msg' => 'Community event saved successfully.']);
     }
 
@@ -183,6 +189,8 @@ class CafeCommunityGroupAjaxHandler
             'registration_deadline_online' => 'nullable|date|before:start_date_online',
             'session_format'     => 'required|in:online,in_person',
             'admission_type'     => 'required|in:free,paid',
+            'banner'             => 'nullable|image|dimensions:min_width=1200,min_height=630',
+            'remove_banner'      => 'nullable|in:0,1',
         ];
 
         if ($req->admission_type == 'paid') {
@@ -196,7 +204,10 @@ class CafeCommunityGroupAjaxHandler
             $rules['venue_name'] = 'required';
         }
 
-        $validator = \Validator::make($req->all(), $rules);
+        $validator = \Validator::make($req->all(), $rules, [
+            'banner.image' => 'Banner must be an image file.',
+            'banner.dimensions' => 'Banner must be at least 1200×630 pixels.',
+        ]);
 
         if ($validator->fails()) {
             return response(['msg' => $validator->errors()->first()], 422);
@@ -252,7 +263,36 @@ class CafeCommunityGroupAjaxHandler
             }
         }
 
+        $this->syncCommunityEventBanner($req, $editEvent);
+
         return response(['msg' => 'Community event updated successfully.']);
+    }
+
+    private function syncCommunityEventBanner(Request $req, Event $event): void
+    {
+        if ($req->banner instanceof \Illuminate\Http\UploadedFile) {
+            if ($event->banner) {
+                delete_aws_media($event->banner);
+            }
+
+            $media = upload_aws_media($req->banner, [
+                'model' => get_class($event),
+                'model_id' => $event->id,
+                'document_type' => 'event_banner',
+            ]);
+
+            $event->update(['banner' => $media->id]);
+
+            return;
+        }
+
+        if ((string) $req->input('remove_banner') === '1') {
+            if ($event->banner) {
+                delete_aws_media($event->banner);
+            }
+
+            $event->update(['banner' => null]);
+        }
     }
 
     private function deleteCommunityEvent(Request $req)

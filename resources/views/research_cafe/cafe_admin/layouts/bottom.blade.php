@@ -152,6 +152,134 @@
         });
 
         } //End of ajax form definition
+
+    window.initCommunityEventBannerField = function (root) {
+        var scope = root && root.querySelector ? root : document;
+        var fields = [];
+        if (root && root.classList && root.classList.contains('community-event-banner-field')) {
+            if (root.getAttribute('data-banner-inited') === '1') {
+                return;
+            }
+            fields = [root];
+        } else {
+            fields = Array.prototype.slice.call(
+                scope.querySelectorAll('.community-event-banner-field:not([data-banner-inited="1"])')
+            );
+        }
+
+        fields.forEach(function (wrap) {
+            wrap.setAttribute('data-banner-inited', '1');
+            var input = wrap.querySelector('[data-banner-input]');
+            var placeholder = wrap.querySelector('[data-banner-placeholder]');
+            var preview = wrap.querySelector('[data-banner-preview]');
+            var removeBtn = wrap.querySelector('[data-banner-remove-btn]');
+            var removeFlag = wrap.querySelector('[data-banner-remove-flag]');
+            var oldBanner = wrap.querySelector('[data-banner-old-url]');
+
+            if (!input || !placeholder || !preview || !removeBtn) {
+                return;
+            }
+
+            function showPreview(src) {
+                placeholder.style.display = 'none';
+                preview.src = src;
+                preview.style.display = 'block';
+                removeBtn.style.display = 'block';
+                if (removeFlag) {
+                    removeFlag.value = '0';
+                }
+            }
+
+            function clearPreview() {
+                input.value = '';
+                preview.src = '';
+                preview.style.display = 'none';
+                placeholder.style.display = 'flex';
+                removeBtn.style.display = 'none';
+            }
+
+            input.addEventListener('change', function () {
+                var file = input.files && input.files[0];
+                if (!file) {
+                    return;
+                }
+
+                var imgCheck = new Image();
+                var objectUrl = URL.createObjectURL(file);
+
+                imgCheck.onload = function () {
+                    var width = imgCheck.width;
+                    var height = imgCheck.height;
+                    URL.revokeObjectURL(objectUrl);
+
+                    if (width < 1200 || height < 630) {
+                        if (typeof pop_up_msg === 'function') {
+                            pop_up_msg('Image must be at least 1200×630. Got ' + width + '×' + height, 'error');
+                        }
+                        input.value = '';
+                        return;
+                    }
+
+                    var reader = new FileReader();
+                    reader.onload = function (ev) {
+                        showPreview(ev.target.result);
+                        if (oldBanner) {
+                            oldBanner.value = '';
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                };
+
+                imgCheck.onerror = function () {
+                    URL.revokeObjectURL(objectUrl);
+                    input.value = '';
+                };
+
+                imgCheck.src = objectUrl;
+            });
+
+            removeBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                clearPreview();
+                if (removeFlag) {
+                    removeFlag.value = '1';
+                }
+                if (oldBanner) {
+                    oldBanner.value = '';
+                }
+            });
+
+            if (preview.getAttribute('data-has-existing') === '1' && preview.getAttribute('src')) {
+                showPreview(preview.getAttribute('src'));
+            }
+        });
+    };
+
+    window.resetCommunityEventBannerField = function (root) {
+        var scope = root && root.querySelector ? root : document;
+        scope.querySelectorAll('.community-event-banner-field').forEach(function (wrap) {
+            wrap.removeAttribute('data-banner-inited');
+            var input = wrap.querySelector('[data-banner-input]');
+            var placeholder = wrap.querySelector('[data-banner-placeholder]');
+            var preview = wrap.querySelector('[data-banner-preview]');
+            var removeBtn = wrap.querySelector('[data-banner-remove-btn]');
+            var removeFlag = wrap.querySelector('[data-banner-remove-flag]');
+            var oldBanner = wrap.querySelector('[data-banner-old-url]');
+            if (input) input.value = '';
+            if (preview) {
+                preview.src = '';
+                preview.style.display = 'none';
+                preview.removeAttribute('data-has-existing');
+            }
+            if (placeholder) placeholder.style.display = 'flex';
+            if (removeBtn) removeBtn.style.display = 'none';
+            if (removeFlag) removeFlag.value = '0';
+            if (oldBanner) oldBanner.value = '';
+        });
+        window.initCommunityEventBannerField(scope);
+    };
+
 </script> 
 
 <script>

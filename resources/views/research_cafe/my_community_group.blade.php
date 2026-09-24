@@ -820,6 +820,9 @@
         margin-right: 6px;
         font-size: 11px;
     }
+    .post .flex-item .right .gen-badge {
+        font-weight: 400;
+    }
     .post.event .event-body .event-date-box .event-month {
         font-size: 10px;
         font-weight: 800;
@@ -1714,7 +1717,7 @@
                             </div>
                         </div>
                         <div class="create-event-form rc-card mb-4" id="community-create-event-wrap">
-                            <form method="POST" action="{{route('ajax-post', ['name'=>'community_event_store'])}}"  class="event_form">
+                            <form method="POST" action="{{route('ajax-post', ['name'=>'community_event_store'])}}" enctype="multipart/form-data" class="event_form">
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                                 <input type="hidden" name="create_type" value="community_event"/>
                                 <input type="hidden" name="community_id" value="{{ $community->id }}"/>
@@ -1723,10 +1726,11 @@
                                         <label class="form-label">Event Title <span class="req">*</span></label>
                                         <input type="text" name="title" class="form-control" id="eTitle" placeholder="e.g. Research Methods Workshop">
                                     </div>
-                                    <div class="col-md-12 form-group mb-3">
+                                    <div class="col-md-6 form-group mb-3">
                                         <label class="form-label">Summary <span class="req">*</span></label>
-                                        <textarea id="summary-input" name="summary" class="form-control" placeholder="Brief overview of what attendees can expect…" oninput="updateSummaryCount(this)" style="resize:none; min-height:50px;"></textarea>
+                                        <textarea id="summary-input" name="summary" class="form-control" placeholder="Brief overview of what attendees can expect…" oninput="updateSummaryCount(this)" style="resize:none; min-height:140px;"></textarea>
                                     </div>
+                                    @include('research_cafe.sub_contents.partials.community_event_banner_field', ['bannerFieldKey' => 'create'])
                                     <div class="col-md-12 form-group mb-3">
                                         <label class="form-label">Description <span class="req">*</span></label>
                                         <textarea
@@ -1993,6 +1997,9 @@
                 );
                 refreshCommunityEventsTab();
                 formEl.reset();
+                if (typeof resetCommunityEventBannerField === 'function') {
+                    resetCommunityEventBannerField(document.getElementById('community-create-event-wrap'));
+                }
                 if (typeof setMinEndDate === 'function') {
                     setMinEndDate(formEl);
                 }
@@ -2558,6 +2565,9 @@
                 if (typeof initQuillEditors === 'function') {
                     initQuillEditors();
                 }
+                if (typeof initCommunityEventBannerField === 'function') {
+                    initCommunityEventBannerField($editSlot.get(0));
+                }
             }
         );
     }
@@ -2854,7 +2864,11 @@
     $("#community-create-event-wrap").hide();
     $(".create-event-btn").click(function(){
         $('#community-feed-edit-event-wrap').empty();
-        $("#community-create-event-wrap").slideToggle(200);
+        $("#community-create-event-wrap").slideToggle(200, function () {
+            if (typeof initCommunityEventBannerField === 'function') {
+                initCommunityEventBannerField(document.getElementById('community-create-event-wrap'));
+            }
+        });
         setMinEndDate(document.querySelector('#community-create-event-wrap form'));
     });
 
@@ -2892,6 +2906,10 @@
         width: '100%',
         dropdownParent: $('#community-create-event-wrap')
     });
+
+    if (typeof initCommunityEventBannerField === 'function') {
+        initCommunityEventBannerField(document.getElementById('community-create-event-wrap'));
+    }
 
     /* ── ADMISSION TYPE ── */
     const admissionType = document.getElementById('admissionType');
