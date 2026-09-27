@@ -642,10 +642,10 @@
                                                         @endif
 
                                                         @php
-                                                            $tz = 'UTC';
-                                                            $now = \Carbon\Carbon::now($tz);
-                                                            $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-                                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                                            $tz = event_timezone($event->time_zone);
+                                                            $now = \Carbon\Carbon::now('UTC');
+                                                            $startDateTime = \Carbon\Carbon::parse($event->start_date, 'UTC');
+                                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, 'UTC');
                                                             $isEnded = $now->greaterThan($endDateTime);
                                                         @endphp
 
@@ -691,11 +691,15 @@
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    {{ $startDateTime->format('d M Y') }}
+                                                    {{ $event->start_date ? \Carbon\Carbon::parse($event->start_date)->format('d M Y') : '' }}
                                                     <span class="light-text d-block">
-                                                        {{ $startDateTime->format('g:i A') }}
-                                                            {{-- -
-                                                        {{ $endDateTime->format('g:i A') }} --}}
+                                                        {{ $event->start_date
+                                                            ? \Carbon\Carbon::parse($event->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
+                                                            : '' }}
+                                                        -
+                                                        {{ $event->end_date
+                                                            ? \Carbon\Carbon::parse($event->end_date, 'UTC')->setTimezone($tz)->format('g:i A')
+                                                            : '' }}
                                                     </span>
                                                     {{-- @if($event->is_live)
                                                         <span class="gen-badge green mt-1">
@@ -803,7 +807,7 @@
                                                         @elseif($event->action_type =='publish')
                                                             <span class="gen-badge green">Published</span>
                                                         @else
-                                                            <span class="gen-badge orange">Saved</span>
+                                                            <span class="gen-badge orange">Pending</span>
                                                         @endif
                                                     @endif
                                                 </td>
@@ -916,10 +920,10 @@
                                                         @endif
 
                                                         @php
-                                                            $tz = 'UTC';
-                                                            $now = \Carbon\Carbon::now($tz);
-                                                            $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-                                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                                            $tz = event_timezone($event->time_zone);
+                                                            $now = \Carbon\Carbon::now('UTC');
+                                                            $startDateTime = \Carbon\Carbon::parse($event->start_date, 'UTC');
+                                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, 'UTC');
                                                             $isEnded = $now->greaterThan($endDateTime);
                                                         @endphp
 
@@ -966,11 +970,15 @@
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    {{ $startDateTime->format('d M Y') }}
+                                                    {{ $event->start_date ? \Carbon\Carbon::parse($event->start_date)->format('d M Y') : '' }}
                                                     <span class="light-text d-block">
-                                                        {{ $startDateTime->format('g:i A') }}
-                                                            {{-- -
-                                                        {{ $endDateTime->format('g:i A') }} --}}
+                                                        {{ $event->start_date
+                                                            ? \Carbon\Carbon::parse($event->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
+                                                            : '' }}
+                                                        -
+                                                        {{ $event->end_date
+                                                            ? \Carbon\Carbon::parse($event->end_date, 'UTC')->setTimezone($tz)->format('g:i A')
+                                                            : '' }}
                                                     </span>
                                                     {{-- @if($event->is_live)
                                                         <span class="gen-badge green mt-1">
@@ -1077,7 +1085,7 @@
                                                         @elseif($event->action_type =='publish')
                                                             <span class="gen-badge green">Published</span>
                                                         @else
-                                                            <span class="gen-badge orange">Saved</span>
+                                                            <span class="gen-badge orange">Pending</span>
                                                         @endif
                                                     @endif
                                                 </td>
@@ -1191,10 +1199,10 @@
                                                         @endif
 
                                                         @php
-                                                            $tz = 'UTC';
-                                                            $now = \Carbon\Carbon::now($tz);
-                                                            $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-                                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                                            $tz = event_timezone($event->time_zone);
+                                                            $now = \Carbon\Carbon::now('UTC');
+                                                            $startDateTime = \Carbon\Carbon::parse($event->start_date, 'UTC');
+                                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, 'UTC');
                                                             $isEnded = $now->greaterThan($endDateTime);
                                                         @endphp
 
@@ -1241,11 +1249,15 @@
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    {{ $startDateTime->format('d M Y') }}
+                                                    {{ $event->start_date ? \Carbon\Carbon::parse($event->start_date)->format('d M Y') : '' }}
                                                     <span class="light-text d-block">
-                                                        {{ $startDateTime->format('g:i A') }}
-                                                            {{-- -
-                                                        {{ $endDateTime->format('g:i A') }} --}}
+                                                        {{ $event->start_date
+                                                            ? \Carbon\Carbon::parse($event->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
+                                                            : '' }}
+                                                        -
+                                                        {{ $event->end_date
+                                                            ? \Carbon\Carbon::parse($event->end_date, 'UTC')->setTimezone($tz)->format('g:i A')
+                                                            : '' }}
                                                     </span>
                                                     {{-- @if($event->is_live)
                                                         <span class="gen-badge green mt-1">
@@ -1352,7 +1364,7 @@
                                                         @elseif($event->action_type =='publish')
                                                             <span class="gen-badge green">Published</span>
                                                         @else
-                                                            <span class="gen-badge orange">Saved</span>
+                                                            <span class="gen-badge orange">Pending</span>
                                                         @endif
                                                     @endif
                                                 </td>
