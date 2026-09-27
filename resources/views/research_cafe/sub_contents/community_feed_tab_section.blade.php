@@ -199,7 +199,8 @@
                                 {{ $post->created_at ? utc_to_ltz($post->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
                             </span>
                         </div>
-                        <span class="gen-badge {{ $roleBadge['class'] }}"><i class="fi fi-rr-user"></i>{{ $roleBadge['label'] }}</span>
+                        {{-- <span class="gen-badge {{ $roleBadge['class'] }}"><i class="fi fi-rr-user"></i>{{ $roleBadge['label'] }}</span> --}}
+                        <span class="">{{ $roleBadge['label'] }}</span>
                     </div>
                 </div>
                 <div class="post-body">
@@ -282,7 +283,8 @@
                                 {{ $post->created_at ? utc_to_ltz($post->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
                             </span>
                         </div>
-                        <span class="gen-badge {{ $roleBadge['class'] }}"><i class="fi fi-rr-user"></i>{{ $roleBadge['label'] }}</span>
+                        {{-- <span class="gen-badge {{ $roleBadge['class'] }}"><i class="fi fi-rr-user"></i>{{ $roleBadge['label'] }}</span> --}}
+                        <span class="">{{ $roleBadge['label'] }}</span>
                         <span class="gen-badge orange ms-1">
                             <i class="fi fi-rr-thumbtack"></i>
                             Pinned
@@ -354,7 +356,8 @@
                                 {{ $post->created_at ? utc_to_ltz($post->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
                             </span>
                         </div>
-                        <span class="gen-badge {{ $roleBadge['class'] }}"><i class="fi fi-rr-user"></i>{{ $roleBadge['label'] }}</span>
+                        {{-- <span class="gen-badge {{ $roleBadge['class'] }}"><i class="fi fi-rr-user"></i>{{ $roleBadge['label'] }}</span> --}}
+                        <span class="">{{ $roleBadge['label'] }}</span>
                     </div>
                 </div>
                 <div class="post-body">
