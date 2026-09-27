@@ -35,13 +35,13 @@
     }
 </style>
 
-<div class="tab-header">
-    <!-- <div>
+{{-- <div class="tab-header">
+    <div>
         <div class="bold-line">Approval Waiting Members</div>
         <div class="light-text">{{ $community->groupMembers->count() }} members waiting for approval</div>
-    </div> -->
-    {{-- <input class="members-search" placeholder="Search members…"/> --}}
-</div>
+    </div>
+    <input class="members-search" placeholder="Search members…"/>
+</div> --}}
 <div class="rc-card mb-4">
     <div class="card-header-rc with-sub">
         <div class="card-icon">

@@ -168,10 +168,10 @@
         font-weight: 600;
         color: var(--text);
     }
-    .box .gen-badge.upcoming{
+    .box .upcoming{
         position: absolute;
         right: 1.125rem;
-        top: 1.125rem;
+        top: 0.5rem;
     }
     .box .box-body {
         display: flex;
@@ -911,7 +911,7 @@
                                 <div class="part">
                                     <div class="uppercase-title">What's Next</div>
                                     @if($upcomingCount > 0)
-                                        <span class="gen-badge upcoming">{{ $upcomingCount }} Upcoming</span>
+                                        <span class="upcoming light-text">{{ $upcomingCount }} Upcoming</span>
                                         @foreach($upcomingEvents as $event)
                                             @php
                                                 $startDateTime = \Carbon\Carbon::parse($event->start_date);
