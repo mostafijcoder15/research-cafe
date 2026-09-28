@@ -8,8 +8,9 @@
         $cRole = 'Member';
     } elseif ($commenterAdmin) {
         $cName = $commenterAdmin->name ?? 'Admin';
-        $cInitials = strtoupper(substr(preg_replace('/\s+/', '', $cName), 0, 2)) ?: 'AD';
-        $cPhoto = null;
+        $adminNameParts = preg_split('/\s+/', trim((string) $cName), -1, PREG_SPLIT_NO_EMPTY) ?: ['A'];
+        $cInitials = name_initials($adminNameParts[0], $adminNameParts[count($adminNameParts) - 1]);
+        $cPhoto = $commenterAdmin->attachment_id ?? null;
         $cRole = 'Admin';
         if ($community) {
             $advisorIds = ($community->advisors && $community->advisors->isNotEmpty())

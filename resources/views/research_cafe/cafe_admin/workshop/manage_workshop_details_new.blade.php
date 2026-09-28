@@ -1835,19 +1835,33 @@
                         <div class="rc-card pb mb-4">
                             <div class="sec-label sec-label--tight">Workshop Info</div>
                             <div class="info-list">
-                                @php $tz = event_timezone($workshopDetails->time_zone); @endphp
+                                @php
+                                    $hostTz = event_timezone($workshopDetails->time_zone);
+                                    $adminTz = local_tz($adminUser ?? auth('admin')->user());
+                                @endphp
                                 <div class="info-row">
                                 <i class="fi fi-rr-calendar info-icon"></i>
                                 <span class="info-key">Date</span>
-                                <span class="info-val">{{ $workshopDetails->start_date ?  \Carbon\Carbon::parse($workshopDetails->start_date)->format('d M Y') : ''}}</span>
+                                <span class="info-val">{{ $workshopDetails->start_date
+                                    ? utc_to_ltz($workshopDetails->start_date, 'd M Y', $hostTz)
+                                    : '' }}</span>
                                 </div>
                                 <div class="info-row">
                                     <i class="fi fi-rr-clock info-icon"></i>
-                                    <span class="info-key">Time</span>
+                                    <span class="info-key">Host Local Time</span>
                                     <span class="info-val">
-                                        {{ \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A') }}
-                                            -  
-                                        {{  \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')->setTimezone($tz)->format('g:i A')  }}
+                                        {{ utc_to_ltz($workshopDetails->start_date, 'g:i A', $hostTz) }}
+                                        -
+                                        {{ utc_to_ltz($workshopDetails->end_date, 'g:i A', $hostTz) }}
+                                    </span>
+                                </div>
+                                <div class="info-row">
+                                    <i class="fi fi-rr-clock info-icon"></i>
+                                    <span class="info-key">Your Local Time</span>
+                                    <span class="info-val">
+                                        {{ utc_to_ltz($workshopDetails->start_date, 'g:i A', $adminTz) }}
+                                        -
+                                        {{ utc_to_ltz($workshopDetails->end_date, 'g:i A', $adminTz) }}
                                     </span>
                                 </div>
                                 <div class="info-row">
@@ -1859,9 +1873,9 @@
                                     <i class="fi fi-rr-hourglass info-icon"></i>
                                     <span class="info-key">Duration</span>
                                     @php  
-                                        $start = \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')->setTimezone($tz);
+                                        $start = \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')->setTimezone($hostTz);
 
-                                        $end = \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')->setTimezone($tz);
+                                        $end = \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')->setTimezone($hostTz);
 
                                         if ($start && $end && $end->lessThan($start)) {
                                             $end->addDay(); // handle overnight event

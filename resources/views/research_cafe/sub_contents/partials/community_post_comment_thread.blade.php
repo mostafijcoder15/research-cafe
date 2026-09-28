@@ -1,7 +1,7 @@
 @php
     $threadUser = $cafeUser ?? auth('researchcafe')->user();
-    $adminName = trim(($threadUser->first_name ?? '') . ' ' . ($threadUser->last_name ?? '')) ?: 'Member';
-    $adminInitials = strtoupper(substr(preg_replace('/\s+/', '', $adminName), 0, 1)) ?: 'AD';
+    $threadPhoto = $threadUser->profile_photo ?? null;
+    $threadInitials = $threadUser ? ($threadUser->initials ?: 'M') : 'M';
 @endphp
 <div class="comment-thread" id="{{ $commentId }}" data-post-id="{{ $post->id }}">
     <div class="comment-list" style="display:none;" data-collapsed="1">
@@ -16,8 +16,14 @@
         @endforeach
     </div>
     <div class="comment-input-row">
-        <div class="comment-input-av">{{ $adminInitials }}</div>
-        <input class="form-control comment-input" placeholder="Write a comment…" maxlength="2000" onkeydown="if(event.key==='Enter'){event.preventDefault();submitComment(this);}"/>
+        <div class="comment-input-av">
+            @if(!empty($threadPhoto))
+                <img src="{{ tmp_aws_media($threadPhoto) }}" class="img-fluid" alt="User">
+            @else
+                {{ $threadInitials }}
+            @endif
+        </div>
+        <input class="form-control comment-input" placeholder="Write a comment" maxlength="2000" onkeydown="if(event.key==='Enter'){event.preventDefault();submitComment(this);}"/>
         <button type="button" class="btn btn-outline" onclick="submitComment(this)">Post</button>
     </div>
 </div>
