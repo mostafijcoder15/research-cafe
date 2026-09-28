@@ -1135,13 +1135,60 @@ class AjaxController extends Controller
                 return response(['msg' => 'Invalid permission value.'], 422);
             }
 
-            $member->has_community_ambassador_advisor_access = $status;
+            $member->has_community_ambassador_access = $status;
+            $member->has_community_advisor_access = $status;
             $member->save();
 
             return response()->json([
                 'msg' => $status === 1
-                    ? 'Ambassador/Advisor access enabled.'
-                    : 'Ambassador/Advisor access disabled.',
+                    ? 'Ambassador and Advisor community access enabled.'
+                    : 'Ambassador and Advisor community access disabled.',
+            ]);
+        }elseif($name=="community_ambassador_settings"){
+
+            $member = ResearchCafe::find($req->id);
+
+            if (!$member) {
+                return response()->json([
+                    'msg' => 'Member not found!'
+                ], 404);
+            }
+
+            $status = (int) $req->status;
+            if (!in_array($status, [0, 1], true)) {
+                return response(['msg' => 'Invalid permission value.'], 422);
+            }
+
+            $member->has_community_ambassador_access = $status;
+            $member->save();
+
+            return response()->json([
+                'msg' => $status === 1
+                    ? 'Ambassador community access enabled.'
+                    : 'Ambassador community access disabled.',
+            ]);
+        }elseif($name=="community_advisor_settings"){
+
+            $member = ResearchCafe::find($req->id);
+
+            if (!$member) {
+                return response()->json([
+                    'msg' => 'Member not found!'
+                ], 404);
+            }
+
+            $status = (int) $req->status;
+            if (!in_array($status, [0, 1], true)) {
+                return response(['msg' => 'Invalid permission value.'], 422);
+            }
+
+            $member->has_community_advisor_access = $status;
+            $member->save();
+
+            return response()->json([
+                'msg' => $status === 1
+                    ? 'Advisor community access enabled.'
+                    : 'Advisor community access disabled.',
             ]);
         }elseif($name=="community_secretary_settings"){
 

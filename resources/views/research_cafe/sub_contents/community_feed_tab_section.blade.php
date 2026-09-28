@@ -140,6 +140,7 @@
             $postAuthor = community_post_author_display($author);
             $authorName = $postAuthor['name'];
             $authorInitials = $postAuthor['initials'];
+            $isOfficialAuthor = $postAuthor['is_official'];
             $hasPhoto = $author && !empty($author->profile_photo);
             $roleBadge = $author
                 ? community_member_role_badge($author, $community)
@@ -192,15 +193,14 @@
                         @endif
                     </div>
                     <div class="right">
-                        <div class="event-post-meta">
-                            <span class="bold-line-sm">{{ $authorName }}</span>
-                            <span class="item event-post-meta-time">
-                                <i class="fi fi-rr-clock"></i>
-                                {{ $post->created_at ? utc_to_ltz($post->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
-                            </span>
-                        </div>
-                        {{-- <span class="gen-badge {{ $roleBadge['class'] }}"><i class="fi fi-rr-user"></i>{{ $roleBadge['label'] }}</span> --}}
-                        <span class="">{{ $roleBadge['label'] }}</span>
+                        @include('research_cafe.sub_contents.partials.community_feed_post_author_meta', [
+                            'authorName' => $authorName,
+                            'roleBadge' => $roleBadge,
+                            'isOfficialAuthor' => $isOfficialAuthor,
+                            'postCreatedAt' => $post->created_at,
+                            'feedLocalTz' => $feedLocalTz,
+                            'feedDateFormat' => $feedDateFormat,
+                        ])
                     </div>
                 </div>
                 <div class="post-body">
@@ -276,15 +276,14 @@
                         @endif
                     </div>
                     <div class="right">
-                        <div class="event-post-meta">
-                            <span class="bold-line-sm">{{ $authorName }}</span>
-                            <span class="item event-post-meta-time">
-                                <i class="fi fi-rr-clock"></i>
-                                {{ $post->created_at ? utc_to_ltz($post->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
-                            </span>
-                        </div>
-                        {{-- <span class="gen-badge {{ $roleBadge['class'] }}"><i class="fi fi-rr-user"></i>{{ $roleBadge['label'] }}</span> --}}
-                        <span class="">{{ $roleBadge['label'] }}</span>
+                        @include('research_cafe.sub_contents.partials.community_feed_post_author_meta', [
+                            'authorName' => $authorName,
+                            'roleBadge' => $roleBadge,
+                            'isOfficialAuthor' => $isOfficialAuthor,
+                            'postCreatedAt' => $post->created_at,
+                            'feedLocalTz' => $feedLocalTz,
+                            'feedDateFormat' => $feedDateFormat,
+                        ])
                         <span class="gen-badge orange ms-1">
                             <i class="fi fi-rr-thumbtack"></i>
                             Pinned
@@ -349,15 +348,14 @@
                         @endif
                     </div>
                     <div class="right">
-                        <div class="event-post-meta">
-                            <span class="bold-line-sm">{{ $authorName }}</span>
-                            <span class="item event-post-meta-time">
-                                <i class="fi fi-rr-clock"></i>
-                                {{ $post->created_at ? utc_to_ltz($post->created_at, $feedDateFormat, $feedLocalTz) : '—' }}
-                            </span>
-                        </div>
-                        {{-- <span class="gen-badge {{ $roleBadge['class'] }}"><i class="fi fi-rr-user"></i>{{ $roleBadge['label'] }}</span> --}}
-                        <span class="">{{ $roleBadge['label'] }}</span>
+                        @include('research_cafe.sub_contents.partials.community_feed_post_author_meta', [
+                            'authorName' => $authorName,
+                            'roleBadge' => $roleBadge,
+                            'isOfficialAuthor' => $isOfficialAuthor,
+                            'postCreatedAt' => $post->created_at,
+                            'feedLocalTz' => $feedLocalTz,
+                            'feedDateFormat' => $feedDateFormat,
+                        ])
                     </div>
                 </div>
                 <div class="post-body">

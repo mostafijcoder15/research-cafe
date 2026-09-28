@@ -150,13 +150,16 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-inline-flex flex-column gap-1 align-items-center">
-                                            @if((int) ($row->has_community_ambassador_advisor_access ?? 0) === 1)
-                                                <span class="gen-badge dark-blue">Ambassador/Advisor</span>
+                                            @if($row->hasCommunityAmbassadorAccess())
+                                                <span class="gen-badge red">Ambassador</span>
+                                            @endif
+                                            @if($row->hasCommunityAdvisorAccess())
+                                                <span class="gen-badge dark-blue">Advisor</span>
                                             @endif
                                             @if((int) ($row->has_community_secretary_access ?? 0) === 1)
                                                 <span class="gen-badge country">Secretary</span>
                                             @endif
-                                            @if((int) ($row->has_community_ambassador_advisor_access ?? 0) !== 1 && (int) ($row->has_community_secretary_access ?? 0) !== 1)
+                                            @if(!$row->hasCommunityAmbassadorAccess() && !$row->hasCommunityAdvisorAccess() && (int) ($row->has_community_secretary_access ?? 0) !== 1)
                                                 <span class="text-muted">—</span>
                                             @endif
                                         </div>

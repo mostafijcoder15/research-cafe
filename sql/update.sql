@@ -662,3 +662,19 @@ CREATE TABLE IF NOT EXISTS `campus_suggestions` (
 ALTER TABLE `campus_suggestions`
   ADD COLUMN `rejection_remarks` TEXT NULL AFTER `status`;
 
+ALTER TABLE `research_cafes`
+  ADD COLUMN `has_community_ambassador_access` TINYINT UNSIGNED NOT NULL DEFAULT 0
+  COMMENT '1 = community Ambassador tools; 0 = No'
+  AFTER `has_community_ambassador_advisor_access`,
+  ADD COLUMN `has_community_advisor_access` TINYINT UNSIGNED NOT NULL DEFAULT 0
+  COMMENT '1 = community Advisor tools; 0 = No'
+  AFTER `has_community_ambassador_access`;
+
+UPDATE `research_cafes`
+SET `has_community_ambassador_access` = 1,
+    `has_community_advisor_access` = 1
+WHERE `has_community_ambassador_advisor_access` = 1;
+
+ALTER TABLE `research_cafes`
+  DROP COLUMN `has_community_ambassador_advisor_access`;
+
