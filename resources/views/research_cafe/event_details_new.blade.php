@@ -1191,6 +1191,221 @@ course-page
                 </nav>
             </div>
             <div class="col-md-12">
+
+
+                <style>
+                    .hero.new{
+                        padding-top: 0;
+                        padding-bottom: 24px;
+                        background: #fff;
+                    }
+                    .hero.new .audience-badge{
+                        background: var(--primary);
+                        font-size: 14px;
+                        font-weight: 400;
+                        color: #fff;
+                        border-radius: 20px;
+                        padding: 0 22px;
+                        right: 0;
+                        top: 2rem;
+                        position: absolute;
+                        border-top-right-radius: 0;
+                        border-bottom-right-radius: 0;
+                        z-index: 2;
+                    }
+                    .hero.new .audience-badge span:last-child {
+                        margin-left: 1rem;
+                        padding-left: 1rem;
+                        padding-top: 10px;
+                        padding-bottom: 10px;
+                        border-left: 1px solid #9a95bf;
+                    }
+                    .workshop-page .hero.new .audience-badge {
+                        background: var(--success);
+                    }
+                    .course-page .hero.new .audience-badge {
+                        background: var(--accent-c);
+                    }
+                    .hero.new .hero-banner{
+                        width: 100%;
+                        aspect-ratio: 1200 / 630;
+                        overflow: hidden;
+                        z-index: 2;
+                        position: inherit;
+                        max-height: 250px;
+
+                    }
+                    .hero.new .hero-banner img{
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                        object-fit: cover;
+                        object-position: center;
+                    }
+                    .hero.new .hero-content .info-box {
+                        margin-top: 1rem;
+                    }
+                    .hero.new .hero-content .info-box .sec-eyebrow {
+                        margin-bottom: 0;
+                        margin-right: .75rem;
+                    }
+                    .hero.new .hero-content .info-box .sec-eyebrow::before {
+                        display: none;
+                    }
+                    .hero.new .hero-content .info-box .gen-badge.awaiting-approval {
+                        background: #fbf4d7;
+                        color: #d97706;
+                    }
+                    .workshop-page .hero.new .hero-content .info-box .sec-eyebrow {
+                        color: var(--success);
+                    }
+                    .workshop-page .hero.new .hero-content .info-box .sec-eyebrow::before {
+                        background: var(--success);
+                    }
+                    .course-page .hero.new .hero-content .info-box .sec-eyebrow {
+                        color: var(--accent-c);
+                    }
+                    .course-page .hero.new .hero-content .info-box .sec-eyebrow::before {
+                        background: var(--accent-c);
+                    }
+                    .hero.new .hero-content h1 {
+                        margin-top: 10px;
+                        margin-bottom: 4px;
+                    }
+                    .hero.new .hero-content .hero-sub {
+                        max-width: 100%;
+                    }
+                    .hero.new .hero-content .hero-stat {
+                        box-shadow: none;
+                    }
+                </style>
+
+
+                <div class="hero new">
+                    <div class="hero-rule"></div>
+
+                    <div class="hero-banner">
+                        <img src="{{ asset('web/images/1200360.png') }}" alt="">
+                    </div>
+                    
+                    <span class="gen-badge audience-badge ms-2">
+                        Free
+                        <span>Workshop</span>
+                    </span>
+
+                    <div class="px-4 hero-content">
+                        <div class="info-box">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="sec-eyebrow">Workshop</div>
+                                    
+                                        <span class="gen-badge awaiting-approval">
+                                            Awaiting Approval
+                                        </span>
+                                    
+                                        <span class="gen-badge green">
+                                            <span class="pulse-dot"></span>
+                                            Registration Open
+                                            <span class="mx-1">&bull;</span>
+                                            <span class="days">7 days left</span>
+                                            {{-- <span class="days">Last day</span> --}}
+                                        </span>
+                                    
+                                        <span class="gen-badge red">
+                                            Session End
+                                        </span>
+                                </div>
+                            </div>
+                            
+                        </div>                             
+                        <h1>Lipsum generator: Lorem Ipsum - All the facts</h1>
+                        <p class="hero-sub">
+                            Lipsum generator: Lorem Ipsum - All the facts Lipsum generator: Lorem Ipsum - All the facts Lipsum
+                            generator: Lorem Ipsum - All the facts
+                        </p>
+
+                        <!-- Stats row -->
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="hero-stat">
+                                    <div class="hero-stat-icon">
+                                        <i class="fi fi-rr-calendar"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label mt-0">Date</div>
+                                        <div class="hero-stat-val">07 Oct 2027</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="hero-stat">
+                                    <div class="hero-stat-icon">
+                                        <i class="fi fi-rr-clock"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label mt-0">Time</div>
+                                        <div class="hero-stat-val">9:00 AM - 10:30 AM</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="hero-stat">
+                                    <div class="hero-stat-icon">
+                                        <i class="fi fi-rr-hourglass"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label mt-0">Duration</div>
+                                        <div class="hero-stat-val">1 hr 30 mins</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="hero-stat">
+                                    <div class="hero-stat-icon">
+                                        <i class="fi fi-rr-globe"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label mt-0">Format</div>
+                                        <div class="hero-stat-val">Online</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="status-bar mb-4">
+                    <div class="container-fluid d-flex align-items-center justify-content-between">
+                        <div class="event-by big">
+                            <img
+                                src="https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png"
+                                height="32"
+                                width="32"
+                                alt=""
+                            />
+                            <div class="flex-info">
+                                <div class="flex-label">
+                                <div class="bold-line-sm">Cafe User</div>
+                                You're the Host for this event.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="info-box">
+                                <img
+                                src="http://research-cafe.test/cafe/assets/img/flags/4x3/am.svg"
+                                class="img-fluid"
+                                alt="Flag"
+                                onerror="this.style.display='none';"
+                                />
+                                Armenia members only
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
                 <!-- ── Hero Banner ── -->
                 @php
                     $featuredBannerUrl = '';
@@ -1198,7 +1413,7 @@ course-page
                         $featuredBannerUrl = tmp_aws_media($eventDetails->banner, '') ?: '';
                     }
                 @endphp
-                <div class="hero{{ !empty($featuredBannerUrl) ? ' with-banner' : '' }}"
+                <div class="hero{{ !empty($featuredBannerUrl) ? ' with-banner' : '' }} d-none"
                     @if(!empty($featuredBannerUrl))
                         style="background-image: url('{{ $featuredBannerUrl }}');"
                     @endif
@@ -1457,7 +1672,7 @@ course-page
                     </div>
                 </div>
                 <!-- ── Status Bar ── -->
-                <div class="status-bar mb-4">
+                <div class="status-bar mb-4 d-none">
                     <div class="container-fluid d-flex align-items-center justify-content-between">
                         {{-- <div class="creator-msg">
                             <i class="fi fi-rr-employee-man-alt"></i>
