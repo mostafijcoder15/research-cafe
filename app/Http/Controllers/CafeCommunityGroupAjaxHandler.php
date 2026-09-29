@@ -23,6 +23,7 @@ class CafeCommunityGroupAjaxHandler
         'community_event_update',
         'delete_community_event',
         'community_event_register_free',
+        'community_event_cancel_registration',
         'community_post_store',
         'community_post_update',
         'community_post_like_toggle',
@@ -62,6 +63,9 @@ class CafeCommunityGroupAjaxHandler
         }
         if ($name === 'community_event_register_free') {
             return $this->communityEventRegisterFree($req, $member);
+        }
+        if ($name === 'community_event_cancel_registration') {
+            return $this->communityEventCancelRegistration($req, $member);
         }
         if ($name === 'community_post_store') {
             return $this->communityPostStore($req, $member);
@@ -376,6 +380,55 @@ class CafeCommunityGroupAjaxHandler
         return response([
             'msg' => 'Successfully registered for this event.',
             'registered' => true,
+            'event_id' => (int) $event->id,
+            'member_id' => (int) $member->id,
+            'registrations_count' => (int) SeatReservationMembership::where('event_id', $event->id)->count(),
+        ]);
+    }
+
+    private function communityEventCancelRegistration(Request $req, ResearchCafe $member)
+    {
+        $validator = \Validator::make($req->all(), [
+            'event_id' => 'required|integer|exists:events,id',
+        ]);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $event = Event::where('id', $req->event_id)
+            ->where('create_type', 'community_event')
+            ->where('status', 1)
+            ->where('action_type', 'publish')
+            ->first();
+
+        if (!$event) {
+            return response(['msg' => 'Event not found or not available.'], 404);
+        }
+
+        $admissionType = strtolower(trim((string) ($event->admission_type ?? 'free')));
+        if ($admissionType === 'paid') {
+            return response(['msg' => 'Paid event registrations cannot be cancelled here.'], 422);
+        }
+
+        $booking = SeatReservationMembership::where('event_id', $event->id)
+            ->where('member_id', $member->id)
+            ->first();
+
+        if (!$booking) {
+            return response([
+                'msg' => 'You are not registered for this event.',
+                'registered' => false,
+                'event_id' => (int) $event->id,
+                'registrations_count' => (int) SeatReservationMembership::where('event_id', $event->id)->count(),
+            ], 422);
+        }
+
+        $booking->delete();
+
+        return response([
+            'msg' => 'Your registration has been cancelled.',
+            'registered' => false,
             'event_id' => (int) $event->id,
             'member_id' => (int) $member->id,
             'registrations_count' => (int) SeatReservationMembership::where('event_id', $event->id)->count(),

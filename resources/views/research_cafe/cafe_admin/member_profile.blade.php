@@ -949,64 +949,11 @@
                                             </div>
                                         </form>
                                     </div>
-                                    {{-- <div class="avatar-wrap">
-                                        <div class="avatar-ring">
-                                            <div class="avatar-inner">
-                                                {{ strtoupper(substr($registeredMember->first_name,0,1) . substr($registeredMember->last_name,0,1)) }}
-                                            </div>
-                                        </div>
-                                    </div> --}}
+                                    
                                 </div>
                                 <!-- Name + chips -->
                                 <div class="col hero-info-col px-3">
-                                    {{-- <div class="welcome-flex">
-                                        <div class="left">
-                                            <form class="photo_form" method="POST" action="" enctype="multipart/form-data">
-                                                <div class="user-box">
-
-                                                        <span id="initials" class="d-none">
-                                                            JH
-                                                        </span>
-
-                                                        <img
-                                                        src="{{ asset('web/images/01.jpg') }}"
-                                                        id="profilePreview"
-                                                        class="img-fluid d-none"
-                                                        alt="Profile">
-
-                                                    <div class="image-actions">
-                                                        <label for="profilePhoto" class="upload-btn">
-                                                            <i class="fi fi-rr-camera"></i>
-                                                        </label>
-
-                                                        <button class="upload-btn d-none"
-                                                                id="savePhotoBtn">
-                                                            <i class="fi fi-rr-disk"></i>
-                                                        </button>
-
-                                                    </div>
-
-                                                    <input type="file"
-                                                        id="profilePhoto"
-                                                        name="profile_photo"
-                                                        accept="image/*"
-                                                        hidden>
-                                                </div>
-                                            </form>
-                                        </div>
-                                        <div class="right">
-                                            <h1>Welcome back,<br><span>Jakir Hossain</span></h1>
-                                            <span class="hero-sub">
-                                                <i class="fi fi-rr-first-award"></i>
-                                                Global Membership Position <span class="bold">#7</span>
-                                            </span>
-                                            <span class="hero-sub ms-2">
-                                                <i class="fi fi-rr-marker"></i>
-                                                Your Current Location : <span class="bold">Bangladesh</span>
-                                                <img src="{{ asset('/assets/img/flags/4x3/bd.svg') }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
-                                            </span>
-                                        </div>
-                                    </div> --}}
+                                     
                                     <div class="hero-eyebrow">Member Profile</div>
                                     <div class="hero-name">{{$registeredMember->first_name }} {{$registeredMember->last_name }}</div>
                                     <div class="hero-meta">
@@ -1036,8 +983,11 @@
                                         @if((int) $registeredMember->host_dashboard_access === 2)
                                             <span class="gen-badge consultant">Host</span>
                                         @endif
-                                        <!-- @if((int) ($registeredMember->has_community_ambassador_advisor_access ?? 0) === 1)
-                                            <span class="gen-badge dark-blue">Ambassador/Advisor</span>
+                                        <!-- @if($registeredMember->hasCommunityAmbassadorAccess())
+                                            <span class="gen-badge red">Ambassador</span>
+                                        @endif
+                                        @if($registeredMember->hasCommunityAdvisorAccess())
+                                            <span class="gen-badge dark-blue">Advisor</span>
                                         @endif
                                         @if((int) ($registeredMember->has_community_secretary_access ?? 0) === 1)
                                             <span class="gen-badge country">Secretary</span>
@@ -1383,13 +1333,13 @@
                                     @endif
                                 @endif
 
-                                <div class="toggle-row">
+                                <!-- <div class="toggle-row">
                                     <span class="toggle-label">Consultant of Research Cafe?</span>
                                     <div class="toggle-group">
                                     <button class="tog" onclick="toggle(this,'yes')" data-group="g2">Yes</button>
                                     <button class="tog active-no" onclick="toggle(this,'no')" data-group="g2">No</button>
                                     </div>
-                                </div>
+                                </div> -->
                                 <div class="toggle-row">
                                     <span class="toggle-label">Peer of Research Cafe?</span>
                                     <div class="toggle-group">
@@ -1405,10 +1355,17 @@
                                     </div>
                                 </div>
                                 <div class="toggle-row">
-                                    <span class="toggle-label">Ambassador/Advisor Access to Communities?</span>
+                                    <span class="toggle-label">Ambassador Access to Communities?</span>
                                     <div class="toggle-group">
-                                        <button class="tog {{ (int) ($registeredMember->has_community_ambassador_advisor_access ?? 0) === 1 ? 'active-yes' : '' }}" onclick="toggle_community_ambassador_advisor(this,'yes')" data-id="{{ $registeredMember->id }}" data-group="g2">Yes</button>
-                                        <button class="tog {{ (int) ($registeredMember->has_community_ambassador_advisor_access ?? 0) === 0 ? 'active-no' : '' }}" onclick="toggle_community_ambassador_advisor(this,'no')" data-id="{{ $registeredMember->id }}" data-group="g2">No</button>
+                                        <button class="tog {{ $registeredMember->hasCommunityAmbassadorAccess() ? 'active-yes' : '' }}" onclick="toggle_community_ambassador(this,'yes')" data-id="{{ $registeredMember->id }}">Yes</button>
+                                        <button class="tog {{ !$registeredMember->hasCommunityAmbassadorAccess() ? 'active-no' : '' }}" onclick="toggle_community_ambassador(this,'no')" data-id="{{ $registeredMember->id }}">No</button>
+                                    </div>
+                                </div>
+                                <div class="toggle-row">
+                                    <span class="toggle-label">Advisor Access to Communities?</span>
+                                    <div class="toggle-group">
+                                        <button class="tog {{ $registeredMember->hasCommunityAdvisorAccess() ? 'active-yes' : '' }}" onclick="toggle_community_advisor(this,'yes')" data-id="{{ $registeredMember->id }}">Yes</button>
+                                        <button class="tog {{ !$registeredMember->hasCommunityAdvisorAccess() ? 'active-no' : '' }}" onclick="toggle_community_advisor(this,'no')" data-id="{{ $registeredMember->id }}">No</button>
                                     </div>
                                 </div>
                                 <div class="toggle-row">
@@ -2148,7 +2105,7 @@ $(function(){
         });
     }
 
-    function toggle_community_ambassador_advisor(clicked, val) {
+    function toggle_community_access(clicked, val, ajaxUrl, enableText, disableText) {
 
         const isYes = val === 'yes';
         if (
@@ -2169,9 +2126,7 @@ $(function(){
 
         swal({
             title: "Are you sure?",
-            text: isYes
-                ? "Enable community Ambassador/Advisor access for this member?"
-                : "Disable community Ambassador/Advisor access for this member?",
+            text: isYes ? enableText : disableText,
             type: "warning",
             showCancelButton: true,
             confirmButtonClass: isYes ? "btn-success" : "btn-danger",
@@ -2190,7 +2145,7 @@ $(function(){
 
                 clicked.classList.add(isYes ? 'active-yes' : 'active-no');
 
-                $.post("{{ route('admin.ajax-post', ['name'=>'community_ambassador_advisor_settings']) }}", form_data)
+                $.post(ajaxUrl, form_data)
                 .done(function(res){
                     pop_up_msg(res.msg);
                     setTimeout(function(){
@@ -2203,6 +2158,26 @@ $(function(){
 
             }
         });
+    }
+
+    function toggle_community_ambassador(clicked, val) {
+        toggle_community_access(
+            clicked,
+            val,
+            "{{ route('admin.ajax-post', ['name' => 'community_ambassador_settings']) }}",
+            'Enable community Ambassador access for this member?',
+            'Disable community Ambassador access for this member?'
+        );
+    }
+
+    function toggle_community_advisor(clicked, val) {
+        toggle_community_access(
+            clicked,
+            val,
+            "{{ route('admin.ajax-post', ['name' => 'community_advisor_settings']) }}",
+            'Enable community Advisor access for this member?',
+            'Disable community Advisor access for this member?'
+        );
     }
 
     function toggle_community_secretary(clicked, val) {

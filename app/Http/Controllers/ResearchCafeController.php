@@ -1187,7 +1187,7 @@ class ResearchCafeController extends Controller
 
     public function researchCommunityGroup($id)
     {
-        $community = Community::with(['advisor', 'advisors.advisor', 'secretary', 'ambassador'])
+        $community = Community::with(['advisor', 'advisors.advisor', 'secretary', 'ambassador', 'audiences'])
             ->withCount([
                 'events as all_events_count' => function ($query) {
                     $query->where('status', 1);
@@ -1284,11 +1284,21 @@ class ResearchCafeController extends Controller
             ? (int) Auth::guard('researchcafe')->id()
             : null;
 
+        $audienceLabels = [
+            1 => 'Student',
+            2 => 'PhD Applicant',
+            3 => 'PhD Candidate',
+            4 => 'Post Doctoral Researcher',
+            5 => 'Academic Faculty',
+            6 => 'Research Professional',
+        ];
+
         $data = [
             'community' => $community,
             'type' => $type,
             'upcommingEvents' => $upcommingEvents,
             'registerMemberId' => $registerMemberId,
+            'audienceLabels' => $audienceLabels,
         ];
 
         return view('research_cafe.my_community_group', $data);

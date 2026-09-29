@@ -636,6 +636,9 @@
         flex-shrink: 0;
         background: var(--surface);
     }
+    .post .comment-thread .comment-input-row .comment-input-av img {
+        border-radius: 50%;
+    }
     .post .comment-thread .comment-input-row .form-control {
         border-radius: 20px;
         background: var(--surface);
@@ -1418,13 +1421,21 @@
                                     {{ $community->community_name }}
                                 </h1>
                                 <p class="hero-sub">{{ $community->community_bio }}</p>
+                                @php
+                                    $restrictedLabels = $community->audiences
+                                        ->pluck('audience')
+                                        ->unique()
+                                        ->map(fn ($id) => $audienceLabels[(int) $id] ?? null)
+                                        ->filter()
+                                        ->values();
+                                @endphp
                                 <div class="restricted-box">
                                     <div class="left">
                                         <i class="fi fi-rr-lock"></i>
                                     </div>
                                     <div class="right">
                                         <div class="label">Restricted To</div>
-                                        Student, PhD Applicant, PhD Candidate, Post Doctoral Researcher, Academic Faculty, Research Professional
+                                        {{ $restrictedLabels->isNotEmpty() ? $restrictedLabels->implode(', ') : '—' }}
                                     </div>
                                 </div>
                             </div>
@@ -2199,6 +2210,43 @@
         return n > 0 ? ('+' + n + ' going') : '';
     }
 
+    function syncCommunityEventRegistrationUi(card, eventId, registered, registrationsCount) {
+        if (!card) {
+            return;
+        }
+
+        var registerBtn = card.querySelector('.rsvp[data-event-id="' + eventId + '"]')
+            || card.querySelector('.rsvp');
+        var cancelBtn = card.querySelector('.community-event-cancel-reg[data-event-id="' + eventId + '"]')
+            || card.querySelector('.community-event-cancel-reg');
+
+        if (registerBtn) {
+            if (registered) {
+                registerBtn.className = 'btn gen_btn rsvp going';
+                registerBtn.innerHTML = '<i class="fi fi-rr-badge-check"></i> You\'ve Registered';
+                registerBtn.disabled = true;
+            } else {
+                registerBtn.className = 'btn gen_btn rsvp';
+                registerBtn.innerHTML = '<i class="fi fi-rr-check"></i> Register';
+                registerBtn.disabled = false;
+            }
+        }
+
+        if (cancelBtn) {
+            cancelBtn.style.display = registered ? '' : 'none';
+        }
+
+        if (typeof registrationsCount !== 'undefined') {
+            var countEl = card.querySelector('.event-rsvp-count[data-event-id="' + eventId + '"]')
+                || card.querySelector('.event-rsvp-count');
+            if (countEl) {
+                var label = formatEventRsvpCountLabel(registrationsCount);
+                countEl.textContent = label;
+                countEl.style.display = label ? '' : 'none';
+            }
+        }
+    }
+
     /* ── FREE EVENT REGISTER (seat_reservation_memberships) ── */
     function registerCommunityEvent(btn) {
         if (!btn || btn.classList.contains('going') || btn.disabled) {
@@ -2241,20 +2289,8 @@
 
             $.post("{{ route('ajax-post', ['name' => 'community_event_register_free']) }}", registerPayload)
             .done(function (res) {
-                btn.className = 'btn gen_btn rsvp going';
-                btn.innerHTML = '<i class="fi fi-rr-check-circle"></i> Registered';
-                btn.disabled = true;
-
                 var card = btn.closest('.rc-card');
-                if (card && typeof res.registrations_count !== 'undefined') {
-                    var countEl = card.querySelector('.event-rsvp-count[data-event-id="' + eventId + '"]')
-                        || card.querySelector('.event-rsvp-count');
-                    if (countEl) {
-                        var label = formatEventRsvpCountLabel(res.registrations_count);
-                        countEl.textContent = label;
-                        countEl.style.display = label ? '' : 'none';
-                    }
-                }
+                syncCommunityEventRegistrationUi(card, eventId, true, res.registrations_count);
 
                 if (typeof pop_up_msg === 'function') {
                     pop_up_msg(res.msg || 'Registered successfully.', 'success');
@@ -2264,6 +2300,53 @@
             })
             .fail(function (err) {
                 var msg = typeof err_msg === 'function' ? err_msg(err) : 'Unable to register for this event.';
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg(msg, 'error');
+                }
+            });
+        });
+    }
+
+    function cancelCommunityEventRegistration(btn) {
+        if (!btn) {
+            return;
+        }
+
+        var eventId = btn.getAttribute('data-event-id');
+        if (!eventId) {
+            return;
+        }
+
+        swal({
+            title: 'Cancel registration?',
+            text: 'Are you sure you want to cancel your registration for this event?',
+            type: 'warning',
+            showCancelButton: true,
+            confirmButtonClass: 'btn-danger',
+            cancelButtonClass: 'btn-info',
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No',
+        }, function (isConfirm) {
+            if (!isConfirm) {
+                return;
+            }
+
+            $.post("{{ route('ajax-post', ['name' => 'community_event_cancel_registration']) }}", {
+                _token: "{{ csrf_token() }}",
+                event_id: eventId,
+            })
+            .done(function (res) {
+                var card = btn.closest('.rc-card');
+                syncCommunityEventRegistrationUi(card, eventId, false, res.registrations_count);
+
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg(res.msg || 'Registration cancelled.', 'success');
+                } else if (typeof showToast === 'function') {
+                    showToast(res.msg || 'Registration cancelled.');
+                }
+            })
+            .fail(function (err) {
+                var msg = typeof err_msg === 'function' ? err_msg(err) : 'Unable to cancel registration.';
                 if (typeof pop_up_msg === 'function') {
                     pop_up_msg(msg, 'error');
                 }

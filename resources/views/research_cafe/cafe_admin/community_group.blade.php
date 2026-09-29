@@ -596,6 +596,9 @@
         flex-shrink: 0;
         background: var(--surface);
     }
+    .post .comment-thread .comment-input-row .comment-input-av img {
+        border-radius: 50%;
+    }
     .post .comment-thread .comment-input-row .form-control {
         border-radius: 20px;
         background: var(--surface);

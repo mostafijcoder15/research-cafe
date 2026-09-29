@@ -3,8 +3,7 @@
     $commenterMember = $comment->member;
     if ($commenterMember) {
         $cName = $commenterMember->full_name;
-        // $cInitials = $commenterMember->initials;
-        $cInitials = strtoupper(substr($commenterMember->initials, 0, 1));
+        $cInitials = $commenterMember->initials;
         $cPhoto = $commenterMember->profile_photo ?? null;
         $cRole = 'Member';
     } elseif ($commenterAdmin) {

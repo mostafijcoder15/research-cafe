@@ -1831,24 +1831,33 @@
                         <div class="rc-card pb mb-4">
                             <div class="sec-label sec-label--tight">Course Info</div>
                             <div class="info-list">
-                                @php $tz = event_timezone($courseDetails->time_zone); @endphp
+                                @php
+                                    $hostTz = event_timezone($courseDetails->time_zone);
+                                    $adminTz = local_tz($adminUser ?? auth('admin')->user());
+                                @endphp
                                 <div class="info-row">
                                 <i class="fi fi-rr-calendar info-icon"></i>
                                 <span class="info-key">Date</span>
-                                <span class="info-val">{{ $courseDetails->start_date ?  \Carbon\Carbon::parse($courseDetails->start_date)->format('d M Y') : ''}}</span>
+                                <span class="info-val">{{ $courseDetails->start_date
+                                    ? utc_to_ltz($courseDetails->start_date, 'd M Y', $hostTz)
+                                    : '' }}</span>
                                 </div>
                                 <div class="info-row">
                                     <i class="fi fi-rr-clock info-icon"></i>
-                                    <span class="info-key">Time</span>
+                                    <span class="info-key">Host Local Time</span>
                                     <span class="info-val">
-                                        {{ $courseDetails->start_date 
-                                                ? \Carbon\Carbon::parse($courseDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
-                                                : null }}
-                                            - 
-                                        {{-- {{ utc_to_ltz($courseDetails->end_time, 'g:i A', local_tz($adminUser)) }} --}}
-                                        {{ $courseDetails->end_date 
-                                                ? \Carbon\Carbon::parse($courseDetails->end_date, 'UTC')->setTimezone($tz)->format('g:i A')
-                                                : null }}
+                                        {{ utc_to_ltz($courseDetails->start_date, 'g:i A', $hostTz) }}
+                                        -
+                                        {{ utc_to_ltz($courseDetails->end_date, 'g:i A', $hostTz) }}
+                                    </span>
+                                </div>
+                                <div class="info-row">
+                                    <i class="fi fi-rr-clock info-icon"></i>
+                                    <span class="info-key">Your Local Time</span>
+                                    <span class="info-val">
+                                        {{ utc_to_ltz($courseDetails->start_date, 'g:i A', $adminTz) }}
+                                        -
+                                        {{ utc_to_ltz($courseDetails->end_date, 'g:i A', $adminTz) }}
                                     </span>
                                 </div>
                                 <div class="info-row">
@@ -1858,8 +1867,8 @@
                                 </div>
 
                                 @php
-                                    $startDateTime = \Carbon\Carbon::parse($courseDetails->start_date, $tz);
-                                    $endDateTime = \Carbon\Carbon::parse($courseDetails->end_date, $tz);
+                                    $startDateTime = \Carbon\Carbon::parse($courseDetails->start_date, 'UTC')->setTimezone($hostTz);
+                                    $endDateTime = \Carbon\Carbon::parse($courseDetails->end_date, 'UTC')->setTimezone($hostTz);
                                     if($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
                                         $endDateTime->addDay(); // handle overnight event
                                     }

@@ -256,8 +256,13 @@
                         <i class="fi fi-rr-check"></i> Register
                     @endif
                 </button>
+                <button type="button"
+                    class="gen_btn cancel-btn ms-1 community-event-cancel-reg"
+                    data-event-id="{{ $event->id }}"
+                    onclick="cancelCommunityEventRegistration(this)"
+                    @if(!$isEventRegistered) style="display:none;" @endif
+                >Cancel</button>
             @endif
-            <button class="gen_btn cancel-btn ms-1">Cancel</button>
         </div>
     </div>
 </div>

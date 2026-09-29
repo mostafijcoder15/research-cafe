@@ -2633,9 +2633,9 @@
                                                             <div class="flex-label">{{ optional($latestWorkshop->hostMember)->designation }}</div>
                                                         @endif
                                                         @if(!empty($hostUni) || !empty($hostCountry))
-                                                            <div class="flex-label" style="white-space: nowrap;">
+                                                            <div class="flex-label">
                                                                 @if(!empty($hostUni) && !empty($hostCountry))
-                                                                    {{ $hostUni }}, {{ $hostCountry }}
+                                                                    {{ $hostUni }},<br><span class="d-block">{{ $hostCountry }}</span>
                                                                 @elseif(!empty($hostUni))
                                                                     {{ $hostUni }}
                                                                 @else
@@ -3113,22 +3113,7 @@
                                                             $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
 
                                                         @endphp
-                                                       <br>{{ $hourLabel . $minuteLabel }}
-                                                        {{-- @if($duration->days || $duration->h || $duration->i)
-                                                            &middot;
-                                                            @if($duration->days)
-                                                                {{ $duration->days }}d
-                                                            @endif
-
-                                                            @if($duration->h)
-                                                                {{ $duration->h }}h
-                                                            @endif
-
-                                                            @if($duration->i)
-                                                                {{ $duration->i }}m
-                                                            @endif
-
-                                                        @endif --}}
+                                                       <br>{{ $hourLabel . $minuteLabel }} 
                                                          
                                                     </span>
                                                 </div>
@@ -3216,8 +3201,9 @@
                                                     <div class="flex-label">Instructor </div>
                                                     <div class="bold-line-sm">{{ $hostName }}</div>
                                                     @if(!empty($latestCourse->host_member_id))
-                                                        <div class="flex-label">{{  optional($latestCourse->hostMember)->designation }}</div>
-                                                        <div class="flex-label">{{ $hostUni }} , {{ optional(optional($latestCourse->hostMember)->instituteCountry)->name ?? '' }}</div>
+                                                        <div class="flex-label">{{ optional($latestCourse->hostMember)->designation }}</div>
+                                                        <div class="flex-label">{{ $hostUni }}</div>
+                                                        <div class="flex-label"> {{ optional(optional($latestCourse->hostMember)->instituteCountry)->name ?? '' }}</div>
                                                     @endif
                                                 </div>
                                             </div>
