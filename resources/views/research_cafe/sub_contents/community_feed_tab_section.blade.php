@@ -167,11 +167,17 @@
                 'is_pinned' => (int) ((bool) $post->is_pinned),
                 'has_image' => !empty($post->image),
             ];
+            $canManagePost = community_member_can_manage_post(
+                $cafeUser ?? auth('researchcafe')->user(),
+                $post,
+                $community
+            );
         @endphp
 
         @if($item->kind === 'resource')
             <!-- RESOURCE POST -->
             <div class="rc-card post" data-type="resources" data-post-id="{{ $post->id }}">
+                @if($canManagePost)
                 <div class="btns">
                     <div class="action_btn" data-tooltip="Edit">
                         <a href="javascript:void(0)" onclick='editCommunityPost(@json($editPostPayload), this)'>
@@ -184,6 +190,7 @@
                         </a>
                     </div>
                 </div>
+                @endif
                 <div class="flex-item">
                     <div class="left">
                         @if($hasPhoto)
@@ -255,6 +262,7 @@
         @elseif($item->kind === 'announcement')
             <!-- POST: Pinned announcement -->
             <div class="rc-card post" data-type="announcements" data-post-id="{{ $post->id }}">
+                @if($canManagePost)
                 <div class="btns">
                     <div class="action_btn" data-tooltip="Edit">
                         <a href="javascript:void(0)" onclick='editCommunityPost(@json($editPostPayload), this)'>
@@ -267,6 +275,7 @@
                         </a>
                     </div>
                 </div>
+                @endif
                 <div class="flex-item">
                     <div class="left">
                         @if($hasPhoto)
@@ -327,6 +336,7 @@
         @elseif($item->kind === 'post')
             <!-- REGULAR POST -->
             <div class="rc-card post" data-type="posts" data-post-id="{{ $post->id }}">
+                @if($canManagePost)
                 <div class="btns">
                     <div class="action_btn" data-tooltip="Edit">
                         <a href="javascript:void(0)" onclick='editCommunityPost(@json($editPostPayload), this)'>
@@ -339,6 +349,7 @@
                         </a>
                     </div>
                 </div>
+                @endif
                 <div class="flex-item">
                     <div class="left">
                         @if($hasPhoto)

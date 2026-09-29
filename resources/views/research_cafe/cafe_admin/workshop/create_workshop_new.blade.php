@@ -2206,7 +2206,7 @@ textarea {
                             <div class="rc-card pb mb-3">
                                 <div class="sec-label">Visibility &amp; Tags</div>
                                 <div class="row g-3">
-                                    <div class="form-group col-md-6">
+                                    <div class="form-group col-md-4">
                                         <label class="form-label">Workshop Category</label>
                                         <select class="form-control" name="event_category">
                                             <option selected disabled>Select category</option>
@@ -2218,12 +2218,13 @@ textarea {
                                             <option value="ResearchCon Academic">ResearchCon Academic</option>
                                         </select>
                                     </div>
-                                    <div class="form-group col-md-6">
-                                        <label class="form-label">Featured Workshop</label>
-                                        <div class="check-group">
+                                    <div class="form-group col-md-4 text-md-center">
+                                        <label class="form-label d-block">Featured Workshop</label>
+                                        <div class="check-group d-inline-flex justify-content-center">
                                             <label class="check-item"><input  type="checkbox" name="featured_status"/><span class="check-box"></span> Yes — promote on homepage</label>
                                         </div>
                                     </div>
+                                    @include('research_cafe.cafe_admin.sub_contents.partials.session_type_admin_field')
                                     <div class="form-group col-md-12">
                                         <label class="form-label">Tags <span class="hint">Press Enter to add</span></label>
                                         <div class="tag-input-wrap" id="p1-tags">

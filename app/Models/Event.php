@@ -23,6 +23,11 @@ class Event extends Model
     const FORMAT_ONLINE     = 'online';
     const FORMAT_IN_PERSON  = 'in_person';
 
+    /** Admin-only optional session types (Research Café formats) */
+    const SESSION_TYPE_ESPRESSO = 'espresso';
+    const SESSION_TYPE_DOUBLE_SHOT = 'double_shot';
+    const SESSION_TYPE_CAFE_TALK = 'cafe_talk';
+
     /** Publicly visible workflow statuses (other members) */
     public static function liveActionTypes(): array
     {
@@ -88,6 +93,7 @@ class Event extends Model
         'capacity',
         'max_reservation',
         'event_category',
+        'session_type',
 
         'certificate_completion',
         'certificate_participation',

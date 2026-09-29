@@ -158,11 +158,15 @@ class AjaxController extends Controller
                 return response(['msg'=>$errors[0]], 422);
             }
 
+            $normalizedEmail = normalize_research_cafe_email($req->email);
+            if(research_cafe_email_exists($normalizedEmail)){
+                return response(['msg' => 'This email is already registered. Please log in or use a different email.'], 422);
+            }
 
             $cafeData = new ResearchCafe;
             $cafeData->first_name =$req->first_name;
             $cafeData->last_name =$req->last_name;
-            $cafeData->email =$req->email;
+            $cafeData->email = $normalizedEmail;
             $cafeData->dob = $req->dob ? date('Y-m-d', strtotime($req->dob)) : NULL;
             $cafeData->nationality = $req->nationality;
             $cafeData->gender = $req->gender;

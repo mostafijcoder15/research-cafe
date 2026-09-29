@@ -264,6 +264,14 @@ class AjaxController extends Controller
                 $time_zone = $req->time_zone_ip;
             }
 
+            $sessionType = normalize_event_session_type($req->input('session_type'));
+            if ($req->filled('session_type') && $sessionType === null) {
+                return response(['msg' => 'Please select a valid session type.'], 422);
+            }
+            if ($durationError = validate_event_session_type_duration($sessionType, $start_datetime, $end_datetime)) {
+                return response(['msg' => $durationError], 422);
+            }
+
             if($req->featured_status == 'on'){
                 $featured_status = 1;
             }
@@ -329,6 +337,7 @@ class AjaxController extends Controller
                 'host_member_id'  => $req->host_member_id,
                 'host_company_id' => $req->host_company_id,
                 'event_category' => $req->event_category,
+                'session_type' => $sessionType,
                 'featured_status' => $featured_status ?? 0,
                 'audience_country' => $req->audience_country,
                 'created_by'=> $user->id,
@@ -532,6 +541,14 @@ class AjaxController extends Controller
                 $time_zone = $req->time_zone_ip;
             }
 
+            $sessionType = normalize_event_session_type($req->input('session_type'));
+            if ($req->filled('session_type') && $sessionType === null) {
+                return response(['msg' => 'Please select a valid session type.'], 422);
+            }
+            if ($durationError = validate_event_session_type_duration($sessionType, $start_datetime, $end_datetime)) {
+                return response(['msg' => $durationError], 422);
+            }
+
             if($req->featured_status == 'on'){
                 $featured_status = 1;
             }
@@ -570,6 +587,7 @@ class AjaxController extends Controller
                 'host_member_id'  => $req->host_member_id,
                 'host_company_id' => $req->host_company_id,
                 'event_category' => $req->event_category,
+                'session_type' => $sessionType,
                 'featured_status' => $featured_status ?? 0,
                 'audience_country' => $req->audience_country,
                 'updated_by'=> $user->id,
