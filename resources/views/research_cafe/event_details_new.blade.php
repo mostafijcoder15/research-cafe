@@ -93,7 +93,7 @@
 }
 .status-bar .container-fluid {
 	height: 46px;
-	padding: 0 36px;
+	padding: 0 24px;
 }
 .status-bar .s-dot {
 	width: 6px;
@@ -278,17 +278,20 @@
     margin-top: 2px;
 }
 
+.sec-label::before{
+    display: none;
+}
+
 /* Learn grid */
 .learn-item {
 	display: flex;
-	align-items: flex-start;
-	gap: 10px;
-	background: var(--surface-alt);
-	border-radius: var(--radius-sm);
-	padding: 12px 14px;
-	font-size: 13px;
-	color: var(--text);
-	line-height: 1.5;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 9px;
+    font-weight: 500;
+    color: #585757;
 }
 .learn-item i {
 	color: var(--primary);
@@ -399,9 +402,9 @@
 	font-size: 15px;
 	font-weight: 800;
 	flex-shrink: 0;
-    background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
-    color: #fff;
+    border: 1px solid;
     margin-top: 4px;
+    color: var(--primary);
 }
 .spk-row .spk-ava img {
 	border-radius: 6px;
@@ -699,7 +702,7 @@
 }
 .info-row .info-val {
 	font-size: 13px;
-	font-weight: 600;
+	font-weight: 400;
 	color: var(--navy);
 	line-height: 1.4;
 }
@@ -710,6 +713,10 @@
 }
 
 /* Host card */
+.session-user .spk-row{
+    border-bottom: none;
+    margin-bottom: 0;
+}
 .workshop-page .session-user{
     background: var(--success-soft);
     border: 1px solid var(--border);
@@ -717,9 +724,6 @@
 .course-page .session-user{
     background: var(--accent-soft);
     border: 1px solid var(--border);
-}
-.session-user .spk-row{
-    border-right: 1px solid #e0dcf2;
 }
 .host-sec-title{
     font-size: 12px;
@@ -793,6 +797,14 @@
     right: 68px;
     top: 10px;
 }
+.workshop-page .session-user .spk-row .spk-ava{
+    background: #2e9e61;
+    color: #fff;
+}
+.course-page .session-user .spk-row .spk-ava{
+    background: #c0392b;
+    color: #fff;
+}
 .host-row {
 	display: flex;
 	align-items: center;
@@ -824,6 +836,9 @@
 	font-size: 13px;
 	font-weight: 700;
 	color: var(--text);
+}
+.host-row .host-name .cert-box-val {
+	color: #038b54;
 }
 .host-row .host-role {
 	font-size: 11px;
@@ -962,6 +977,9 @@
 }
 .social{
     gap: 0.5rem;
+    right: 0;
+    position: absolute;
+    top: 0;
 }
 .social a:hover{
     opacity: .5;
@@ -1037,6 +1055,35 @@
     color: #d97706;
 }
 
+.workshop-page .info-row .info-icon, .workshop-page .learn-item i, .workshop-page .host-row .host-ava, .workshop-page .audience-flex-box .meta-item i{
+    color: #2e9e61;
+}
+.course-page .info-row .info-icon, .course-page .learn-item i, .course-page .host-row .host-ava, .course-page .audience-flex-box .meta-item i{
+    color: #c0392b;
+}
+.workshop-page .req-dot{
+    background: #2e9e61;
+}
+.course-page .req-dot{
+    background: #c0392b;
+}
+.workshop-page .spk-row .spk-ava{
+    color: #2e9e61;
+    border-color: #2e9e61;
+}
+.course-page .spk-row .spk-ava{
+    color: #c0392b;
+    border-color: #c0392b;
+}
+.workshop-page .agenda-row .gen-bdg-bold{
+    background: var(--success-soft);
+    color: var(--success);
+}
+.course-page .agenda-row .gen-bdg-bold{
+    background: var(--accent-soft);
+    color: var(--accent-c);
+}
+
 /* For New Fonts */
 section.section{
     font-family: "Inter", sans-serif;
@@ -1070,10 +1117,6 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 .audience-flex-box .meta-item strong {
     font-weight: 500;
 }
-.learn-item {
-    font-weight: 500;
-    color: #585757;
-}
 .req-item {
     font-weight: 500;
     color: #585757;
@@ -1100,10 +1143,6 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
     color: #737578;
     line-height: 1.25;
     font-weight: 300;
-}
-.info-row .info-val {
-    font-weight: 300;
-    color: #585757;
 }
 .act-link {
     font-size: .775rem;
@@ -1233,7 +1272,6 @@ course-page
                         z-index: 2;
                         position: inherit;
                         max-height: 250px;
-
                     }
                     .hero.new .hero-banner img{
                         width: 100%;
@@ -1241,6 +1279,30 @@ course-page
                         display: block;
                         object-fit: cover;
                         object-position: center;
+                    }
+                    .hero.new .hero-banner.no-banner{
+                        background: #433e6b;
+                        max-height: 105px;
+                    }
+                    .hero.new .hero-banner.no-banner::before{
+                        content: "";
+                        position: absolute;
+                        width: 700px;
+                        height: 700px;
+                        top: -540px;
+                        left: 700px;
+                        border-radius: 50%;
+                        background: rgb(56 51 93);
+                    }
+                    .hero.new .hero-banner.no-banner::after{
+                        content: "";
+                        position: absolute;
+                        width: 500px;
+                        height: 600px;
+                        top: -510px;
+                        right: -250px;
+                        border-radius: 50%;
+                        background: #433e6b;
                     }
                     .hero.new .hero-content .info-box {
                         margin-top: 1rem;
@@ -1280,7 +1342,12 @@ course-page
                     }
                 </style>
 
-
+                @php
+                    $featuredBannerUrl = '';
+                    if (!empty($eventDetails->banner)) {
+                        $featuredBannerUrl = tmp_aws_media($eventDetails->banner, '') ?: '';
+                    }
+                @endphp
                 <div class="hero new">
                     <div class="hero-rule"></div>
 
@@ -1288,40 +1355,81 @@ course-page
                         <img src="{{ asset('web/images/1200360.png') }}" alt="">
                     </div>
                     
+                    @php
+                        $isFree = $eventDetails->admission_type === 'free';
+                        $amount = $eventDetails->admission_amount;
+                        $formattedAmount = fmod((float) $amount, 1) == 0
+                            ? number_format((float) $amount, 0)
+                            : number_format((float) $amount, 2);
+                    @endphp
+
                     <span class="gen-badge audience-badge ms-2">
-                        Free
-                        <span>Workshop</span>
+                        @if(!$isFree && !empty($amount))
+                            {{ getCurrencyLabel($eventDetails->admission_currency) }} {{ $formattedAmount }}
+                        @else
+                            Free
+                        @endif
+                        <span>{{ $contentType }}</span>
                     </span>
 
                     <div class="px-4 hero-content">
                         <div class="info-box">
                             <div class="row">
-                                <div class="col-md-12">
-                                    <div class="sec-eyebrow">Workshop</div>
-                                    
+                                @php
+                                    $isOnline = $eventDetails->session_format == 'online';
+                                    $isInPerson = $eventDetails->session_format == 'in_person';
+                                @endphp
+                                <div class="col-md-2">
+                                    @if($isInPerson && !empty($eventDetails->venue_city))
+                                    <div class="icon-text">
+                                        <div class="item">
+                                            <i class="fi fi-rr-marker"></i>
+                                            {{ $eventDetails->venue_city }}
+                                        </div>
+                                    </div>
+                                    @endif
+                                </div>
+                                @php
+                                    $isUnderReview = in_array($eventDetails->action_type, ['pending', 'updated'], true);
+                                    $deadlineInEventTz = event_registration_deadline($eventDetails);
+                                    $daysLeft = event_registration_days_left($eventDetails);
+                                    $registrationClosed = is_event_registration_closed($eventDetails);
+                                    $sessionStartDateTime = event_session_start($eventDetails);
+                                    $sessionEndDateTime = event_session_end($eventDetails);
+                                    $sessionEnded = $sessionStartDateTime && $sessionEndDateTime
+                                        ? \Carbon\Carbon::now('UTC')->greaterThanOrEqualTo($sessionEndDateTime->copy()->utc())
+                                        : false;
+                                @endphp
+                                <div class="col-md-10 text-end">
+                                    @if($isUnderReview)
                                         <span class="gen-badge awaiting-approval">
-                                            Awaiting Approval
+                                            {{ $eventDetails->action_type === 'updated' ? 'Updated — Awaiting Approval' : 'Awaiting Approval' }}
                                         </span>
-                                    
-                                        <span class="gen-badge green">
-                                            <span class="pulse-dot"></span>
-                                            Registration Open
+                                    @elseif(!$registrationClosed)
+                                    <span class="gen-badge green">
+                                        <span class="pulse-dot"></span>
+                                        Registration Open
+                                        @if($daysLeft !== null && $daysLeft >= 0)
                                             <span class="mx-1">&bull;</span>
-                                            <span class="days">7 days left</span>
-                                            {{-- <span class="days">Last day</span> --}}
-                                        </span>
-                                    
-                                        <span class="gen-badge red">
-                                            Session End
-                                        </span>
+                                            @if($daysLeft > 0)
+                                                <span class="days">{{ $daysLeft }} days left</span>
+                                            @else
+                                                <span class="days">Last day</span>
+                                            @endif
+                                        @endif
+                                    </span>
+                                    @else
+                                    <span class="gen-badge red">
+                                        {{ $sessionEnded ? 'Session End' : 'Registration Closed' }}
+                                    </span>
+                                    @endif
                                 </div>
                             </div>
                             
                         </div>                             
-                        <h1>Lipsum generator: Lorem Ipsum - All the facts</h1>
+                        <h1>{{ $eventDetails->title }}</h1>
                         <p class="hero-sub">
-                            Lipsum generator: Lorem Ipsum - All the facts Lipsum generator: Lorem Ipsum - All the facts Lipsum
-                            generator: Lorem Ipsum - All the facts
+                            {{ $eventDetails->summary }}
                         </p>
 
                         <!-- Stats row -->
@@ -1333,7 +1441,7 @@ course-page
                                     </div>
                                     <div>
                                         <div class="stat-label mt-0">Date</div>
-                                        <div class="hero-stat-val">07 Oct 2027</div>
+                                        <div class="hero-stat-val">{{ \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') }}</div>
                                     </div>
                                 </div>
                             </div>
@@ -1344,7 +1452,22 @@ course-page
                                     </div>
                                     <div>
                                         <div class="stat-label mt-0">Time</div>
-                                        <div class="hero-stat-val">9:00 AM - 10:30 AM</div>
+                                        @php
+                                            $tz = event_timezone($eventDetails->time_zone ?? null);
+                                            $now = \Carbon\Carbon::now($tz);
+                                            $startDateTime = event_session_start($eventDetails);
+                                            $endDateTime = event_session_end($eventDetails);
+                                            $isEnded = $startDateTime && $endDateTime
+                                                ? \Carbon\Carbon::now('UTC')->greaterThan($endDateTime->copy()->utc())
+                                                : false;
+                                        @endphp
+                                        <div class="hero-stat-val">
+                                            {{ $startDateTime->format('g:i A') }}
+                                            -
+                                            {{ $endDateTime->format('g:i A') }}
+
+                                            {{-- {{ $eventDetails->time_zone }} --}}
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1355,7 +1478,30 @@ course-page
                                     </div>
                                     <div>
                                         <div class="stat-label mt-0">Duration</div>
-                                        <div class="hero-stat-val">1 hr 30 mins</div>
+                                        @php
+                                            $tz = event_timezone($eventDetails->time_zone);
+
+                                            $start = \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz);
+
+                                            $end = \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')->setTimezone($tz);
+
+                                            if ($start && $end && $end->lessThan($start)) {
+                                                $end->addDay(); // handle overnight event
+                                            }
+                                        @endphp
+                                        <div class="hero-stat-val">
+                                            @if($start && $end)
+                                                @php
+                                                    $diff = $start->diff($end);
+                                                    $hours = $diff->h;
+                                                    $minutes = $diff->i;
+                                                    $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                    $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                @endphp
+
+                                                {{ $hourLabel . $minuteLabel }}
+                                            @endif
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1366,7 +1512,7 @@ course-page
                                     </div>
                                     <div>
                                         <div class="stat-label mt-0">Format</div>
-                                        <div class="hero-stat-val">Online</div>
+                                        <div class="hero-stat-val">{{ $isOnline ? 'Online' : 'In Person' }}</div>
                                     </div>
                                 </div>
                             </div>
@@ -1376,29 +1522,68 @@ course-page
                 <div class="status-bar mb-4">
                     <div class="container-fluid d-flex align-items-center justify-content-between">
                         <div class="event-by big">
-                            <img
-                                src="https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png"
-                                height="32"
-                                width="32"
-                                alt=""
-                            />
+                            @php
+                                $statusBarPhoto = 'https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png';
+                                if (($isCreator ?? false) && !empty($cafeUser?->profile_photo)) {
+                                    $statusBarPhoto = tmp_aws_media($cafeUser->profile_photo);
+                                }
+                            @endphp
+                            <img src="{{ $statusBarPhoto }}" height="32" width="32" alt="">
                             <div class="flex-info">
-                                <div class="flex-label">
-                                <div class="bold-line-sm">Cafe User</div>
-                                You're the Host for this event.
-                                </div>
+                                @if($isCreator ?? false)
+                                    @php
+                                        $roleMeta = [
+                                            'event'    => 'Host',
+                                            'workshop' => 'Tutor',
+                                            'course'   => 'Instructor',
+                                        ];
+                                        $creatorRole = $roleMeta[$eventDetails->create_type] ?? 'Host';
+                                        $sessionWord = $eventDetails->create_type === 'event' ? 'event' : 'session';
+                                    @endphp
+                                    <div class="flex-label">
+                                        <div class="bold-line-sm">
+                                            {{ trim(($cafeUser->first_name ?? '') . ' ' . ($cafeUser->last_name ?? '')) ?: $eventDetails->event_by }}
+                                        </div>
+                                        You're the {{ $creatorRole }} for this {{ $sessionWord }}.
+                                    </div>
+                                @else
+                                    <div class="flex-label">
+                                        {{ $contentType }} By
+                                    </div>
+                                    <div class="bold-line-sm">
+                                       {{  $eventDetails->event_by }}
+                                    </div>
+                                @endif
                             </div>
                         </div>
                         <div class="d-flex align-items-center gap-3">
-                            <div class="info-box">
-                                <img
-                                src="http://research-cafe.test/cafe/assets/img/flags/4x3/am.svg"
-                                class="img-fluid"
-                                alt="Flag"
-                                onerror="this.style.display='none';"
-                                />
-                                Armenia members only
+                            @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
+                                @if($eventDetails->audience_country == 1000 || empty(optional($eventDetails->audienceCountry)->name))
+                                    <div class="info-box">
+                                        <i class="fi fi-rr-square-info"></i>
+                                        Open to all members
+                                    </div>
+                                @else
+                                <div class="info-box">
+                                    @if(cn($eventDetails,'audienceCountry'))
+                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($eventDetails,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                        {{cn($eventDetails,'audienceCountry.name')}} members only
+                                    @endif
+                                </div>
+                                @endif
+                            @endif
+                            {{-- @php
+                                $classType = $eventDetails->action_type == 'publish' ? 'green' : 'orange';
+                            @endphp
+                            <div class="gen-badge {{ $classType }}"><span class="s-dot"></span>
+
+                                {{ $eventDetails->action_type =='publish' ? 'Published' : 'Draft'}}
+
                             </div>
+                            @if($eventDetails->action_type == 'publish')
+                            <div class="s-info">Published at {{ \Carbon\Carbon::parse($eventDetails->published_at)->format('d M Y')}}
+                            </div>
+                            @endif --}}
                         </div>
                     </div>
                 </div>
@@ -1762,7 +1947,7 @@ course-page
                     <!-- ── LEFT COLUMN ── -->
                     <div class="col-12 col-lg-8 col-xl-9">
                         <!-- About -->
-                        <div class="rc-card pb mb-3">
+                        <div class="rc-card pb mb-4">
                             <div class="sec-label">About This {{$contentType}}</div>
                             <div class="row g-2">
                                 <div class="col-md-12">
@@ -1821,19 +2006,15 @@ course-page
                             ($eventDetails->skills && $eventDetails->skills->isNotEmpty()) ||
                             ($eventDetails->requirements && $eventDetails->requirements->isNotEmpty())
                         )
-                            <div class="rc-card pb mb-3">
+                            <div class="rc-card pb mb-4">
                                 @if($eventDetails->learnings && $eventDetails->learnings->isNotEmpty())
                                     <div class="sec-label">What You'll Learn</div>
-                                    <div class="row g-2 mb-3">
-                                        @foreach($eventDetails->learnings as $row)
-                                            <div class="col-12 col-md-6">
-                                                <div class="learn-item">
-                                                    <i class="fi fi-rr-check-circle"></i>
-                                                    {{ $row->learning }}
-                                                </div>
-                                            </div>
-                                        @endforeach
-                                    </div>
+                                    @foreach($eventDetails->learnings as $row)
+                                        <div class="learn-item">
+                                            <i class="fi fi-rr-badge-check"></i>
+                                            {{ $row->learning }}
+                                        </div>
+                                    @endforeach
                                 @endif
                                 @if($eventDetails->skills && $eventDetails->skills->isNotEmpty())
                                     <div class="divider"></div>
@@ -1858,7 +2039,7 @@ course-page
                         @endif
                         <!-- Agenda -->
                         @if($eventDetails->sessions && count($eventDetails->sessions) > 0)
-                            <div class="rc-card pb mb-3">
+                            <div class="rc-card pb mb-4">
                                 <div class="sec-label">Session Agenda</div>
                                 @foreach($eventDetails->sessions as $sns)
                                     <div class="agenda-row">
@@ -1895,7 +2076,7 @@ course-page
                         @endif
                         <!-- Speakers -->
                         @if($eventDetails->speakers && count($eventDetails->speakers) > 0)
-                            <div class="rc-card pb mb-3">
+                            <div class="rc-card pb mb-4">
                                 <div class="sec-label">Session Speakers</div>
                                 @foreach($eventDetails->speakers as $spk)
                                     <div class="spk-row">
@@ -1917,7 +2098,7 @@ course-page
                         @endif
                         @if($eventDetails->host_member_id || $eventDetails->host_company_id)
                             @if($eventDetails->create_type == "workshop" || $eventDetails->create_type == "course")
-                                <div class="rc-card pb mb-3 session-user">
+                                <div class="rc-card pb mb-4 session-user">
                                     <div class="host-sec-title">
                                         @if($isCreator ?? false)
                                             @if($eventDetails->create_type == "workshop")
@@ -1934,7 +2115,7 @@ course-page
                                         @endif
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-5">
+                                        <div class="col-md-12">
                                             @php
                                                 $member = $eventDetails->hostMember;
                                                 $company = $eventDetails->hostCompany;
@@ -1993,17 +2174,16 @@ course-page
                                                     @endif
                                                 </div>
                                             </div>
-                                        </div>
-                                        @if($eventDetails->host_member_id && $member && $host)
-                                            <div class="col-md-7">
-                                                <div class="info-row d-block">
+
+                                            @if($eventDetails->host_member_id && $member && $host)
+                                                <div class="info-row d-block pt-0">
                                                     <div class="info-key">Bio / Areas of Expertise</div>
                                                     <div class="info-val">
                                                         {{ $host->about_yourself }}
                                                     </div>
                                                 </div>
-                                            </div>
-                                        @endif
+                                            @endif
+                                        </div>
                                     </div>
                                 </div>
                             @endif
@@ -2289,7 +2469,7 @@ course-page
                                 </div>
                             </div>
                             <!-- Event Details -->
-                            <div class="rc-card pb mb-3">
+                            <div class="rc-card pb mb-4">
                                 <div class="sec-label">{{$contentType}} Details</div>
                                 <div class="info-row">
                                 <div class="info-icon"><i class="fi fi-rr-calendar"></i></div>
@@ -2428,7 +2608,7 @@ course-page
                                 $isParticipation = $eventDetails->certificate_participation;
                             @endphp
                             @if($isCompletion || $isParticipation)
-                                <div class="rc-card pb mb-3">
+                                <div class="rc-card pb mb-4">
                                     @if(!is_null($isCompletion) && $isCompletion == 1)
                                         <div class="host-row">
                                             <div class="host-ava">
@@ -2437,7 +2617,7 @@ course-page
                                             <div>
                                                 <div class="host-name">
                                                     <div>Completion Certificate</div>
-                                                    <span class="cert-box-val text-success">✓ Available</span>
+                                                    <span class="cert-box-val">Available</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -2450,7 +2630,7 @@ course-page
                                             <div>
                                                 <div class="host-name">
                                                     <div>Participation Certificate</div>
-                                                    <span class="cert-box-val text-success">✓ Available</span>
+                                                    <span class="cert-box-val">Available</span>
                                                 </div>
                                             </div>
                                         </div>
