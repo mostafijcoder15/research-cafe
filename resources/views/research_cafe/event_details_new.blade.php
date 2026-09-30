@@ -38,6 +38,15 @@
     padding-bottom: 10px;
     border-left: 1px solid #9a95bf;
 }
+.hero .audience-badge span .session-type.espresso {
+    color: springgreen;
+}
+.hero .audience-badge span .session-type.double-shot {
+    color: cyan;
+}
+.hero .audience-badge span .session-type.cafe-talk {
+    color: yellow;
+}
 .workshop-page .hero .audience-badge {
     background: var(--success);
 }
@@ -1103,7 +1112,30 @@ course-page
                         @else
                             Free
                         @endif
-                        <span>{{ $contentType }}</span>
+                        <span>
+                            @if($contentType == "Workshop")
+                                @if($eventDetails->session_type == "espresso")
+                                    <div class="session-type espresso">
+                                        <i class="fi fi-rr-mug-hot-alt me-2"></i>
+                                        Espresso Session
+                                    </div>
+                                @elseif($eventDetails->session_type == "double_shot")
+                                    <div class="session-type double-shot">
+                                        <i class="fi fi-rr-mug-hot-alt me-2"></i>
+                                        Double Shot
+                                    </div>
+                                @elseif($eventDetails->session_type == "cafe_talk")
+                                    <div class="session-type cafe-talk">
+                                        <i class="fi fi-rr-mug-hot-alt me-2"></i>
+                                        Café Talk
+                                    </div>
+                                @else
+                                    {{ $contentType }}
+                                @endif
+                            @else
+                                {{ $contentType }}
+                            @endif
+                        </span>
                     </span>
 
                     <div class="px-4 hero-content">
