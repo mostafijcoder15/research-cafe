@@ -10,11 +10,93 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 <style>
 /* ── Hero ── */
-.hero {
+.hero{
+    padding-top: 0;
+    padding-bottom: 24px;
+    background: #fff;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
 }
-.hero .gen-badge .pulse-dot {
+.hero .audience-badge{
+    background: var(--primary);
+    font-size: 14px;
+    font-weight: 400;
+    color: #fff;
+    border-radius: 20px;
+    padding: 0 22px;
+    right: 0;
+    top: 2rem;
+    position: absolute;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    z-index: 2;
+}
+.hero .audience-badge span:last-child {
+    margin-left: 1rem;
+    padding-left: 1rem;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-left: 1px solid #9a95bf;
+}
+.workshop-page .hero .audience-badge {
+    background: var(--success);
+}
+.workshop-page .hero .audience-badge span:last-child {
+    border-left: 1px solid #91c2a6;
+}
+.course-page .hero .audience-badge {
+    background: var(--accent-c);
+}
+.course-page .hero .audience-badge span:last-child {
+    border-left: 1px solid #c18f7c;
+}
+.hero .hero-banner{
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+    overflow: hidden;
+    z-index: 2;
+    position: inherit;
+    max-height: 250px;
+}
+.hero .hero-banner img{
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+.hero .hero-banner.no-banner{
+    background: #433e6b;
+    max-height: 105px;
+}
+.hero .hero-banner.no-banner::before{
+    content: "";
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    top: -540px;
+    left: 700px;
+    border-radius: 50%;
+    background: rgb(56 51 93);
+}
+.hero .hero-banner.no-banner::after{
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 600px;
+    top: -510px;
+    right: -250px;
+    border-radius: 50%;
+    background: #433e6b;
+}
+.hero .hero-content .info-box {
+    margin-top: 1rem;
+}
+.hero .hero-content .info-box .gen-badge.awaiting-approval {
+    background: #fbf4d7;
+    color: #d97706;
+}
+.hero .hero-content .info-box .gen-badge .pulse-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -28,9 +110,14 @@
     font-weight: 700;
     color: #161c2d;
     line-height: 1.5;
+    margin-top: 10px;
+    margin-bottom: 4px;
 }
-.hero-stat {
-	display: flex;
+.hero .hero-content .hero-sub {
+    max-width: 100%;
+}
+.hero .hero-content .hero-stat {
+    display: flex;
 	align-items: center;
 	gap: 10px;
 	background: var(--surface);
@@ -38,9 +125,8 @@
 	border: 1px solid rgba(91, 91, 214, 0.13);
 	border-radius: 10px;
 	padding: 10px 16px 10px 12px;
-	box-shadow: 0 2px 12px rgba(91, 91, 214, 0.07);
 }
-.hero-stat-icon {
+.hero .hero-content .hero-stat .hero-stat-icon {
 	width: 32px;
 	height: 32px;
 	border-radius: 8px;
@@ -51,24 +137,27 @@
     line-height: 36px;
     background: rgba(91, 91, 214, 0.1);
 }
-.hero-stat-icon .fi {
+.hero .hero-content .hero-stat .hero-stat-icon .fi {
 	color: var(--primary);
 }
-.hero-stat-icon.fee {
-	background: rgba(192, 57, 43, 0.1);
+.workshop-page .hero .hero-content .hero-stat .hero-stat-icon {
+    background: #e4f7ee;
 }
-.hero-stat-icon.fee .fi {
-	color: var(--accent);
+.workshop-page .hero .hero-content .hero-stat .hero-stat-icon .fi {
+    color: #2e9e61;
 }
-.hero-stat-val {
-	font-size: 16px;
-	font-weight: 800;
+.course-page .hero .hero-content .hero-stat .hero-stat-icon {
+    background: #fdecea;
+}
+.course-page .hero .hero-content .hero-stat .hero-stat-icon .fi {
+    color: #c0392b;
+}
+.hero .hero-content .hero-stat .hero-stat-val {
+	font-size: .85rem;
+    font-weight: 500;
 	color: var(--navy);
 	line-height: 1;
 	letter-spacing: -0.2px;
-}
-.hero-stat-val.red {
-	color: var(--accent);
 }
 
 /* ── Status Bar ── */
@@ -154,6 +243,9 @@
     font-weight: 500;
     color: var(--text-muted);
 }
+.status-bar .event-by .bold-line-sm {
+    font-weight: 500;
+}
 .status-bar .info-box {
     display: flex;
     align-items: center;
@@ -203,12 +295,17 @@
 	font-size: 14px;
 	line-height: 1.85;
 	color: var(--text-prose);
+    font-weight: 300;
 }
 .description p {
 	margin-bottom: 12px;
 }
 .description p:last-child {
 	margin-bottom: 0;
+}
+.description p span {
+    font-size: .85rem !important;
+    color: #161c2d !important;
 }
 
 .about-bottom {
@@ -268,7 +365,7 @@
 	color: #4e4b6e;
 }
 .audience-flex-box .meta-item strong {
-	font-weight: 700;
+	font-weight: 500;
 	color: var(--navy);
 }
 .audience-flex-box .meta-item i {
@@ -310,7 +407,8 @@
 	align-items: flex-start;
 	gap: 10px;
 	font-size: 13px;
-	color: var(--text);
+	font-weight: 500;
+    color: #585757;
 	line-height: 1.5;
 	margin-bottom: 9px;
 }
@@ -355,12 +453,13 @@
 	padding-bottom: 0;
 }
 .agenda-row .ag-title {
-	font-size: 14px;
-	font-weight: 600;
-	color: var(--text);
+	font-size: .85rem;
+    font-weight: 500;
+    color: #585757;
 }
 .agenda-row .ag-desc {
-	font-size: 13px;
+	font-size: .825rem;
+    font-weight: 300;
     color: var(--text-muted);
     margin-top: 3px;
     line-height: 1.5;
@@ -374,6 +473,14 @@
 	border-radius: 4px;
 	flex-shrink: 0;
 	white-space: nowrap;
+}
+.workshop-page .agenda-row .gen-bdg-bold{
+    background: var(--success-soft);
+    color: var(--success);
+}
+.course-page .agenda-row .gen-bdg-bold{
+    background: var(--accent-soft);
+    color: var(--accent-c);
 }
 
 /* Speakers */
@@ -412,21 +519,23 @@
     height: 100%;
 }
 .spk-row .spk-name {
-	font-size: 14px;
-	font-weight: 600;
-	color: var(--text);
+	font-size: .85rem;
+    font-weight: 500;
+    color: #585757;
 }
 .spk-row .spk-role {
-	font-size: 12px;
-	color: var(--text-muted);
-    line-height: 1;
+	font-size: .825rem;
+    color: #737578;
+    line-height: 1.25;
+    font-weight: 300;
 }
 .spk-row .spk-bio {
 	font-size: 13px;
 	color: var(--text-body);
 	line-height: 1.7;
-	font-weight: 500;
+	font-weight: 400;
 }
+
 
 /* ── Sidebar ── */
 .sidebar-col {
@@ -468,6 +577,15 @@
 	border: 16px solid rgba(255, 255, 255, 0.06);
 	right: 20px;
 	top: 10px;
+}
+.event-page .reg-card .reg-card-hero {
+    background: linear-gradient(135deg, #232045 0%, #5b5bd6 40%, #5b5bd6 100%);
+}
+.workshop-page .reg-card .reg-card-hero {
+    background: linear-gradient(135deg, #232045 0%, #2e9e61 40%, #38a26a 100%);
+}
+.course-page .reg-card .reg-card-hero {
+    background: linear-gradient(135deg, #232045 0%, #c43e0e 40%, #c6481c 100%);
 }
 .reg-card .reg-fee-pill {
 	display: inline-flex;
@@ -561,35 +679,6 @@
 .reg-card .info-item.status.red {
     color: #d4472a;
 }
-/* .reg-card .reg-deadline {
-	display: flex;
-	align-items: center;
-	flex-wrap: nowrap;
-	gap: 8px;
-	padding: 9px 16px;
-	background: var(--warning-soft);
-	border-top: 1px solid rgba(201, 122, 16, 0.18);
-	border-bottom: 1px solid var(--border);
-	font-size: 11px;
-	font-weight: 600;
-	color: var(--warning);
-	line-height: 1.45;
-	white-space: nowrap;
-}
-.reg-card .reg-deadline i {
-	font-size: 15px;
-	flex-shrink: 0;
-	position: relative;
-	top: 1px;
-}
-.reg-card .reg-deadline span {
-	min-width: 0;
-	flex: 1 1 auto;
-	white-space: nowrap;
-}
-.reg-card .reg-deadline .reg-deadline-label {
-	font-size: 13px;
-} */
 .reg-card .reg-body {
 	padding: 18px 22px 20px;
 }
@@ -813,17 +902,6 @@
     align-items: start;
 }
 .host-row .host-ava {
-	/* width: 42px;
-	height: 42px;
-	border-radius: 10px;
-	background: linear-gradient(145deg, #2a2060 0%, #1e1b3a 100%);
-	color: #fff;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 13px;
-	font-weight: 800;
-	flex-shrink: 0; */
     align-items: center;
     font-size: 18px;
     margin-top: 2px;
@@ -833,9 +911,9 @@
 	border-radius: 10px;
 }
 .host-row .host-name {
-	font-size: 13px;
-	font-weight: 700;
-	color: var(--text);
+    font-weight: 500;
+    font-size: 0.825rem;
+    color: #585757;
 }
 .host-row .host-name .cert-box-val {
 	color: #038b54;
@@ -844,10 +922,6 @@
 	font-size: 11px;
 	color: var(--text-muted);
 }
-/* .host-row:nth-last-child(-n+2) .host-ava{
-    background: var(--primary-soft);
-    color: var(--primary);
-} */
 
 .cert-box {
 	background: var(--surface-alt);
@@ -903,78 +977,6 @@
     background-color: #dc2626;
 }
 
-/* For Different pages */
-.event-page .hero .hero-content .sec-eyebrow {
-    color: var(--primary);
-}
-.event-page .hero .hero-content .sec-eyebrow::before {
-    background: var(--primary);
-}
-.event-page .reg-card .reg-card-hero {
-    background: linear-gradient(135deg, #232045 0%, #5b5bd6 40%, #5b5bd6 100%);
-}
-.workshop-page .hero .hero-content .sec-eyebrow {
-    color: var(--success);
-}
-.workshop-page .hero .hero-content .sec-eyebrow::before {
-    background: var(--success);
-}
-.workshop-page .reg-card .reg-card-hero {
-    background: linear-gradient(135deg, #232045 0%, #2e9e61 40%, #38a26a 100%);
-}
-.workshop-page .hero-stat-icon {
-    background: #e4f7ee;
-}
-.workshop-page .hero-stat-icon .fi {
-    color: #2e9e61;
-}
-.course-page .hero .hero-content .sec-eyebrow {
-    color: var(--accent-c);
-}
-.course-page .hero .hero-content .sec-eyebrow::before {
-    background: var(--accent-c);
-}
-.course-page .reg-card .reg-card-hero {
-    background: linear-gradient(135deg, #232045 0%, #c43e0e 40%, #c6481c 100%);
-}
-.course-page .hero-stat-icon {
-    background: #fdecea;
-}
-.course-page .hero-stat-icon .fi {
-    color: #c0392b;
-}
-
-.hero .hero-content .audience-badge {
-    background: var(--primary);
-    font-size: 14px;
-    font-weight: 400;
-    color: #fff;
-    border-radius: 20px;
-    padding: 0 22px;
-    right: 0;
-    position: absolute;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-}
-.hero .hero-content .audience-badge span:last-child {
-    margin-left: 1rem;
-    padding-left: 1rem;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    border-left: 1px solid #9a95bf;
-}
-.workshop-page .hero .hero-content .audience-badge {
-    background: var(--success);
-}
-.course-page .hero .hero-content .audience-badge {
-    background: var(--accent-c);
-}
-.workshop-page .hero .hero-content .audience-badge span:last-child {
-    border-left: 1px solid #91c2a6;
-}
-.course-page .hero .hero-content .audience-badge span:last-child {
-    border-left: 1px solid #c18f7c;
-}
 .social{
     gap: 0.5rem;
     right: 0;
@@ -984,75 +986,9 @@
 .social a:hover{
     opacity: .5;
 }
-
-.hero.with-banner{
-    position: relative;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-.hero.with-banner::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 0;
-}
-.hero.with-banner .hero-bg{
-    visibility: hidden;
-}
-.hero.with-banner .hero-content {
-    position: relative;
-    z-index: 1;
-}
-.hero.with-banner .hero-content h1 {
-    color: #fff;
-}
-.hero.with-banner .hero-content .hero-sub {
-    color: #d2cef7;
-}
-.hero.hero .sec-eyebrow .gen-badge .days{
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: none;
-}
-.hero .hero-content .sec-eyebrow.for-banner {
-    display: none;
-}
-.hero.with-banner .hero-content .sec-eyebrow.default {
-    display: none;
-}
-.hero.with-banner .hero-content .sec-eyebrow.for-banner {
-    display: block;
-}
-.hero.with-banner .hero-content .sec-eyebrow.for-banner::before {
-    display: none;
-}
-.hero.with-banner .hero-content .sec-eyebrow.for-banner .gen-badge.red {
-    background: #d4472a;
-    color: #fff;
-}
-.hero.with-banner .hero-content .sec-eyebrow.for-banner .gen-badge.green {
-    background: #1e7a6a;
-    color: #fff;
-}
-.hero .hero-content .sec-eyebrow .gen-badge.awaiting-approval {
-    background: #fbf4d7;
-    color: #d97706;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-.hero .hero-content .sec-eyebrow .gen-badge.awaiting-approval .s-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #d97706;
-    flex-shrink: 0;
-}
-.hero.with-banner .hero-content .sec-eyebrow.for-banner .gen-badge.awaiting-approval {
-    background: #fbf4d7;
-    color: #d97706;
+.social .act-link {
+    font-size: .775rem;
+    font-weight: 400;
 }
 
 .workshop-page .info-row .info-icon, .workshop-page .learn-item i, .workshop-page .host-row .host-ava, .workshop-page .audience-flex-box .meta-item i{
@@ -1074,100 +1010,6 @@
 .course-page .spk-row .spk-ava{
     color: #c0392b;
     border-color: #c0392b;
-}
-.workshop-page .agenda-row .gen-bdg-bold{
-    background: var(--success-soft);
-    color: var(--success);
-}
-.course-page .agenda-row .gen-bdg-bold{
-    background: var(--accent-soft);
-    color: var(--accent-c);
-}
-
-/* For New Fonts */
-section.section{
-    font-family: "Inter", sans-serif;
-    letter-spacing: .2px;
-}
-h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
-    font-family: "Host Grotesk", sans-serif;
-    letter-spacing: .35px;
-}
-.hero-stat-val {
-    font-size: .85rem;
-    font-weight: 500;
-}
-.status-bar .event-by .bold-line-sm {
-    font-weight: 500;
-}
-.status-bar .info-box {
-    font-weight: 500;
-}
-.rc-card h5{
-    font-size: 1.1rem !important;
-    font-weight: 400;
-}
-.rc-card .description {
-    font-weight: 300;
-}
-.rc-card .description p span {
-    font-size: .85rem !important;
-    color: #161c2d !important;
-}
-.audience-flex-box .meta-item strong {
-    font-weight: 500;
-}
-.req-item {
-    font-weight: 500;
-    color: #585757;
-}
-.agenda-row .ag-title {
-    font-size: .85rem;
-    font-weight: 600;
-    color: #585757;
-}
-.agenda-row .ag-desc {
-    font-size: .825rem;
-    font-weight: 300;
-}
-.spk-row .spk-name {
-    font-size: .85rem;
-    font-weight: 500;
-    color: #585757;
-}
-.spk-row .spk-bio {
-    font-weight: 400;
-}
-.spk-row .spk-role {
-    font-size: .825rem;
-    color: #737578;
-    line-height: 1.25;
-    font-weight: 300;
-}
-.act-link {
-    font-size: .775rem;
-    font-weight: 400;
-}
-.reserve-card .hero .heading {
-    font-family: "Host Grotesk", sans-serif;
-    letter-spacing: .35px;
-}
-.reserve-card .body .part {
-    font-size: .9rem;
-}
-.reserve-card .body .part .title{
-    margin-bottom: 6px;
-}
-.reserve-card .body .part .gen_btn{
-    font-family: "Assistant", serif;
-}
-.reserve-card .body .bottom {
-    font-size: 0.825rem;
-}
-.host-row .host-name {
-    font-weight: 500;
-    font-size: 0.825rem;
-    color: #585757;
 }
 
 .sweet-alert {
@@ -1231,128 +1073,20 @@ course-page
             </div>
             <div class="col-md-12">
 
-
-                <style>
-                    .hero.new{
-                        padding-top: 0;
-                        padding-bottom: 24px;
-                        background: #fff;
-                    }
-                    .hero.new .audience-badge{
-                        background: var(--primary);
-                        font-size: 14px;
-                        font-weight: 400;
-                        color: #fff;
-                        border-radius: 20px;
-                        padding: 0 22px;
-                        right: 0;
-                        top: 2rem;
-                        position: absolute;
-                        border-top-right-radius: 0;
-                        border-bottom-right-radius: 0;
-                        z-index: 2;
-                    }
-                    .hero.new .audience-badge span:last-child {
-                        margin-left: 1rem;
-                        padding-left: 1rem;
-                        padding-top: 10px;
-                        padding-bottom: 10px;
-                        border-left: 1px solid #9a95bf;
-                    }
-                    .workshop-page .hero.new .audience-badge {
-                        background: var(--success);
-                    }
-                    .course-page .hero.new .audience-badge {
-                        background: var(--accent-c);
-                    }
-                    .hero.new .hero-banner{
-                        width: 100%;
-                        aspect-ratio: 1200 / 630;
-                        overflow: hidden;
-                        z-index: 2;
-                        position: inherit;
-                        max-height: 250px;
-                    }
-                    .hero.new .hero-banner img{
-                        width: 100%;
-                        height: 100%;
-                        display: block;
-                        object-fit: cover;
-                        object-position: center;
-                    }
-                    .hero.new .hero-banner.no-banner{
-                        background: #433e6b;
-                        max-height: 105px;
-                    }
-                    .hero.new .hero-banner.no-banner::before{
-                        content: "";
-                        position: absolute;
-                        width: 700px;
-                        height: 700px;
-                        top: -540px;
-                        left: 700px;
-                        border-radius: 50%;
-                        background: rgb(56 51 93);
-                    }
-                    .hero.new .hero-banner.no-banner::after{
-                        content: "";
-                        position: absolute;
-                        width: 500px;
-                        height: 600px;
-                        top: -510px;
-                        right: -250px;
-                        border-radius: 50%;
-                        background: #433e6b;
-                    }
-                    .hero.new .hero-content .info-box {
-                        margin-top: 1rem;
-                    }
-                    .hero.new .hero-content .info-box .sec-eyebrow {
-                        margin-bottom: 0;
-                        margin-right: .75rem;
-                    }
-                    .hero.new .hero-content .info-box .sec-eyebrow::before {
-                        display: none;
-                    }
-                    .hero.new .hero-content .info-box .gen-badge.awaiting-approval {
-                        background: #fbf4d7;
-                        color: #d97706;
-                    }
-                    .workshop-page .hero.new .hero-content .info-box .sec-eyebrow {
-                        color: var(--success);
-                    }
-                    .workshop-page .hero.new .hero-content .info-box .sec-eyebrow::before {
-                        background: var(--success);
-                    }
-                    .course-page .hero.new .hero-content .info-box .sec-eyebrow {
-                        color: var(--accent-c);
-                    }
-                    .course-page .hero.new .hero-content .info-box .sec-eyebrow::before {
-                        background: var(--accent-c);
-                    }
-                    .hero.new .hero-content h1 {
-                        margin-top: 10px;
-                        margin-bottom: 4px;
-                    }
-                    .hero.new .hero-content .hero-sub {
-                        max-width: 100%;
-                    }
-                    .hero.new .hero-content .hero-stat {
-                        box-shadow: none;
-                    }
-                </style>
-
                 @php
                     $featuredBannerUrl = '';
                     if (!empty($eventDetails->banner)) {
                         $featuredBannerUrl = tmp_aws_media($eventDetails->banner, '') ?: '';
                     }
                 @endphp
-                <div class="hero new">
+                <div class="hero">
                     <div class="hero-rule"></div>
 
-                    <div class="hero-banner">
-                        <img src="{{ asset('web/images/1200360.png') }}" alt="">
+                    <div class="hero-banner {{ empty($featuredBannerUrl) ? ' no-banner' : '' }}">
+                        {{-- <img src="{{ asset('web/images/1200360.png') }}" alt=""> --}}
+                        @if(!empty($featuredBannerUrl))
+                            <img src="{{ $featuredBannerUrl }}" alt="">
+                        @endif
                     </div>
                     
                     @php
@@ -1588,361 +1322,6 @@ course-page
                     </div>
                 </div>
 
-
-
-
-                <!-- ── Hero Banner ── -->
-                @php
-                    $featuredBannerUrl = '';
-                    if (!empty($eventDetails->banner)) {
-                        $featuredBannerUrl = tmp_aws_media($eventDetails->banner, '') ?: '';
-                    }
-                @endphp
-                <div class="hero{{ !empty($featuredBannerUrl) ? ' with-banner' : '' }} d-none"
-                    @if(!empty($featuredBannerUrl))
-                        style="background-image: url('{{ $featuredBannerUrl }}');"
-                    @endif
-                >
-                    <div class="hero-bg"></div>
-                    <div class="hero-dots"></div>
-                    <div class="hero-stripes"></div>
-                    <div class="hero-blob-1"></div>
-                    <div class="hero-blob-2"></div>
-                    <div class="hero-rule"></div>
-
-                    <div class="px-4 hero-content">
-                        <!-- @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
-                            <span class="gen-badge audience-badge ms-2">
-                                {{-- @if($eventDetails->audience_country == 1000 || empty(optional($eventDetails->audienceCountry)->name))
-                                    <i class="fi fi-rr-globe"></i>
-                                    <span>Open To All</span>
-                                @else
-                                    <i class="fi fi-rr-marker"></i>
-                                    <span>{{ optional($eventDetails->audienceCountry)->name }}</span>
-                                @endif --}}
-                                Free
-                                <span>{{ $contentType }}</span>
-                            </span>
-                        @endif -->
-                        @php
-                            $isFree = $eventDetails->admission_type === 'free';
-                            $amount = $eventDetails->admission_amount;
-                            $formattedAmount = fmod((float) $amount, 1) == 0
-                                ? number_format((float) $amount, 0)
-                                : number_format((float) $amount, 2);
-                        @endphp
-                        <span class="gen-badge audience-badge ms-2">
-                            @if(!$isFree && !empty($amount))
-                                {{ getCurrencyLabel($eventDetails->admission_currency) }} {{ $formattedAmount }}
-                            @else
-                                Free
-                            @endif
-                            <span>{{ $contentType }}</span>
-                        </span>
-                        @php
-                            $isUnderReview = in_array($eventDetails->action_type, ['pending', 'updated'], true);
-                            $deadlineInEventTz = event_registration_deadline($eventDetails);
-                            $daysLeft = event_registration_days_left($eventDetails);
-                            $registrationClosed = is_event_registration_closed($eventDetails);
-                            $sessionStartDateTime = event_session_start($eventDetails);
-                            $sessionEndDateTime = event_session_end($eventDetails);
-                            $sessionEnded = $sessionStartDateTime && $sessionEndDateTime
-                                ? \Carbon\Carbon::now('UTC')->greaterThanOrEqualTo($sessionEndDateTime->copy()->utc())
-                                : false;
-                        @endphp
-                        <div class="sec-eyebrow default">
-                            {{$contentType}} Details
-                            @if($isUnderReview)
-                                <span class="gen-badge awaiting-approval">
-                                    <span class="s-dot"></span>
-                                    {{ $eventDetails->action_type === 'updated' ? 'Updated — Awaiting Approval' : 'Awaiting Approval' }}
-                                </span>
-                            @elseif(!$registrationClosed)
-                                <span class="gen-badge green">
-                                    <span class="pulse-dot"></span>
-                                    Registration Open
-                                    @if($daysLeft !== null && $daysLeft >= 0)
-                                        <span class="mx-1">&bull;</span>
-                                        @if($daysLeft > 0)
-                                            <span class="days">{{ $daysLeft }} days left</span>
-                                        @else
-                                            <span class="days">Last day</span>
-                                        @endif
-                                    @endif
-                                </span>
-                            @else
-                                <span class="gen-badge red">
-                                    {{ $sessionEnded ? 'Session End' : 'Registration Closed' }}
-                                </span>
-                            @endif
-                        </div>
-                        <div class="sec-eyebrow for-banner">
-                            <span class="gen-badge me-1">{{$contentType}} Details</span>
-                            @if($isUnderReview)
-                                <span class="gen-badge awaiting-approval">
-                                    <span class="s-dot"></span>
-                                    {{ $eventDetails->action_type === 'updated' ? 'Updated — Awaiting Approval' : 'Awaiting Approval' }}
-                                </span>
-                            @elseif(!$registrationClosed)
-                                <span class="gen-badge green">
-                                    <span class="pulse-dot"></span>
-                                    Registration Open
-                                    @if($daysLeft !== null && $daysLeft >= 0)
-                                        <span class="mx-1">&bull;</span>
-                                        @if($daysLeft > 0)
-                                            <span class="days">{{ $daysLeft }} days left</span>
-                                        @else
-                                            <span class="days">Last day</span>
-                                        @endif
-                                    @endif
-                                </span>
-                            @else
-                                <span class="gen-badge red">
-                                    {{ $sessionEnded ? 'Session End' : 'Registration Closed' }}
-                                </span>
-                            @endif
-                        </div>
-
-                        <h1>
-                            {{ $eventDetails->title }}
-                            {{-- : <em>Strategies for 2025</em> --}}
-                        </h1>
-                        <p class="hero-sub">
-                            {{ $eventDetails->summary }}
-                        </p>
-                        <!-- Stats row -->
-                        <div class="d-flex flex-wrap gap-2">
-                            <div class="hero-stat">
-                                <div class="hero-stat-icon">
-                                    <i class="fi fi-rr-calendar"></i>
-                                </div>
-                                <div>
-                                    <div class="stat-label mt-0"> Date</div>
-                                    <div class="hero-stat-val">{{ \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') }}</div>
-                                </div>
-                            </div>
-                            <div class="hero-stat">
-                                <div class="hero-stat-icon">
-                                    <i class="fi fi-rr-clock"></i>
-                                </div>
-                                <div>
-                                    <div class="stat-label mt-0">Time</div>
-                                    @php
-                                        $tz = event_timezone($eventDetails->time_zone ?? null);
-                                        $now = \Carbon\Carbon::now($tz);
-                                        $startDateTime = event_session_start($eventDetails);
-                                        $endDateTime = event_session_end($eventDetails);
-                                        $isEnded = $startDateTime && $endDateTime
-                                            ? \Carbon\Carbon::now('UTC')->greaterThan($endDateTime->copy()->utc())
-                                            : false;
-                                    @endphp
-
-                                    <div class="hero-stat-val">
-                                        {{ $startDateTime->format('g:i A') }}
-                                        -
-                                        {{ $endDateTime->format('g:i A') }}
-
-                                        {{-- {{ $eventDetails->time_zone }} --}}
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="hero-stat">
-                                <div class="hero-stat-icon">
-                                    <i class="fi fi-rr-hourglass"></i>
-                                </div>
-                                <div>
-                                    <div class="stat-label mt-0">Duration</div>
-                                    @php
-                                        $tz = event_timezone($eventDetails->time_zone);
-
-                                        $start = \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz);
-
-                                        $end = \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')->setTimezone($tz);
-
-                                        if ($start && $end && $end->lessThan($start)) {
-                                            $end->addDay(); // handle overnight event
-                                        }
-                                    @endphp
-                                    <div class="hero-stat-val">
-                                        @if($start && $end)
-                                            @php
-                                                $diff = $start->diff($end);
-                                                $hours = $diff->h;
-                                                $minutes = $diff->i;
-                                                $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
-                                                $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
-                                            @endphp
-
-                                            {{ $hourLabel . $minuteLabel }}
-                                        @endif
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- @php
-                               $totalSpeakers = $eventDetails->speakers->count();
-                            @endphp
-                            @if( $totalSpeakers > 0 )
-                                <div class="hero-stat">
-                                    <div class="hero-stat-icon">
-                                        <i class="fi fi-rr-users"></i>
-                                    </div>
-                                    <div>
-                                        <div class="stat-label">Speakers</div>
-                                        <div class="hero-stat-val">{{ $totalSpeakers }}</div>
-                                    </div>
-                                </div>
-                            @endif --}}
-
-
-                           {{-- @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
-                                <div class="hero-stat">
-                                    <div class="hero-stat-icon">
-                                        <i class="fi fi-rr-users"></i>
-                                    </div>
-                                    <div>
-                                        <div class="stat-label">Audience</div>
-                                        <div class="hero-stat-val">
-                                            {{ $eventDetails->audience_country == 1000 ? 'Global' : optional($eventDetails->audienceCountry)->name }}
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif --}}
-
-                            @php
-                                $isOnline = $eventDetails->session_format == 'online';
-                                $isInPerson = $eventDetails->session_format == 'in_person';
-                            @endphp
-                            <div class="hero-stat">
-                                <div class="hero-stat-icon">
-                                    <i class="fi fi-rr-globe"></i>
-                                </div>
-                                <div>
-                                    <div class="stat-label mt-0">Format</div>
-                                    <div class="hero-stat-val">{{ $isOnline ? 'Online' : 'In Person' }}</div>
-                                </div>
-                            </div>
-
-                                <!-- <div class="hero-stat">
-                                    @if(!$isFree && !empty($amount))
-                                        <div class="hero-stat-icon fee text-danger">
-                                            {{ getCurrencyLabel($eventDetails->admission_currency) }}
-                                        </div>
-                                    @endif
-                                    <div>
-                                        <div class="stat-label">Admission Fee</div>
-                                        <div class="hero-stat-val red">
-                                            @if(!$isFree && !empty($amount))
-                                                {{ $formattedAmount }}
-                                            @else
-                                                Free
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div> -->
-
-                            @if($isInPerson && !empty($eventDetails->venue_city))
-                                <div class="hero-stat">
-                                    <div class="hero-stat-icon">
-                                        <i class="fi fi-rr-marker"></i>
-                                    </div>
-                                    <div>
-                                        <div class="stat-label mt-0">Venue</div>
-                                        <div class="hero-stat-val">
-                                            {{ $eventDetails->venue_city }}
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-                <!-- ── Status Bar ── -->
-                <div class="status-bar mb-4 d-none">
-                    <div class="container-fluid d-flex align-items-center justify-content-between">
-                        {{-- <div class="creator-msg">
-                            <i class="fi fi-rr-employee-man-alt"></i>
-                            You're the Tutor / Facilitator for this session
-                        </div> --}}
-                        <div class="event-by big">
-                            @php
-                                $statusBarPhoto = 'https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png';
-                                if (($isCreator ?? false) && !empty($cafeUser?->profile_photo)) {
-                                    $statusBarPhoto = tmp_aws_media($cafeUser->profile_photo);
-                                }
-                            @endphp
-                            <img src="{{ $statusBarPhoto }}" height="32" width="32" alt="">
-                            <div class="flex-info">
-                                @if($isCreator ?? false)
-                                    @php
-                                        $roleMeta = [
-                                            'event'    => 'Host',
-                                            'workshop' => 'Tutor',
-                                            'course'   => 'Instructor',
-                                        ];
-                                        $creatorRole = $roleMeta[$eventDetails->create_type] ?? 'Host';
-                                        $sessionWord = $eventDetails->create_type === 'event' ? 'event' : 'session';
-                                    @endphp
-                                    <div class="flex-label">
-                                        <div class="bold-line-sm">
-                                            {{ trim(($cafeUser->first_name ?? '') . ' ' . ($cafeUser->last_name ?? '')) ?: $eventDetails->event_by }}
-                                        </div>
-                                        You're the {{ $creatorRole }} for this {{ $sessionWord }}.
-                                    </div>
-                                @else
-                                    <div class="flex-label">
-                                        {{ $contentType }} By
-                                    </div>
-                                    <div class="bold-line-sm">
-                                       {{  $eventDetails->event_by }}
-                                    </div>
-                                @endif
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center gap-3">
-                            @if($eventDetails->audience_country == 1000 || optional($eventDetails->audienceCountry)->name)
-                                @if($eventDetails->audience_country == 1000 || empty(optional($eventDetails->audienceCountry)->name))
-                                    <div class="info-box">
-                                        <i class="fi fi-rr-square-info"></i>
-                                        Open to all members
-                                    </div>
-                                @else
-                                <div class="info-box">
-                                    @if(cn($eventDetails,'audienceCountry'))
-                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($eventDetails,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
-                                        {{cn($eventDetails,'audienceCountry.name')}} members only
-                                    @endif
-                                </div>
-                                @endif
-                            @endif
-                            {{-- @php
-                                $classType = $eventDetails->action_type == 'publish' ? 'green' : 'orange';
-                            @endphp
-                            <div class="gen-badge {{ $classType }}"><span class="s-dot"></span>
-
-                                {{ $eventDetails->action_type =='publish' ? 'Published' : 'Draft'}}
-
-                            </div>
-                            @if($eventDetails->action_type == 'publish')
-                            <div class="s-info">Published at {{ \Carbon\Carbon::parse($eventDetails->published_at)->format('d M Y')}}
-                            </div>
-                            @endif --}}
-                        </div>
-                        {{-- <div class="d-flex gap-2">
-                            <button class="s-action" onclick="copyLink()">
-                            <i class="fi fi-rr-copy-alt"></i>
-                            <span id="copy-label">Copy Link</span>
-                            </button>
-                            <button class="s-action">
-                            <i class="fi fi-rr-share"></i>
-                            Share
-                            </button>
-                            <button class="s-action">
-                            <i class="fi fi-rr-download"></i>
-                            Export
-                            </button>
-                        </div> --}}
-                    </div>
-                </div>
                 <div class="row g-4 align-items-start">
                     <!-- ── LEFT COLUMN ── -->
                     <div class="col-12 col-lg-8 col-xl-9">
