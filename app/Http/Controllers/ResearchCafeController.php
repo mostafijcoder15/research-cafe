@@ -515,7 +515,17 @@ class ResearchCafeController extends Controller
 
     public function researchEventDetailsNew($id){
 
+        if (!Auth::guard('researchcafe')->check()) {
+            $loginUrl = trim((string) config('cafe.applicant_login_url'));
+
+            return redirect()->away(rtrim($loginUrl ?: 'https://researchadmission.com/login', '/'));
+        }
+
         $cafeUser = Auth::guard('researchcafe')->user();
+
+        if ($id === null || $id === '') {
+            return redirect()->route('cafe-dashboard');
+        }
 
         $eventDetails = Event::with([
             'languages',
@@ -529,7 +539,11 @@ class ResearchCafeController extends Controller
             'requirements',
             'sessions',
             'speakers',
-        ])->withCount('event_reg_members')->findOrFail($id);
+        ])->withCount('event_reg_members')->find($id);
+
+        if (!$eventDetails) {
+            return redirect()->route('cafe-dashboard');
+        }
 
         $isCreator = $cafeUser
             && !empty($eventDetails->host_member_id)
@@ -541,7 +555,7 @@ class ResearchCafeController extends Controller
             && (int) $eventDetails->status === 1;
 
         if (!$isCreator && !$isPublicPublished) {
-            abort(404);
+            return redirect()->route('cafe-dashboard');
         }
 
         $data =[
