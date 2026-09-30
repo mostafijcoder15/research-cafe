@@ -1,12 +1,12 @@
     <div class="pt-3">
         <div class="sec-label">All Members</div>
         <div class="table-card">
-            <div class="table-responsive">
-                <table class="table mb-0">
+            <div class="table-responsive register-members-table-wrap">
+                <table class="table mb-0 register-members-table">
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Member</th>
+                            <th class="col-member">Member</th>
                             <th>University / Institution</th>
                             <th>User Type</th>
                             <th>Email</th>
@@ -20,36 +20,33 @@
                             @foreach($registeredMemberList as $key=>$row)
                                 <tr>
                                     <td><span class="sl-num">{{ $page_sl->sl($key) }}</span></td>
-                                    <td>
+                                    <td class="col-member">
+                                        @php
+                                            $profilePhotoUrl = !empty($row->profile_photo)
+                                                ? tmp_aws_media($row->profile_photo, '')
+                                                : null;
+                                            $hasPhoto = !empty($profilePhotoUrl);
+                                            $hasName = trim(($row->first_name ?? '') . ' ' . ($row->last_name ?? '')) !== '';
+                                            $showMemberBlock = $hasPhoto
+                                                || $hasName
+                                                || !empty($row->membership_number)
+                                                || cn($row, 'country.name', '') !== ''
+                                                || (int) $row->account_status === 2;
+                                        @endphp
+                                        @if($showMemberBlock)
                                         <div class="d-flex gap-3">
-                                            @php
-                                                $hasPhoto = !empty($row->profile_photo);
-                                            @endphp
+                                            @if($hasPhoto)
                                             <div class="avatar">
-                                                @if($hasPhoto)
-                                                    <img
-                                                        src="{{ tmp_aws_media($row->profile_photo) }}"
-                                                        class="img-fluid"
-                                                        alt="Profile">
-                                                @else
-                                                <span style="color: #272727;">
-                                                    {{
-                                                        strtoupper(
-                                                            substr($row->first_name ?? '', 0, 1) .
-                                                            substr($row->last_name ?? '', 0, 1)
-                                                        )
-                                                    }}
-                                                </span>
-
-                                                @endif
+                                                <img
+                                                    src="{{ $profilePhotoUrl }}"
+                                                    class="img-fluid"
+                                                    alt="Profile">
                                             </div>
-                                            {{-- @if(cn($row,'natinality'))
-                                                <div class="avatar">
-                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'country.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'country.name','')}}" onerror="this.style.display='none';">
-                                                </div>
-                                            @endif --}}
+                                            @endif
                                             <div class="d-flex flex-column gap-1">
+                                                @if($hasName)
                                                 <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
+                                                @endif
                                                 <span class="light-text mt-0">
                                                     @if($row->membership_number)
                                                         {{$row->membership_number}}
@@ -66,25 +63,38 @@
                                                 @endif
                                             </div>
                                         </div>
+                                        @endif
                                     </td>
                                     <td>
+                                        @php
+                                            $hasUniversity = trim((string) ($row->university ?? '')) !== '';
+                                            $instituteCountryIso = strtolower(trim((string) cn($row, 'instituteCountry.iso_3166_2', '')));
+                                            $instituteCountryName = trim((string) cn($row, 'instituteCountry.name', ''));
+                                            $hasInstituteFlag = $instituteCountryIso !== '';
+                                            $hasInstituteCountryName = $instituteCountryName !== '';
+                                            $showUniBlock = $hasUniversity || $hasInstituteFlag || $hasInstituteCountryName;
+                                        @endphp
+                                        @if($showUniBlock)
                                         <div class="uni-cell">
-                                            @if($row->university)
-                                                <span class="uni-name">{{$row->university}}</span>
+                                            @if($hasUniversity)
+                                                <span class="uni-name">{{ $row->university }}</span>
                                             @endif
+                                            @if($hasInstituteFlag || $hasInstituteCountryName)
                                             <div class="d-flex align-items-center gap-2 uni-country">
-                                                @if(cn($row,'instituteCountry'))
+                                                @if($hasInstituteFlag)
                                                     <div class="avatar">
-                                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($row,'instituteCountry.iso_3166_2','')).'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{cn($row,'instituteCountry.name','')}}" onerror="this.style.display='none';">
+                                                        <img src="{{ asset('/assets/img/flags/4x3').'/'.$instituteCountryIso.'.svg' }}" class="img-fluid tooltips" alt="Flag" data-tooltip="{{ $instituteCountryName }}" onerror="this.style.display='none';">
                                                     </div>
                                                 @endif
-                                                @if(cn($row,'instituteCountry.name',''))
+                                                @if($hasInstituteCountryName)
                                                     <div class="d-flex flex-column gap-1">
-                                                        <span class="light-text">{{ cn($row,'instituteCountry.name','')}} </span>
+                                                        <span class="light-text">{{ $instituteCountryName }}</span>
                                                     </div>
                                                 @endif
                                             </div>
+                                            @endif
                                         </div>
+                                        @endif
                                     </td>
                                     <td>
                                         @php

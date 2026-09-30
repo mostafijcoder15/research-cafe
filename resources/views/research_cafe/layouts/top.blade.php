@@ -53,14 +53,14 @@
     <script src="{{ asset('css/jquery.min.js') }}"></script>
     <script src="{{ asset('css/jquery-ui.min.js') }}"></script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YT90DTR509"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-YT90DTR509');
+    <!-- Google tag (gtag.js) --> 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-00ED5742H3"></script> 
+    <script>   
+        window.dataLayer = window.dataLayer || [];   
+        function gtag(){dataLayer.push(arguments);}   
+        gtag('js', new Date());   
+        
+        gtag('config', 'G-00ED5742H3'); 
     </script>
 
     <style>

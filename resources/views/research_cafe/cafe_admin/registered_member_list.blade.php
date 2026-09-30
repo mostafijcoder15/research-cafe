@@ -7,6 +7,28 @@
     font-weight: 600;
     color: var(--primary);
 }
+.table-card .register-members-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.table-card .register-members-table {
+    min-width: 1180px;
+    width: 100%;
+    table-layout: auto;
+}
+.table-card .register-members-table th.col-member,
+.table-card .register-members-table td.col-member {
+    min-width: 320px;
+    width: 320px;
+    vertical-align: middle;
+}
+.table-card .register-members-table td.col-member .d-flex.flex-column.gap-1 {
+    min-width: 0;
+}
+.table-card .register-members-table td.col-member .light-text.mt-0 {
+    white-space: normal;
+    word-break: break-word;
+}
 .table-card td .uni-country .avatar{
     width: 22px;
     height: 22px;
