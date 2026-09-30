@@ -111,11 +111,15 @@ class BasicController extends Controller
                   return response(['msg'=>$errors[0]], 422);
                   }
 
+                  $normalizedEmail = normalize_research_cafe_email($req->email);
+                  if(research_cafe_email_exists($normalizedEmail)){
+                        return response(['msg' => 'This email is already registered. Please log in or use a different email.'], 422);
+                  }
 
                   $cafeData = new ResearchCafe;
                   $cafeData->first_name =$req->first_name;
                   $cafeData->last_name =$req->last_name;
-                  $cafeData->email =$req->email;
+                  $cafeData->email = $normalizedEmail;
                   $cafeData->dob = $req->dob ? date('Y-m-d', strtotime($req->dob)) : NULL;
                   $cafeData->nationality = $req->nationality;
                   $cafeData->gender = $req->gender;
@@ -128,7 +132,7 @@ class BasicController extends Controller
                   $cafeData->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
                   $cafeData->save();
 
-                  Mail::to($req->email)
+                  Mail::to($normalizedEmail)
                         ->bcc("hadiur@researchadmission.com")
                         ->send(new \App\Mail\CafeSignupPasswordResetLink($cafeData));
 
@@ -201,15 +205,15 @@ class BasicController extends Controller
                         return response(['msg'=>$errors[0]], 422);
                   }
 
-                  $cafeUser = ResearchCafe::where('email', $req->email)->first();
+                  $normalizedEmail = normalize_research_cafe_email($req->email);
 
-                  if($cafeUser){
+                  if(research_cafe_email_exists($normalizedEmail)){
                         return response(['msg'=>'This email is already registered in cafe portal.'], 403);
                   }
 
                   if($req->current_level == 2 || $req->current_level == 3){ //PhD Applicant || Student
 
-                        $existsApplicant = User::where('email', $req->email)->exists();
+                        $existsApplicant = User::whereRaw('LOWER(TRIM(email)) = ?', [$normalizedEmail])->exists();
 
                         if($existsApplicant){
                               return response()->json([
@@ -225,7 +229,7 @@ class BasicController extends Controller
 
                   if($req->current_level == 5){ //Academic / Supervisor
 
-                        $existsSupervisor = Supervisor::where('email', $req->email)->exists();
+                        $existsSupervisor = Supervisor::whereRaw('LOWER(TRIM(email)) = ?', [$normalizedEmail])->exists();
 
                         if($existsSupervisor){
                               return response()->json([
@@ -243,12 +247,12 @@ class BasicController extends Controller
                   $expiry = Carbon::now()->addMinutes(15); // OTP valid for 15 minutes
 
                   EmailVerificationOtp::updateOrCreate(
-                        ['email' => $req->email, 'user_type' => 'cafe_user'],
+                        ['email' => $normalizedEmail, 'user_type' => 'cafe_user'],
                         ['otp' => $otp, 'expires_at' => $expiry]
                   );
 
                   $data['otp'] = $otp;
-                  $request_email = $req->email;
+                  $request_email = $normalizedEmail;
                   $from = 'notification@researchadmission.com';
 
                   Mail::send('email.email_verification_code',$data, function ($message) use ($request_email,$from) {
@@ -580,6 +584,7 @@ class BasicController extends Controller
             }elseif($name=="onboard_cafe_signup"){
 
             $rules = [
+                  'email' => 'required|email|max:255',
                   'height_academic_level' => 'required|in:00,01,02,03,04,05,06,07,08,09,10',
             ];
 
@@ -618,26 +623,48 @@ class BasicController extends Controller
                 $designation = $req->designation;
             }
 
-            $cafeData = new ResearchCafe;
-            $cafeData->current_level = $req->current_level;
-            $cafeData->first_name = $req->first_name;
-            $cafeData->last_name = $req->last_name;
-            $cafeData->email = $req->email;
-            $cafeData->password = Hash::make($req->password);
-            $cafeData->dob = $req->dob ? Carbon::parse($req->dob)->format('Y-m-d') : NULL;
-            $cafeData->nationality = $req->nationality;
-            $cafeData->gender = $req->gender;
-            $cafeData->present_location = $req->current_location;
-            $cafeData->university  = $req->university;
-            $cafeData->designation  = $designation;
-            $cafeData->institute_country  = $req->institute_country;
-            $cafeData->height_academic_level = $req->height_academic_level;
-            //$cafeData->is_academic = $req->is_academic;
-            $cafeData->is_research_professional = $req->is_research_professional;
-            $cafeData->membership_number = membershipNumber($req->current_level, null);
-            $cafeData->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
-            $cafeData->others_joining_purpose_reaseons = $req->others_joining_purpose_reaseons;
-            $cafeData->save();
+            $normalizedEmail = normalize_research_cafe_email($req->email);
+            if(research_cafe_email_exists($normalizedEmail)){
+                  return response(['msg' => 'This email is already registered. Please log in or use a different email.'], 422);
+            }
+
+            try {
+                  $cafeData = DB::transaction(function () use ($req, $normalizedEmail, $designation) {
+                        $exists = ResearchCafe::whereRaw('LOWER(TRIM(email)) = ?', [$normalizedEmail])
+                              ->lockForUpdate()
+                              ->exists();
+                        if ($exists) {
+                              throw new \RuntimeException('duplicate_research_cafe_email');
+                        }
+
+                        $cafeData = new ResearchCafe;
+                        $cafeData->current_level = $req->current_level;
+                        $cafeData->first_name = $req->first_name;
+                        $cafeData->last_name = $req->last_name;
+                        $cafeData->email = $normalizedEmail;
+                        $cafeData->password = Hash::make($req->password);
+                        $cafeData->dob = $req->dob ? Carbon::parse($req->dob)->format('Y-m-d') : NULL;
+                        $cafeData->nationality = $req->nationality;
+                        $cafeData->gender = $req->gender;
+                        $cafeData->present_location = $req->current_location;
+                        $cafeData->university  = $req->university;
+                        $cafeData->designation  = $designation;
+                        $cafeData->institute_country  = $req->institute_country;
+                        $cafeData->height_academic_level = $req->height_academic_level;
+                        $cafeData->is_research_professional = $req->is_research_professional;
+                        $cafeData->membership_number = membershipNumber($req->current_level, null);
+                        $cafeData->joining_purpose = $req->joining_purpose ?  json_encode($req->joining_purpose, true) : '';
+                        $cafeData->others_joining_purpose_reaseons = $req->others_joining_purpose_reaseons;
+                        $cafeData->save();
+
+                        return $cafeData;
+                  });
+            } catch (\RuntimeException $e) {
+                  if ($e->getMessage() === 'duplicate_research_cafe_email') {
+                        return response(['msg' => 'This email is already registered. Please log in or use a different email.'], 422);
+                  }
+                  throw $e;
+            }
 
             // Mail::to($req->email)
             //         ->bcc("hadiur@researchadmission.com")

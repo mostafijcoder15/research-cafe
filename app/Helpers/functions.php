@@ -118,6 +118,144 @@ if (!function_exists('community_member_role_badge')) {
     }
 }
 
+if (!function_exists('normalize_research_cafe_email')) {
+    function normalize_research_cafe_email(?string $email): string
+    {
+        return strtolower(trim((string) $email));
+    }
+}
+
+if (!function_exists('research_cafe_email_exists')) {
+    function research_cafe_email_exists(?string $email): bool
+    {
+        $normalized = normalize_research_cafe_email($email);
+        if ($normalized === '') {
+            return false;
+        }
+
+        return \App\Models\ResearchCafe::whereRaw('LOWER(TRIM(email)) = ?', [$normalized])->exists();
+    }
+}
+
+if (!function_exists('normalize_event_session_type')) {
+    /**
+     * @return string|null One of Event::SESSION_TYPE_* or null (None)
+     */
+    function normalize_event_session_type($value): ?string
+    {
+        $value = strtolower(trim((string) ($value ?? '')));
+        if ($value === '' || $value === 'none') {
+            return null;
+        }
+
+        $map = [
+            'espresso' => \App\Models\Event::SESSION_TYPE_ESPRESSO,
+            'espresso_session' => \App\Models\Event::SESSION_TYPE_ESPRESSO,
+            'double_shot' => \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT,
+            'double shot' => \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT,
+            'cafe_talk' => \App\Models\Event::SESSION_TYPE_CAFE_TALK,
+            'café talk' => \App\Models\Event::SESSION_TYPE_CAFE_TALK,
+            'cafe talk' => \App\Models\Event::SESSION_TYPE_CAFE_TALK,
+        ];
+
+        return $map[$value] ?? null;
+    }
+}
+
+if (!function_exists('event_session_type_max_minutes')) {
+    function event_session_type_max_minutes(?string $sessionType): ?int
+    {
+        return match ($sessionType) {
+            \App\Models\Event::SESSION_TYPE_ESPRESSO => 15,
+            \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT => 30,
+            \App\Models\Event::SESSION_TYPE_CAFE_TALK => 60,
+            default => null,
+        };
+    }
+}
+
+if (!function_exists('event_session_type_label')) {
+    function event_session_type_label(?string $sessionType): string
+    {
+        return match ($sessionType) {
+            \App\Models\Event::SESSION_TYPE_ESPRESSO => 'Espresso Session',
+            \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT => 'Double Shot',
+            \App\Models\Event::SESSION_TYPE_CAFE_TALK => 'Café Talk',
+            default => 'None',
+        };
+    }
+}
+
+if (!function_exists('validate_event_session_type_duration')) {
+    /**
+     * @param \Carbon\CarbonInterface|string|null $start
+     * @param \Carbon\CarbonInterface|string|null $end
+     */
+    function validate_event_session_type_duration(?string $sessionType, $start, $end): ?string
+    {
+        $maxMinutes = event_session_type_max_minutes($sessionType);
+        if ($maxMinutes === null || !$start || !$end) {
+            return null;
+        }
+
+        $startAt = $start instanceof \Carbon\CarbonInterface ? $start : \Carbon\Carbon::parse($start);
+        $endAt = $end instanceof \Carbon\CarbonInterface ? $end : \Carbon\Carbon::parse($end);
+
+        if ($endAt->lte($startAt)) {
+            return null;
+        }
+
+        $durationMinutes = $startAt->diffInMinutes($endAt);
+        if ($durationMinutes > $maxMinutes) {
+            $label = event_session_type_label($sessionType);
+
+            return "{$label} sessions cannot be longer than {$maxMinutes} minutes. Please adjust the end date/time.";
+        }
+
+        return null;
+    }
+}
+
+if (!function_exists('community_member_can_manage_post')) {
+    /**
+     * Post author or community leadership (advisor, ambassador, secretary).
+     *
+     * @param \App\Models\ResearchCafe|null $member
+     * @param \App\Models\CommunityPost|null $post
+     * @param \App\Models\Community|null $community
+     */
+    function community_member_can_manage_post($member, $post, $community = null): bool
+    {
+        if (!$member || !$post) {
+            return false;
+        }
+
+        if ($post->member_id && (int) $post->member_id === (int) $member->id) {
+            return true;
+        }
+
+        if (!$community) {
+            return false;
+        }
+
+        $advisorIds = ($community->advisors && $community->advisors->isNotEmpty())
+            ? $community->advisors->pluck('advisor_id')->filter()->all()
+            : array_filter([$community->advisor_id]);
+
+        if (in_array($member->id, $advisorIds, true) || (int) $community->advisor_id === (int) $member->id) {
+            return true;
+        }
+        if ((int) $community->ambassador_id === (int) $member->id) {
+            return true;
+        }
+        if ((int) $community->secretary_id === (int) $member->id) {
+            return true;
+        }
+
+        return false;
+    }
+}
+
 if (!function_exists('community_post_author_display')) {
     /**
      * @param \App\Models\ResearchCafe|null $member

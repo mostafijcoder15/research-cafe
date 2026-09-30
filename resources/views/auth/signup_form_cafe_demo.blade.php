@@ -1505,7 +1505,7 @@
 
                     <input type="text" class="form-control d-none mt-2" name="others_joining_purpose_reaseons" id="others_reaseons" placeholder="Write the reason" autocomplete="off" maxlength="30">
 
-                    <button class="login_button my-3">Complete</button>
+                    <button type="submit" class="login_button btn-submit my-3">Complete</button>
                 </form>
                 <p>Already have an account? <a href="https://researchadmission.com/login" class="link">Log In</a></p>
             </div>
@@ -1702,6 +1702,7 @@
                 error:function(res){
 
                     wait_me($(form), 'hide');
+                    $(form).data('submitting', 0);
 
                     var msg="Request failed to process, try again later.";
 
@@ -2049,10 +2050,15 @@
 
             $('#onboard_cafe_form').on('submit', function(event){
                 event.preventDefault();
+                var $form = $(this);
+                if ($form.data('submitting') === 1) {
+                    return;
+                }
+                $form.data('submitting', 1);
                 ajax_form(this, function(form, res){
                   window.location.href = "https://researchadmission.com/login";
                 //   window.location.href = "http://research_applicant.test/login";
-                });
+                }, {spinner: true});
             });
 
 

@@ -533,8 +533,12 @@ class CafeCommunityGroupAjaxHandler
 
         $post = CommunityPost::active()
             ->where('community_id', $req->community_id)
-            ->where('member_id', $member->id)
             ->findOrFail($req->post_id);
+
+        $community = Community::with(['advisors'])->findOrFail($req->community_id);
+        if (!community_member_can_manage_post($member, $post, $community)) {
+            return response(['msg' => 'You are not allowed to edit this post.'], 403);
+        }
 
         if ($req->hasFile('file')) {
             $media = upload_aws_media($req->file('file'), [
@@ -719,9 +723,12 @@ class CafeCommunityGroupAjaxHandler
             return response(['msg' => $validator->errors()->first()], 422);
         }
 
-        $post = CommunityPost::active()
-            ->where('member_id', $member->id)
-            ->findOrFail($req->post_id);
+        $post = CommunityPost::active()->findOrFail($req->post_id);
+
+        $community = Community::with(['advisors'])->find($post->community_id);
+        if (!$community || !community_member_can_manage_post($member, $post, $community)) {
+            return response(['msg' => 'You are not allowed to delete this post.'], 403);
+        }
 
         $post->status = CommunityPost::STATUS_HIDDEN;
         $post->save();

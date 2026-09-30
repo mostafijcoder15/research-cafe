@@ -1425,6 +1425,8 @@
                                     <span class="hero-id__sep">·</span>
                                     <span>Created {{ date('d M Y', strtotime($workshopDetails->created_at)) }}</span>
                                     <span class="hero-id__sep">·</span>
+                                    <span>{{ event_session_type_label($workshopDetails->session_type ?? null) }}</span>
+                                    <span class="hero-id__sep">·</span>
                                     {{-- <span class="hero-id__status">
                                         @if($workshopDetails->host_status == 1 && $workshopDetails->action_type == 'pending')
                                             In Review
@@ -1441,6 +1443,8 @@
                                     @endif
                                     <span class="hero-id__sep">·</span>
                                     <span>Created {{ date('d M Y', strtotime($workshopDetails->created_at)) }}</span>
+                                    <span class="hero-id__sep">·</span>
+                                    <span>{{ event_session_type_label($workshopDetails->session_type ?? null) }}</span>
                                     <span class="hero-id__sep">·</span>
                                     {{-- <span class="hero-id__status">
                                         @if($workshopDetails->host_status == 1 && $workshopDetails->action_type == 'pending')
