@@ -215,8 +215,8 @@
     min-width: 0;
 }
 .hero .hero-content .event-by .flex-info .flex-label {
-    font-size: 11px;
-    font-weight: 300;
+    font-size: 12px;
+    font-weight: 400;
     color: var(--text-muted);
 }
 .hero .hero-content .event-by .bold-line-sm {
@@ -1423,7 +1423,8 @@ course-page
                                                     <div class="bold-line-sm">
                                                         {{ trim(($cafeUser->first_name ?? '') . ' ' . ($cafeUser->last_name ?? '')) ?: $eventDetails->event_by }}
                                                     </div>
-                                                    You're the {{ $creatorRole }} for this {{ $sessionWord }}.
+                                                    You're the {{ $creatorRole }}.
+                                                    {{-- You're the {{ $creatorRole }} for this {{ $sessionWord }}. --}}
                                                 </div>
                                             @else
                                                 <div class="flex-label">
