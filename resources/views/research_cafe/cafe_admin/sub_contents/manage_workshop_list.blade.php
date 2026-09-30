@@ -122,11 +122,18 @@
                                         ? \Carbon\Carbon::parse($event->end_date, 'UTC')->setTimezone($tz)->format('g:i A')
                                         : '' }}
                                 </span>
-                                @if($event->is_live)
-                                    <span class="gen-badge green mt-1">
-                                        <span class="pulse-dot"></span> Live
-                                    </span>
-                                @endif
+                                <div class="d-flex flex-column align-items-start gap-1 mt-1">
+                                    @if($event->is_live)
+                                        <span class="gen-badge green">
+                                            <span class="pulse-dot"></span> Live
+                                        </span>
+                                    @endif
+                                    @if(!empty($event->session_type))
+                                        <span class="gen-badge dark-blue">
+                                            {{ event_session_type_label($event->session_type) }}
+                                        </span>
+                                    @endif
+                                </div>
                             </td>
                             <td>
                                 @php
