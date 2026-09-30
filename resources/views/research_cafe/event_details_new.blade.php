@@ -203,7 +203,6 @@
     align-items: center;
     gap: 11px;
     transition: background 0.15s;
-    margin-top: 6px;
 }
 .hero .hero-content .event-by img {
     border-radius: 8px;
@@ -216,8 +215,8 @@
     min-width: 0;
 }
 .hero .hero-content .event-by .flex-info .flex-label {
-    font-size: 12px;
-    font-weight: 500;
+    font-size: 11px;
+    font-weight: 300;
     color: var(--text-muted);
 }
 .hero .hero-content .event-by .bold-line-sm {
@@ -1231,7 +1230,7 @@ course-page
                                     </div>
                                 @elseif($eventDetails->session_type == "cafe_talk")
                                     <div class="session-type">
-                                        <i class="fi fi-rr-mug-hot-alt me-2"></i>
+                                        <i class="fi fi-rr-pending me-2"></i>
                                         Café Talk
                                     </div>
                                 @else
@@ -1400,40 +1399,43 @@ course-page
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <div class="event-by big">
-                                    @php
-                                        $statusBarPhoto = 'https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png';
-                                        if (($isCreator ?? false) && !empty($cafeUser?->profile_photo)) {
-                                            $statusBarPhoto = tmp_aws_media($cafeUser->profile_photo);
-                                        }
-                                    @endphp
-                                    <img src="{{ $statusBarPhoto }}" height="32" width="32" alt="">
-                                    <div class="flex-info">
-                                        @if($isCreator ?? false)
-                                            @php
-                                                $roleMeta = [
-                                                    'event'    => 'Host',
-                                                    'workshop' => 'Tutor',
-                                                    'course'   => 'Instructor',
-                                                ];
-                                                $creatorRole = $roleMeta[$eventDetails->create_type] ?? 'Host';
-                                                $sessionWord = $eventDetails->create_type === 'event' ? 'event' : 'session';
-                                            @endphp
-                                            <div class="flex-label">
-                                                <div class="bold-line-sm">
-                                                    {{ trim(($cafeUser->first_name ?? '') . ' ' . ($cafeUser->last_name ?? '')) ?: $eventDetails->event_by }}
+                                <div class="hero-stat">
+                                    <div class="event-by big">
+                                        @php
+                                            $statusBarPhoto = 'https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png';
+                                            if (($isCreator ?? false) && !empty($cafeUser?->profile_photo)) {
+                                                $statusBarPhoto = tmp_aws_media($cafeUser->profile_photo);
+                                            }
+                                        @endphp
+                                        <img src="{{ $statusBarPhoto }}" height="32" width="32" alt="">
+                                        <div class="flex-info">
+                                            @if($isCreator ?? false)
+                                                @php
+                                                    $roleMeta = [
+                                                        'event'    => 'Host',
+                                                        'workshop' => 'Tutor',
+                                                        'course'   => 'Instructor',
+                                                    ];
+                                                    $creatorRole = $roleMeta[$eventDetails->create_type] ?? 'Host';
+                                                    $sessionWord = $eventDetails->create_type === 'event' ? 'event' : 'session';
+                                                @endphp
+                                                <div class="flex-label">
+                                                    <div class="bold-line-sm">
+                                                        {{ trim(($cafeUser->first_name ?? '') . ' ' . ($cafeUser->last_name ?? '')) ?: $eventDetails->event_by }}
+                                                    </div>
+                                                    You're the {{ $creatorRole }} for this {{ $sessionWord }}.
                                                 </div>
-                                                You're the {{ $creatorRole }} for this {{ $sessionWord }}.
-                                            </div>
-                                        @else
-                                            <div class="flex-label">
-                                                {{ $contentType }} By
-                                            </div>
-                                            <div class="bold-line-sm">
-                                            {{  $eventDetails->event_by }}
-                                            </div>
-                                        @endif
+                                            @else
+                                                <div class="flex-label">
+                                                    {{ $contentType }} By
+                                                </div>
+                                                <div class="bold-line-sm">
+                                                {{  $eventDetails->event_by }}
+                                                </div>
+                                            @endif
+                                        </div>
                                     </div>
+
                                 </div>
                             </div>
                         </div>
