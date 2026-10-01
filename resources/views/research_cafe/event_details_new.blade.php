@@ -52,7 +52,7 @@
     background: dodgerblue;
 }
 .hero .audience-badge.double-shot {
-    background: blueviolet;
+    background: #8d6400;
 }
 .hero .audience-badge.cafe-talk {
     background: darkcyan;
@@ -1039,46 +1039,46 @@
 }
 /* Session type double-shot*/
 .workshop-page.double-shot .hero .hero-content .info-box .gen-badge.format {
-    background: #ecd7ff;
-    color: #6c14bd;
+    background: #fff1cf;
+    color: #8d6400;
 }
 .workshop-page.double-shot .hero .hero-content .info-box .info-line .fi {
-    color: #6c14bd;
+    color: #8d6400;
 }
 .workshop-page.double-shot .hero .hero-content .hero-stat .hero-stat-icon {
-    background: #ecd7ff;
+    background: #fff1cf;
 }
 .workshop-page.double-shot .hero .hero-content .hero-stat .hero-stat-icon .fi {
-    color: #6c14bd;
+    color: #8d6400;
 }
 .workshop-page.double-shot .info-row .info-icon, .workshop-page.double-shot .learn-item i, .workshop-page.double-shot .host-row .host-ava, .workshop-page.double-shot .audience-flex-box .meta-item i {
-    color: #6c14bd;
+    color: #8d6400;
 }
 .workshop-page.double-shot .agenda-row .gen-bdg-bold {
-    background: #ecd7ff;
-    color: #6c14bd;
+    background: #fff1cf;
+    color: #8d6400;
 }
 .workshop-page.double-shot .spk-row .spk-ava {
-    color: #6c14bd;
-    border-color: #6c14bd;
+    color: #8d6400;
+    border-color: #8d6400;
 }
 .workshop-page.double-shot .reg-card .reg-card-hero {
-    background: linear-gradient(135deg, #232045 0%, #8a2be2 40%, #8a2be2b0 100%);
+    background: linear-gradient(135deg, #232045 0%, #8d6400 40%, #8d6400c2 100%);
 }
 .workshop-page.double-shot .session-user {
-    background: #ecd7ff;
+    background: #fff1cf;
 }
 .workshop-page.double-shot .host-sec-title {
-    background: linear-gradient(135deg, #7628bf 0%, #6c14bd1f 40%, #6c14bd5c 100%);
+    background: linear-gradient(135deg, #8d6400e8 0%, #8d640024 40%, #8d640042 100%);
 }
 .workshop-page.double-shot .host-sec-title::before {
-    border: 28px solid rgb(108 20 189 / 10%);
+    border: 28px solid rgb(141 100 0 / 8%);
 }
 .workshop-page.double-shot .host-sec-title::after {
-    border: 16px solid rgb(108 20 189 / 9%);
+    border: 16px solid rgb(141 100 0 / 7%);
 }
 .workshop-page.double-shot .session-user .spk-row .spk-ava {
-    background: #6c14bd;
+    background: #8d6400;
     color: #fff;
 }
 /* Session type cafe-talk*/
