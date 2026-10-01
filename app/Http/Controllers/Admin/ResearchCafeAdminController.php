@@ -74,6 +74,7 @@ class ResearchCafeAdminController extends Controller
 
         $upcomingSessions = Event::withCount('event_reg_members')
             ->where('create_type', '!=','community_event')
+            ->where('action_type', 'publish')
             ->whereBetween('start_date', [
                 now()->startOfDay(),
                 now()->addDays(14)->endOfDay(),
