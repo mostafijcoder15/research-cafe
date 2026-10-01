@@ -108,6 +108,32 @@ class ResearchCafeController extends Controller
 
         $member_science = Carbon::parse($cafeUser->created_at)->format('F Y');
 
+        $workshopSessionQuery = Event::with([
+            'languages',
+            'audiences',
+            'hostMember',
+            'hostCompany',
+            'speakers',
+        ])
+        ->withCount('event_reg_members')
+        ->where('action_type', 'publish')
+        ->where('create_type', 'workshop')
+        ->whereNotNull('session_type')
+        ->where('status', 1);
+
+        $latestWorkshopSession = (clone $workshopSessionQuery) 
+            ->where('featured_status', 1)
+            ->where('end_date', '>=', now()) // check full date & time
+            ->orderBy('start_date', 'desc')
+            ->first();
+
+        $upcomingWorkshopSession = (clone $workshopSessionQuery) 
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now())
+            ->when($latestWorkshopSession, fn($q) => $q->where('id', '!=', $latestWorkshopSession->id))
+            ->orderBy('start_date', 'asc')
+            ->get();
+
         $baseQuery = Event::with([
             'languages',
             'audiences',
@@ -205,6 +231,8 @@ class ResearchCafeController extends Controller
             'hasEventBooked' => $hasEventBooked,
             'hasCourseBooked' => $hasCourseBooked,
             'hastWorkshopBooked' => $hastWorkshopBooked,
+            'latestWorkshopSession' => $latestWorkshopSession,
+            'upcomingWorkshopSession' => $upcomingWorkshopSession,
         ];
         return view('research_cafe.dashboard_new', $data);
     }
