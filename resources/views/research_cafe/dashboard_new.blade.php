@@ -94,6 +94,16 @@
 .welcome-hero .membership-card .flex-box:last-child{
     border-bottom: none;
 }
+.sec-label {
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: none;
+    font-family: "Host Grotesk", sans-serif;
+    letter-spacing: .35px;
+}
+.sec-label::before{
+    display: none;
+}
 /* ─── QUICK ACCESS GRID ─── */
 .quick-grid .flex-box {
 	transition: transform 0.2s, box-shadow 0.2s;
@@ -1287,6 +1297,9 @@
     font-weight: 600;
     color: #eae4f8;
 }
+.featured-work-course .featured-body .event-details .flex-box .flex-info .bold-line-sm .gen-badge.closed{
+    color: #d4472a;
+}
 .featured-work-course .featured-body .event-details .flex-box .flex-info .flex-label{
     color: #bcb9d9;
 }
@@ -1433,6 +1446,103 @@
     color: var(--navy) !important;
     font-weight: 400;
     font-size: .85rem;
+}
+
+/* Workshop by sesion type */
+.featured-work-course.workshop.espresso {
+    background: #5d9ad7;
+}
+.featured-work-course.workshop.espresso .featured-header .price-badge {
+    background: dodgerblue;
+}
+.featured-work-course.workshop.espresso .featured-body .event-details .flex-box .flex-info .flex-label {
+    color: #dbd9ed;
+}
+.featured-work-course.workshop.espresso .featured-body .feat-col {
+    border-right: 1px solid #7eaddc;
+}
+
+.featured-work-course.workshop.double-shot {
+    background: #725f30f5;
+}
+.featured-work-course.workshop.double-shot .featured-header .price-badge {
+    background: #8d6400;
+}
+.featured-work-course.workshop.double-shot .featured-header .price-badge span:last-child {
+    border-left: 1px solid #b89a50;
+}
+.featured-work-course.workshop.double-shot .featured-body .event-details .flex-box .flex-info .flex-label {
+    color: #c6c5d4;
+}
+.featured-work-course.workshop.double-shot .featured-body .feat-col {
+    border-right: 1px solid #957423;
+}
+
+.featured-work-course.workshop.cafe-talk {
+    background: #417d7d;
+}
+.featured-work-course.workshop.cafe-talk .featured-header .price-badge {
+    background: darkcyan;
+}
+.featured-work-course.workshop.cafe-talk .featured-header .price-badge span:last-child {
+    border-left: 1px solid #2ab0b0;
+}
+.featured-work-course.workshop.cafe-talk .featured-body .event-details .flex-box .flex-info .flex-label {
+    color: #c6c4d7;
+}
+.featured-work-course.workshop.cafe-talk .featured-body .feat-col {
+    border-right: 1px solid #379595;
+}
+
+.upcoming-section.workshop .card.espresso .card-thumb .thumb-badges .date-badge{
+    background: rgb(44 77 109 / 80%);
+}
+.upcoming-section.workshop .card.espresso .card-thumb .thumb-badges .price {
+    background: dodgerblue;
+}
+.upcoming-section.workshop .card.espresso .card-thumb .thumb-format{
+    background: dodgerblue;
+}
+.upcoming-section.workshop .card.espresso .card-body .gen-badge.workshop{
+    background: #d1e8ff;
+    color: #0377e9;
+}
+.upcoming-section.workshop .card.espresso .card-body .icon-text .fi{
+    color: #0377e9;
+}
+
+.upcoming-section.workshop .card.double-shot .card-thumb .thumb-badges .date-badge{
+    background: rgb(80 69 42 / 74%);
+}
+.upcoming-section.workshop .card.double-shot .card-thumb .thumb-badges .price {
+    background: #8d6400;
+}
+.upcoming-section.workshop .card.double-shot .card-thumb .thumb-format{
+    background: #8d6400;
+}
+.upcoming-section.workshop .card.double-shot .card-body .gen-badge.workshop{
+    background: #fff1cf;
+    color: #8d6400;
+}
+.upcoming-section.workshop .card.double-shot .card-body .icon-text .fi{
+    color: #8d6400;
+}
+
+.upcoming-section.workshop .card.cafe-talk .card-thumb .thumb-badges .date-badge{
+    background: rgb(46 88 88 / 72%);
+}
+.upcoming-section.workshop .card.cafe-talk .card-thumb .thumb-badges .price {
+    background: darkcyan;
+}
+.upcoming-section.workshop .card.cafe-talk .card-thumb .thumb-format{
+    background: darkcyan;
+}
+.upcoming-section.workshop .card.cafe-talk .card-body .gen-badge.workshop{
+    background: #e0e4e4;
+    color: #006a6a;
+}
+.upcoming-section.workshop .card.cafe-talk .card-body .icon-text .fi{
+    color: #006a6a;
 }
 </style>
 @endpush
@@ -1647,6 +1757,626 @@
                         </div>
                     </div>
                 </div>
+
+
+
+                <div class="upcoming-section workshop mb-4">
+                    @if($latestWorkshopSession || $upcomingWorkshopSession->count() > 0)
+                        <div class="row">
+                            <div class="col-md-10 pe-0">
+                                <div class="sec-label">A Month of Firsts: Inauguration Highlights</div>
+                            </div>
+                            @if($upcomingWorkshopSession->count() > 3)
+                                <div class="col-md-2">
+                                    <a href="{{ url('/all-workshop') }}" class="view-all">
+                                        View All
+                                        <i class="fi fi-rr-angle-small-right"></i>
+                                    </a>
+                                </div>
+                            @endif
+                        </div>
+                    @endif
+                    <!-- Workshop Strip -->
+                    @if($latestWorkshopSession)
+                        <div class="featured-work-course mb-4 workshop
+                        @if($latestWorkshopSession->session_type == "espresso")
+                            espresso
+                        @elseif($latestWorkshopSession->session_type == "double_shot")
+                            double-shot
+                        @elseif($latestWorkshopSession->session_type == "cafe_talk")
+                            cafe-talk
+                        @endif
+                        ">
+                            @php
+                                $workshopBannerUrl = !empty($latestWorkshopSession->banner)
+                                    ? tmp_aws_media($latestWorkshopSession->banner)
+                                    : '';
+                                $workshopBannerUrl = $workshopBannerUrl ?: asset('web/images/workshop_bg.jfif');
+                            @endphp
+                            <div class="featured-banner" style="background-image: url('{{ $workshopBannerUrl }}')">
+                                <div class="inner">
+                                    <div class="bold-line">
+                                        <a href="{{ url('/event/details/'.$latestWorkshopSession->id) }}" class="title hov_clr">{{ $latestWorkshopSession->title }}</a>
+                                    </div>
+                                    <p class="mb-0">{{ $latestWorkshopSession->summary }}</p>
+                                </div>
+                            </div>
+                            @php
+                                $tz = event_timezone($latestWorkshopSession->time_zone);
+                                $now = \Carbon\Carbon::now($tz);
+                                $startDateTime = \Carbon\Carbon::parse($latestWorkshopSession->start_date, $tz);
+                                $endDateTime = \Carbon\Carbon::parse($latestWorkshopSession->end_date, $tz);
+                                if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                    $endDateTime->addDay(); // handle overnight event
+                                } 
+                                 
+                                //$duration = $startDateTime->diff($endDateTime); 
+
+                                $formats = [
+                                    'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
+                                    'in_person' => ['icon' => 'fi fi-rr-user', 'label' => 'In Person'],
+                                ];
+
+                                $format = $formats[$latestWorkshopSession->session_format] ?? null;
+
+                                $city = $latestWorkshopSession->venue_city;
+                                $country = optional($latestWorkshopSession->venueCountry)->name;
+
+                                $aud_country = optional($latestWorkshopSession->audienceCountry)->name;
+
+                                $isFree = $latestWorkshopSession->admission_type === 'free';
+
+                                $amount = $latestWorkshopSession->admission_amount;
+                                $formattedAmount = fmod($amount, 1) == 0
+                                    ? number_format($amount, 0)
+                                    : number_format($amount, 2);
+
+
+                            @endphp
+                            <div class="featured-header">
+                                <div class="row align-items-center g-2">
+                                    <div class="col">
+                                        @if($latestWorkshopSession->audience_country == 1000)
+                                            <div class="info-box">
+                                                <i class="fi fi-rr-square-info"></i>
+                                                Open to all members
+                                            </div>
+                                        @elseif($aud_country)
+                                            <div class="info-box">
+                                                @if(cn($latestWorkshopSession,'audienceCountry'))
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($latestWorkshopSession,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" onerror="this.style.display='none';">
+                                                    {{cn($latestWorkshopSession,'audienceCountry.name')}} members only
+                                                @endif
+                                            </div>
+                                        @endif
+                                    </div>
+                                    <div class="col-auto">
+                                        {{-- <span class="gen-badge feat-badge">Featured Workshop</span> --}}
+                                        <span class="gen-badge price-badge ms-2">
+                                            <span>@if(!$isFree && !empty($amount)) {{ getCurrencyLabel($latestWorkshopSession->admission_currency) }} {{ $formattedAmount  }}@else Free @endif</span>
+                                            <span>
+                                                @if($latestWorkshopSession->session_type == "espresso")
+                                                    <div class="session-type">
+                                                        <i class="fi fi-rr-mug-hot-alt me-2"></i>
+                                                        Espresso Session
+                                                    </div>
+                                                @elseif($latestWorkshopSession->session_type == "double_shot")
+                                                    <div class="session-type">
+                                                        <i class="fi fi-rr-coffee-beans me-2"></i>
+                                                        Double Shot
+                                                    </div>
+                                                @elseif($latestWorkshopSession->session_type == "cafe_talk")
+                                                    <div class="session-type">
+                                                        <i class="fi fi-rr-pending me-2"></i>
+                                                        Café Talk
+                                                    </div>
+                                                @endif
+                                            </span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="featured-body">
+                                <div class="row g-0">
+                                    <div class="col-lg-3 feat-col feat-col-first">
+                                        <div class="event-details">
+                                            <div class="flex-box">
+                                                <div class="flex-icon">
+                                                    <i class="fi fi-rr-calendar"></i>
+                                                </div>
+                                                <div class="flex-info">
+                                                    <div class="flex-label">Date </div>
+                                                    <span class="bold-line-sm">
+                                                        {{ $startDateTime->format('d M Y') }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="flex-box">
+                                                <div class="flex-icon">
+                                                    <i class="fi fi-rr-clock"></i>
+                                                </div>
+                                                <div class="flex-info">
+                                                    <div class="flex-label">Time &amp; Duration </div>
+                                                    <span class="bold-line-sm">
+                                                        {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
+                   
+                                                        @php
+                                                            $duration = $startDateTime->diff($endDateTime);
+                                                            $hours = $duration->h;
+                                                            $minutes = $duration->i;
+                                                            $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                            $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                        @endphp
+
+                                                        <br> {{ $hourLabel . $minuteLabel }}
+                                                         
+                                                        
+                                                        {{-- @if($duration->days || $duration->h || $duration->i)
+                                                            &middot;
+                                                            @if($duration->days)
+                                                                {{ $duration->days }}d
+                                                            @endif
+
+                                                            @if($duration->h)
+                                                                {{ $duration->h }}h
+                                                            @endif
+
+                                                            @if($duration->i)
+                                                                {{ $duration->i }}m
+                                                            @endif
+
+                                                        @endif --}}
+                                                        
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 feat-col">
+                                        <div class="event-details">
+                                            <div class="flex-box">
+                                                <div class="flex-icon">
+                                                    <i class="{{ $format['icon'] }}"></i>
+                                                </div>
+                                                <div class="flex-info">
+                                                    <div class="flex-label">Session Format </div>
+                                                    <span class="bold-line-sm">
+                                                        {{ $format['label'] }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            @php
+                                                $deadline = event_registration_deadline($latestWorkshopSession);
+                                                $workDaysLeft = event_registration_days_left($latestWorkshopSession);
+                                            @endphp
+                                            @if($deadline)
+                                            <div class="flex-box">
+                                                <div class="flex-icon">
+                                                    <i class="fi fi-rr-clock"></i>
+                                                </div>
+                                                <div class="flex-info">
+                                                    <div class="flex-label">Registration Closes </div>
+                                                    <span class="bold-line-sm">
+                                                        {{$deadline->format('d M Y')}}, {{ $deadline->format('g:i A') }}
+                                                        @if($workDaysLeft > 0)
+                                                            <div class="text-success">{{ $workDaysLeft }} days left</div>
+                                                        @elseif($workDaysLeft == 0)
+                                                            <div class="text-warning">Last day</div>
+                                                        @else
+                                                            <div class="gen-badge closed">Closed</div>
+                                                        @endif
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 feat-col">
+                                        <div class="event-details">
+                                            @php
+                                                $hostName = null;
+                                                $hostType = null;
+                                                $hostUni = null;
+
+                                                if ($latestWorkshopSession->host_type === 'member' && !empty($latestWorkshopSession->host_member_id)) {
+                                                    $hostName = trim(($latestWorkshopSession->hostMember->first_name ?? '') . ' ' . ($latestWorkshopSession->hostMember->last_name ?? ''));
+                                                    $hostType = 'Member';
+                                                    $hostUni = $latestWorkshopSession->hostMember->university;
+                                                } elseif ($latestWorkshopSession->host_type === 'company' && !empty($latestWorkshopSession->host_company_id)) {
+                                                    $hostName = $latestWorkshopSession->hostCompany->name ?? '';
+                                                    $hostType = 'Organisation';
+                                                    $hostUni = '';
+                                                }
+                                            @endphp
+
+                                            @if($hostName != null)
+                                            <div class="flex-box">
+                                                @php
+                                                    $host_photo = optional($latestWorkshopSession->hostMember)->profile_photo ?? '';
+                                                @endphp
+                                                <div class="flex-icon">
+                                                    @if($latestWorkshopSession->host_type === 'member')
+                                                        @if($host_photo)
+                                                            <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                        @else
+                                                            <i class="fi fi-rr-user"></i>
+                                                        @endif
+                                                    @endif
+                                                    @if($latestWorkshopSession->host_type === 'company')
+                                                        <i class="fi fi-rr-user"></i>
+                                                    @endif
+                                                </div>
+                                                <div class="flex-info">
+                                                    <div class="flex-label">Speaker </div>
+                                                    <div class="bold-line-sm">{{ $hostName }}</div>
+                                                    @if(!empty($latestWorkshopSession->host_member_id))
+                                                        @php
+                                                            $hostCountry = optional(optional($latestWorkshopSession->hostMember)->instituteCountry)->name;
+                                                        @endphp
+                                                        @if(!empty(optional($latestWorkshopSession->hostMember)->designation))
+                                                            <div class="flex-label">{{ optional($latestWorkshopSession->hostMember)->designation }}</div>
+                                                        @endif
+                                                        @if(!empty($hostUni) || !empty($hostCountry))
+                                                            <div class="flex-label">
+                                                                @if(!empty($hostUni) && !empty($hostCountry))
+                                                                    {{ $hostUni }},<br><span class="d-block">{{ $hostCountry }}</span>
+                                                                @elseif(!empty($hostUni))
+                                                                    {{ $hostUni }}
+                                                                @else
+                                                                    {{ $hostCountry }}
+                                                                @endif
+                                                            </div>
+                                                        @endif
+                                                    @endif
+                                                </div>
+                                            </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 feat-col">
+                                        <div class="col-last text-end">
+                                            @php
+                                                $capacity = (int) ($latestWorkshopSession->capacity ?? 0);
+                                                $totalRegMembers = (int) ($latestWorkshopSession->event_reg_members_count ?? 0);
+                                                $seatsLeft = max($capacity - $totalRegMembers, 0);
+                                                $remainingPercentage = $capacity > 0
+                                                        ? ($seatsLeft / $capacity) * 100
+                                                        : 0;
+                                                // Registration deadline check
+                                                $registrationClosed = is_event_registration_closed($latestWorkshopSession);
+                                                $isClosed = $registrationClosed;
+                                                $isFull = $capacity > 0 && $seatsLeft === 0;
+
+                                                $hastWorkshopBooked = false;
+                                                if (!empty($cafeUser?->id) && !empty($latestWorkshopSession->id)) {
+                                                    $hastWorkshopBooked = \DB::table('seat_reservation_memberships')
+                                                        ->where('event_id', $latestWorkshopSession->id)
+                                                        ->where('member_id', $cafeUser->id)
+                                                        ->exists();
+                                                }
+                                                $isWorkshopCreator = !empty($cafeUser?->id)
+                                                    && !empty($latestWorkshopSession->host_member_id)
+                                                    && (int) $latestWorkshopSession->host_member_id === (int) $cafeUser->id;
+                                            @endphp
+                                            <div class="d-flex mb-1">
+                                                @if($seatsLeft == 0)
+                                                    <span class="seats-left">
+                                                        <i class="fi fi-rr-ticket me-1"></i>
+                                                        No limit
+                                                    </span>
+                                                @elseif($remainingPercentage < 20)
+                                                    <span class="seats-left">
+                                                        <i class="fi fi-rr-ticket me-1"></i>
+                                                        {{ $seatsLeft }} Seats remaining
+                                                    </span>
+                                                @endif
+                                            </div>
+                                            <div class="d-flex mb-1">
+                                                <span class="max-participant ms-2">
+                                                    <i class="fi fi-rr-ticket me-1"></i>
+                                                    Seats Available {{ $capacity }}
+                                                </span>
+                                            </div>
+                                            @if($isWorkshopCreator)
+                                                <div class="col d-flex justify-content-end align-items-center gap-3">
+                                                    <span class="gen-badge gray">You're the Tutor</span>
+                                                </div>
+                                            @elseif(!$hastWorkshopBooked)
+                                            @php
+                                                $workshopReserveUrl = ($isClosed || $isFull) ? 'javascript:void(0)' : url('reserve-a-seat-new/'.$latestWorkshopSession->id);
+                                                $workshopIsInPerson = ($latestWorkshopSession->session_format === 'in_person');
+                                                $reserveAudienceList = [
+                                                    1 => 'Student',
+                                                    2 => 'PhD Applicant',
+                                                    3 => 'PhD Candidate',
+                                                    4 => 'Post Doctoral Researcher',
+                                                    5 => 'Academic Faculty',
+                                                    6 => 'Research Professional',
+                                                ];
+                                                $reserveLevelMap = [
+                                                    1 => 'Student',
+                                                    2 => 'PhD Applicant',
+                                                    3 => 'PhD Student',
+                                                    4 => 'Postdoctoral Researcher',
+                                                    5 => 'Academic Faculty',
+                                                    6 => 'Research Professional',
+                                                ];
+                                                $workshopUserLevel = (int) ($cafeUser?->current_level ?? 0);
+                                                $workshopAudienceIds = ($latestWorkshopSession->audiences && $latestWorkshopSession->audiences->isNotEmpty())
+                                                    ? $latestWorkshopSession->audiences->pluck('audience')->map(fn ($id) => (int) $id)->all()
+                                                    : [];
+                                                $workshopAudienceMatches = empty($workshopAudienceIds) || in_array($workshopUserLevel, $workshopAudienceIds, true);
+                                                $workshopAudienceLabel = empty($workshopAudienceIds)
+                                                    ? 'all'
+                                                    : collect($workshopAudienceIds)->map(fn ($id) => $reserveAudienceList[$id] ?? '')->filter()->implode(', ');
+                                                $workshopCurrentLevelLabel = $reserveLevelMap[$workshopUserLevel] ?? 'Not specified';
+                                                $workshopCountryId = (int) ($latestWorkshopSession->audience_country ?? 0);
+                                                $workshopIsOpenToAllLocations = $workshopCountryId == 1000;
+                                                $workshopCountryLabel = $workshopIsOpenToAllLocations
+                                                    ? 'all locations'
+                                                    : (optional($latestWorkshopSession->audienceCountry)->name ?? 'the event location');
+                                                $workshopCurrentLocationLabel = optional($cafeUser?->presentLocation)->name ?? 'Not specified';
+                                                // audience_country = 1000 → open to all locations (no location warning)
+                                                $workshopLocationMatches = $workshopIsOpenToAllLocations
+                                                    || (
+                                                        !empty($cafeUser?->present_location)
+                                                        && $workshopCountryId > 0
+                                                        && (int) $cafeUser->present_location === $workshopCountryId
+                                                    );
+                                                // Audience applies to online + in-person; location only for in-person
+                                                $workshopNeedsValidationGate = !$workshopAudienceMatches || ($workshopIsInPerson && !$workshopLocationMatches);
+                                            @endphp
+                                            <a href="{{ $workshopNeedsValidationGate ? 'javascript:void(0)' : $workshopReserveUrl }}"
+                                               @if(!$isClosed && !$isFull && $workshopNeedsValidationGate)
+                                                   class="js-reserve-seat-location-check"
+                                                   data-reserve-url="{{ url('reserve-a-seat-new/'.$latestWorkshopSession->id) }}"
+                                                   data-audience-match="{{ $workshopAudienceMatches ? '1' : '0' }}"
+                                                   data-location-match="{{ $workshopLocationMatches ? '1' : '0' }}"
+                                                   data-item-label="workshop"
+                                                   data-event-country="{{ $workshopCountryLabel }}"
+                                                   data-event-audience="{{ $workshopAudienceLabel }}"
+                                                   data-current-level="{{ $workshopCurrentLevelLabel }}"
+                                                   data-current-location="{{ $workshopCurrentLocationLabel }}"
+                                                   data-event-location="{{ $workshopCountryLabel }}"
+                                               @endif
+                                            >
+                                                <button class="btn-rc btn-rc-primary {{ ($isClosed || $isFull) ? 'pointer-events-none opacity-50' : '' }}">{{ ($isClosed || $isFull) ? 'Registration Closed' : 'Reserve a Seat' }}
+                                                    @if(!$isClosed && !$isFull && !$isFree && !empty($amount))
+                                                        —
+                                                        {{ getCurrencyLabel($latestWorkshopSession->admission_currency) }}
+                                                        {{ $formattedAmount }}
+                                                    @endif
+                                                </button>
+                                            </a>
+                                            @else
+                                                <div class="col d-flex justify-content-end align-items-center gap-3">
+                                                    <a href="{{ route('cafe-my-booking')}}" class="text-danger" data-tooltip="Go to My Booking">
+                                                        <span class="gen-badge gray"> You are already registered </span>
+                                                    </a>
+                                                </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+                     @if($upcomingWorkshopSession->count() > 0)
+                        <div class="row g-3 mb-4">
+                            <!-- Card 1 -->
+                            @forelse($upcomingWorkshopSession->take(3) as $workshop)
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="card h-100
+                                    @if($workshop->session_type == "espresso")
+                                        espresso
+                                    @elseif($workshop->session_type == "double_shot")
+                                        double-shot
+                                    @elseif($workshop->session_type == "cafe_talk")
+                                        cafe-talk
+                                    @endif
+                                    ">
+                                        <div class="card-thumb">
+                                            <div class="thumb-bg">
+                                                @php $bannerUrl = !empty($workshop->banner) ? tmp_aws_media($workshop->banner) : ''; @endphp
+                                                <img src="{{ $bannerUrl ?: asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
+                                            </div>
+                                            <div class="thumb-overlay"></div>
+                                            @php
+                                                $tz = event_timezone($workshop->time_zone);
+                                                $now = \Carbon\Carbon::now($tz);
+                                                $startDateTime = \Carbon\Carbon::parse($workshop->start_date, $tz);
+                                                $endDateTime = \Carbon\Carbon::parse($workshop->end_date, $tz);
+                                                if($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                                    $endDateTime->addDay(); // handle overnight event
+                                                }
+                                                $isEnded = $now->greaterThan($endDateTime);
+
+                                                $isOnline = $workshop->session_format == 'online';
+                                                $isInPerson = $workshop->session_format == 'in_person';
+
+                                                $isFree = $workshop->admission_type === 'free';
+                                                $amount = $workshop->admission_amount;
+                                                $formattedAmount = fmod($amount, 1) == 0
+                                                    ? number_format($amount, 0)
+                                                    : number_format($amount, 2);
+
+                                                $regDeadline = event_registration_deadline($workshop);
+
+                                                $is_booked = false;
+                                                $reserved = null;
+
+                                                if (!empty($cafeUser?->id)) {
+                                                    $is_booked = \DB::table('seat_reservation_memberships')
+                                                        ->where('event_id', $workshop->id)
+                                                        ->where('member_id', $cafeUser->id)
+                                                        ->exists();
+
+                                                    if ($is_booked) {
+                                                        $reserved = \DB::table('seat_reservation_memberships')
+                                                            ->where('event_id', $workshop->id)
+                                                            ->where('member_id', $cafeUser->id)
+                                                            ->first();
+                                                    }
+                                                }
+                                            @endphp
+                                            <div class="thumb-badges">
+                                                <div class="date-badge">
+                                                    {{ $startDateTime->format('d M Y') }}
+                                                    <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}</span>
+                                                </div>
+                                                @if(!$isFree && !empty($amount))
+                                                    <span class="gen-badge price">
+                                                        {{ getCurrencyLabel($workshop->admission_currency) }} {{ $formattedAmount }}
+                                                    </span>
+                                                @else
+                                                    <span class="gen-badge price">Free</span>
+                                                @endif
+                                            </div>
+                                            <div class="thumb-format">
+                                                @if($isOnline)
+                                                    <i class="fi fi-rr-computer"></i>
+                                                @elseif($isInPerson)
+                                                    <i class="fi fi-rr-marker"></i>
+                                                @endif
+                                                {{ $isOnline ? 'Online' : 'In Person' }}
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="gen-badge workshop mb-2">
+                                                @if($workshop->session_type == "espresso")
+                                                    <i class="fi fi-rr-mug-hot-alt me-2"></i>
+                                                    Espresso Session
+                                                @elseif($workshop->session_type == "double_shot")
+                                                    <i class="fi fi-rr-coffee-beans me-2"></i>
+                                                    Double Shot
+                                                @elseif($workshop->session_type == "cafe_talk")
+                                                    <i class="fi fi-rr-pending me-2"></i>
+                                                    Café Talk
+                                                @endif
+                                            </div>
+                                            <a href="{{ url('/event/details/'. $workshop->id) }}" class="title hov_clr d-block">{{ $workshop->title }}</a>
+                                            <div class="icon-text mb-2">
+
+                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Duration</strong>
+                                                @if($isEnded)
+                                                    Expired
+                                                @else
+                                                    @php
+                                                        $duration = $startDateTime->diff($endDateTime);
+                                                        $hours = $duration->h;
+                                                        $minutes = $duration->i;
+                                                        $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                        $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+
+                                                    @endphp
+
+                                                    {{ $hourLabel . $minuteLabel }}
+
+                                                    {{-- @if($duration->days || $duration->h || $duration->i)
+                                                        @if($duration->days)
+                                                            {{ $duration->days }}d
+                                                        @endif
+
+                                                        @if($duration->h)
+                                                            {{ $duration->h }}h
+                                                        @endif
+
+                                                        @if($duration->i)
+                                                            {{ $duration->i }}m
+                                                        @endif
+
+                                                    @endif  --}}
+                                                     
+                                                @endif
+                                                </div>
+                                                @if(!empty($regDeadline) && !$is_booked)
+                                                    <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes {{ $regDeadline->format('d M Y') }}</div>
+                                                @elseif($reserved)
+                                                   <div class="item"><i class="fi fi-rr-check"></i><strong style="color: var(--success); font-weight: 500">Registration Confirmed</strong></div>
+                                                @endif
+                                            </div>
+                                            <div class="card-footer">
+                                                @php
+                                                    $hostName = null;
+                                                    $hostType = null;
+
+                                                    if ($workshop->host_type === 'member' && !empty($workshop->host_member_id)) {
+                                                        $hostName = trim(($workshop->hostMember->first_name ?? '') . ' ' . ($workshop->hostMember->last_name ?? ''));
+                                                        $hostType = 'Member';
+                                                    } elseif ($workshop->host_type === 'company' && !empty($workshop->host_company_id)) {
+                                                        $hostName = $workshop->hostCompany->name ?? '';
+                                                        $hostType = 'Organisation';
+                                                    }
+                                                @endphp
+                                                @if(!empty($workshop->host_member_id) || !empty($workshop->host_company_id))
+                                                <div class="flex-box host-box drop-pop">
+                                                    <div class="flex-icon">
+                                                        @php
+                                                            $host_photo = optional($workshop->hostMember)->profile_photo ?? '';
+                                                        @endphp
+                                                        @if($workshop->host_type === 'member')
+                                                            @if($host_photo)
+                                                                <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                            @else
+                                                                <i class="fi fi-rr-user"></i>
+                                                            @endif
+                                                        @endif
+                                                        @if($workshop->host_type === 'company')
+                                                            <i class="fi fi-rr-user"></i>
+                                                        @endif
+                                                    </div>
+                                                    <div class="flex-info">
+                                                        <div class="flex-label">Speaker</div>
+                                                        <span class="bold-line-sm">
+                                                            {{ $hostName }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="drop-popup">
+                                                        <div class="bold-line-sm">
+                                                            {{ $hostName }}
+                                                        </div>
+                                                        @if($workshop->host_member_id)
+                                                            <div class="light-text">{{ optional($workshop->hostMember)->designation }}</div>
+                                                            <div class="light-text">{{ optional($workshop->hostMember)->university }}</div>
+                                                            <div class="light-text">{{ optional(optional($workshop->hostMember)->instituteCountry)->name }}</div>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                                @endif
+
+                                                @php
+                                                    $hasSpeakers = $workshop->speakers && $workshop->speakers->isNotEmpty();
+                                                @endphp
+                                                @if($hasSpeakers)
+                                                    <div class="speakers">
+                                                        @foreach($workshop->speakers as $spk)
+                                                            @if($spk->photo)
+                                                                <div class="speaker">
+                                                                    <img src="{{ tmp_aws_media($spk->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="{{ $spk->name}}">
+                                                                </div>
+                                                            @else
+                                                                <div class="speaker">
+                                                                    <i class="fi fi-rr-user" data-tooltip="{{ $spk->name}}"></i>
+                                                                </div>
+                                                            @endif
+                                                        @endforeach
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach 
+                        </div>
+                     @endif
+                </div>
+
+
+
+
+
+
+
                 <!-- Featured Event -->
                 @if($latestEvent && !empty($latestEvent))
                     <div class="featured-section mb-4">
@@ -1892,7 +2622,7 @@
                                                     @elseif($daysLeft == 0)
                                                         <div class="text-warning">Last day</div>
                                                     @else
-                                                        <div class="text-danger">Closed</div>
+                                                        <div class="gen-badge closed">Closed</div>
                                                     @endif
                                                 </span>
                                             </div>
@@ -2266,7 +2996,7 @@
                                         <div class="gen-badge event mb-2">Event</div>
                                         <a href="{{ url('/event/details/'. $event->id) }}" class="title hov_clr">{{ $event->title }}</a>
                                         <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong>
+                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>Duration</strong>
 
                                                 @if($isEnded)
                                                     Expired
@@ -2579,7 +3309,7 @@
                                                         @elseif($workDaysLeft == 0)
                                                             <div class="text-warning">Last day</div>
                                                         @else
-                                                            <div class="text-danger">Closed</div>
+                                                            <div class="gen-badge closed">Closed</div>
                                                         @endif
                                                     </span>
                                                 </div>
@@ -2854,7 +3584,7 @@
                                             <a href="{{ url('/event/details/'. $workshop->id) }}" class="title hov_clr d-block">{{ $workshop->title }}</a>
                                             <div class="icon-text mb-2">
 
-                                                <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong>
+                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Duration</strong>
                                                 @if($isEnded)
                                                     Expired
                                                 @else
@@ -3152,7 +3882,7 @@
                                                             @elseif($courseDaysLeft == 0)
                                                                 <div class="text-warning">Last day</div>
                                                             @else
-                                                                <div class="text-danger">Closed</div>
+                                                                <div class="gen-badge closed">Closed</div>
                                                             @endif
                                                         </span>
                                                     </div>
@@ -3430,7 +4160,7 @@
                                             <div class="gen-badge course mb-2">Course</div>
                                             <a href="{{ url('/event/details/'. $course->id) }}" class="title hov_clr d-block">{{ $course->title }}</a>
                                             <div class="icon-text mb-2">
-                                                <div class="item"><i class="fi fi-rr-stats"></i>
+                                                <div class="item"><i class="fi fi-rr-clock"></i>
                                                     Duration
                                                     <strong>
                                                         @php

@@ -1224,8 +1224,7 @@ course-page
                                     </div>
                                 @elseif($eventDetails->session_type == "double_shot")
                                     <div class="session-type">
-                                        <i class="fi fi-rr-mug-hot-alt me-2"></i>
-                                        <i class="fi fi-rr-mug-hot-alt me-2"></i>
+                                        <i class="fi fi-rr-coffee-beans me-2"></i>
                                         Double Shot
                                     </div>
                                 @elseif($eventDetails->session_type == "cafe_talk")
