@@ -166,6 +166,69 @@
     font-weight: 700;
     color: #c0392b;
 }
+/* Workshop list — horizontal scroll */
+.table-card .manage-workshop-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.table-card .manage-workshop-table {
+    min-width: 1140px;
+    width: 100%;
+    table-layout: auto;
+}
+.table-card .manage-workshop-table th,
+.table-card .manage-workshop-table td {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    vertical-align: top;
+}
+.table-card .manage-workshop-table th.col-datetime,
+.table-card .manage-workshop-table td.ws-datetime-cell {
+    min-width: 220px;
+    padding-right: 20px;
+}
+/* Workshop list — dual timezone (member vs admin) */
+.ws-datetime-cell .ws-datetime-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    line-height: 1.3;
+}
+.ws-datetime-cell .ws-session-date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 6px;
+}
+.ws-datetime-cell .ws-date-text {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--navy, #1e1b3a);
+    white-space: nowrap;
+}
+.ws-datetime-cell .ws-tz-label {
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--primary, #5b5bd6);
+    white-space: nowrap;
+}
+.ws-datetime-cell .ws-time-host {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy, #1e1b3a);
+    white-space: nowrap;
+}
+.ws-datetime-cell .ws-time-admin {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #d97706;
+    white-space: nowrap;
+}
+.ws-datetime-cell .ws-datetime-badges {
+    margin-top: 8px;
+}
 /* ============================================================
    PROGRESS BAR
    ============================================================ */

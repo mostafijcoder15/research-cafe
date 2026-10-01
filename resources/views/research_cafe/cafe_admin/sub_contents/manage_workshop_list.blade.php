@@ -1,11 +1,11 @@
  <div class="table-card">
-    <div class="table-responsive">
-        <table class="table mb-0">
+    <div class="manage-workshop-table-wrap">
+        <table class="table mb-0 manage-workshop-table">
             <thead>
                 <tr>
                     <th>#</th>
                     <th>Workshop Title</th>
-                    <th>Date / Time</th>
+                    <th class="col-datetime">Date / Time</th>
                     <th>Host</th>
                     <th>Admission</th>
                     <th>Registered</th>
@@ -16,6 +16,15 @@
             <tbody>
                 @if(count($events) > 0)
                     @foreach($events as $key => $event)
+                        @php
+                            $startDateTime = event_session_start($event);
+                            $endDateTime = event_session_end($event);
+                            $adminTz = local_tz($adminUser ?? auth('admin')->user());
+                            $startAdminLocal = $startDateTime ? $startDateTime->copy()->setTimezone($adminTz) : null;
+                            $endAdminLocal = $endDateTime ? $endDateTime->copy()->setTimezone($adminTz) : null;
+                            $isEnded = $endDateTime
+                                && \Carbon\Carbon::now('UTC')->greaterThan($endDateTime->copy()->utc());
+                        @endphp
                         <tr>
                             <td><span class="sl-num">{{ $page_sl->sl($key)}}</span></td>
                             <td>
@@ -61,14 +70,6 @@
                                             {{ $format['label'] }}
                                         </span>
                                     @endif
-                                    @php
-                                        $tz = event_timezone($event->time_zone);
-                                        $now = \Carbon\Carbon::now('UTC');
-                                        $startDateTime = \Carbon\Carbon::parse($event->start_date, 'UTC');
-                                        $endDateTime = \Carbon\Carbon::parse($event->end_date, 'UTC');
-                                        $isEnded = $now->greaterThan($endDateTime);
-                                    @endphp
-
                                     @if($isEnded)
                                         <span class="item">
                                             <i class="fi fi-rr-pending"></i>
@@ -110,19 +111,29 @@
                                     @endif
                                 @endif
                             </td>
-                            <td>
-                                {{ $event->start_date ? \Carbon\Carbon::parse($event->start_date)->format('d M Y') : '' }}
+                            <td class="ws-datetime-cell">
+                                <div class="ws-datetime-stack">
+                                    <div class="ws-session-date">
+                                        <span class="ws-date-text">{{ $startDateTime ? $startDateTime->format('d M Y') : ($startAdminLocal ? $startAdminLocal->format('d M Y') : '') }}</span>
+                                        @if($event->time_zone)
+                                            <span class="ws-tz-label">{{ format_event_timezone_label($event->time_zone) }}</span>
+                                        @endif
+                                    </div>
 
-                                <span class="light-text d-block">
-                                    {{ $event->start_date
-                                        ? \Carbon\Carbon::parse($event->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
-                                        : '' }}
-                                    -
-                                    {{ $event->end_date
-                                        ? \Carbon\Carbon::parse($event->end_date, 'UTC')->setTimezone($tz)->format('g:i A')
-                                        : '' }}
-                                </span>
-                                <div class="d-flex flex-column align-items-start gap-1 mt-1">
+                                    @if($startDateTime || $endDateTime)
+                                        <span class="ws-time-host">
+                                            {{ $startDateTime ? $startDateTime->format('h:i A') : '' }}
+                                            –
+                                            {{ $endDateTime ? $endDateTime->format('h:i A') : '' }}
+                                        </span>
+                                    @endif
+                                    <span class="ws-time-admin">
+                                        {{ $startAdminLocal ? $startAdminLocal->format('h:i A') : '' }}
+                                        –
+                                        {{ $endAdminLocal ? $endAdminLocal->format('h:i A') : '' }}
+                                    </span>
+                                </div>
+                                <div class="d-flex flex-column align-items-start gap-1 ws-datetime-badges">
                                     @if($event->is_live)
                                         <span class="gen-badge green">
                                             <span class="pulse-dot"></span> Live
