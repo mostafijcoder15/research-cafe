@@ -101,7 +101,7 @@
     font-family: "Host Grotesk", sans-serif;
     letter-spacing: .35px;
 }
-.sec-label::before{
+.sec-label::before, .sec-label::after{
     display: none;
 }
 /* ─── QUICK ACCESS GRID ─── */
