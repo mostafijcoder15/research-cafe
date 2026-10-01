@@ -172,9 +172,23 @@
     -webkit-overflow-scrolling: touch;
 }
 .table-card .manage-workshop-table {
-    min-width: 1140px;
+    min-width: 1280px;
     width: 100%;
     table-layout: auto;
+}
+.table-card .manage-workshop-table th.col-workshop-title,
+.table-card .manage-workshop-table td.col-workshop-title {
+    min-width: 340px;
+    max-width: 420px;
+    padding-right: 16px;
+}
+.table-card .manage-workshop-table td.col-workshop-title .icon-text {
+    flex-wrap: wrap;
+}
+.table-card .manage-workshop-table td.col-workshop-title a.bold_text {
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.4;
 }
 .table-card .manage-workshop-table th,
 .table-card .manage-workshop-table td {

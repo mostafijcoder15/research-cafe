@@ -4,7 +4,7 @@
             <thead>
                 <tr>
                     <th>#</th>
-                    <th>Workshop Title</th>
+                    <th class="col-workshop-title">Workshop Title</th>
                     <th class="col-datetime">Date / Time</th>
                     <th>Host</th>
                     <th>Admission</th>
@@ -27,7 +27,7 @@
                         @endphp
                         <tr>
                             <td><span class="sl-num">{{ $page_sl->sl($key)}}</span></td>
-                            <td>
+                            <td class="col-workshop-title">
                                 <span class="theme-bold">
                                 <a href="{{ url('admin/manage-workshop/details/'.$event->id) }}" class="bold_text hov_clr d-block me-2">{{ $event->title }}</a>
                                 </span>
