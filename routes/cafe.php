@@ -46,6 +46,9 @@ Route::middleware(['cafe.auth'])->group(function () {
         Route::get('all-workshop',
                 [App\Http\Controllers\ResearchCafeController::class,'researchAllWorkshop'])
                 ->name('cafe-all-workshop');
+        Route::get('all-workshop-by-session-type',
+                [App\Http\Controllers\ResearchCafeController::class,'researchAllWorkshopSessionType'])
+                ->name('cafe-all-workshop-by-session-type');
         Route::get('question-category',
                 [App\Http\Controllers\ResearchCafeController::class,'researchQuestionCategory'])
                 ->name('cafe-question-category');

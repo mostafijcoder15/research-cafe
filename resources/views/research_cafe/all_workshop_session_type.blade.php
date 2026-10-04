@@ -1,0 +1,775 @@
+@extends('research_cafe.layouts.master')
+@push('title') All Workshop by Session Type @endpush
+@push('css')
+<style>
+.hero .hero-content .sec-eyebrow {
+    color: var(--success);
+}
+.hero .hero-content .sec-eyebrow::before {
+    background: var(--success);
+}
+.hero .hero-content h1 em {
+    color: var(--success);
+}
+/* ─── Filter ─── */
+.form_box {
+    background: #fff;
+    border-radius: 0.375rem;
+    display: flex;
+    width: 100%;
+    border: 1px solid #afaad62e;
+}
+.form_box .items {
+    background: #ddd2db;
+    padding: 0.5rem 1rem .95rem;
+    width: 100%;
+    border-radius: .375rem;
+}
+.form_box .btns {
+    width: 11rem;
+    padding: 0.5rem 1rem;
+    align-content: center;
+}
+.form_box .btns .btn {
+    padding: 8px 20px;
+}
+.form_box .btns .btn.gen_btn_cl {
+    padding: 8px 11px;
+}
+.form_box .btns .btn.gen_btn_cl .fi {
+    font-size: inherit;
+}
+.form_box .float_item {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.form_box .float_item input {
+    padding: 1rem 0.8rem 0.5rem 3.25rem;
+    border: 1px solid #d0d7df;
+    border-radius: 0.375rem;
+    outline: none;
+    color: rgb(57, 59, 62);
+    font-weight: 500;
+font-size: .9rem;
+}
+.form_box .float_item input:focus{
+    border-color: #afaad6;
+}
+.form_box .float_item label {
+    position: absolute;
+    left: 3rem;
+    top: .8rem;
+    font-size: .85rem;
+    font-weight: 400;
+    color: #585757;
+    pointer-events: none;
+    transition: 0.2s ease all;
+    background: white;
+    padding: 0 4px;
+}
+.form_box .float_item input:focus + label,
+.form_box .float_item input:not(:placeholder-shown) + label {
+    top: 0.15rem;
+    left: 2.875rem;
+    font-weight: 500;
+    font-size: .8rem;
+    color: #585757;
+}
+.form_box .float_item .logo{
+    width: 2rem;
+    height: 2.2rem;
+    position: absolute;
+    top: .525rem;
+    left: .5rem;
+}
+.form_box .float_item.no_logo input {
+    padding: 1rem 0.8rem 0.5rem 0.8rem;
+}
+.form_box .float_item.no_logo label{
+    left: 0.55rem;
+    width: stretch;
+}
+.form_box .float_item.no_logo input:focus + label, .form_box .float_item.no_logo input:not(:placeholder-shown) + label{
+    left: 0.425rem;
+}
+.form_box .float_item select {
+    padding: 1rem 0.8rem 0.5rem 0.8rem;
+    border: 1px solid #d0d7df;
+    border-radius: 0.375rem;
+    outline: none;
+    color: rgb(57, 59, 62);
+    font-weight: 500;
+font-size: .9rem;
+    appearance: none;
+    background: white;
+}
+.form_box .float_item select:focus {
+    border-color: #afaad6;
+}
+.form_box .float_item select + label {
+    position: absolute;
+    left: 0.55rem;
+    top: .8rem;
+    font-size: .85rem;
+    font-weight: 400;
+    color: #585757;
+    pointer-events: none;
+    transition: 0.2s ease all;
+    background: white;
+    padding: 0 4px;
+}
+.form_box .float_item select:focus + label,
+.form_box .float_item select.has-value + label {
+    top: 0.15rem;
+    left: 0.425rem;
+    font-weight: 500;
+    font-size: .8rem;
+    color: #585757;
+}
+/* ─── CARDS ─── */
+.upcoming-section .card {
+	position: relative;
+	/* overflow: hidden; */
+	border-radius: var(--radius);
+	border: none;
+	transition: transform 0.2s, box-shadow 0.2s;
+	display: flex;
+	flex-direction: column;
+	background:
+		radial-gradient(ellipse 55% 80% at -5% 40%, rgba(91, 91, 214, 0.13) 0%, transparent 55%),
+		radial-gradient(ellipse 50% 70% at 105% 50%, rgba(192, 57, 43, 0.08) 0%, transparent 55%),
+		radial-gradient(ellipse 60% 50% at 50% 115%, rgba(91, 91, 214, 0.10) 0%, transparent 55%),
+		linear-gradient(145deg, #f8f6ff 0%, #f0edfb 40%, #e8e4f7 70%, #ede9f8 100%);
+}
+.upcoming-section .card:hover {
+	/* transform: translateY(-3px); */
+	box-shadow: 0 8px 32px rgba(91, 91, 214, 0.16);
+}
+.upcoming-section .card .card-thumb {
+	position: relative;
+	height: 120px;
+	overflow: hidden;
+	flex-shrink: 0;
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
+}
+.upcoming-section .card .card-thumb .thumb-bg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: hidden; /* important for cropping like background */
+    position: relative;
+}
+.upcoming-section .card .card-thumb .thumb-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* this replaces background-size: cover */
+    object-position: center; /* same as background-position */
+    transition: transform 0.32s;
+}
+.upcoming-section .card:hover .thumb-bg {
+	transform: scale(1.04);
+}
+.upcoming-section .card .card-thumb .thumb-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to bottom, rgba(30, 27, 58, 0.28) 0%, transparent 40%, rgba(30, 27, 58, 0.38) 85%);
+}
+.upcoming-section .card .card-thumb .thumb-badges {
+	position: absolute;
+	top: 9px;
+	left: 9px;
+	right: 9px;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+.upcoming-section .card .card-thumb .thumb-badges .date-badge {
+	font-size: 14px;
+	font-weight: 800;
+	color: #fff;
+	background: rgba(30, 27, 58, 0.72);
+	padding: 5px 11px;
+	border-radius: 7px;
+	backdrop-filter: blur(10px);
+	line-height: 1.25;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.upcoming-section .card .card-thumb .thumb-badges .date-badge .date-badge-sub {
+	font-size: 10px;
+	font-weight: 600;
+	opacity: 0.82;
+	display: block;
+	margin-top: 1px;
+}
+.upcoming-section .card .card-thumb .thumb-badges .price {
+	font-size: 12px;
+	font-weight: 700;
+    color: #fff;
+}
+.upcoming-section .card .card-thumb .thumb-format {
+	position: absolute;
+    bottom: 9px;
+    left: 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+    color: #fff;
+}
+.upcoming-section .card .card-thumb .thumb-format .fi {
+	top: 1px;
+    font-size: 10px;
+    position: relative;
+}
+.upcoming-section .card .card-body {
+	padding: 12px 14px 0;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	background: #ffffff;
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+}
+.upcoming-section .card .card-body .title {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--navy);
+	line-height: 1.35;
+	margin-bottom: 10px;
+}
+.upcoming-section .card .card-body .icon-text {
+	flex-direction: column;
+    gap: 2px;
+}
+.upcoming-section .card .card-body .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 13px;
+    border-top: 1px solid rgba(91, 91, 214, 0.15);
+    margin-top: auto;
+    background: transparent;
+}
+.upcoming-section .card .card-body .card-footer .icon-text .item strong {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 12px;
+}
+.upcoming-section .card .card-body .card-footer .speakers {
+	display: flex;
+	align-items: center;
+}
+.upcoming-section .card .card-body .card-footer .speakers .speaker {
+	width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    line-height: 26px;
+    border: 1px solid var(--border) !important;
+    background: #fff;
+}
+.upcoming-section .card .card-body .card-footer .speakers .speaker:not(:first-child) {
+	margin-left: -8px;
+}
+.upcoming-section .card .card-body .card-footer .speakers .speaker img {
+	border-radius: 50%;
+}
+/* ─── Workshop ─── */
+.upcoming-section.workshop .card .card-thumb .thumb-badges .date-badge {
+	background: rgba(2, 44, 34, 0.70);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.upcoming-section.workshop .card .card-thumb .thumb-badges .price {
+	background: var(--success);
+}
+.upcoming-section.workshop .card .card-thumb .thumb-format {
+	background: var(--success);
+}
+.upcoming-section.workshop .card .card-body .gen-badge.workshop {
+    background: var(--success-soft);
+    color: var(--success);
+    width: fit-content;
+}
+.upcoming-section.workshop .card .card-body .icon-text .fi {
+	color: var(--success);
+}
+.upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-icon img {
+    border-radius: 8px;
+}
+
+.flex-box {
+    display: flex;
+
+    gap: 11px;
+    transition: background 0.15s;
+}
+
+.flex-box:last-child {
+    border-bottom: none;
+}
+
+.flex-box .flex-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    line-height: 32px;
+    text-align: center;
+    margin-top: 1px;
+}
+
+.flex-box .flex-info .flex-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info .bold-line-sm {
+    font-size: 12px !important;
+}
+
+.upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info {
+    line-height: 1.25;
+}
+
+/* By session type */
+.upcoming-section.workshop .card.espresso .card-thumb .thumb-badges .date-badge{
+    background: rgb(44 77 109 / 80%);
+}
+.upcoming-section.workshop .card.espresso .card-thumb .thumb-badges .price {
+    background: dodgerblue;
+}
+.upcoming-section.workshop .card.espresso .card-thumb .thumb-format{
+    background: dodgerblue;
+}
+.upcoming-section.workshop .card.espresso .card-body .gen-badge.workshop{
+    background: #d1e8ff;
+    color: #0377e9;
+}
+.upcoming-section.workshop .card.espresso .card-body .icon-text .fi{
+    color: #0377e9;
+}
+
+.upcoming-section.workshop .card.double-shot .card-thumb .thumb-badges .date-badge{
+    background: rgb(80 69 42 / 74%);
+}
+.upcoming-section.workshop .card.double-shot .card-thumb .thumb-badges .price {
+    background: #8d6400;
+}
+.upcoming-section.workshop .card.double-shot .card-thumb .thumb-format{
+    background: #8d6400;
+}
+.upcoming-section.workshop .card.double-shot .card-body .gen-badge.workshop{
+    background: #fff1cf;
+    color: #8d6400;
+}
+.upcoming-section.workshop .card.double-shot .card-body .icon-text .fi{
+    color: #8d6400;
+}
+
+.upcoming-section.workshop .card.cafe-talk .card-thumb .thumb-badges .date-badge{
+    background: rgb(46 88 88 / 72%);
+}
+.upcoming-section.workshop .card.cafe-talk .card-thumb .thumb-badges .price {
+    background: darkcyan;
+}
+.upcoming-section.workshop .card.cafe-talk .card-thumb .thumb-format{
+    background: darkcyan;
+}
+.upcoming-section.workshop .card.cafe-talk .card-body .gen-badge.workshop{
+    background: #e0e4e4;
+    color: #006a6a;
+}
+.upcoming-section.workshop .card.cafe-talk .card-body .icon-text .fi{
+    color: #006a6a;
+}
+</style>
+@endpush
+@section('content')
+<div class="row">
+    <div class="col-lg-12 mt-5 pt-2">
+        <div class="row">
+            <div class="col-md-12">
+                <nav aria-label="breadcrumb" class="d-inline-block">
+                    <ul class="breadcrumb rounded p-0 mb-4">
+                        <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">All Workshop by Session Type</li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-md-12">
+				<!-- ── Hero Banner ── -->
+                <div class="hero mb-4">
+                    <div class="hero-bg"></div>
+                    <div class="hero-dots"></div>
+                    <div class="hero-stripes"></div>
+                    <div class="hero-blob-purple"></div>
+                    <div class="hero-blob-crimson"></div>
+                    <div class="px-4 hero-content">
+                        <div class="row align-items-center hero-inner">
+                            <div class="col">
+                                <div class="sec-eyebrow">Workshop</div>
+                                <h1>All Workshops at Research Café</h1>
+                                <p class="hero-sub">Discover practical, expert-led workshops that equip researchers with the tools and techniques they need to succeed.</p>
+                            </div>
+                            <div class="col-auto">
+                                <div class="hero-stats">
+                                    <div class="stat-card">
+                                        <div class="stat-value">{{ $totalUpcoming ?? 0}}</div>
+                                        <div class="stat-label">Total</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">{{ $todayUpcoming ?? 0}}</div>
+                                        <div class="stat-label">Today</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">{{ $thisWeekUpcoming ?? 0}}</div>
+                                        <div class="stat-label">This Week</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-rule"></div>
+                </div>
+                <div class="form_box mb-4">
+                    <div class="items">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="float_item mt-2 no_logo">
+                                    <input type="text" id="search_text" name="search_text" value="{{ request('search_text') }}" placeholder="" autocomplete="off">
+                                    <label for="search_text">Search by workshop name or keywords</label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="float_item mt-2 no_logo">
+                                    <select name="format" id="session_format">
+                                        <option value="" {{ !request('format') ? 'selected' : '' }} disabled>Choose one....</option>
+                                        <option value="online" {{ request('format') === 'online' ? 'selected' : '' }}>Online</option>
+                                        <option value="in_person" {{ request('format') === 'in_person' ? 'selected' : '' }}>In Person</option>
+                                    </select>
+                                    <label for="session_format">Choose Format</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="float_item mt-2 no_logo">
+                                    <input type="text" id="date_range" class="date-range" name="date_range" value="{{ request('date_range') }}" placeholder="" autocomplete="off">
+                                    <label for="date_range">Search by Date</label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="float_item mt-2 no_logo">
+                                    <select name="suitable_for" id="suitable_for">
+                                        <option value="" {{ !request('suitable_for') ? 'selected' : '' }} disabled>Choose one....</option>
+                                        <option value="1" {{ request('suitable_for') == '1' ? 'selected' : '' }}>Student</option>
+                                        <option value="2" {{ request('suitable_for') == '2' ? 'selected' : '' }}>PhD Applicant</option>
+                                        <option value="3" {{ request('suitable_for') == '3' ? 'selected' : '' }}>PhD Candidate</option>
+                                        <option value="4" {{ request('suitable_for') == '4' ? 'selected' : '' }}>Post Doctoral Researcher</option>
+                                        <option value="5" {{ request('suitable_for') == '5' ? 'selected' : '' }}>Academic Faculty</option>
+                                        <option value="6" {{ request('suitable_for') == '6' ? 'selected' : '' }}>Research Professional</option>
+                                    </select>
+                                    <label for="suitable_for">Suitable For</label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="float_item mt-2 no_logo">
+                                    <select name="admission_type" id="admission_type">
+                                        <option value="" {{ !request('admission_type') ? 'selected' : '' }} disabled>Choose one....</option>
+                                        <option value="free" {{ request('admission_type') === 'free' ? 'selected' : '' }}>Free</option>
+                                        <option value="paid" {{ request('admission_type') === 'paid' ? 'selected' : '' }}>Paid</option>
+                                    </select>
+                                    <label for="admission_type">Admission Type</label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="float_item mt-2 no_logo">
+                                    <select name="audience_country" id="audience_country">
+                                        <option value="" {{ !request('audience_country') ? 'selected' : '' }} disabled>Choose one....</option>
+                                        @foreach($countries as $country)
+                                            <option value="{{ $country->id }}" {{ (string) request('audience_country') === (string) $country->id ? 'selected' : '' }}>{{ $country->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    <label for="audience_country">Audience Country</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-12 text-end">
+                                <a href="{{ route('cafe-all-workshop') }}" class="btn gen_btn_cl ref_button"><i class="fi fi-rr-refresh"></i></a>
+                                <button type="button" class="btn gen_btn search_button">Search</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Upcoming Workshop -->
+                <div class="upcoming-section workshop mb-4">
+                    <div class="row">
+                        <div class="col-md-10 pe-0">
+                            <div class="sec-label">Research Skill Development — Workshops</div>
+                        </div>
+                        <div class="col-md-2">
+
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <!-- Card 1 -->
+                        @if($events->count() > 0)
+                            @forelse($events as $event)
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="card h-100
+                                    @if($event->session_type == "espresso")
+                                        espresso
+                                    @elseif($event->session_type == "double_shot")
+                                        double-shot
+                                    @elseif($event->session_type == "cafe_talk")
+                                        cafe-talk
+                                    @endif
+                                    ">
+                                        <div class="card-thumb">
+                                            <div class="thumb-bg">
+                                                @php $bannerUrl = !empty($event->banner) ? tmp_aws_media($event->banner) : ''; @endphp
+                                                <img src="{{ $bannerUrl ?: asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
+                                            </div>
+                                            <div class="thumb-overlay"></div>
+                                            @php
+                                                $tz = event_timezone($event->time_zone);
+                                                $now = \Carbon\Carbon::now($tz);
+                                                $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
+                                                $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                                if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                                    $endDateTime->addDay(); // handle overnight event
+                                                }
+                                                $isEnded = $now->greaterThan($endDateTime);
+
+                                                $isFree = $event->admission_type === 'free';
+                                                $amount = $event->admission_amount;
+                                                $formattedAmount = fmod($amount, 1) == 0
+                                                    ? number_format($amount, 0)
+                                                    : number_format($amount, 2);
+
+                                                $regDeadline = event_registration_deadline($event);
+                                            @endphp
+                                            <div class="thumb-badges">
+                                                <div class="date-badge">
+                                                    {{ $startDateTime->format('d M Y') }}
+                                                    <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }}  – {{ $endDateTime->format('g:i A') }}</span>
+                                                </div>
+                                                @if(!$isFree && !empty($amount))
+                                                    <span class="gen-badge price">
+                                                        {{ getCurrencyLabel($event->admission_currency) }}
+                                                        {{ $formattedAmount }}
+                                                    </span>
+                                                @else
+                                                    <span class="gen-badge price">Free</span>
+                                                @endif
+                                            </div>
+                                            @php
+                                                $isOnline = $event->session_format == 'online';
+                                                $isInPerson = $event->session_format == 'in_person';
+                                            @endphp
+                                            <div class="thumb-format">
+                                                @if($isOnline)
+                                                    <i class="fi fi-rr-computer"></i>
+                                                @elseif($isInPerson)
+                                                    <i class="fi fi-rr-marker"></i>
+                                                @endif
+                                                {{ $isOnline ? 'Online' : 'In Person' }}
+                                                @if($isInPerson)
+                                                    · {{ $event->venue_city }}, {{ optional($event->venueCountry)->name }}
+                                                @endif
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="gen-badge workshop mb-2">
+                                                @if($event->session_type == "espresso")
+                                                    <i class="fi fi-rr-mug-hot-alt me-2"></i>
+                                                    Espresso Session
+                                                @elseif($event->session_type == "double_shot")
+                                                    <i class="fi fi-rr-coffee-beans me-2"></i>
+                                                    Double Shot
+                                                @elseif($event->session_type == "cafe_talk")
+                                                    <i class="fi fi-rr-pending me-2"></i>
+                                                    Café Talk
+                                                @endif
+                                            </div>
+                                            <a href="{{ url('/event/details/'. $event->id) }}" >
+                                                <div class="title">{{ $event->title }}</div>
+                                            </a>
+                                            <div class="icon-text mb-2">
+                                                <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong>
+                                                    @if($isEnded)
+                                                        Expired
+                                                    @else
+                                                        @php
+                                                            $duration = $startDateTime->diff($endDateTime);
+                                                            $hours = $duration->h;
+                                                            $minutes = $duration->i;
+                                                            $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                            $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                        @endphp
+                                                        {{ $hourLabel . $minuteLabel }}
+                                                    @endif
+                                                </div>
+                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong>
+                                                    @if(!empty($regDeadline))
+                                                        Closes {{ $regDeadline->format('d M Y') }}
+                                                    @endif
+                                                </div>
+                                            </div>
+                                            <div class="card-footer">
+                                                @php
+                                                    $hostName = null;
+                                                    $hostType = null;
+
+                                                    if ($event->host_type === 'member' && !empty($event->host_member_id)) {
+                                                        $hostName = trim(($event->hostMember->first_name ?? '') . ' ' . ($event->hostMember->last_name ?? ''));
+                                                        $hostType = 'Member';
+                                                    } elseif ($event->host_type === 'company' && !empty($event->host_company_id)) {
+                                                        $hostName = $event->hostCompany->name ?? '';
+                                                        $hostType = 'Organisation';
+                                                    }
+                                                @endphp
+                                                @if(!empty($event->host_member_id) || !empty($event->host_company_id))
+                                                <div class="flex-box host-box drop-pop">
+                                                    <div class="flex-icon">
+                                                        @php
+                                                            $host_photo = optional($event->hostMember)->profile_photo;
+                                                        @endphp
+                                                        @if($event->host_type === 'member')
+                                                            @if($host_photo)
+                                                                <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                            @else
+                                                                <i class="fi fi-rr-user"></i>
+                                                            @endif
+                                                        @endif
+                                                        @if($event->host_type === 'company')
+                                                            <i class="fi fi-rr-user"></i>
+                                                        @endif
+                                                    </div>
+                                                    <div class="flex-info">
+                                                        <div class="flex-label">Instructor</div>
+                                                        <span class="bold-line-sm">
+                                                            {{ $hostName }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="drop-popup">
+                                                        <div class="bold-line-sm">
+                                                            {{ $hostName }}
+                                                        </div>
+                                                        @if($event->host_member_id)
+                                                            <div class="light-text">{{ optional($event->hostMember)->designation }}</div>
+                                                            <div class="light-text">{{ optional($event->hostMember)->university }}</div>
+                                                            <div class="light-text">{{ optional(optional($event->hostMember)->instituteCountry)->name }}</div>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                                @endif
+                                                {{-- <div class="icon-text">
+                                                    @if($hostName)
+                                                        @php
+                                                            $host_photo = optional($event->hostMember)->profile_photo;
+                                                        @endphp
+                                                        <div class="item">
+                                                            @if($event->host_type === 'member')
+                                                                @if($host_photo)
+                                                                    <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                                @else
+                                                                    <i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>
+                                                                @endif
+                                                            @endif
+                                                            @if($event->host_type === 'company')
+                                                                <i class="fi fi-rr-user" data-tooltip="{{ $hostType }}"></i>
+                                                            @endif
+                                                            </i>By &nbsp;<strong>{{ $hostName }}</strong>
+                                                        </div>
+                                                    @endif
+                                                </div> --}}
+                                                @php
+                                                    $hasSpeakers = $event->speakers && $event->speakers->isNotEmpty();
+                                                @endphp
+                                                @if($hasSpeakers)
+                                                    <div class="speakers">
+                                                        @foreach($event->speakers as $spk)
+                                                            @if($spk->photo)
+                                                                <div class="speaker">
+                                                                    <img src="{{ tmp_aws_media($spk->photo) }}" class="img-fluid" alt="Speaker" data-tooltip="{{ $spk->name}}">
+                                                                </div>
+                                                            @else
+                                                                <div class="speaker">
+                                                                    <i class="fi fi-rr-user" data-tooltip="{{ $spk->name}}"></i>
+                                                                </div>
+                                                            @endif
+                                                        @endforeach
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        @else
+                            <div class="col-12">
+                                <div class="d-flex justify-content-center align-items-center" style="min-height: 250px;">
+                                    <div class="text-center">
+                                        <div style="font-size: 60px;">📅</div>
+                                        <h4 class="text-danger fw-bold mt-3">No Upcoming Workshops</h4>
+                                        <p class="text-muted">Stay tuned! New workshops will be added soon.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@endsection
+
+@push('js')
+<script>
+$(document).ready(function () {
+    $(".date-range").flatpickr({
+        mode: 'range',
+        dateFormat: 'd-m-Y',
+        minDate: 'today',
+        allowInput: false,
+        defaultDate: @json(request('date_range') ? explode(' to ', request('date_range')) : [])
+    });
+
+    $('.search_button').on('click', function () {
+        var params = new URLSearchParams();
+        var searchText = $('#search_text').val().trim();
+        var format = $('#session_format').val();
+        var dateRange = $('#date_range').val().trim();
+        var suitableFor = $('#suitable_for').val();
+        var admissionType = $('#admission_type').val();
+        var audienceCountry = $('#audience_country').val();
+
+        if (searchText) params.set('search_text', searchText);
+        if (format) params.set('format', format);
+        if (dateRange) params.set('date_range', dateRange);
+        if (suitableFor) params.set('suitable_for', suitableFor);
+        if (admissionType) params.set('admission_type', admissionType);
+        if (audienceCountry) params.set('audience_country', audienceCountry);
+
+        var baseUrl = @json(route('cafe-all-workshop'));
+        var query = params.toString();
+        window.location.href = query ? baseUrl + '?' + query : baseUrl;
+    });
+});
+</script>
+@endpush

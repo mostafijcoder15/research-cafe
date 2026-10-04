@@ -541,6 +541,106 @@ class ResearchCafeController extends Controller
         return view('research_cafe.all_workshop', $data);
     }
 
+    public function researchAllWorkshopSessionType(Request $request){
+        $now = Carbon::now();
+        $startOfWeek = Carbon::now()->startOfWeek();
+        $endOfWeek = Carbon::now()->endOfWeek();
+
+        $baseQuery = Event::with([
+                'languages',
+                'audiences',
+                'hostMember',
+                'hostCompany',
+                'speakers',
+            ])
+            ->where('create_type', Event::TYPE_WORKSHOP)
+            ->whereIn('action_type', \App\Models\Event::liveActionTypes())
+            ->where('status', 1)
+            ->whereNotNull('session_type')
+            ->where('start_date', '>', now())
+            ->where('end_date', '>=', now());
+
+        if ($request->filled('search_text')) {
+            $search = trim($request->search_text);
+            $baseQuery->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('summary', 'like', '%' . $search . '%')
+                    ->orWhereHas('tags', function ($tagQuery) use ($search) {
+                        $tagQuery->where('tag', 'like', '%' . $search . '%');
+                    });
+            });
+        }
+
+        if ($request->filled('format')) {
+            $baseQuery->where('session_format', $request->format);
+        }
+
+        if ($request->filled('admission_type')) {
+            $baseQuery->where('admission_type', $request->admission_type);
+        }
+
+        if ($request->filled('audience_country')) {
+            $countryId = (int) $request->audience_country;
+            $baseQuery->where(function ($q) use ($countryId) {
+                $q->where('audience_country', $countryId)
+                    ->orWhere('audience_country', 1000);
+            });
+        }
+
+        if ($request->filled('suitable_for')) {
+            $audienceId = (int) $request->suitable_for;
+            $baseQuery->whereHas('audiences', function ($q) use ($audienceId) {
+                $q->where('audience', $audienceId);
+            });
+        }
+
+        if ($request->filled('date_range')) {
+            $parts = preg_split('/\s+to\s+/i', trim($request->date_range));
+            try {
+                if (count($parts) >= 2) {
+                    $startDate = Carbon::createFromFormat('d-m-Y', trim($parts[0]))->toDateString();
+                    $endDate = Carbon::createFromFormat('d-m-Y', trim($parts[1]))->toDateString();
+                    $baseQuery->whereDate('start_date', '>=', $startDate)
+                        ->whereDate('start_date', '<=', $endDate);
+                } elseif (!empty(trim($parts[0] ?? ''))) {
+                    $date = Carbon::createFromFormat('d-m-Y', trim($parts[0]))->toDateString();
+                    $baseQuery->whereDate('start_date', $date);
+                }
+            } catch (\Exception $e) {
+                // Ignore invalid date range input
+            }
+        }
+
+        $events = (clone $baseQuery)
+                ->orderBy('start_date', 'asc')
+                ->paginate(10)
+                ->appends($request->query());
+
+        $totalUpcoming = (clone $baseQuery)->count();
+
+        $todayUpcoming = (clone $baseQuery)
+            ->whereDate('start_date', Carbon::today())
+            ->count();
+
+        $thisWeekUpcoming = (clone $baseQuery)
+            ->whereBetween('start_date', [$startOfWeek->toDateString(), $endOfWeek->toDateString()])
+            ->count();
+
+        $page_sl = new PageSL($events);
+
+        $countries = Country::where('status', 1)->orderBy('name', 'asc')->get();
+
+        $data = [
+            'events'=> $events,
+            'page_sl' => $page_sl,
+            'totalUpcoming' => $totalUpcoming,
+            'todayUpcoming' => $todayUpcoming,
+            'thisWeekUpcoming' => $thisWeekUpcoming,
+            'countries' => $countries,
+        ];
+        return view('research_cafe.all_workshop_session_type', $data);
+    }
+
     public function researchEventDetailsNew($id){
 
         if (!Auth::guard('researchcafe')->check()) {
