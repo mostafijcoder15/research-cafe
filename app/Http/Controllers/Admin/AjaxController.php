@@ -2176,48 +2176,53 @@ class AjaxController extends Controller
                     : 'Host application rejected successfully.'
             ]);
         }elseif($name=="host_profile_update"){
-            $validator = \Validator::make($req->all(), [
-                'field_of_research' => 'required|string',
-                'like_to_host_workshop'=> 'nullable|string|required_without:like_to_host_course',
-                'like_to_host_course'  => 'nullable|string|required_without:like_to_host_workshop',
-                'about_yourself' => ['required', 'string', function ($attribute, $value, $fail) {
-                    $words = preg_split('/\s+/', trim((string) $value), -1, PREG_SPLIT_NO_EMPTY);
-                    if (count($words) > 150) {
-                        $fail('Short bio must be 150 words or fewer.');
-                    }
-                }],
-            ],[
-                'field_of_research.required'=>'Field of research field is required.',
-                'like_to_host_workshop.required_without' => 'Please select either workshop or course.',
-                'like_to_host_course.required_without'   => 'Please select either workshop or course.',
-                'about_yourself.required'=>'Bio field is required.',
-            ]);
+            try {
+                $validator = \Validator::make($req->all(), [
+                    'field_of_research' => 'required|string',
+                    'like_to_host_workshop'=> 'nullable|string|required_without:like_to_host_course',
+                    'like_to_host_course'  => 'nullable|string|required_without:like_to_host_workshop',
+                    'about_yourself' => ['required', 'string', function ($attribute, $value, $fail) {
+                        $words = preg_split('/\s+/', trim((string) $value), -1, PREG_SPLIT_NO_EMPTY);
+                        if (count($words) > 150) {
+                            $fail('Short bio must be 150 words or fewer.');
+                        }
+                    }],
+                ],[
+                    'field_of_research.required'=>'Field of research field is required.',
+                    'like_to_host_workshop.required_without' => 'Please select either workshop or course.',
+                    'like_to_host_course.required_without'   => 'Please select either workshop or course.',
+                    'about_yourself.required'=>'Bio field is required.',
+                ]);
 
-            if($validator->fails()){
-                $errors=$validator->errors()->all();
-                return response(['msg'=>$errors[0]], 422);
-             }
+                if($validator->fails()){
+                    $errors=$validator->errors()->all();
+                    return response(['msg'=>$errors[0]], 422);
+                 }
 
-            $user = Auth::guard('researchcafe')->user();
+                $user = Auth::guard('researchcafe')->user();
 
-            $hostUser = HostManagement::find($req->id);
-            $hostUser->field_of_research = $req->field_of_research;
-            $hostUser->about_yourself = $req->about_yourself;
-            $hostUser->like_to_host_workshop = $req->like_to_host_workshop;
-            $hostUser->like_to_host_course = $req->like_to_host_course;
-            $hostUser->academic_profile_linkedin = $req->academic_profile_linkedin;
-            $hostUser->university_profile_link = $req->university_profile_link;
-            // Posted as "_link": live ModSecurity returns 406 for any param ending in "id" whose value is a URL
-            $hostUser->academic_profile_orcid = $req->academic_profile_orcid;
-            $hostUser->academic_profile_google_scholar = $req->academic_profile_google_scholar;
-            $hostUser->host_notes = $req->host_notes;
-            $hostUser->host_share  = $req->host_share;
-            $hostUser->research_share  = $req->research_share;
-            $hostUser->save();
+                $hostUser = HostManagement::find($req->id);
+                $hostUser->field_of_research = $req->field_of_research;
+                $hostUser->about_yourself = $req->about_yourself;
+                $hostUser->like_to_host_workshop = $req->like_to_host_workshop;
+                $hostUser->like_to_host_course = $req->like_to_host_course;
+                $hostUser->academic_profile_linkedin = $req->academic_profile_linkedin;
+                $hostUser->university_profile_link = $req->university_profile_link;
+                // Posted as "_link": live ModSecurity returns 406 for any param ending in "id" whose value is a URL
+                $hostUser->academic_profile_orcid = $req->academic_profile_orcid;
+                $hostUser->academic_profile_google_scholar = $req->academic_profile_google_scholar;
+                $hostUser->host_notes = $req->host_notes;
+                $hostUser->host_share  = $req->host_share;
+                $hostUser->research_share  = $req->research_share;
+                $hostUser->save();
 
-            return response([
-                'msg' => 'Host application updated successfully.',
-            ]);
+                return response([
+                    'msg' => 'Host application updated successfully.',
+                ]);
+            } catch (\Throwable $e) {
+                \Log::error('Host profile update failed: ' . $e->getMessage());
+                return response(['msg' => 'Failed to update host application.'], 500);
+            }
         }elseif($name=="delete_host_member"){
 
             $host = HostManagement::find($req->delete_id);
