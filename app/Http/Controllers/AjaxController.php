@@ -1376,7 +1376,7 @@ class AjaxController extends Controller
                     // Increment and pad with leading zeros (e.g., 002)
                     $nextCode = 'RCH-' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
                 } else {
-                    // Default if no records exist yet
+                    
                     $nextCode = 'RCH-001';
                 }
 
