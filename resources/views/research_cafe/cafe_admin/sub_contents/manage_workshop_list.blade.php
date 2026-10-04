@@ -139,7 +139,7 @@
                                             <span class="pulse-dot"></span> Live
                                         </span>
                                     @endif
-                                    @if(!empty($event->session_type))
+                                    @if(in_array($event->session_type, [\App\Models\Event::SESSION_TYPE_ESPRESSO, \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT, \App\Models\Event::SESSION_TYPE_CAFE_TALK], true))
                                         <span class="gen-badge dark-blue">
                                             {{ event_session_type_label($event->session_type) }}
                                         </span>

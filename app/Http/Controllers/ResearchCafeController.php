@@ -118,7 +118,11 @@ class ResearchCafeController extends Controller
         ->withCount('event_reg_members')
         ->where('action_type', 'publish')
         ->where('create_type', 'workshop')
-        ->whereNotNull('session_type')
+        ->whereIn('session_type', [
+            Event::SESSION_TYPE_ESPRESSO,
+            Event::SESSION_TYPE_DOUBLE_SHOT,
+            Event::SESSION_TYPE_CAFE_TALK,
+        ])
         ->where('status', 1);
 
         $latestWorkshopSession = (clone $workshopSessionQuery) 
@@ -556,7 +560,11 @@ class ResearchCafeController extends Controller
             ->where('create_type', Event::TYPE_WORKSHOP)
             ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
-            ->whereNotNull('session_type')
+            ->whereIn('session_type', [
+                Event::SESSION_TYPE_ESPRESSO,
+                Event::SESSION_TYPE_DOUBLE_SHOT,
+                Event::SESSION_TYPE_CAFE_TALK,
+            ])
             ->where('start_date', '>', now())
             ->where('end_date', '>=', now());
 
