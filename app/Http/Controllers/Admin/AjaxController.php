@@ -2183,8 +2183,8 @@ class AjaxController extends Controller
                     'like_to_host_course'  => 'nullable|string|required_without:like_to_host_workshop',
                     'about_yourself' => ['required', 'string', function ($attribute, $value, $fail) {
                         $words = preg_split('/\s+/', trim((string) $value), -1, PREG_SPLIT_NO_EMPTY);
-                        if (count($words) > 150) {
-                            $fail('Short bio must be 150 words or fewer.');
+                        if (count($words) > 60) {
+                            $fail('Short bio must be 60 words or fewer.');
                         }
                     }],
                 ],[
