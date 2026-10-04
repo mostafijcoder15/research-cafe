@@ -385,7 +385,7 @@
                                         </div>
 
                                         <div class="col-12 col-sm-12 form-group mb-3">
-                                            <input class="form-control" type="url" name="academic_profile_orcid" value="{{ $hostUser->academic_profile_orcid }}" placeholder="Enter your ORCID profile link">
+                                            <input class="form-control" type="url" name="academic_profile_orcid_link" value="{{ $hostUser->academic_profile_orcid }}" placeholder="Enter your ORCID profile link">
                                         </div>
                                         <div class="col-12 col-sm-12 form-group mb-3">
                                             <input class="form-control" type="url" name="academic_profile_google_scholar" value="{{ $hostUser->academic_profile_google_scholar }}" placeholder="Enter your Google Scholar profile link">
