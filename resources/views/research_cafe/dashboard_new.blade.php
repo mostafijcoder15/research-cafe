@@ -1768,7 +1768,7 @@
                             </div>
                             @if($upcomingWorkshopSession->count() > 3)
                                 <div class="col-md-2">
-                                    <a href="{{ url('/all-workshop') }}" class="view-all">
+                                    <a href="{{ url('/all-workshop-by-session-type') }}" class="view-all">
                                         View All
                                         <i class="fi fi-rr-angle-small-right"></i>
                                     </a>
