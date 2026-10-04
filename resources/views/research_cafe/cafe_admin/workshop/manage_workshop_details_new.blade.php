@@ -2,90 +2,246 @@
 @push('title') Manage Workshop Details @endpush
 @push('css')
 <style>
-/* ── HERO ── */
+/* ── Hero ── */
 .hero{
-    padding: 44px 0 54px;
+    padding-top: 0;
+    padding-bottom: 24px;
+    background: #fff;
 }
-.hero .hero-content .hero-eyebrow {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	margin-bottom: 12px;
-}
-.hero .hero-content .hero-ey-lbl {
-	font-size: 11px;
-	font-weight: 800;
-	letter-spacing: 2px;
-	text-transform: uppercase;
-	color: var(--success);
-}
-.hero .hero-content .hero-ey-div {
-	height: 1px;
-	width: 40px;
-	background: var(--accent);
-	opacity: .3;
-}
-.hero .hero-content .hero-pill-dot {
-	width: 6px;
-	height: 6px;
-	border-radius: 50%;
-	background: var(--success);
-	animation: pulse 2s infinite;
-    margin-right: 5px;
-}
-.hero .hero-content .hero-sub {
-    max-width: unset !important;
-    margin-bottom: 20px !important;
-}
-.hero .hero-content .hero-id {
-	font-size: 12px;
-	font-weight: 600;
-	color: var(--text-muted);
-	margin-bottom: 18px;
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	flex-wrap: wrap;
-}
-.hero .hero-content .hero-id__evtnum {
-	color: var(--success);
-	font-weight: 700;
-}
-.hero .hero-content .hero-id__sep {
-	color: var(--border);
-}
-.hero .hero-content .hero-id__status {
-	color: var(--success);
-	font-weight: 700;
-}
-.hero .hero-content h1{
-    font-size: 1.25rem !important;
-    font-weight: 700;
-    color: #161c2d;
-    line-height: 1.5;
-}
-.hero .hero-content .stat-value{
-    font-size: 16px;
-}
-.hero .hero-content .audience-badge {
-    background: var(--success);
+.hero .audience-badge{
+    background: var(--primary);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 400;
     color: #fff;
     border-radius: 20px;
     padding: 0 22px;
     right: 0;
+    top: 2rem;
     position: absolute;
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
-    top: 1.5rem;
+    z-index: 2;
 }
-.hero .hero-content .audience-badge span:last-child {
+.hero .audience-badge span:last-child {
     margin-left: 1rem;
     padding-left: 1rem;
     padding-top: 10px;
     padding-bottom: 10px;
     border-left: 1px solid #9a95bf;
+}
+.workshop-page .hero .audience-badge {
+    background: var(--success);
+}
+.workshop-page .hero .audience-badge span:last-child {
+    border-left: 1px solid #91c2a6;
+}
+.course-page .hero .audience-badge {
+    background: var(--accent-c);
+}
+.course-page .hero .audience-badge span:last-child {
+    border-left: 1px solid #c18f7c;
+}
+.hero .audience-badge.espresso {
+    background: dodgerblue;
+}
+.hero .audience-badge.double-shot {
+    background: #8d6400;
+}
+.hero .audience-badge.cafe-talk {
+    background: darkcyan;
+}
+.hero .hero-banner{
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+    overflow: hidden;
+    z-index: 2;
+    position: inherit;
+    max-height: 250px;
+}
+.hero .hero-banner img{
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+.hero .hero-banner.no-banner{
+    background: #433e6b;
+    max-height: 105px;
+}
+.hero .hero-banner.no-banner::before{
+    content: "";
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    top: -540px;
+    left: 700px;
+    border-radius: 50%;
+    background: rgb(56 51 93);
+}
+.hero .hero-banner.no-banner::after{
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 600px;
+    top: -510px;
+    right: -250px;
+    border-radius: 50%;
+    background: #433e6b;
+}
+.hero .hero-content .info-box {
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+.hero .hero-content .info-box .gen-badge.awaiting-approval {
+    background: #fbf4d7;
+    color: #d97706;
+}
+.hero .hero-content .info-box .gen-badge .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+    margin-right: 5px;
+}
+.hero .hero-content .info-box .info-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+.hero .hero-content .info-box .info-line i {
+    font-size: 14px;
+    top: 2px;
+    position: relative;
+    color: var(--primary);
+}
+.hero .hero-content .info-box .info-line img {
+    width: 20px;
+    border-radius: 4px;
+}
+.workshop-page .hero .hero-content .info-box .info-line .fi{
+    color: var(--success);
+}
+.course-page .hero .hero-content .info-box .info-line .fi{
+    color: var(--accent-c);
+}
+.espresso .hero .hero-content .info-box .info-line .gen-badge.code{
+    background: #d1e8ff;
+    color: #0377e9;
+}
+.double-shot .hero .hero-content .info-box .info-line .gen-badge.code{
+    background: #fff1cf;
+    color: #8d6400;
+}
+.cafe-talk .hero .hero-content .info-box .info-line .gen-badge.code{
+    background: #e0e4e4;
+    color: #006a6a;
+}
+.espresso .hero .hero-content .info-box .info-line .gen-badge.format{
+    background: #d1e8ff;
+    color: #0377e9;
+}
+.double-shot .hero .hero-content .info-box .info-line .gen-badge.format{
+    background: #fff1cf;
+    color: #8d6400;
+}
+.cafe-talk .hero .hero-content .info-box .info-line .gen-badge.format{
+    background: #e0e4e4;
+    color: #006a6a;
+}
+.hero .hero-content .info-box .label-line{
+    font-weight: 400;
+}
+.espresso .hero .hero-content .info-box .label-line{
+    color: #0377e9;
+}
+.double-shot .hero .hero-content .info-box .label-line{
+    color: #8d6400;
+}
+.cafe-talk .hero .hero-content .info-box .label-line{
+    color: #006a6a;
+}
+.hero .hero-content h1 {
+    font-size: 1.25rem !important;
+    font-weight: 700;
+    color: #161c2d;
+    line-height: 1.5;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+.hero .hero-content .hero-sub {
+    max-width: 100%;
+}
+.hero .hero-content .hero-stat {
+    display: flex;
+	align-items: center;
+	gap: 10px;
+	background: var(--surface);
+	backdrop-filter: blur(10px);
+	border: 1px solid rgba(91, 91, 214, 0.13);
+	border-radius: 10px;
+	padding: 10px 16px 10px 12px;
+}
+.hero .hero-content .hero-stat .hero-stat-icon {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	flex-shrink: 0;
+	display: flex;
+	justify-content: center;
+	font-size: 14px;
+    line-height: 36px;
+    background: rgba(91, 91, 214, 0.1);
+}
+.hero .hero-content .hero-stat .hero-stat-icon .fi {
+	color: var(--primary);
+}
+.workshop-page .hero .hero-content .hero-stat .hero-stat-icon {
+    background: #e4f7ee;
+}
+.workshop-page .hero .hero-content .hero-stat .hero-stat-icon .fi {
+    color: #2e9e61;
+}
+.course-page .hero .hero-content .hero-stat .hero-stat-icon {
+    background: #fdecea;
+}
+.course-page .hero .hero-content .hero-stat .hero-stat-icon .fi {
+    color: #c0392b;
+}
+.hero .hero-content .hero-stat .hero-stat-val {
+	font-size: .85rem;
+    font-weight: 500;
+	color: var(--navy);
+	line-height: 1;
+	letter-spacing: -0.2px;
+}
+.hero .hero-content .event-by {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    transition: background 0.15s;
+}
+.hero .hero-content .event-by img {
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+}
+.hero .hero-content .event-by .flex-info {
+    flex: 1;
+    min-width: 0;
+}
+.hero .hero-content .event-by .flex-info .flex-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+.hero .hero-content .event-by .bold-line-sm {
+    font-weight: 500;
 }
 
 /* ── COUNTDOWN ── */
@@ -1218,72 +1374,6 @@
         opacity: .5;
     }
 
-    .hero.with-banner{
-        /* background-image: url('/cafe/web/images/resized_image_768x512.png'); */
-        background-size: cover;
-        background-position: center;
-    }
-    .hero.with-banner::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.5);
-    }
-    .hero.with-banner .hero-bg{
-        visibility: hidden;
-    }
-    .hero.with-banner .hero-content h1 {
-        color: #fff;
-    }
-    .hero.with-banner .hero-content .hero-sub {
-        color: #d2cef7;
-    }
-    .hero .hero-content .hero-eyebrow.for-banner {
-        display: none;
-    }
-    .hero.with-banner .hero-content .hero-eyebrow.default {
-        display: none;
-    }
-    .hero.with-banner .hero-content .hero-eyebrow.for-banner {
-        display: block;
-        color: var(--success);
-        font-size: 11px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        margin-bottom: 14px;
-    }
-    .hero.with-banner .hero-content .hero-eyebrow.for-banner .gen-badge.red {
-        background: #d4472a;
-        color: #fff;
-    }
-    .hero.with-banner .hero-content .hero-eyebrow.for-banner .gen-badge.green {
-        background: #1e7a6a;
-        color: #fff;
-    }
-    .hero.with-banner .hero-content .hero-eyebrow.for-banner .gen-badge.orange {
-        background: #d97706;
-        color: #fff;
-    }
-    .hero.with-banner .hero-content .hero-eyebrow.for-banner .gen-badge.dark-blue {
-        background: var(--primary);
-        color: #fff;
-    }
-    .hero.with-banner .hero-content .hero-id {
-        width: fit-content;
-    }
-    .hero.with-banner .hero-content .countdown-badge, .hero.with-banner .hero-content .stats-glass {
-        background: #e5e4f2;
-    }
-    .hero .hero-content .hero-id.for-banner {
-        display: none;
-    }
-    .hero.with-banner .hero-content .hero-id.default {
-        display: none;
-    }
-    .hero.with-banner .hero-content .hero-id.for-banner {
-        display: block;
-    }
     .hero .hero-content .action-box {
         display: flex;
         position: absolute;
@@ -1294,7 +1384,15 @@
 </style>
 @endpush
 @section('content')
-<div class="row">
+<div class="row
+@if($workshopDetails->session_type == "espresso")
+    espresso
+@elseif($workshopDetails->session_type == "double_shot")
+    double-shot
+@elseif($workshopDetails->session_type == "cafe_talk")
+    cafe-talk
+@endif
+">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
             <div class="col-md-12">
@@ -1305,6 +1403,258 @@
                     </ul>
                 </nav>
                 <!-- ── HERO ── -->
+
+                @php
+                    $featuredBannerUrl = '';
+                    if (!empty($workshopDetails->banner)) {
+                        $featuredBannerUrl = tmp_aws_media($workshopDetails->banner, '') ?: '';
+                    }
+                @endphp
+                <div class="hero mb-4">
+                    <div class="hero-rule"></div>
+
+                    <div class="hero-banner {{ empty($featuredBannerUrl) ? ' no-banner' : '' }}">
+                        @if(!empty($featuredBannerUrl))
+                            {{-- <img src="{{ asset('web/images/1200360.png') }}" alt=""> --}}
+                            <img src="{{ $featuredBannerUrl }}" alt="">
+                        @endif
+                    </div>
+
+                    <span class="gen-badge audience-badge ms-2 
+                    @if($workshopDetails->session_type == "espresso")
+                        espresso
+                    @elseif($workshopDetails->session_type == "double_shot")
+                        double-shot
+                    @elseif($workshopDetails->session_type == "cafe_talk")
+                        cafe-talk
+                    @endif
+                    ">
+                        {{ $workshopDetails->admission_type == "free" ? "Free" : "Paid"}}
+                        <span>
+                            @if($workshopDetails->session_type == "espresso")
+                                <div class="session-type">
+                                    <i class="fi fi-rr-mug-hot-alt me-2"></i>
+                                    Espresso Session
+                                </div>
+                            @elseif($workshopDetails->session_type == "double_shot")
+                                <div class="session-type">
+                                    <i class="fi fi-rr-coffee-beans me-2"></i>
+                                    Double Shot
+                                </div>
+                            @elseif($workshopDetails->session_type == "cafe_talk")
+                                <div class="session-type">
+                                    <i class="fi fi-rr-pending me-2"></i>
+                                    Café Talk
+                                </div>
+                            @else
+                                <div class="session-type">
+                                    Workshop
+                                </div>
+                            @endif
+                        </span>
+                    </span>
+
+                    <div class="px-4 hero-content">
+                        @php
+                            $registrationClosed = is_event_registration_closed($workshopDetails);
+
+                            $tz = event_timezone($workshopDetails->time_zone);
+                            $now = \Carbon\Carbon::now($tz); 
+
+                            $startDateTime =  \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')
+                                    ->setTimezone($tz)
+                                    ->format('Y-m-d H:i:s');
+                                
+                            
+                            $endDateTime = \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')
+                                    ->setTimezone($tz)
+                                    ->format('Y-m-d H:i:s'); 
+
+                            $startDate = \Carbon\Carbon::parse($workshopDetails->start_date, $tz);
+
+                            $endDate = \Carbon\Carbon::parse($workshopDetails->end_date, $tz); 
+
+                            $isEnded = $now->greaterThan($startDate); 
+                    
+
+                            $isPublished = $workshopDetails->action_type == 'publish';  
+
+                            $reg_deadline = event_registration_deadline($workshopDetails);
+                            $isRegEnded = is_event_registration_closed($workshopDetails);
+
+                            $sessionStartDateTime = event_session_start($workshopDetails);
+                            $sessionEndDateTime = event_session_end($workshopDetails);
+                            $nowUtc = \Carbon\Carbon::now('UTC');
+
+                            $workshopSessionStatusLabel = 'Upcoming Workshop';
+                            $isEventEnded = false;
+
+                            if ($sessionStartDateTime && $sessionEndDateTime) {
+                                $startUtc = $sessionStartDateTime->copy()->utc();
+                                $endUtc = $sessionEndDateTime->copy()->utc();
+
+                                if ($nowUtc->greaterThanOrEqualTo($endUtc)) {
+                                    $workshopSessionStatusLabel = 'Expired Workshop';
+                                    $isEventEnded = true;
+                                } elseif ($nowUtc->greaterThanOrEqualTo($startUtc)) {
+                                    $workshopSessionStatusLabel = 'Ongoing Workshop';
+                                }
+                            } elseif ($sessionEndDateTime && $nowUtc->greaterThanOrEqualTo($sessionEndDateTime->copy()->utc())) {
+                                $workshopSessionStatusLabel = 'Expired Workshop';
+                                $isEventEnded = true;
+                            }
+
+                            
+                            $isOnline = $workshopDetails->session_format == 'online';
+                            $isInPerson = $workshopDetails->session_format == 'in_person';
+
+                        @endphp
+                        <div class="info-box">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="d-flex">
+                                        <span class="label-line me-3">{{ $workshopSessionStatusLabel }}</span>
+                                        @if($isOnline || $isInPerson)
+                                            <div class="info-line me-3">
+                                                <span class="gen-badge format">{{ $isOnline ? 'Online' : 'In Person' }}</span>
+                                                @if($isInPerson)
+                                                    <i class="fi fi-rr-marker"></i>
+                                                    @if($workshopDetails->venue_city)
+                                                        {{ $workshopDetails->venue_city }}
+                                                        @if($workshopDetails->venue_city && $workshopDetails->venueCountry)
+                                                        , 
+                                                        @endif
+                                                        {{ $workshopDetails->venueCountry->name }}
+                                                    @endif
+                                                @endif
+                                            </div>
+                                        @endif
+                                        <div class="info-line me-3">
+                                            @if($workshopDetails->generate_code)
+                                                <span class="gen-badge code">
+                                                    # {{ $workshopDetails->generate_code }}
+                                                </span>
+                                            @endif
+                                        </div>
+                                        <div class="info-line">
+                                            <i class="fi fi-rr-calendar"></i>
+                                            Created {{ date('d M Y', strtotime($workshopDetails->created_at)) }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 text-end">
+                                    @if($isPublished && !$isRegEnded)
+                                        <span class="gen-badge green">
+                                            <div class="hero-pill-dot"></div>
+                                            Registration Open
+                                        </span>
+                                    @endif
+                                    
+                                    @if($workshopDetails->host_status == 1 && $workshopDetails->action_type == 'pending')
+                                        <span class="gen-badge dark-blue">In Review</span>
+                                    @elseif($isPublished && !$isEventEnded)
+                                        <span class="gen-badge green">Published</span>
+                                    @elseif(!$isPublished && !$isEventEnded) 
+                                        <span class="gen-badge orange">Draft</span>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+
+                        <h1>{{ $workshopDetails->title }}</h1>
+                        <p class="hero-sub">{{ $workshopDetails->summary }}</p>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="hero-stat">
+                                    <div class="hero-stat-icon">
+                                        <i class="fi fi-rr-calendar"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label mt-0">Date</div>
+                                        <div class="hero-stat-val">{{ \Carbon\Carbon::parse($workshopDetails->start_date)->format('d M') }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            @php
+                                $tz = event_timezone($workshopDetails->time_zone);
+
+                                $start = \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')->setTimezone($tz); 
+
+                                $end = \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')->setTimezone($tz); 
+                                    
+                                if ($start && $end && $end->lessThan($start)) {
+                                    $end->addDay(); // handle overnight event
+                                }
+                            @endphp
+                            <div class="col-md-3">
+                                <div class="hero-stat">
+                                    <div class="hero-stat-icon">
+                                        <i class="fi fi-rr-clock"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label mt-0">Time</div>
+                                        <div class="hero-stat-val">
+                                            {{ $start->format('g:i A') }}
+                                            -
+                                            {{ $end->format('g:i A') }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="hero-stat">
+                                    <div class="hero-stat-icon">
+                                        <i class="fi fi-rr-hourglass"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label mt-0">Duration</div>
+                                        <div class="hero-stat-val">
+                                            @if($start && $end)
+                                                @php
+                                                    $diff = $start->diff($end);
+                                                    $hours = $diff->h;
+                                                    $minutes = $diff->i;
+                                                    $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                    $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                @endphp 
+                                                {{ $hourLabel }}{{ $minuteLabel }}
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @php
+                                $isPaid = $workshopDetails->admission_type == 'paid';
+                                $amount = $workshopDetails->admission_amount;
+                                $formattedAmount = fmod($amount, 1) == 0 
+                                    ? number_format($amount, 0) 
+                                    : number_format($amount, 2);
+                            @endphp
+                            @if($isPaid && !empty($amount))
+                            <div class="col-md-3">
+                                <div class="hero-stat">
+                                    <div class="hero-stat-icon">
+                                        <i class="fi fi-rr-pound"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label mt-0">Fee</div>
+                                        <div class="hero-stat-val">
+                                            {{ getCurrencyLabel($workshopDetails->admission_currency ?? '') }} {{ $formattedAmount}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
                 @php
                     $featuredBannerUrl = '';
                     if (!empty($workshopDetails->banner)) {
