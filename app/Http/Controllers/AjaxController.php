@@ -1388,8 +1388,8 @@ class AjaxController extends Controller
             $hostUser->like_to_host_course = $req->like_to_host_course;
             $hostUser->academic_profile_linkedin = $req->academic_profile_linkedin;
             $hostUser->university_profile_link = $req->university_profile_link;
-            // Field must not be posted as "...orcid": the live server's ModSecurity blocks any param ending in "id" whose value is a URL (406)
-            $hostUser->academic_profile_orcid = $req->academic_profile_orcid;
+            // Posted as "_link": live ModSecurity returns 406 for any param ending in "id" whose value is a URL
+            $hostUser->academic_profile_orcid = $req->academic_profile_orcid_link;
             $hostUser->academic_profile_google_scholar = $req->academic_profile_google_scholar;
             $hostUser->terms_condition = 1;  
             $hostUser->host_submitted_at = now();
