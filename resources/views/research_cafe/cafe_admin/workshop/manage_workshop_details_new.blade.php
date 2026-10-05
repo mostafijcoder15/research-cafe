@@ -1421,7 +1421,6 @@
                     <div class="hero-rule"></div>
 
                     <div class="hero-banner {{ empty($featuredBannerUrl) ? ' no-banner' : '' }}">
-                        <img src="{{ asset('web/images/1200360.png') }}" alt="">
                         @if(!empty($featuredBannerUrl))
                             {{-- <img src="{{ asset('web/images/1200360.png') }}" alt=""> --}}
                             <img src="{{ $featuredBannerUrl }}" alt="">
