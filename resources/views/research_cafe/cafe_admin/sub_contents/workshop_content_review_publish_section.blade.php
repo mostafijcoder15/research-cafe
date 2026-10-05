@@ -256,6 +256,12 @@
                             <div class="review-meta-val">{{$editEvent->capacity}} participants · {{ $editEvent->max_reservation }} limit</div>
                         </div>
                     @endif
+                    @if(!empty($editEvent->session_type))
+                        <div class="col-md-3">
+                            <div class="review-meta-key">Session Type</div>
+                            <div class="review-meta-val">{{ event_session_type_label($editEvent->session_type) }}</div>
+                        </div>
+                    @endif
                 </div>
             </div>
             <!-- Host & Certificates -->
