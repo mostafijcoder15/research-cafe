@@ -1416,6 +1416,9 @@ course-page
                                                         'course'   => 'Instructor',
                                                     ];
                                                     $creatorRole = $roleMeta[$eventDetails->create_type] ?? 'Host';
+                                                    if ($eventDetails->create_type === 'workshop' && in_array($eventDetails->session_type, [\App\Models\Event::SESSION_TYPE_ESPRESSO, \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT, \App\Models\Event::SESSION_TYPE_CAFE_TALK], true)) {
+                                                        $creatorRole = 'Speaker';
+                                                    }
                                                     $sessionWord = $eventDetails->create_type === 'event' ? 'event' : 'session';
                                                 @endphp
                                                 <div class="flex-label">
@@ -1600,13 +1603,17 @@ course-page
                                 <div class="rc-card pb mb-4 session-user">
                                     <div class="host-sec-title">
                                         @if($isCreator ?? false)
-                                            @if($eventDetails->create_type == "workshop")
+                                            @if($eventDetails->create_type == "workshop" && in_array($eventDetails->session_type, [\App\Models\Event::SESSION_TYPE_ESPRESSO, \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT, \App\Models\Event::SESSION_TYPE_CAFE_TALK], true))
+                                                You're the Speaker
+                                            @elseif($eventDetails->create_type == "workshop")
                                                 You're the Tutor
                                             @elseif($eventDetails->create_type == "course")
                                                 You're the Instructor
                                             @endif
                                         @else
-                                            @if($eventDetails->create_type == "workshop")
+                                            @if($eventDetails->create_type == "workshop" && in_array($eventDetails->session_type, [\App\Models\Event::SESSION_TYPE_ESPRESSO, \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT, \App\Models\Event::SESSION_TYPE_CAFE_TALK], true))
+                                                Speaker's Profile
+                                            @elseif($eventDetails->create_type == "workshop")
                                                 Tutor's Profile
                                             @elseif($eventDetails->create_type == "course")
                                                 Instructor's Profile
@@ -1699,7 +1706,7 @@ course-page
                                     $totalRegMembers = (int) ($eventDetails->event_reg_members_count ?? 0);
                                     $filledPercent = $capacity > 0 ? ($totalRegMembers / $capacity) * 100 : 0;
                                     $remaining = max($capacity - $totalRegMembers, 0);
-                                    $isFull = $remaining === 0;
+                                    $isFull = $capacity > 0 && $remaining === 0;
                                     $is_booked = false;
                                     $reserved = null;
 
@@ -1736,10 +1743,12 @@ course-page
                                             Reserve Your Spot
                                         </div>
 
+                                        @if($capacity > 0)
                                         <div class="info-item">
                                             <i class="fi fi-rr-ticket"></i>
-                                            <div>Seats available {{ $remaining }}</div>
+                                            <div>{{ $isFull ? 'Fully booked' : 'Seats available ' . $remaining }}</div>
                                         </div>
+                                        @endif
                                     @else
                                         {{-- <div class="reg-fee-pill">
                                             Status
@@ -1850,7 +1859,9 @@ course-page
                                         <div class="icon-box green">
                                             <i class="fi fi-rr-talent-alt"></i>
                                             <span class="gen-badge green">
-                                                @if($eventDetails->create_type == 'workshop')
+                                                @if($eventDetails->create_type == 'workshop' && in_array($eventDetails->session_type, [\App\Models\Event::SESSION_TYPE_ESPRESSO, \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT, \App\Models\Event::SESSION_TYPE_CAFE_TALK], true))
+                                                    You're the Speaker
+                                                @elseif($eventDetails->create_type == 'workshop')
                                                     You're the Tutor
                                                 @elseif($eventDetails->create_type == 'course')
                                                     You're the Instructor

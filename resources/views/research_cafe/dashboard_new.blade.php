@@ -2059,27 +2059,31 @@
                                                     && (int) $latestWorkshopSession->host_member_id === (int) $cafeUser->id;
                                             @endphp
                                             <div class="d-flex mb-1">
-                                                @if($seatsLeft == 0)
+                                                @if($capacity > 0 && $seatsLeft == 0)
                                                     <span class="seats-left">
                                                         <i class="fi fi-rr-ticket me-1"></i>
-                                                        No limit
+                                                        Fully booked
                                                     </span>
-                                                @elseif($remainingPercentage < 20)
+                                                @elseif($capacity > 0 && $remainingPercentage < 20)
                                                     <span class="seats-left">
                                                         <i class="fi fi-rr-ticket me-1"></i>
                                                         {{ $seatsLeft }} Seats remaining
                                                     </span>
                                                 @endif
                                             </div>
+                                            @if($capacity > 0)
                                             <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-ticket me-1"></i>
                                                     Seats Available {{ $capacity }}
                                                 </span>
                                             </div>
+                                            @endif
                                             @if($isWorkshopCreator)
                                                 <div class="col d-flex justify-content-end align-items-center gap-3">
-                                                    <span class="gen-badge gray">You're the Tutor</span>
+                                                    <span class="gen-badge gray">
+                                                        You're the {{ in_array($latestWorkshopSession->session_type, [\App\Models\Event::SESSION_TYPE_ESPRESSO, \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT, \App\Models\Event::SESSION_TYPE_CAFE_TALK], true) ? 'Speaker' : 'Tutor' }}
+                                                    </span>
                                                 </div>
                                             @elseif(!$hastWorkshopBooked)
                                             @php
@@ -3405,24 +3409,26 @@
                                                     && (int) $latestWorkshop->host_member_id === (int) $cafeUser->id;
                                             @endphp
                                             <div class="d-flex mb-1">
-                                                @if($seatsLeft == 0)
+                                                @if($capacity > 0 && $seatsLeft == 0)
                                                     <span class="seats-left">
                                                         <i class="fi fi-rr-ticket me-1"></i>
-                                                        No limit
+                                                        Fully booked
                                                     </span>
-                                                @elseif($remainingPercentage < 20)
+                                                @elseif($capacity > 0 && $remainingPercentage < 20)
                                                     <span class="seats-left">
                                                         <i class="fi fi-rr-ticket me-1"></i>
                                                         {{ $seatsLeft }} Seats remaining
                                                     </span>
                                                 @endif
                                             </div>
+                                            @if($capacity > 0)
                                             <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-ticket me-1"></i>
                                                     Seats Available {{ $capacity }}
                                                 </span>
                                             </div>
+                                            @endif
                                             @if($isWorkshopCreator)
                                                 <div class="col d-flex justify-content-end align-items-center gap-3">
                                                     <span class="gen-badge gray">You're the Tutor</span>
@@ -3974,12 +3980,12 @@
                                             @endphp
 
                                             <div class="d-flex mb-1">
-                                                @if($seatsLeft == 0)
+                                                @if($capacity > 0 && $seatsLeft == 0)
                                                     <span class="seats-left">
                                                         <i class="fi fi-rr-ticket me-1"></i>
                                                         Fully booked
                                                     </span>
-                                                @elseif($remainingPercentage < 20)
+                                                @elseif($capacity > 0 && $remainingPercentage < 20)
                                                     <span class="seats-left">
                                                         <i class="fi fi-rr-ticket me-1"></i>
                                                         {{ $seatsLeft }} Seats remaining
@@ -3987,12 +3993,14 @@
                                                 @endif
                                             </div>
 
+                                            @if($capacity > 0)
                                             <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-ticket me-1"></i>
                                                     Seats Available {{ $capacity }}
                                                 </span>
                                             </div>
+                                            @endif
                                             {{-- @if($isClosed) --}}
                                                 {{-- <button class="btn-rc btn-rc-primary">Enroll Now</button> --}}
                                             @if($isCourseCreator)
