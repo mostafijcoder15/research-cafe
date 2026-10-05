@@ -1324,7 +1324,7 @@
                     <div class="px-4 hero-content">
                         <span class="gen-badge audience-badge ms-2">
                             {{ $workshopDetails->admission_type == "free" ? "Free" : "Paid"}}
-                            <span>{{ in_array($workshopDetails->session_type, [\App\Models\Event::SESSION_TYPE_ESPRESSO, \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT, \App\Models\Event::SESSION_TYPE_CAFE_TALK], true) ? event_session_type_label($workshopDetails->session_type) : 'Workshop' }}</span>
+                            <span>Workshop</span>
                         </span>
                         <div class="row align-items-center g-4">
                             <div class="col-lg-12">
@@ -1781,7 +1781,7 @@
 
                                 @if(!empty($workshopDetails->host_member_id) && $member)
                                     <div class="host-sec-title">
-                                        {{ in_array($workshopDetails->session_type, [\App\Models\Event::SESSION_TYPE_ESPRESSO, \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT, \App\Models\Event::SESSION_TYPE_CAFE_TALK], true) ? "Speaker's Profile" : "Tutor's Profile" }}
+                                        Tutor's Profile
                                     </div>
                                     <div class="row">
                                         <div class="col-md-5">
