@@ -442,7 +442,7 @@ class AjaxController extends Controller
                 $rules['end_time_online']   = 'required';
                 $rules['registration_deadline_online'] = 'nullable|date|before:start_date_online';
 
-                $rules['venue_session_link'] = 'required|url';
+                $rules['venue_session_link'] = 'nullable|url';
 
             } else {
 
@@ -707,7 +707,7 @@ class AjaxController extends Controller
                 $rules['end_time_online']   = 'required';
                 $rules['registration_deadline_online'] = 'nullable|date|before:start_date_online';
 
-                $rules['venue_session_link'] = 'required|url';
+                $rules['venue_session_link'] = 'nullable|url';
 
             } else {
 
