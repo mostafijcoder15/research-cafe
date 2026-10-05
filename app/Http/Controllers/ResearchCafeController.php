@@ -147,11 +147,14 @@ class ResearchCafeController extends Controller
         ])
         ->withCount('event_reg_members')
         ->whereIn('action_type', \App\Models\Event::liveActionTypes())
-        ->whereNotIn('session_type', [
-            Event::SESSION_TYPE_ESPRESSO,
-            Event::SESSION_TYPE_DOUBLE_SHOT,
-            Event::SESSION_TYPE_CAFE_TALK,
-        ])
+        ->where(function ($q) {
+            $q->whereNull('session_type')
+                ->orWhereNotIn('session_type', [
+                    Event::SESSION_TYPE_ESPRESSO,
+                    Event::SESSION_TYPE_DOUBLE_SHOT,
+                    Event::SESSION_TYPE_CAFE_TALK,
+                ]);
+        })
         ->where('status', 1);
 
         $latestEvent = (clone $baseQuery)
@@ -466,6 +469,14 @@ class ResearchCafeController extends Controller
             ->where('create_type', Event::TYPE_WORKSHOP)
             ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
+            ->where(function ($q) {
+                $q->whereNull('session_type')
+                    ->orWhereNotIn('session_type', [
+                        Event::SESSION_TYPE_ESPRESSO,
+                        Event::SESSION_TYPE_DOUBLE_SHOT,
+                        Event::SESSION_TYPE_CAFE_TALK,
+                    ]);
+            })
             ->where('start_date', '>', now())
             ->where('end_date', '>=', now());
 
