@@ -1547,6 +1547,9 @@
 </style>
 @endpush
 @section('content')
+@php
+    $memberTz = local_tz($cafeUser ?? null);
+@endphp
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
@@ -1898,7 +1901,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Time &amp; Duration </div>
                                                     <span class="bold-line-sm">
-                                                        {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
+                                                        {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
                    
                                                         @php
                                                             $duration = $startDateTime->diff($endDateTime);
@@ -2226,7 +2229,7 @@
                                             <div class="thumb-badges">
                                                 <div class="date-badge">
                                                     {{ $startDateTime->format('d M Y') }}
-                                                    <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}</span>
+                                                    <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}</span>
                                                 </div>
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
@@ -2508,7 +2511,7 @@
                                                 <div class="flex-label">Time &amp; Duration </div>
                                                 <span class="bold-line-sm">
                                                     @php
-                                                        $tz = 'UTC';
+                                                        $tz = event_timezone($latestEvent->time_zone);
                                                         $now = \Carbon\Carbon::now($tz);
                                                         $startDateTime = \Carbon\Carbon::parse($latestEvent->start_date , $tz);
                                                         $endDateTime = \Carbon\Carbon::parse($latestEvent->end_date, $tz);
@@ -2516,9 +2519,9 @@
                                                         $duration = $startDateTime->diff($endDateTime);
                                                     @endphp
 
-                                                    {{ $startDateTime->format('g:i A') }}
-                                                    -
-                                                    {{ $endDateTime->format('g:i A') }}
+                                                    {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
+                                                    –
+                                                    {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
                                                     @if($duration->days || $duration->h || $duration->i)
                                                     <br>
                                                         @if($duration->days)
@@ -2969,7 +2972,7 @@
                                             @endphp
                                             <div class="date-badge">
                                                 {{ $startDateTime->format('d M Y') }}
-                                                <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }}  – {{ $endDateTime->format('g:i A') }}</span>
+                                                <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}</span>
                                             </div>
                                             @if(!$isFree && !empty($amount))
                                                 <span class="gen-badge price">
@@ -3248,7 +3251,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Time &amp; Duration </div>
                                                     <span class="bold-line-sm">
-                                                        {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
+                                                        {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
                    
                                                         @php
                                                             $duration = $startDateTime->diff($endDateTime);
@@ -3566,7 +3569,7 @@
                                             <div class="thumb-badges">
                                                 <div class="date-badge">
                                                     {{ $startDateTime->format('d M Y') }}
-                                                    <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}</span>
+                                                    <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}</span>
                                                 </div>
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
@@ -3839,7 +3842,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Time &amp; Duration </div>
                                                     <span class="bold-line-sm">
-                                                        {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
+                                                        {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
 
                                                         @php
                                                             $duration = $startDateTime->diff($endDateTime);
@@ -4143,7 +4146,7 @@
                                                 <div class="date-badge">
                                                     {{ $startDateTime->format('d M Y') }}
                                                     <span class="date-badge-sub">
-                                                        {{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
+                                                        {{ $startDateTime->format('D') }} · {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
                                                     </span>
                                                 </div>
 

@@ -1333,7 +1333,14 @@ course-page
                                     </div>
                                     <div>
                                         <div class="stat-label mt-0">Date</div>
-                                        <div class="hero-stat-val">{{ \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') }}</div>
+                                        @php
+                                            $memberTz = local_tz($cafeUser ?? null);
+                                            $startDateTime = event_session_start($eventDetails);
+                                            $endDateTime = event_session_end($eventDetails);
+                                            $startMemberLocal = $startDateTime ? $startDateTime->copy()->setTimezone($memberTz) : null;
+                                            $endMemberLocal = $endDateTime ? $endDateTime->copy()->setTimezone($memberTz) : null;
+                                        @endphp
+                                        <div class="hero-stat-val">{{ $startDateTime ? $startDateTime->format('d M Y') : ($startMemberLocal ? $startMemberLocal->format('d M Y') : '') }}</div>
                                     </div>
                                 </div>
                             </div>
@@ -1347,16 +1354,14 @@ course-page
                                         @php
                                             $tz = event_timezone($eventDetails->time_zone ?? null);
                                             $now = \Carbon\Carbon::now($tz);
-                                            $startDateTime = event_session_start($eventDetails);
-                                            $endDateTime = event_session_end($eventDetails);
                                             $isEnded = $startDateTime && $endDateTime
                                                 ? \Carbon\Carbon::now('UTC')->greaterThan($endDateTime->copy()->utc())
                                                 : false;
                                         @endphp
                                         <div class="hero-stat-val">
-                                            {{ $startDateTime->format('g:i A') }}
-                                            -
-                                            {{ $endDateTime->format('g:i A') }}
+                                            {{ $startMemberLocal ? $startMemberLocal->format('h:i A') : '' }}
+                                            –
+                                            {{ $endMemberLocal ? $endMemberLocal->format('h:i A') : '' }}
 
                                             {{-- {{ $eventDetails->time_zone }} --}}
                                         </div>
@@ -1430,7 +1435,11 @@ course-page
                                                 </div>
                                             @else
                                                 <div class="flex-label">
-                                                    {{ $contentType }} By
+                                                    @if($eventDetails->create_type === 'workshop' && in_array($eventDetails->session_type, [\App\Models\Event::SESSION_TYPE_ESPRESSO, \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT, \App\Models\Event::SESSION_TYPE_CAFE_TALK], true))
+                                                        Session By
+                                                    @else
+                                                        {{ $contentType }} By
+                                                    @endif
                                                 </div>
                                                 <div class="bold-line-sm">
                                                 {{  $eventDetails->event_by }}
@@ -1986,9 +1995,9 @@ course-page
                                 <div>
                                     <div class="info-key">Date</div>
                                     @php
-                                      $eventDate = \Carbon\Carbon::parse($eventDetails->start_date);
+                                      $eventDate = $startDateTime ?: $startMemberLocal;
                                     @endphp
-                                    <div class="info-val">{{ $eventDate->format('l')}}, {{ $eventDate->format('d M Y')}}</div>
+                                    <div class="info-val">{{ $eventDate ? $eventDate->format('l') . ', ' . $eventDate->format('d M Y') : '' }}</div>
                                 </div>
                                 </div>
                                 <div class="info-row">
@@ -1996,20 +2005,20 @@ course-page
                                 <div>
                                     <div class="info-key">Time</div>
                                     @php
-                                        $duration = $startDateTime->diff($endDateTime);
+                                        $duration = ($startDateTime && $endDateTime) ? $startDateTime->diff($endDateTime) : null;
                                         $durationParts = [];
-                                        if ($duration->h > 0) {
+                                        if ($duration && $duration->h > 0) {
                                             $durationParts[] = $duration->h . ' ' . \Str::plural('Hour', $duration->h);
                                         }
-                                        if ($duration->i > 0) {
+                                        if ($duration && $duration->i > 0) {
                                             $durationParts[] = $duration->i . ' ' . \Str::plural('min', $duration->i);
                                         }
                                     @endphp
                                     <div class="info-val">
-                                        {{ $startDateTime->format('g:i A') }}
-                                        -
-                                        {{ $endDateTime->format('g:i A') }}
-                                        · {{ format_event_timezone_label($eventDetails->time_zone) }}
+                                        {{ $startMemberLocal ? $startMemberLocal->format('h:i A') : '' }}
+                                        –
+                                        {{ $endMemberLocal ? $endMemberLocal->format('h:i A') : '' }}
+                                        · {{ format_event_timezone_label($memberTz) }}
                                         @if(!empty($durationParts))
                                             <div>{{ implode(' ', $durationParts) }}</div>
                                         @endif
