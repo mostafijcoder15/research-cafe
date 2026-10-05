@@ -988,9 +988,14 @@ class ResearchCafeAdminController extends Controller
             'speakers',
         ])->withCount('event_reg_members')->findOrFail($id);
 
+        $isCreator = $adminUser
+            && !empty($workshopDetails->host_member_id)
+            && (int) $workshopDetails->host_member_id === (int) $adminUser->id;
+
         $data =[
             'adminUser'=> $adminUser,
             'workshopDetails' => $workshopDetails,
+            'isCreator' => $isCreator,
         ];
 
         return view('research_cafe.cafe_admin.workshop.manage_workshop_details_new', $data);
