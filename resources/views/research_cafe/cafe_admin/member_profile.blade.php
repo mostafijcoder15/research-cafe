@@ -1428,7 +1428,7 @@
                                                 <span class="info-key">Field of Research</span>
                                                 <span class="info-val">{{ $hostUser->field_of_research }}</span>
                                             </div>
-                                            @if($hostUser->academic_profile_linkedin || $hostUser->university_profile_link || $hostUser->academic_profile_google_schlar || $hostUser->academic_profile_orcid)
+                                            @if($hostUser->academic_profile_linkedin || $hostUser->university_profile_link || $hostUser->academic_profile_google_scholar || $hostUser->academic_profile_orcid)
                                             <div class="info-row">
                                                 <span class="info-key">Academic Profile</span>
                                                 <span class="info-val">

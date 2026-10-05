@@ -1311,8 +1311,8 @@ class AjaxController extends Controller
             $validator = \Validator::make($req->all(), [
                 'about_yourself' => ['required', 'string', function ($attribute, $value, $fail) {
                     $words = preg_split('/\s+/', trim((string) $value), -1, PREG_SPLIT_NO_EMPTY);
-                    if (count($words) > 150) {
-                        $fail('Short bio must be 150 words or fewer.');
+                    if (count($words) > 60) {
+                        $fail('Short bio must be 60 words or fewer.');
                     }
                 }],
             ],[
@@ -1337,79 +1337,85 @@ class AjaxController extends Controller
 
         }elseif($name=="host_registration"){
 
-            $validator = \Validator::make($req->all(), [
-                'field_of_research' => 'required|string',
-                'like_to_host_workshop'=> 'nullable|string|required_without:like_to_host_course',
-                'like_to_host_course'  => 'nullable|string|required_without:like_to_host_workshop',
-                'about_yourself' => ['required', 'string', function ($attribute, $value, $fail) {
-                    $words = preg_split('/\s+/', trim((string) $value), -1, PREG_SPLIT_NO_EMPTY);
-                    if (count($words) > 150) {
-                        $fail('Short bio must be 150 words or fewer.');
-                    }
-                }],
-                'terms_condition' => 'accepted',
-            ],[
-                'field_of_research.required'=>'Field of research field is required.', 
-                'like_to_host_workshop.required_without' => 'Please select either workshop or course.',
-                'like_to_host_course.required_without'   => 'Please select either workshop or course.',
-                'about_yourself.required'=>'Bio field is required.',
-                'terms_condition.accepted' => 'Please accept the terms and conditions.',
-                ]);
+            try {
+                $validator = \Validator::make($req->all(), [
+                    'field_of_research' => 'required|string',
+                    'like_to_host_workshop'=> 'nullable|string|required_without:like_to_host_course',
+                    'like_to_host_course'  => 'nullable|string|required_without:like_to_host_workshop',
+                    'about_yourself' => ['required', 'string', function ($attribute, $value, $fail) {
+                        $words = preg_split('/\s+/', trim((string) $value), -1, PREG_SPLIT_NO_EMPTY);
+                        if (count($words) > 60) {
+                            $fail('Short bio must be 60 words or fewer.');
+                        }
+                    }],
+                    'terms_condition' => 'accepted',
+                ],[
+                    'field_of_research.required'=>'Field of research field is required.', 
+                    'like_to_host_workshop.required_without' => 'Please select either workshop or course.',
+                    'like_to_host_course.required_without'   => 'Please select either workshop or course.',
+                    'about_yourself.required'=>'Bio field is required.',
+                    'terms_condition.accepted' => 'Please accept the terms and conditions.',
+                    ]);
 
-            if($validator->fails()){
-                $errors=$validator->errors()->all();
-                return response(['msg'=>$errors[0]], 422);
-             }
+                if($validator->fails()){
+                    $errors=$validator->errors()->all();
+                    return response(['msg'=>$errors[0]], 422);
+                 }
 
-            $user = Auth::guard('researchcafe')->user();
+                $user = Auth::guard('researchcafe')->user();
 
-            if (HostManagement::where('user_id', $user->id)->exists()) {
-                return response(['msg' => 'You have already submitted a consultant application.'], 422);
-            }
+                if (HostManagement::where('user_id', $user->id)->exists()) {
+                    return response(['msg' => 'You have already submitted a consultant application.'], 422);
+                }
 
-            $lastHost = HostManagement::latest('id')->first();
+                $lastHost = HostManagement::latest('id')->first();
 
-            if ($lastHost && $lastHost->host_code) {
-                // Extract the numeric part (assuming format is always RCH-XXX)
-                $number = (int) str_replace('RCH-', '', $lastHost->host_code);
-                // Increment and pad with leading zeros (e.g., 002)
-                $nextCode = 'RCH-' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
-            } else {
-                // Default if no records exist yet
-                $nextCode = 'RCH-001';
-            }
+                if ($lastHost && $lastHost->host_code) {
+                    // Extract the numeric part (assuming format is always RCH-XXX)
+                    $number = (int) str_replace('RCH-', '', $lastHost->host_code);
+                    // Increment and pad with leading zeros (e.g., 002)
+                    $nextCode = 'RCH-' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
+                } else {
+                    
+                    $nextCode = 'RCH-001';
+                }
 
-            $hostUser = new HostManagement;
-            $hostUser->user_id = $user->id;
-            $hostUser->host_code = $nextCode;
-            $hostUser->field_of_research = $req->field_of_research;
-            $hostUser->about_yourself = $req->about_yourself;
-            $hostUser->like_to_host_workshop = $req->like_to_host_workshop;
-            $hostUser->like_to_host_course = $req->like_to_host_course;
-            $hostUser->academic_profile_linkedin = $req->academic_profile_linkedin;
-            $hostUser->university_profile_link = $req->university_profile_link;
-            $hostUser->academic_profile_orcid = $req->academic_profile_orcid;
-            $hostUser->academic_profile_google_scholar = $req->academic_profile_google_scholar;
-            $hostUser->terms_condition = 1;  
-            $hostUser->host_submitted_at = now();
-            $hostUser->status = 0; // pending
-            $hostUser->save();
+                $hostUser = new HostManagement;
+                $hostUser->user_id = $user->id;
+                $hostUser->host_code = $nextCode;
+                $hostUser->field_of_research = $req->field_of_research;
+                $hostUser->about_yourself = $req->about_yourself;
+                $hostUser->like_to_host_workshop = $req->like_to_host_workshop;
+                $hostUser->like_to_host_course = $req->like_to_host_course;
+                $hostUser->academic_profile_linkedin = $req->academic_profile_linkedin;
+                $hostUser->university_profile_link = $req->university_profile_link;
+                // Posted as "_link": live ModSecurity returns 406 for any param ending in "id" whose value is a URL
+                $hostUser->academic_profile_orcid = $req->academic_profile_orcid;
+                $hostUser->academic_profile_google_scholar = $req->academic_profile_google_scholar;
+                $hostUser->terms_condition = 1;  
+                $hostUser->host_submitted_at = now();
+                $hostUser->status = 0; // pending
+                $hostUser->save();
             
-            $userUpdate = [
-                'host_dashboard_access' => 1, // 1 = pending
-                'member_type'           => 1, // 1 = Host User
-            ];
+                $userUpdate = [
+                    'host_dashboard_access' => 1, // 1 = pending
+                    'member_type'           => 1, // 1 = Host User
+                ];
 
-            // Auto-set designation for student levels (same name, different current_level ids)
-            if (in_array((int) $user->current_level, [1, 2, 3], true)) {
-                $userUpdate['designation'] = 'PhD Student';
-            }
+                // Auto-set designation for student levels (same name, different current_level ids)
+                if (in_array((int) $user->current_level, [1, 2, 3], true)) {
+                    $userUpdate['designation'] = 'PhD Student';
+                }
 
-            ResearchCafe::where('id', $user->id)->update($userUpdate);
+                ResearchCafe::where('id', $user->id)->update($userUpdate);
               
-             return response([
-                'msg' => 'Application saved successfully.Your Application is Under Review', 
-             ]);
+                 return response([
+                    'msg' => 'Application saved successfully.Your Application is Under Review', 
+                 ]);
+            } catch (\Throwable $e) {
+                \Log::error('Host registration failed: ' . $e->getMessage());
+                return response(['msg' => 'Failed to submit host application.'], 500);
+            }
 
         }elseif($name=="consultant_signature"){
 

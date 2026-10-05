@@ -896,7 +896,7 @@
                                 onbeforeinput="return blockBioWordLimit(event, this)"
                                 oninput="limitBioWords(this)"
                                 >{{ $hostUser->about_yourself }}</textarea>
-                                <div class="light-text text-end mt-1"><span id="bio-word-count">0</span> / 150 words</div>
+                                <div class="light-text text-end mt-1"><span id="bio-word-count">0</span> / 60 words</div>
                             </div>
                             <div class="col-md-2 text-center">
                                 <button type="button" class="btn gen_btn_cl mt-2 close-about-form">
@@ -1175,11 +1175,11 @@
             event.preventDefault();
             var self = $(this);
             const bio = this.querySelector('[name="about_yourself"]');
-            if (bio && countWords(bio.value) > 150) {
+            if (bio && countWords(bio.value) > 60) {
                 if (typeof pop_up_error_msg === 'function') {
-                    pop_up_error_msg('Short bio must be 150 words or fewer.');
+                    pop_up_error_msg('Short bio must be 60 words or fewer.');
                 } else {
-                    alert('Short bio must be 150 words or fewer.');
+                    alert('Short bio must be 60 words or fewer.');
                 }
                 return;
             }
@@ -1197,7 +1197,7 @@
 
 
 
-     const BIO_MAX_WORDS = 150;
+     const BIO_MAX_WORDS = 60;
 
     function countWords(text) {
         return text.trim() === '' ? 0 : text.trim().split(/\s+/).length;

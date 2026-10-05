@@ -1814,7 +1814,7 @@
                                                 <div class="info-row d-block">
                                                     <div class="info-key">Bio / Areas of Expertise</div>
                                                     <div class="info-val text-start">
-                                                        {{ $host->about_yourself }}text-start
+                                                        {{ $host->about_yourself }}
                                                     </div>
                                                 </div>
                                             </div>

@@ -2192,30 +2192,32 @@
                                 @php
                                     $hostTz = event_timezone($workshopDetails->time_zone);
                                     $adminTz = local_tz($adminUser ?? auth('admin')->user());
+                                    $sessionStart = event_session_start($workshopDetails);
+                                    $sessionEnd = event_session_end($workshopDetails);
+                                    $startAdminLocal = $sessionStart ? $sessionStart->copy()->setTimezone($adminTz) : null;
+                                    $endAdminLocal = $sessionEnd ? $sessionEnd->copy()->setTimezone($adminTz) : null;
                                 @endphp
                                 <div class="info-row">
                                 <i class="fi fi-rr-calendar info-icon"></i>
                                 <span class="info-key">Date</span>
-                                <span class="info-val">{{ $workshopDetails->start_date
-                                    ? utc_to_ltz($workshopDetails->start_date, 'd M Y', $hostTz)
-                                    : '' }}</span>
+                                <span class="info-val">{{ $sessionStart ? $sessionStart->format('d M Y') : ($startAdminLocal ? $startAdminLocal->format('d M Y') : '') }}</span>
                                 </div>
                                 <div class="info-row">
                                     <i class="fi fi-rr-clock info-icon"></i>
                                     <span class="info-key">Host Local Time</span>
                                     <span class="info-val">
-                                        {{ utc_to_ltz($workshopDetails->start_date, 'g:i A', $hostTz) }}
+                                        {{ $sessionStart ? $sessionStart->format('g:i A') : '' }}
                                         -
-                                        {{ utc_to_ltz($workshopDetails->end_date, 'g:i A', $hostTz) }}
+                                        {{ $sessionEnd ? $sessionEnd->format('g:i A') : '' }}
                                     </span>
                                 </div>
                                 <div class="info-row">
                                     <i class="fi fi-rr-clock info-icon"></i>
                                     <span class="info-key">Your Local Time</span>
                                     <span class="info-val">
-                                        {{ utc_to_ltz($workshopDetails->start_date, 'g:i A', $adminTz) }}
+                                        {{ $startAdminLocal ? $startAdminLocal->format('g:i A') : '' }}
                                         -
-                                        {{ utc_to_ltz($workshopDetails->end_date, 'g:i A', $adminTz) }}
+                                        {{ $endAdminLocal ? $endAdminLocal->format('g:i A') : '' }}
                                     </span>
                                 </div>
                                 <div class="info-row">

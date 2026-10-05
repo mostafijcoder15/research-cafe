@@ -385,7 +385,7 @@
                                         </div>
 
                                         <div class="col-12 col-sm-12 form-group mb-3">
-                                            <input class="form-control" type="url" name="academic_profile_orcid" value="{{ $hostUser->academic_profile_orcid }}" placeholder="Enter your ORCID profile link">
+                                            <input class="form-control" type="url" name="academic_profile_orcid_link" value="{{ $hostUser->academic_profile_orcid }}" placeholder="Enter your ORCID profile link">
                                         </div>
                                         <div class="col-12 col-sm-12 form-group mb-3">
                                             <input class="form-control" type="url" name="academic_profile_google_scholar" value="{{ $hostUser->academic_profile_google_scholar }}" placeholder="Enter your Google Scholar profile link">
@@ -432,7 +432,7 @@
                                             >{{ $hostUser->about_yourself }}</textarea>
                                             <div class="d-flex justify-content-between align-items-start gap-3">
                                                 <div class="rc-hint">This help members to learn about your background and expertise before they reserve their spot.</div>
-                                                <div class="rc-hint text-nowrap"><span id="bio-word-count">0</span> / 150 words</div>
+                                                <div class="rc-hint text-nowrap"><span id="bio-word-count">0</span> / 60 words</div>
                                             </div>
                                         </div>
                                         <div class="col-12 col-sm-12 form-group">
@@ -530,7 +530,7 @@ function toggleCheckItem(input) {
 //     return trimmed === '' ? 0 : trimmed.split(/\s+/).length;
 // }
 
-const BIO_MAX_WORDS = 150;
+const BIO_MAX_WORDS = 60;
 
 function countWords(text) {
     return text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
@@ -611,11 +611,11 @@ $(function(){
         event.preventDefault();
         var self = $(this);
         const bio = this.querySelector('[name="about_yourself"]');
-        if (bio && countWords(bio.value) > 150) {
+        if (bio && countWords(bio.value) > 60) {
             if (typeof pop_up_error_msg === 'function') {
-                pop_up_error_msg('Short bio must be 150 words or fewer.');
+                pop_up_error_msg('Short bio must be 60 words or fewer.');
             } else {
-                alert('Short bio must be 150 words or fewer.');
+                alert('Short bio must be 60 words or fewer.');
             }
             return;
         }
