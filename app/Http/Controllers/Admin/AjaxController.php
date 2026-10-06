@@ -127,8 +127,8 @@ class AjaxController extends Controller
 
 
         }elseif($name=="store_content"){
-            $bannerMinWidth = $req->create_type === 'workshop' ? 1000 : 1200;
-            $bannerMinHeight = $req->create_type === 'workshop' ? 430 : 630;
+            $bannerMinWidth = 1200;
+            $bannerMinHeight = 630;
             $rules = [
                 'title'       => 'required|string|max:255',
                 'summary'     => 'required|string',
@@ -397,9 +397,8 @@ class AjaxController extends Controller
             ]);
 
         }elseif($name=="update_content"){
-            $contentType = Event::where('id', $req->id)->value('create_type');
-            $bannerMinWidth = $contentType === 'workshop' ? 1000 : 1200;
-            $bannerMinHeight = $contentType === 'workshop' ? 430 : 630;
+            $bannerMinWidth = 1200;
+            $bannerMinHeight = 630;
 
             $rules = [
                 'title'       => 'required|string|max:255',

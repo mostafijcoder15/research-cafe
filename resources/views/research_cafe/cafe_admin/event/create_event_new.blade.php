@@ -4,6 +4,7 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css"rel="stylesheet"/>
 {{-- <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet"> --}}
 <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" rel="stylesheet">
 
 <style>
     /* ═══════════════════════════════════════
@@ -1689,6 +1690,168 @@ textarea {
         background: darkred;
     }
 
+    #banner-crop-modal.modal.show .modal-dialog.banner-crop-dialog {
+        width: min(920px, calc(100vw - 2rem)) !important;
+        max-width: min(920px, calc(100vw - 2rem)) !important;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    #banner-crop-modal .modal-content.banner-crop-modal {
+        width: 100% !important;
+        flex: 1 1 auto;
+    }
+    #banner-crop-modal .banner-crop-modal.modal-content {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+    }
+    #banner-crop-modal .banner-crop-modal .modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        background: #f6f7fb;
+        border-bottom: 1px solid #e6e8ef;
+        padding: 18px 22px 14px;
+        overflow: visible;
+    }
+    #banner-crop-modal .banner-crop-modal .modal-header::before {
+        content: none;
+        background: none;
+    }
+    #banner-crop-modal .banner-crop-modal .modal-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: #1c2434;
+        letter-spacing: -0.2px;
+        max-width: none;
+    }
+    #banner-crop-modal .banner-crop-sub {
+        margin: 4px 0 0;
+        font-size: 13px;
+        font-weight: 500;
+        color: #6b7288;
+    }
+    #banner-crop-modal .modal-header .btn-close {
+        background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%231c2434'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center/0.65em auto no-repeat;
+        border: 1px solid #e4e6ee;
+        opacity: 1;
+        box-shadow: none;
+    }
+    #banner-crop-modal .modal-header .btn-close:hover {
+        background-color: #eef0f5;
+    }
+    #banner-crop-modal .banner-crop-modal .modal-body {
+        padding: 16px 22px 8px;
+        background: #fff;
+        border-radius: 0;
+    }
+    .banner-crop-stage {
+        height: min(460px, 58vh);
+        background: #161821;
+        border-radius: 12px;
+        overflow: visible;
+    }
+    .banner-crop-stage .cropper-container {
+        border-radius: 12px;
+    }
+    .banner-crop-stage img {
+        display: block;
+        max-width: 100%;
+    }
+    .banner-crop-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 14px;
+    }
+    .banner-crop-tools,
+    .banner-crop-ratios {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .banner-crop-ratios {
+        margin-left: auto;
+    }
+    .banner-crop-btn,
+    .banner-crop-ratio {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--navy);
+        border-radius: 8px;
+        height: 34px;
+        padding: 0 12px;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .banner-crop-btn {
+        width: 34px;
+        padding: 0;
+        font-size: 16px;
+        line-height: 1;
+    }
+    .banner-crop-btn:hover,
+    .banner-crop-ratio:hover {
+        border-color: var(--success);
+        background: var(--success-soft);
+    }
+    .banner-crop-ratio.active {
+        background: var(--success);
+        border-color: var(--success);
+        color: #fff;
+    }
+    .banner-crop-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 10px;
+        min-height: 20px;
+        font-size: 12.5px;
+        font-weight: 600;
+    }
+    #banner-crop-size {
+        color: var(--navy);
+    }
+    #banner-crop-warning {
+        color: #c0392b;
+        text-align: right;
+    }
+    #banner-crop-modal .banner-crop-modal .modal-footer {
+        border-top: 1px solid #e6e8ef;
+        padding: 14px 22px 18px;
+        background: #fff;
+        border-bottom-left-radius: 16px;
+        border-bottom-right-radius: 16px;
+    }
+    .banner-crop-apply {
+        background: var(--success);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-weight: 700;
+    }
+    .banner-crop-apply:hover:not(:disabled) {
+        background: var(--success-light);
+    }
+    .banner-crop-apply:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+    @media (max-width: 640px) {
+        .banner-crop-ratios {
+            margin-left: 0;
+            width: 100%;
+        }
+        .banner-crop-stage {
+            height: 320px;
+        }
+    }
+
     .select2-container .select2-selection--single {
         height: 38px;
         padding: 6px 12px;
@@ -1869,7 +2032,7 @@ textarea {
                                                 <div id="banner-placeholder">
                                                     <i class="fi fi-rr-picture d-flex"></i>
                                                     <div class="upload-title">Upload Banner Image</div>
-                                                    <div class="upload-sub">PNG, JPG · Min 1200×630</div>
+                                                    <div class="upload-sub">PNG, JPG · Crop to at least 1200×630</div>
                                                 </div>
 
                                                 <img id="banner-preview" class="upload-preview" style="display:none;" />
@@ -2261,6 +2424,45 @@ textarea {
         </div>
     </div>
 </div>
+<div class="modal fade" id="banner-crop-modal" tabindex="-1" aria-labelledby="banner-crop-title" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered banner-crop-dialog">
+        <div class="modal-content banner-crop-modal">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title" id="banner-crop-title">Crop event banner</h5>
+                    <p class="banner-crop-sub">Drag the photo to reposition it. Resize the frame to choose what stays in the banner.</p>
+                </div>
+                <button type="button" class="btn-close" id="banner-crop-close" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="banner-crop-stage">
+                    <img id="banner-crop-image" alt="Event banner to crop">
+                </div>
+                <div class="banner-crop-toolbar">
+                    <div class="banner-crop-tools">
+                        <button type="button" class="banner-crop-btn" id="banner-crop-zoom-out" title="Zoom out">−</button>
+                        <button type="button" class="banner-crop-btn" id="banner-crop-zoom-in" title="Zoom in">+</button>
+                        <button type="button" class="banner-crop-btn" id="banner-crop-rotate-left" title="Rotate left">↺</button>
+                        <button type="button" class="banner-crop-btn" id="banner-crop-rotate-right" title="Rotate right">↻</button>
+                        <button type="button" class="banner-crop-btn" id="banner-crop-reset" title="Reset" style="width:auto;padding:0 12px;font-size:12.5px;">Reset</button>
+                    </div>
+                    <div class="banner-crop-ratios" role="group" aria-label="Crop shape">
+                        <button type="button" class="banner-crop-ratio active" data-ratio="banner">Banner 1200×630</button>
+                        <button type="button" class="banner-crop-ratio" data-ratio="free">Free</button>
+                    </div>
+                </div>
+                <div class="banner-crop-meta">
+                    <span id="banner-crop-size">Select a crop</span>
+                    <span id="banner-crop-warning"></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-rc btn-rc-cancel" id="banner-crop-cancel">Cancel</button>
+                <button type="button" class="banner-crop-apply" id="banner-crop-apply" disabled>Use this crop</button>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('js')
@@ -2269,6 +2471,7 @@ textarea {
 <!-- typeahead -->
 <script src="{{ asset('/web/typeahead/typeahead.bundle.min.js')}}"></script>
 <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
 
 <script>
     $(document).ready(function () {
@@ -2436,65 +2639,259 @@ textarea {
     //     reader.readAsDataURL(input.files[0]);
     // }
 
-    // CLICK TO OPEN FILE
-        document.getElementById('banner-zone').addEventListener('click', function(e) {
-            if (e.target.closest('#banner-remove')) return;
-            document.getElementById('banner-input').click();
-        });
+    /* ─── Banner crop ─── */
+    const BANNER_MIN_WIDTH = 1200;
+    const BANNER_MIN_HEIGHT = 630;
+    const BANNER_RATIO = BANNER_MIN_WIDTH / BANNER_MIN_HEIGHT;
 
-        // FILE CHANGE → PREVIEW
-        document.getElementById('banner-input').addEventListener('change', function () {
-            previewBanner(this);
-        });
+    const bannerInput = document.getElementById('banner-input');
+    const bannerCropModalEl = document.getElementById('banner-crop-modal');
+    const bannerCropImage = document.getElementById('banner-crop-image');
+    const bannerCropModal = bootstrap.Modal.getOrCreateInstance(bannerCropModalEl);
 
-        function previewBanner(input) {
-            const file = input.files?.[0];
-            if (!file) return;
+    let bannerCropper = null;
+    let bannerSourceUrl = null;
+    let bannerPendingFile = null;
+    let bannerAcceptedFile = null;
+    let bannerPreviewUrl = null;
+    let bannerCropCommitted = false;
+    let bannerCropReady = false;
 
-            const imgCheck = new Image();
-            const objectUrl = URL.createObjectURL(file);
+    document.getElementById('banner-zone').addEventListener('click', function (e) {
+        if (e.target.closest('#banner-remove')) return;
+        bannerInput.click();
+    });
 
-            imgCheck.onload = function () {
-                const width = imgCheck.width;
-                const height = imgCheck.height;
+    bannerInput.addEventListener('change', function () {
+        const file = this.files?.[0];
+        this.value = '';
+        if (!file) return;
+        openBannerCrop(file);
+    });
 
-                //  dimension check
-                if (width < 1200 || height < 630) {
-                     pop_up_msg(`Image must be at least 1200×630. Got ${width}×${height}`,'error');
-                    input.value = "";
-                    return;
-                }
-
-                const reader = new FileReader();
-                reader.onload = e => {
-                    document.getElementById('banner-placeholder').style.display = 'none';
-
-                    const img = document.getElementById('banner-preview');
-                    img.src = e.target.result;
-                    img.style.display = 'block';
-
-                    document.getElementById('banner-remove').style.display = 'block';
-                };
-                reader.readAsDataURL(file);
-            };
-
-            imgCheck.src = objectUrl;
+    function openBannerCrop(file) {
+        if (!file.type || file.type.indexOf('image/') !== 0) {
+            pop_up_msg('Please choose a PNG or JPG image.', 'error');
+            return;
         }
 
-        // REMOVE BUTTON
-        document.getElementById('banner-remove').addEventListener('click', function(e) {
-            e.stopPropagation();
+        const probeUrl = URL.createObjectURL(file);
+        const probe = new Image();
+        probe.onload = function () {
+            URL.revokeObjectURL(probeUrl);
+            if (probe.width < BANNER_MIN_WIDTH || probe.height < BANNER_MIN_HEIGHT) {
+                pop_up_msg('Image must be at least ' + BANNER_MIN_WIDTH + '×' + BANNER_MIN_HEIGHT + '. Got ' + probe.width + '×' + probe.height + '.', 'error');
+                return;
+            }
 
-            const input = document.getElementById('banner-input');
-            const img = document.getElementById('banner-preview');
+            bannerPendingFile = file;
+            bannerCropCommitted = false;
+            bannerCropReady = false;
+            if (bannerSourceUrl) URL.revokeObjectURL(bannerSourceUrl);
+            bannerSourceUrl = URL.createObjectURL(file);
+            bannerCropImage.src = bannerSourceUrl;
+            setBannerRatio('banner');
+            document.body.appendChild(bannerCropModalEl);
+            bannerCropModal.show();
+        };
+        probe.onerror = function () {
+            URL.revokeObjectURL(probeUrl);
+            pop_up_msg('This image could not be opened. Please choose a PNG or JPG file.', 'error');
+        };
+        probe.src = probeUrl;
+    }
 
-            input.value = "";
-            img.src = "";
-            img.style.display = "none";
-
-            document.getElementById('banner-placeholder').style.display = 'block';
-            this.style.display = 'none';
+    bannerCropModalEl.addEventListener('shown.bs.modal', function () {
+        if (bannerCropper) {
+            bannerCropper.destroy();
+            bannerCropper = null;
+        }
+        bannerCropper = new Cropper(bannerCropImage, {
+            aspectRatio: BANNER_RATIO,
+            viewMode: 1,
+            dragMode: 'move',
+            autoCropArea: 1,
+            responsive: true,
+            restore: false,
+            guides: true,
+            center: true,
+            highlight: true,
+            background: false,
+            movable: true,
+            zoomable: true,
+            rotatable: true,
+            scalable: false,
+            cropBoxMovable: true,
+            cropBoxResizable: true,
+            toggleDragModeOnDblclick: true,
+            ready: function () {
+                bannerCropper.resize();
+                bannerCropReady = true;
+                updateBannerCropReadout();
+            },
+            crop: function () {
+                if (bannerCropReady) updateBannerCropReadout();
+            }
         });
+    });
+
+    bannerCropModalEl.addEventListener('hidden.bs.modal', function () {
+        if (bannerCropper) {
+            bannerCropper.destroy();
+            bannerCropper = null;
+        }
+        bannerCropReady = false;
+        bannerCropImage.src = '';
+        if (bannerSourceUrl) {
+            URL.revokeObjectURL(bannerSourceUrl);
+            bannerSourceUrl = null;
+        }
+        if (!bannerCropCommitted) {
+            restoreBannerFile(bannerAcceptedFile);
+        }
+        bannerPendingFile = null;
+    });
+
+    document.getElementById('banner-crop-zoom-in').addEventListener('click', function () {
+        if (bannerCropper) bannerCropper.zoom(0.1);
+    });
+    document.getElementById('banner-crop-zoom-out').addEventListener('click', function () {
+        if (bannerCropper) bannerCropper.zoom(-0.1);
+    });
+    document.getElementById('banner-crop-rotate-left').addEventListener('click', function () {
+        if (bannerCropper) bannerCropper.rotate(-90);
+    });
+    document.getElementById('banner-crop-rotate-right').addEventListener('click', function () {
+        if (bannerCropper) bannerCropper.rotate(90);
+    });
+    document.getElementById('banner-crop-reset').addEventListener('click', function () {
+        if (bannerCropper) bannerCropper.reset();
+    });
+
+    document.querySelectorAll('.banner-crop-ratio').forEach(function (button) {
+        button.addEventListener('click', function () {
+            setBannerRatio(button.dataset.ratio);
+            if (bannerCropper) {
+                bannerCropper.setAspectRatio(button.dataset.ratio === 'free' ? NaN : BANNER_RATIO);
+            }
+        });
+    });
+
+    document.getElementById('banner-crop-cancel').addEventListener('click', function () {
+        bannerCropModal.hide();
+    });
+    document.getElementById('banner-crop-close').addEventListener('click', function () {
+        bannerCropModal.hide();
+    });
+
+    document.getElementById('banner-crop-apply').addEventListener('click', function () {
+        if (!bannerCropper || !bannerPendingFile) return;
+
+        const data = bannerCropper.getData(true);
+        if (data.width < BANNER_MIN_WIDTH || data.height < BANNER_MIN_HEIGHT) {
+            updateBannerCropReadout();
+            return;
+        }
+
+        const maxEdge = 2400;
+        let outWidth = Math.round(data.width);
+        let outHeight = Math.round(data.height);
+        const longestEdge = Math.max(outWidth, outHeight);
+        if (longestEdge > maxEdge) {
+            const scale = maxEdge / longestEdge;
+            const scaledWidth = Math.round(outWidth * scale);
+            const scaledHeight = Math.round(outHeight * scale);
+            if (scaledWidth >= BANNER_MIN_WIDTH && scaledHeight >= BANNER_MIN_HEIGHT) {
+                outWidth = scaledWidth;
+                outHeight = scaledHeight;
+            }
+        }
+
+        const canvas = bannerCropper.getCroppedCanvas({
+            width: outWidth,
+            height: outHeight,
+            imageSmoothingEnabled: true,
+            imageSmoothingQuality: 'high',
+            fillColor: '#fff'
+        });
+        if (!canvas) return;
+
+        const mime = bannerPendingFile.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        const ext = mime === 'image/png' ? 'png' : 'jpg';
+        const baseName = (bannerPendingFile.name || 'banner').replace(/\.[^.]+$/, '');
+
+        canvas.toBlob(function (blob) {
+            if (!blob) {
+                pop_up_msg('The crop could not be saved. Please try again.', 'error');
+                return;
+            }
+
+            const cropped = new File([blob], baseName + '-banner.' + ext, {
+                type: mime,
+                lastModified: Date.now()
+            });
+            bannerCropCommitted = true;
+            bannerAcceptedFile = cropped;
+            restoreBannerFile(cropped);
+            showBannerPreview(URL.createObjectURL(blob));
+            bannerCropModal.hide();
+        }, mime, mime === 'image/jpeg' ? 0.92 : undefined);
+    });
+
+    document.getElementById('banner-remove').addEventListener('click', function (e) {
+        e.stopPropagation();
+        bannerAcceptedFile = null;
+        restoreBannerFile(null);
+        clearBannerPreview();
+    });
+
+    function setBannerRatio(ratio) {
+        document.querySelectorAll('.banner-crop-ratio').forEach(function (button) {
+            button.classList.toggle('active', button.dataset.ratio === ratio);
+        });
+    }
+
+    function updateBannerCropReadout() {
+        if (!bannerCropper) return;
+        const data = bannerCropper.getData(true);
+        const width = Math.round(data.width);
+        const height = Math.round(data.height);
+        const valid = width >= BANNER_MIN_WIDTH && height >= BANNER_MIN_HEIGHT;
+        document.getElementById('banner-crop-size').textContent = width + ' × ' + height + ' px';
+        document.getElementById('banner-crop-warning').textContent = valid
+            ? ''
+            : 'Keep the crop at least ' + BANNER_MIN_WIDTH + '×' + BANNER_MIN_HEIGHT + '.';
+        document.getElementById('banner-crop-apply').disabled = !valid;
+    }
+
+    function restoreBannerFile(file) {
+        const transfer = new DataTransfer();
+        if (file) transfer.items.add(file);
+        bannerInput.files = transfer.files;
+    }
+
+    function showBannerPreview(url) {
+        if (bannerPreviewUrl) URL.revokeObjectURL(bannerPreviewUrl);
+        bannerPreviewUrl = url;
+        document.getElementById('banner-placeholder').style.display = 'none';
+        const img = document.getElementById('banner-preview');
+        img.src = url;
+        img.style.display = 'block';
+        document.getElementById('banner-remove').style.display = 'block';
+    }
+
+    function clearBannerPreview() {
+        if (bannerPreviewUrl) {
+            URL.revokeObjectURL(bannerPreviewUrl);
+            bannerPreviewUrl = null;
+        }
+        const img = document.getElementById('banner-preview');
+        img.src = '';
+        img.style.display = 'none';
+        document.getElementById('banner-placeholder').style.display = 'block';
+        document.getElementById('banner-remove').style.display = 'none';
+    }
+
 
     /* ─── Summary word count ─── */
     function updateSummaryCount(el) {

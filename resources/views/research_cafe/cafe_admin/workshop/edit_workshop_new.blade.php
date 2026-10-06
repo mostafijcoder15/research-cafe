@@ -2105,7 +2105,7 @@ textarea {
                                                 <div id="banner-placeholder" @if($bannerUrl) style="display:none;" @endif>
                                                     <i class="fi fi-rr-picture d-flex"></i>
                                                     <div class="upload-title">Upload Banner Image</div>
-                                                    <div class="upload-sub">PNG, JPG · Crop to at least 1000×430</div>
+                                                    <div class="upload-sub">PNG, JPG · Crop to at least 1200×630</div>
                                                 </div>
 
                                                 <img id="banner-preview" class="upload-preview"
@@ -2751,7 +2751,7 @@ textarea {
                         <button type="button" class="banner-crop-btn" id="banner-crop-reset" title="Reset" style="width:auto;padding:0 12px;font-size:12.5px;">Reset</button>
                     </div>
                     <div class="banner-crop-ratios" role="group" aria-label="Crop shape">
-                        <button type="button" class="banner-crop-ratio active" data-ratio="banner">Banner 1000×430</button>
+                        <button type="button" class="banner-crop-ratio active" data-ratio="banner">Banner 1200×630</button>
                         <button type="button" class="banner-crop-ratio" data-ratio="free">Free</button>
                     </div>
                 </div>
@@ -2957,8 +2957,8 @@ textarea {
     // }
 
     /* ─── Banner crop ─── */
-    const BANNER_MIN_WIDTH = 1000;
-    const BANNER_MIN_HEIGHT = 430;
+    const BANNER_MIN_WIDTH = 1200;
+    const BANNER_MIN_HEIGHT = 630;
     const BANNER_RATIO = BANNER_MIN_WIDTH / BANNER_MIN_HEIGHT;
 
     const bannerInput = document.getElementById('banner-input');
