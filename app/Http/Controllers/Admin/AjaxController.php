@@ -127,11 +127,13 @@ class AjaxController extends Controller
 
 
         }elseif($name=="store_content"){
+            $bannerMinWidth = $req->create_type === 'workshop' ? 1000 : 1200;
+            $bannerMinHeight = $req->create_type === 'workshop' ? 430 : 630;
             $rules = [
                 'title'       => 'required|string|max:255',
                 'summary'     => 'required|string',
                 'event_by'    => 'required|string|max:255',
-                'banner'      => 'nullable|image|dimensions:min_width=1200,min_height=630',
+                'banner'      => 'nullable|image|dimensions:min_width='.$bannerMinWidth.',min_height='.$bannerMinHeight,
                 'description' => 'required|string',
                 'session_format' => 'required|in:online,in_person',
                 'admission_type' => 'required|in:free,paid',
@@ -175,7 +177,7 @@ class AjaxController extends Controller
                 'summary.required' => 'Event summary is required.',
                 // Banner
                 'banner.image' => 'Banner must be an image file.',
-                'banner.dimensions' => 'Banner must be at least 1200x630 pixels.',
+                'banner.dimensions' => 'Banner must be at least '.$bannerMinWidth.'x'.$bannerMinHeight.' pixels.',
 
                 'description.required' => 'Event description is required.',
 
@@ -395,12 +397,15 @@ class AjaxController extends Controller
             ]);
 
         }elseif($name=="update_content"){
+            $contentType = Event::where('id', $req->id)->value('create_type');
+            $bannerMinWidth = $contentType === 'workshop' ? 1000 : 1200;
+            $bannerMinHeight = $contentType === 'workshop' ? 430 : 630;
 
             $rules = [
                 'title'       => 'required|string|max:255',
                 'summary'     => 'required|string',
                 'event_by'    => 'required|string|max:255',
-                'banner'      => 'nullable|image|dimensions:min_width=1200,min_height=630',
+                'banner'      => 'nullable|image|dimensions:min_width='.$bannerMinWidth.',min_height='.$bannerMinHeight,
                 'description' => 'required|string',
                 'session_format' => 'required|in:online,in_person',
                 'admission_type' => 'required|in:free,paid',
@@ -438,7 +443,7 @@ class AjaxController extends Controller
                 'summary.required' => 'Event summary is required.',
                 // Banner
                 'banner.image' => 'Banner must be an image file.',
-                'banner.dimensions' => 'Banner must be at least 1200x630 pixels.',
+                'banner.dimensions' => 'Banner must be at least '.$bannerMinWidth.'x'.$bannerMinHeight.' pixels.',
 
                 'description.required' => 'Event description is required.',
 
