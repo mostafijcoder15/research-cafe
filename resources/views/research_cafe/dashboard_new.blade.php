@@ -1547,6 +1547,9 @@
 </style>
 @endpush
 @section('content')
+@php
+    $memberTz = local_tz($cafeUser ?? null);
+@endphp
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
@@ -1898,7 +1901,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Time &amp; Duration </div>
                                                     <span class="bold-line-sm">
-                                                        {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
+                                                        {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
                    
                                                         @php
                                                             $duration = $startDateTime->diff($endDateTime);
@@ -2059,27 +2062,31 @@
                                                     && (int) $latestWorkshopSession->host_member_id === (int) $cafeUser->id;
                                             @endphp
                                             <div class="d-flex mb-1">
-                                                @if($seatsLeft == 0)
+                                                @if($capacity > 0 && $seatsLeft == 0)
                                                     <span class="seats-left">
                                                         <i class="fi fi-rr-ticket me-1"></i>
-                                                        No limit
+                                                        Fully booked
                                                     </span>
-                                                @elseif($remainingPercentage < 20)
+                                                @elseif($capacity > 0 && $remainingPercentage < 20)
                                                     <span class="seats-left">
                                                         <i class="fi fi-rr-ticket me-1"></i>
                                                         {{ $seatsLeft }} Seats remaining
                                                     </span>
                                                 @endif
                                             </div>
+                                            @if($capacity > 0)
                                             <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-ticket me-1"></i>
                                                     Seats Available {{ $capacity }}
                                                 </span>
                                             </div>
+                                            @endif
                                             @if($isWorkshopCreator)
                                                 <div class="col d-flex justify-content-end align-items-center gap-3">
-                                                    <span class="gen-badge gray">You're the Tutor</span>
+                                                    <span class="gen-badge gray">
+                                                        You're the {{ in_array($latestWorkshopSession->session_type, [\App\Models\Event::SESSION_TYPE_ESPRESSO, \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT, \App\Models\Event::SESSION_TYPE_CAFE_TALK], true) ? 'Speaker' : 'Tutor' }}
+                                                    </span>
                                                 </div>
                                             @elseif(!$hastWorkshopBooked)
                                             @php
@@ -2222,7 +2229,7 @@
                                             <div class="thumb-badges">
                                                 <div class="date-badge">
                                                     {{ $startDateTime->format('d M Y') }}
-                                                    <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}</span>
+                                                    <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}</span>
                                                 </div>
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
@@ -2504,7 +2511,7 @@
                                                 <div class="flex-label">Time &amp; Duration </div>
                                                 <span class="bold-line-sm">
                                                     @php
-                                                        $tz = 'UTC';
+                                                        $tz = event_timezone($latestEvent->time_zone);
                                                         $now = \Carbon\Carbon::now($tz);
                                                         $startDateTime = \Carbon\Carbon::parse($latestEvent->start_date , $tz);
                                                         $endDateTime = \Carbon\Carbon::parse($latestEvent->end_date, $tz);
@@ -2512,9 +2519,9 @@
                                                         $duration = $startDateTime->diff($endDateTime);
                                                     @endphp
 
-                                                    {{ $startDateTime->format('g:i A') }}
-                                                    -
-                                                    {{ $endDateTime->format('g:i A') }}
+                                                    {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
+                                                    –
+                                                    {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
                                                     @if($duration->days || $duration->h || $duration->i)
                                                     <br>
                                                         @if($duration->days)
@@ -2965,7 +2972,7 @@
                                             @endphp
                                             <div class="date-badge">
                                                 {{ $startDateTime->format('d M Y') }}
-                                                <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }}  – {{ $endDateTime->format('g:i A') }}</span>
+                                                <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}</span>
                                             </div>
                                             @if(!$isFree && !empty($amount))
                                                 <span class="gen-badge price">
@@ -3244,7 +3251,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Time &amp; Duration </div>
                                                     <span class="bold-line-sm">
-                                                        {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
+                                                        {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
                    
                                                         @php
                                                             $duration = $startDateTime->diff($endDateTime);
@@ -3405,24 +3412,26 @@
                                                     && (int) $latestWorkshop->host_member_id === (int) $cafeUser->id;
                                             @endphp
                                             <div class="d-flex mb-1">
-                                                @if($seatsLeft == 0)
+                                                @if($capacity > 0 && $seatsLeft == 0)
                                                     <span class="seats-left">
                                                         <i class="fi fi-rr-ticket me-1"></i>
-                                                        No limit
+                                                        Fully booked
                                                     </span>
-                                                @elseif($remainingPercentage < 20)
+                                                @elseif($capacity > 0 && $remainingPercentage < 20)
                                                     <span class="seats-left">
                                                         <i class="fi fi-rr-ticket me-1"></i>
                                                         {{ $seatsLeft }} Seats remaining
                                                     </span>
                                                 @endif
                                             </div>
+                                            @if($capacity > 0)
                                             <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-ticket me-1"></i>
                                                     Seats Available {{ $capacity }}
                                                 </span>
                                             </div>
+                                            @endif
                                             @if($isWorkshopCreator)
                                                 <div class="col d-flex justify-content-end align-items-center gap-3">
                                                     <span class="gen-badge gray">You're the Tutor</span>
@@ -3560,7 +3569,7 @@
                                             <div class="thumb-badges">
                                                 <div class="date-badge">
                                                     {{ $startDateTime->format('d M Y') }}
-                                                    <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}</span>
+                                                    <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}</span>
                                                 </div>
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
@@ -3833,7 +3842,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Time &amp; Duration </div>
                                                     <span class="bold-line-sm">
-                                                        {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
+                                                        {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
 
                                                         @php
                                                             $duration = $startDateTime->diff($endDateTime);
@@ -3974,12 +3983,12 @@
                                             @endphp
 
                                             <div class="d-flex mb-1">
-                                                @if($seatsLeft == 0)
+                                                @if($capacity > 0 && $seatsLeft == 0)
                                                     <span class="seats-left">
                                                         <i class="fi fi-rr-ticket me-1"></i>
                                                         Fully booked
                                                     </span>
-                                                @elseif($remainingPercentage < 20)
+                                                @elseif($capacity > 0 && $remainingPercentage < 20)
                                                     <span class="seats-left">
                                                         <i class="fi fi-rr-ticket me-1"></i>
                                                         {{ $seatsLeft }} Seats remaining
@@ -3987,12 +3996,14 @@
                                                 @endif
                                             </div>
 
+                                            @if($capacity > 0)
                                             <div class="d-flex mb-1">
                                                 <span class="max-participant ms-2">
                                                     <i class="fi fi-rr-ticket me-1"></i>
                                                     Seats Available {{ $capacity }}
                                                 </span>
                                             </div>
+                                            @endif
                                             {{-- @if($isClosed) --}}
                                                 {{-- <button class="btn-rc btn-rc-primary">Enroll Now</button> --}}
                                             @if($isCourseCreator)
@@ -4135,7 +4146,7 @@
                                                 <div class="date-badge">
                                                     {{ $startDateTime->format('d M Y') }}
                                                     <span class="date-badge-sub">
-                                                        {{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
+                                                        {{ $startDateTime->format('D') }} · {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
                                                     </span>
                                                 </div>
 

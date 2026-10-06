@@ -830,7 +830,11 @@ course-page
                                                 'course'=>'Course',
                                             ];
                                         @endphp
-                                        {{ $featuredEvent->create_type ? $type[$featuredEvent->create_type] : '' }}
+                                        @if($featuredEvent->create_type === 'workshop' && in_array($featuredEvent->session_type, [\App\Models\Event::SESSION_TYPE_ESPRESSO, \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT, \App\Models\Event::SESSION_TYPE_CAFE_TALK], true))
+                                            {{ event_session_type_label($featuredEvent->session_type) }}
+                                        @else
+                                            {{ $featuredEvent->create_type ? $type[$featuredEvent->create_type] : '' }}
+                                        @endif
                                     </div>
                                     Reserve Your Seat
                                 </div>
@@ -842,25 +846,30 @@ course-page
                                         <span class="hero-sub">
                                             <i class="fi fi-rr-calendar"></i>
                                             @php
-                                                $tz = 'UTC';
-                                                $eventStartDate = \Carbon\Carbon::parse($featuredEvent->start_date, $tz);
-                                                $eventEndDate = \Carbon\Carbon::parse($featuredEvent->end_date, $tz);
+                                                $memberTz = local_tz($cafeUser);
+                                                $startDateTime = event_session_start($featuredEvent);
+                                                $endDateTime = event_session_end($featuredEvent);
+                                                $eventStartDate = $startDateTime ? $startDateTime->copy()->setTimezone($memberTz) : null;
+                                                $eventEndDate = $endDateTime ? $endDateTime->copy()->setTimezone($memberTz) : null;
+                                                $dateDisplay = $startDateTime ?: $eventStartDate;
                                                 //$now = \Carbon\Carbon::now($tz);
                                                 //$isEnded = $now->greaterThan($eventEndDate);
         
-                                                $duration = $eventStartDate->diff($eventEndDate);
+                                                $duration = ($eventStartDate && $eventEndDate)
+                                                    ? $eventStartDate->diff($eventEndDate)
+                                                    : null;
         
                                                 $parts = [];
         
-                                                if ($duration->d > 0) {
+                                                if ($duration && $duration->d > 0) {
                                                     $parts[] = $duration->d . ' day' . ($duration->d > 1 ? 's' : '');
                                                 }
         
-                                                if ($duration->h > 0) {
+                                                if ($duration && $duration->h > 0) {
                                                     $parts[] = $duration->h . ' hour' . ($duration->h > 1 ? 's' : '');
                                                 }
         
-                                                if ($duration->i > 0) {
+                                                if ($duration && $duration->i > 0) {
                                                     $parts[] = $duration->i . ' minute' . ($duration->i > 1 ? 's' : '');
                                                 }
         
@@ -868,11 +877,11 @@ course-page
                                                 $isInPerson = $featuredEvent->session_format == 'in_person';
         
                                             @endphp
-                                            Date : <span class="bold">{{ $eventStartDate->format('l') }}, {{ $eventStartDate->format('d M Y') }}</span>
+                                            Date : <span class="bold">{{ $dateDisplay ? $dateDisplay->format('l') . ', ' . $dateDisplay->format('d M Y') : '' }}</span>
                                         </span>
                                         <span class="hero-sub d-block mb-0">
                                             <i class="fi fi-rr-clock"></i>
-                                            Time & Duration : <span class="bold">{{ $eventStartDate->format('g:i A') }} - {{ $eventEndDate->format('g:i A') }}
+                                            Time & Duration : <span class="bold">{{ $eventStartDate ? $eventStartDate->format('h:i A') : '' }} – {{ $eventEndDate ? $eventEndDate->format('h:i A') : '' }}
                                                     ( {{ implode(' ', $parts) }} )</span>
                                         </span>
                                     </div>
