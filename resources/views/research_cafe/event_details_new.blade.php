@@ -218,6 +218,7 @@
     font-size: 12px;
     font-weight: 400;
     color: var(--text-muted);
+    line-height: 1.25;
 }
 .hero .hero-content .event-by .bold-line-sm {
     font-weight: 500;
@@ -257,7 +258,7 @@
 	font-size: 14px;
 	line-height: 1.85;
 	color: var(--text-prose);
-    font-weight: 300;
+    font-weight: 400;
 }
 .description p {
 	margin-bottom: 12px;
@@ -266,8 +267,9 @@
 	margin-bottom: 0;
 }
 .description p span {
-    font-size: .85rem !important;
-    color: #161c2d !important;
+    font-size: .875rem !important;
+    /* color: #161c2d !important; */
+    color: var(--navy) !important;
 }
 
 .about-bottom {
@@ -381,7 +383,7 @@
 	width: 7px;
 	height: 7px;
 	border-radius: 50%;
-	background: var(--accent);
+	background: var(--primary);
 	flex-shrink: 0;
 	margin-top: 6px;
 }
@@ -1037,6 +1039,9 @@
     background: #0377e9;
     color: #fff;
 }
+.workshop-page.espresso .req-dot{
+    background: #0377e9;
+}
 /* Session type double-shot*/
 .workshop-page.double-shot .hero .hero-content .info-box .gen-badge.format {
     background: #fff1cf;
@@ -1081,6 +1086,9 @@
     background: #8d6400;
     color: #fff;
 }
+.workshop-page.double-shot .req-dot{
+    background: #8d6400;
+}
 /* Session type cafe-talk*/
 .workshop-page.cafe-talk .hero .hero-content .info-box .gen-badge.format {
     background: #e0e4e4;
@@ -1124,6 +1132,9 @@
 .workshop-page.cafe-talk .session-user .spk-row .spk-ava {
     background: #006a6a;
     color: #fff;
+}
+.workshop-page.cafe-talk .req-dot{
+    background: #006a6a;
 }
 </style>
 @endpush
@@ -1435,14 +1446,14 @@ course-page
                                                 </div>
                                             @else
                                                 <div class="flex-label">
+                                                    <div class="bold-line-sm">
+                                                        {{  $eventDetails->event_by }}
+                                                    </div>
                                                     @if($eventDetails->create_type === 'workshop' && in_array($eventDetails->session_type, [\App\Models\Event::SESSION_TYPE_ESPRESSO, \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT, \App\Models\Event::SESSION_TYPE_CAFE_TALK], true))
                                                         Session By
                                                     @else
                                                         {{ $contentType }} By
                                                     @endif
-                                                </div>
-                                                <div class="bold-line-sm">
-                                                {{  $eventDetails->event_by }}
                                                 </div>
                                             @endif
                                         </div>

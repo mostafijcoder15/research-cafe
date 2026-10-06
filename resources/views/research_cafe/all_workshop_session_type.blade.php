@@ -659,7 +659,7 @@ font-size: .9rem;
                                                         @endif
                                                     </div>
                                                     <div class="flex-info">
-                                                        <div class="flex-label">Instructor</div>
+                                                        <div class="flex-label">Speaker</div>
                                                         <span class="bold-line-sm">
                                                             {{ $hostName }}
                                                         </span>
