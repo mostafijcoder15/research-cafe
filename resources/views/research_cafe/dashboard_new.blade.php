@@ -628,6 +628,11 @@
 .upcoming-section .card .card-body .card-footer .flex-box.host-box .flex-info .bold-line-sm {
 	font-size: 12px !important;
 }
+.upcoming-section .card .card-body .card-footer .host-country img {
+	width: 32px;
+	height: 32px;
+    border-radius: 50%;
+}
 /* ─── Event ─── */
 .upcoming-section.event .card .card-thumb .date-badge {
 	background: rgba(91, 91, 214, 0.32);
@@ -2332,7 +2337,10 @@
                                                 </div>
                                                 @endif
 
-                                                @php
+                                                <div class="host-country">
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($workshop,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ $workshop->audienceCountry->name }}" onerror="this.style.display='none';">
+                                                </div>
+                                                {{-- @php
                                                     $hasSpeakers = $workshop->speakers && $workshop->speakers->isNotEmpty();
                                                 @endphp
                                                 @if($hasSpeakers)
@@ -2349,7 +2357,7 @@
                                                             @endif
                                                         @endforeach
                                                     </div>
-                                                @endif
+                                                @endif --}}
                                             </div>
                                         </div>
                                     </div>
@@ -3693,7 +3701,10 @@
                                                 </div>
                                                 @endif
 
-                                                @php
+                                                <div class="host-country">
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($workshop,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ $workshop->audienceCountry->name }}" onerror="this.style.display='none';">
+                                                </div>
+                                                {{-- @php
                                                     $hasSpeakers = $workshop->speakers && $workshop->speakers->isNotEmpty();
                                                 @endphp
                                                 @if($hasSpeakers)
@@ -3710,7 +3721,7 @@
                                                             @endif
                                                         @endforeach
                                                     </div>
-                                                @endif
+                                                @endif --}}
                                             </div>
                                         </div>
                                     </div>
@@ -4294,7 +4305,10 @@
                                                 </div>
                                                 @endif
 
-                                                @php
+                                                <div class="host-country">
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($course,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ $course->audienceCountry->name }}" onerror="this.style.display='none';">
+                                                </div>
+                                                {{-- @php
                                                     $hasSpeakers = $course->speakers && $course->speakers->isNotEmpty();
                                                 @endphp
                                                 @if($hasSpeakers)
@@ -4311,7 +4325,7 @@
                                                             @endif
                                                         @endforeach
                                                     </div>
-                                                @endif
+                                                @endif --}}
                                             </div>
                                         </div>
                                     </div>
