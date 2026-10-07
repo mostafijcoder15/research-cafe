@@ -198,6 +198,29 @@
 	line-height: 1;
 	letter-spacing: -0.2px;
 }
+.hero .hero-content .hero-stat .hero-stat-icon img {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+}
+.hero .hero-content .hero-stat .hero-stat-icon .host-initials {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 32px;
+    letter-spacing: 0.2px;
+    color: var(--primary);
+}
+.workshop-page .hero .hero-content .hero-stat .hero-stat-icon .host-initials {
+    color: #2e9e61;
+}
+.course-page .hero .hero-content .hero-stat .hero-stat-icon .host-initials {
+    color: #c0392b;
+}
+.hero .hero-content .hero-stat .hero-stat-val.host-name {
+    line-height: 1.25;
+}
 .hero .hero-content .event-by {
     display: flex;
     align-items: center;
@@ -1009,6 +1032,9 @@
 .workshop-page.espresso .hero .hero-content .hero-stat .hero-stat-icon .fi {
     color: #0377e9;
 }
+.workshop-page.espresso .hero .hero-content .hero-stat .hero-stat-icon .host-initials {
+    color: #0377e9;
+}
 .workshop-page.espresso .info-row .info-icon, .workshop-page.espresso .learn-item i, .workshop-page.espresso .host-row .host-ava, .workshop-page.espresso .audience-flex-box .meta-item i {
     color: #0377e9;
 }
@@ -1056,6 +1082,9 @@
 .workshop-page.double-shot .hero .hero-content .hero-stat .hero-stat-icon .fi {
     color: #8d6400;
 }
+.workshop-page.double-shot .hero .hero-content .hero-stat .hero-stat-icon .host-initials {
+    color: #8d6400;
+}
 .workshop-page.double-shot .info-row .info-icon, .workshop-page.double-shot .learn-item i, .workshop-page.double-shot .host-row .host-ava, .workshop-page.double-shot .audience-flex-box .meta-item i {
     color: #8d6400;
 }
@@ -1101,6 +1130,9 @@
     background: #e0e4e4;
 }
 .workshop-page.cafe-talk .hero .hero-content .hero-stat .hero-stat-icon .fi {
+    color: #006a6a;
+}
+.workshop-page.cafe-talk .hero .hero-content .hero-stat .hero-stat-icon .host-initials {
     color: #006a6a;
 }
 .workshop-page.cafe-talk .info-row .info-icon, .workshop-page.cafe-talk .learn-item i, .workshop-page.cafe-talk .host-row .host-ava, .workshop-page.cafe-talk .audience-flex-box .meta-item i {
@@ -1370,9 +1402,9 @@ course-page
                                                 : false;
                                         @endphp
                                         <div class="hero-stat-val">
-                                            {{ $startMemberLocal ? $startMemberLocal->format('h:i A') : '' }}
+                                            {{ $startDateTime ? $startDateTime->format('h:i A') : '' }}
                                             –
-                                            {{ $endMemberLocal ? $endMemberLocal->format('h:i A') : '' }}
+                                            {{ $endDateTime ? $endDateTime->format('h:i A') : '' }}
 
                                             {{-- {{ $eventDetails->time_zone }} --}}
                                         </div>
@@ -1389,12 +1421,11 @@ course-page
                                         @php
                                             $tz = event_timezone($eventDetails->time_zone);
 
-                                            $start = \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz);
-
-                                            $end = \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')->setTimezone($tz);
+                                            $start = $startDateTime ? $startDateTime->copy() : null;
+                                            $end = $endDateTime ? $endDateTime->copy() : null;
 
                                             if ($start && $end && $end->lessThan($start)) {
-                                                $end->addDay(); // handle overnight event
+                                                $end->addDay();
                                             }
                                         @endphp
                                         <div class="hero-stat-val">
@@ -1415,6 +1446,113 @@ course-page
                             </div>
                             <div class="col-md-3">
                                 <div class="hero-stat">
+                                    @php
+                                        $isSessionSpeaker = $eventDetails->create_type === 'workshop'
+                                            && in_array($eventDetails->session_type, [
+                                                \App\Models\Event::SESSION_TYPE_ESPRESSO,
+                                                \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT,
+                                                \App\Models\Event::SESSION_TYPE_CAFE_TALK,
+                                            ], true);
+                                        $hostMember = $eventDetails->hostMember;
+                                        $hostCompany = $eventDetails->hostCompany;
+                                        $hostName = '';
+                                        $hostPhoto = null;
+
+                                        if ($eventDetails->host_type === 'member' && $hostMember) {
+                                            $hostName = trim(($hostMember->first_name ?? '') . ' ' . ($hostMember->last_name ?? ''));
+                                            $hostPhoto = $hostMember->profile_photo ?? null;
+                                        } elseif ($eventDetails->host_type === 'company' && $hostCompany) {
+                                            $hostName = $hostCompany->name ?? '';
+                                            $hostPhoto = $hostCompany->logo ?? null;
+                                        }
+
+                                        if ($hostName === '') {
+                                            $hostName = $eventDetails->event_by ?: '';
+                                        }
+
+                                        if (($isCreator ?? false) && !empty($cafeUser?->profile_photo)) {
+                                            $hostPhoto = $cafeUser->profile_photo;
+                                        }
+
+                                        $rcLogo = 'https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png';
+
+                                        if ($eventDetails->create_type === 'event') {
+                                            if ($isCreator ?? false) {
+                                                $hostStatLabel = '';
+                                                $hostStatValue = "You're the Host";
+                                                $hostStatPhoto = !empty($cafeUser?->profile_photo)
+                                                    ? tmp_aws_media($cafeUser->profile_photo)
+                                                    : null;
+                                                $hostStatPhotoIsRemote = true;
+                                            } else {
+                                                $hostStatLabel = 'Event By';
+                                                $hostStatValue = $eventDetails->event_by;
+                                                $hostStatPhoto = $rcLogo;
+                                                $hostStatPhotoIsRemote = true;
+                                            }
+                                        } elseif ($isSessionSpeaker) {
+                                            if ($isCreator ?? false) {
+                                                $hostStatLabel = '';
+                                                $hostStatValue = "You're the Speaker";
+                                                $hostStatPhoto = $rcLogo;
+                                                $hostStatPhotoIsRemote = true;
+                                            } else {
+                                                $hostStatLabel = 'Session Speaker';
+                                                $hostStatValue = $hostName;
+                                                $hostStatPhoto = $hostPhoto;
+                                                $hostStatPhotoIsRemote = false;
+                                            }
+                                        } elseif ($eventDetails->create_type === 'course') {
+                                            if ($isCreator ?? false) {
+                                                $hostStatLabel = '';
+                                                $hostStatValue = "You're the Instructor";
+                                                $hostStatPhoto = $rcLogo;
+                                                $hostStatPhotoIsRemote = true;
+                                            } else {
+                                                $hostStatLabel = 'Session Instructor';
+                                                $hostStatValue = $hostName;
+                                                $hostStatPhoto = $hostPhoto;
+                                                $hostStatPhotoIsRemote = false;
+                                            }
+                                        } else {
+                                            if ($isCreator ?? false) {
+                                                $hostStatLabel = '';
+                                                $hostStatValue = "You're the Tutor";
+                                                $hostStatPhoto = $rcLogo;
+                                                $hostStatPhotoIsRemote = true;
+                                            } else {
+                                                $hostStatLabel = 'Session Tutor';
+                                                $hostStatValue = $hostName;
+                                                $hostStatPhoto = $hostPhoto;
+                                                $hostStatPhotoIsRemote = false;
+                                            }
+                                        }
+
+                                        $initialPerson = null;
+                                        if ($eventDetails->create_type === 'event' && ($isCreator ?? false)) {
+                                            $initialPerson = $cafeUser ?? null;
+                                        } elseif ($eventDetails->host_type === 'member' && $hostMember) {
+                                            $initialPerson = $hostMember;
+                                        }
+                                        $firstInitial = $initialPerson && !empty($initialPerson->first_name) ? strtoupper($initialPerson->first_name[0]) : '';
+                                        $lastInitial = $initialPerson && !empty($initialPerson->last_name) ? strtoupper($initialPerson->last_name[0]) : '';
+                                        $hostStatInitials = $firstInitial . $lastInitial;
+                                    @endphp
+                                    <div class="hero-stat-icon">
+                                        @if(!empty($hostStatPhoto))
+                                            <img src="{{ $hostStatPhotoIsRemote ? $hostStatPhoto : tmp_aws_media($hostStatPhoto) }}" alt="{{ $eventDetails->create_type === 'event' && !($isCreator ?? false) ? 'Research Cafe' : '' }}">
+                                        @elseif($hostStatInitials !== '')
+                                            <span class="host-initials">{{ $hostStatInitials }}</span> 
+                                        @endif
+                                    </div>
+                                    <div>
+                                        @if($hostStatLabel !== '')
+                                            <div class="stat-label mt-0">{{ $hostStatLabel }}</div>
+                                        @endif
+                                        <div class="hero-stat-val host-name">{{ $hostStatValue }}</div>
+                                    </div>
+
+                                    {{--
                                     <div class="event-by big">
                                         @php
                                             $statusBarPhoto = 'https://researchadmission.com/cafe/web/images/ra-square-logo-blue.png';
@@ -1442,7 +1580,6 @@ course-page
                                                         {{ trim(($cafeUser->first_name ?? '') . ' ' . ($cafeUser->last_name ?? '')) ?: $eventDetails->event_by }}
                                                     </div>
                                                     You're the {{ $creatorRole }}.
-                                                    {{-- You're the {{ $creatorRole }} for this {{ $sessionWord }}. --}}
                                                 </div>
                                             @else
                                                 <div class="flex-label">
@@ -1458,7 +1595,7 @@ course-page
                                             @endif
                                         </div>
                                     </div>
-
+                                    --}}
                                 </div>
                             </div>
                         </div>
@@ -2026,10 +2163,10 @@ course-page
                                         }
                                     @endphp
                                     <div class="info-val">
-                                        {{ $startMemberLocal ? $startMemberLocal->format('h:i A') : '' }}
+                                        {{ $startDateTime ? $startDateTime->format('h:i A') : '' }}
                                         –
-                                        {{ $endMemberLocal ? $endMemberLocal->format('h:i A') : '' }}
-                                        · {{ format_event_timezone_label($memberTz) }}
+                                        {{ $endDateTime ? $endDateTime->format('h:i A') : '' }}
+                                        · {{ format_event_timezone_label($eventDetails->time_zone) }}
                                         @if(!empty($durationParts))
                                             <div>{{ implode(' ', $durationParts) }}</div>
                                         @endif

@@ -1600,6 +1600,19 @@
                         <p class="hero-sub">{{ $workshopDetails->summary }}</p>
 
                         <div class="row">
+                            @php
+                                $sessionStart = event_session_start($workshopDetails);
+                                $sessionEnd = event_session_end($workshopDetails);
+                                $adminTz = local_tz($adminUser ?? auth('admin')->user());
+                                $startAdminLocal = $sessionStart ? $sessionStart->copy()->setTimezone($adminTz) : null;
+                                $endAdminLocal = $sessionEnd ? $sessionEnd->copy()->setTimezone($adminTz) : null;
+
+                                $start = $sessionStart ? $sessionStart->copy() : null;
+                                $end = $sessionEnd ? $sessionEnd->copy() : null;
+                                if ($start && $end && $end->lessThan($start)) {
+                                    $end->addDay();
+                                }
+                            @endphp
                             <div class="col">
                                 <div class="hero-stat">
                                     <div class="hero-stat-icon">
@@ -1607,21 +1620,10 @@
                                     </div>
                                     <div>
                                         <div class="stat-label mt-0">Date</div>
-                                        <div class="hero-stat-val">{{ \Carbon\Carbon::parse($workshopDetails->start_date)->format('d M') }}</div>
+                                        <div class="hero-stat-val">{{ $sessionStart ? $sessionStart->format('d M Y') : ($startAdminLocal ? $startAdminLocal->format('d M Y') : '') }}</div>
                                     </div>
                                 </div>
                             </div>
-                            @php
-                                $tz = event_timezone($workshopDetails->time_zone);
-
-                                $start = \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')->setTimezone($tz); 
-
-                                $end = \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')->setTimezone($tz); 
-                                    
-                                if ($start && $end && $end->lessThan($start)) {
-                                    $end->addDay(); // handle overnight event
-                                }
-                            @endphp
                             <div class="col">
                                 <div class="hero-stat">
                                     <div class="hero-stat-icon">
@@ -1630,9 +1632,9 @@
                                     <div>
                                         <div class="stat-label mt-0">Time</div>
                                         <div class="hero-stat-val">
-                                            {{ $start->format('g:i A') }}
+                                            {{ $sessionStart ? $sessionStart->format('h:i A') : '' }}
                                             -
-                                            {{ $end->format('g:i A') }}
+                                            {{ $sessionEnd ? $sessionEnd->format('h:i A') : '' }}
                                         </div>
                                     </div>
                                 </div>
@@ -1989,18 +1991,18 @@
                                     <i class="fi fi-rr-clock info-icon"></i>
                                     <span class="info-key">Host Local Time</span>
                                     <span class="info-val">
-                                        {{ $sessionStart ? $sessionStart->format('g:i A') : '' }}
+                                        {{ $sessionStart ? $sessionStart->format('h:i A') : '' }}
                                         -
-                                        {{ $sessionEnd ? $sessionEnd->format('g:i A') : '' }}
+                                        {{ $sessionEnd ? $sessionEnd->format('h:i A') : '' }}
                                     </span>
                                 </div>
                                 <div class="info-row local-time">
                                     <i class="fi fi-rr-clock info-icon"></i>
                                     <span class="info-key">Your Local Time</span>
                                     <span class="info-val">
-                                        {{ $startAdminLocal ? $startAdminLocal->format('g:i A') : '' }}
+                                        {{ $startAdminLocal ? $startAdminLocal->format('h:i A') : '' }}
                                         -
-                                        {{ $endAdminLocal ? $endAdminLocal->format('g:i A') : '' }}
+                                        {{ $endAdminLocal ? $endAdminLocal->format('h:i A') : '' }}
                                     </span>
                                 </div>
                                 <div class="info-row">
@@ -2011,13 +2013,12 @@
                                 <div class="info-row">
                                     <i class="fi fi-rr-hourglass info-icon"></i>
                                     <span class="info-key">Duration</span>
-                                    @php  
-                                        $start = \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')->setTimezone($hostTz);
-
-                                        $end = \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')->setTimezone($hostTz);
+                                    @php
+                                        $start = $sessionStart ? $sessionStart->copy() : null;
+                                        $end = $sessionEnd ? $sessionEnd->copy() : null;
 
                                         if ($start && $end && $end->lessThan($start)) {
-                                            $end->addDay(); // handle overnight event
+                                            $end->addDay();
                                         }
                                         $diff = $start->diff($end);
                                         $hours = $diff->h;
