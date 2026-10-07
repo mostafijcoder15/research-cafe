@@ -257,8 +257,8 @@
     font-weight: 600;
     color: var(--navy);
     line-height: 1;
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
+    /* background: var(--surface-alt);
+    border: 1px solid var(--border); */
     border-radius: 6px;
     padding: 2px 4px 4px;
     letter-spacing: -1px;
@@ -283,7 +283,7 @@
     font-weight: 400;
     text-transform: uppercase;
     color: var(--text-muted);
-    margin-top: 2px;
+    margin-top: 3px;
     line-height: .85;
 }
 
@@ -1383,15 +1383,15 @@
                                 <div class="col-md-4 text-end">
                                     @if($isPublished && !$isRegEnded)
                                         <span class="gen-badge green">
-                                            <div class="hero-pill-dot"></div>
+                                            <div class="pulse-dot"></div>
                                             Registration Open
                                         </span>
                                     @endif
                                     
                                     @if($isPublished && !$isEventEnded)
-                                        <span class="gen-badge green">Published</span>
+                                        <span class="gen-badge green ms-1">Published</span>
                                     @elseif(!$isPublished && !$isEventEnded)
-                                        <span class="gen-badge orange">Draft</span>
+                                        <span class="gen-badge orange ms-1">Draft</span>
                                     @endif
                                 </div>
                             </div>
