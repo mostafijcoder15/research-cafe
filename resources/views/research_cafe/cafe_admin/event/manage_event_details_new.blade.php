@@ -1401,6 +1401,23 @@
                         <p class="hero-sub">{{ $eventDetails->summary }}</p>
 
                         <div class="row">
+                            @php
+                                $adminTz = local_tz($adminUser ?? auth('admin')->user());
+                                $startAdminLocal = $sessionStartDateTime ? $sessionStartDateTime->copy()->setTimezone($adminTz) : null;
+                                $endAdminLocal = $sessionEndDateTime ? $sessionEndDateTime->copy()->setTimezone($adminTz) : null;
+
+                                $start = $sessionStartDateTime ? $sessionStartDateTime->copy() : null;
+                                $end = $sessionEndDateTime ? $sessionEndDateTime->copy() : null;
+                                if ($start && $end && $end->lessThan($start)) {
+                                    $end->addDay();
+                                }
+
+                                $duration = ($start && $end) ? $start->diff($end) : null;
+                                $hours = $duration ? $duration->h : 0;
+                                $minutes = $duration ? $duration->i : 0;
+                                $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                            @endphp
                             <div class="col">
                                 <div class="hero-stat">
                                     <div class="hero-stat-icon">
@@ -1408,30 +1425,10 @@
                                     </div>
                                     <div>
                                         <div class="stat-label mt-0">Date</div>
-                                        <div class="hero-stat-val">{{ $eventDetails->start_date  ? \Carbon\Carbon::parse($eventDetails->start_date)->format('d M') : '' }}</div>
+                                        <div class="hero-stat-val">{{ $sessionStartDateTime ? $sessionStartDateTime->format('d M Y') : ($startAdminLocal ? $startAdminLocal->format('d M Y') : '') }}</div>
                                     </div>
                                 </div>
                             </div>
-                            @php
-                                $tz = event_timezone($eventDetails->time_zone);
-
-                                $start = $eventDetails->start_date
-                                    ? \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz)
-                                    : null;
-
-                                $end = $eventDetails->end_date
-                                    ? \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')->setTimezone($tz)
-                                    : null;
-                                if ($start && $end && $end->lessThan($start)) {
-                                    $end->addDay(); // handle overnight event
-                                }
-
-                                $duration = $start->diff($end);
-                                $hours = $duration->h;
-                                $minutes = $duration->i;
-                                $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
-                                $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
-                            @endphp
                             <div class="col">
                                 <div class="hero-stat">
                                     <div class="hero-stat-icon">
@@ -1440,9 +1437,9 @@
                                     <div>
                                         <div class="stat-label mt-0">Time</div>
                                         <div class="hero-stat-val">
-                                            {{ $start->format('g:i A') }}
+                                            {{ $sessionStartDateTime ? $sessionStartDateTime->format('h:i A') : '' }}
                                             -
-                                            {{ $end->format('g:i A') }}
+                                            {{ $sessionEndDateTime ? $sessionEndDateTime->format('h:i A') : '' }}
                                         </div>
                                     </div>
                                 </div>
@@ -1675,30 +1672,32 @@
                                 @php
                                     $hostTz = event_timezone($eventDetails->time_zone);
                                     $adminTz = local_tz($adminUser ?? auth('admin')->user());
+                                    $sessionStart = event_session_start($eventDetails);
+                                    $sessionEnd = event_session_end($eventDetails);
+                                    $startAdminLocal = $sessionStart ? $sessionStart->copy()->setTimezone($adminTz) : null;
+                                    $endAdminLocal = $sessionEnd ? $sessionEnd->copy()->setTimezone($adminTz) : null;
                                 @endphp
                                 <div class="info-row">
                                 <i class="fi fi-rr-calendar info-icon"></i>
                                 <span class="info-key">Date</span>
-                                <span class="info-val">{{ $eventDetails->start_date
-                                    ? utc_to_ltz($eventDetails->start_date, 'd M Y', $hostTz)
-                                    : '' }}</span>
+                                <span class="info-val">{{ $sessionStart ? $sessionStart->format('d M Y') : ($startAdminLocal ? $startAdminLocal->format('d M Y') : '') }}</span>
                                 </div>
                                 <div class="info-row">
                                     <i class="fi fi-rr-clock info-icon"></i>
                                     <span class="info-key">Host Local Time</span>
                                     <span class="info-val">
-                                        {{ utc_to_ltz($eventDetails->start_date, 'g:i A', $hostTz) }}
+                                        {{ $sessionStart ? $sessionStart->format('h:i A') : '' }}
                                         -
-                                        {{ utc_to_ltz($eventDetails->end_date, 'g:i A', $hostTz) }}
+                                        {{ $sessionEnd ? $sessionEnd->format('h:i A') : '' }}
                                     </span>
                                 </div>
                                 <div class="info-row local-time">
                                     <i class="fi fi-rr-clock info-icon"></i>
                                     <span class="info-key">Your Local Time</span>
                                     <span class="info-val">
-                                        {{ utc_to_ltz($eventDetails->start_date, 'g:i A', $adminTz) }}
+                                        {{ $startAdminLocal ? $startAdminLocal->format('h:i A') : '' }}
                                         -
-                                        {{ utc_to_ltz($eventDetails->end_date, 'g:i A', $adminTz) }}
+                                        {{ $endAdminLocal ? $endAdminLocal->format('h:i A') : '' }}
                                     </span>
                                 </div>
                                 <div class="info-row">
@@ -1710,15 +1709,15 @@
                                     <i class="fi fi-rr-hourglass info-icon"></i>
                                     <span class="info-key">Duration</span>
                                     @php
-                                        $startDateTime = \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($hostTz);
-                                        $endDateTime = \Carbon\Carbon::parse($eventDetails->end_date, 'UTC')->setTimezone($hostTz);
-                                        if($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
-                                            $endDateTime->addDay(); // handle overnight event
+                                        $start = $sessionStart ? $sessionStart->copy() : null;
+                                        $end = $sessionEnd ? $sessionEnd->copy() : null;
+                                        if ($start && $end && $end->lessThan($start)) {
+                                            $end->addDay();
                                         }
 
-                                        $duration = $startDateTime->diff($endDateTime);
-                                        $hours = $duration->h;
-                                        $minutes = $duration->i;
+                                        $duration = ($start && $end) ? $start->diff($end) : null;
+                                        $hours = $duration ? $duration->h : 0;
+                                        $minutes = $duration ? $duration->i : 0;
                                         $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
                                         $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
                                     @endphp
@@ -2038,10 +2037,8 @@
                                 <div class="stat-num stat-num--warning"><span id="countdown"></span></div>
                                 <div class="stat-lbl">Days to Event</div>
                                 <div class="stat-sub">
-                                    {{ $eventDetails->start_date ?  \Carbon\Carbon::parse($eventDetails->start_date)->format('d M Y') : ''}},
-                                    {{ $eventDetails->start_date
-                                        ? \Carbon\Carbon::parse($eventDetails->start_date, 'UTC')->setTimezone($tz)->format('g:i A')
-                                        : null }}
+                                    {{ $sessionStartDateTime ? $sessionStartDateTime->format('d M Y') : '' }},
+                                    {{ $sessionStartDateTime ? $sessionStartDateTime->format('g:i A') : '' }}
                                 </div>
                             </div>
                         </div>
