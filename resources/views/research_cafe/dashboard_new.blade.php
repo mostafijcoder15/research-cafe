@@ -2338,7 +2338,7 @@
                                                 @endif
 
                                                 <div class="host-country">
-                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($workshop,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ $workshop->audienceCountry->name }}" onerror="this.style.display='none';">
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($workshop,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ cn($workshop, 'audienceCountry.name', '') }}" onerror="this.style.display='none';">
                                                 </div>
                                                 {{-- @php
                                                     $hasSpeakers = $workshop->speakers && $workshop->speakers->isNotEmpty();
@@ -3702,7 +3702,7 @@
                                                 @endif
 
                                                 <div class="host-country">
-                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($workshop,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ $workshop->audienceCountry->name }}" onerror="this.style.display='none';">
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($workshop,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ cn($workshop, 'audienceCountry.name', '') }}" onerror="this.style.display='none';">
                                                 </div>
                                                 {{-- @php
                                                     $hasSpeakers = $workshop->speakers && $workshop->speakers->isNotEmpty();
@@ -4306,7 +4306,7 @@
                                                 @endif
 
                                                 <div class="host-country">
-                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($course,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ $course->audienceCountry->name }}" onerror="this.style.display='none';">
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($course,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ cn($course, 'audienceCountry.name', '') }}" onerror="this.style.display='none';">
                                                 </div>
                                                 {{-- @php
                                                     $hasSpeakers = $course->speakers && $course->speakers->isNotEmpty();
