@@ -127,6 +127,17 @@ font-size: .9rem;
     font-size: .8rem;
     color: #585757;
 }
+.sec-label {
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: none;
+    font-family: "Host Grotesk", sans-serif;
+    letter-spacing: .35px;
+}
+.sec-label::before, .sec-label::after {
+    display: none;
+}
+
 /* ─── CARDS ─── */
 .upcoming-section .card {
 	position: relative;
@@ -176,55 +187,42 @@ font-size: .9rem;
 	inset: 0;
 	background: linear-gradient(to bottom, rgba(30, 27, 58, 0.28) 0%, transparent 40%, rgba(30, 27, 58, 0.38) 85%);
 }
-.upcoming-section .card .card-thumb .thumb-badges {
-	position: absolute;
-	top: 9px;
-	left: 9px;
-	right: 9px;
-	display: flex;
-	align-items: flex-start;
-	justify-content: space-between;
+.upcoming-section .card .card-thumb .date-badge {
+	font-size: 13px;
+    font-weight: 300;
+    color: #fff;
+    padding: 5px 16px;
+    backdrop-filter: blur(10px);
+    line-height: 1.25;
+    position: absolute;
+    top: 12px;
+    border-top-right-radius: 22px;
+    border-bottom-right-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
 }
-.upcoming-section .card .card-thumb .thumb-badges .date-badge {
-	font-size: 14px;
-	font-weight: 800;
-	color: #fff;
-	background: rgba(30, 27, 58, 0.72);
-	padding: 5px 11px;
-	border-radius: 7px;
-	backdrop-filter: blur(10px);
-	line-height: 1.25;
-	border: 1px solid rgba(255, 255, 255, 0.18);
-}
-.upcoming-section .card .card-thumb .thumb-badges .date-badge .date-badge-sub {
+.upcoming-section .card .card-thumb .date-badge .date-badge-sub {
 	font-size: 10px;
 	font-weight: 600;
 	opacity: 0.82;
 	display: block;
 	margin-top: 1px;
 }
-.upcoming-section .card .card-thumb .thumb-badges .price {
+.upcoming-section .card .card-body .price {
 	font-size: 12px;
-	font-weight: 700;
+	font-weight: 300;
     color: #fff;
 }
-.upcoming-section .card .card-thumb .thumb-format {
-	position: absolute;
-    bottom: 9px;
-    left: 9px;
-    display: inline-flex;
+.upcoming-section .card .card-body .thumb-format {
+	display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 11px;
-    padding: 3px 10px;
-    border-radius: 20px;
-    white-space: nowrap;
-    backdrop-filter: blur(6px);
-    color: #fff;
+    background: #fff;
+    color: var(--navy);
+    font-weight: 400;
 }
-.upcoming-section .card .card-thumb .thumb-format .fi {
+.upcoming-section .card .card-body .thumb-format .fi {
 	top: 1px;
-    font-size: 10px;
+    font-size: 11px;
     position: relative;
 }
 .upcoming-section .card .card-body {
@@ -282,6 +280,11 @@ font-size: .9rem;
 }
 .upcoming-section .card .card-body .card-footer .speakers .speaker img {
 	border-radius: 50%;
+}
+.upcoming-section .card .card-body .card-footer .host-country img {
+	width: 26px;
+    height: 20px;
+    border-radius: 4px;
 }
 /* ─── Workshop ─── */
 .upcoming-section.workshop .card .card-thumb .thumb-badges .date-badge {
@@ -343,14 +346,14 @@ font-size: .9rem;
 }
 
 /* By session type */
-.upcoming-section.workshop .card.espresso .card-thumb .thumb-badges .date-badge{
-    background: rgb(44 77 109 / 80%);
-}
-.upcoming-section.workshop .card.espresso .card-thumb .thumb-badges .price {
+.upcoming-section.workshop .card.espresso .card-thumb .date-badge{
     background: dodgerblue;
 }
-.upcoming-section.workshop .card.espresso .card-thumb .thumb-format{
+.upcoming-section.workshop .card.espresso .card-body .price {
     background: dodgerblue;
+}
+.upcoming-section.workshop .card.espresso .card-body .thumb-format .fi{
+    color: #0377e9;
 }
 .upcoming-section.workshop .card.espresso .card-body .gen-badge.workshop{
     background: #d1e8ff;
@@ -360,14 +363,14 @@ font-size: .9rem;
     color: #0377e9;
 }
 
-.upcoming-section.workshop .card.double-shot .card-thumb .thumb-badges .date-badge{
-    background: rgb(80 69 42 / 74%);
-}
-.upcoming-section.workshop .card.double-shot .card-thumb .thumb-badges .price {
+.upcoming-section.workshop .card.double-shot .card-thumb .date-badge{
     background: #8d6400;
 }
-.upcoming-section.workshop .card.double-shot .card-thumb .thumb-format{
+.upcoming-section.workshop .card.double-shot .card-body .price {
     background: #8d6400;
+}
+.upcoming-section.workshop .card.double-shot .card-body .thumb-format .fi{
+    color: #8d6400;
 }
 .upcoming-section.workshop .card.double-shot .card-body .gen-badge.workshop{
     background: #fff1cf;
@@ -377,14 +380,14 @@ font-size: .9rem;
     color: #8d6400;
 }
 
-.upcoming-section.workshop .card.cafe-talk .card-thumb .thumb-badges .date-badge{
-    background: rgb(46 88 88 / 72%);
-}
-.upcoming-section.workshop .card.cafe-talk .card-thumb .thumb-badges .price {
+.upcoming-section.workshop .card.cafe-talk .card-thumb .date-badge{
     background: darkcyan;
 }
-.upcoming-section.workshop .card.cafe-talk .card-thumb .thumb-format{
+.upcoming-section.workshop .card.cafe-talk .card-body .price {
     background: darkcyan;
+}
+.upcoming-section.workshop .card.cafe-talk .card-body .thumb-format .fi{
+    color: #006a6a;
 }
 .upcoming-section.workshop .card.cafe-talk .card-body .gen-badge.workshop{
     background: #e0e4e4;
@@ -418,9 +421,9 @@ font-size: .9rem;
                     <div class="px-4 hero-content">
                         <div class="row align-items-center hero-inner">
                             <div class="col">
-                                <div class="sec-eyebrow">Workshop</div>
-                                <h1>All Workshops at Research Café</h1>
-                                <p class="hero-sub">Discover practical, expert-led workshops that equip researchers with the tools and techniques they need to succeed.</p>
+                                <div class="sec-eyebrow">Espresso, Double Shot and Café Talk</div>
+                                <h1>All Espresso, Double Shot and Café Talk sessions</h1>
+                                <p class="hero-sub">Discover practical, expert-led Espresso, Double Shot and Café Talk that equip researchers with the tools and techniques they need to succeed.</p>
                             </div>
                             <div class="col-auto">
                                 <div class="hero-stats">
@@ -448,7 +451,7 @@ font-size: .9rem;
                             <div class="col-md-9">
                                 <div class="float_item mt-2 no_logo">
                                     <input type="text" id="search_text" name="search_text" value="{{ request('search_text') }}" placeholder="" autocomplete="off">
-                                    <label for="search_text">Search by workshop name or keywords</label>
+                                    <label for="search_text">Search by session title or keywords</label>
                                 </div>
                             </div>
                             <div class="col-md-3">
@@ -517,7 +520,7 @@ font-size: .9rem;
                 <div class="upcoming-section workshop mb-4">
                     <div class="row">
                         <div class="col-md-10 pe-0">
-                            <div class="sec-label">Research Skill Development — Workshops</div>
+                            <div class="sec-label">All Espresso, Double Shot and Café Talk sessions</div>
                         </div>
                         <div class="col-md-2">
 
@@ -561,67 +564,89 @@ font-size: .9rem;
 
                                                 $regDeadline = event_registration_deadline($event);
                                             @endphp
-                                            <div class="thumb-badges">
-                                                <div class="date-badge">
-                                                    {{ $startDateTime->format('d M Y') }}
-                                                    <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }}  – {{ $endDateTime->format('g:i A') }}</span>
-                                                </div>
-                                                @if(!$isFree && !empty($amount))
-                                                    <span class="gen-badge price">
-                                                        {{ getCurrencyLabel($event->admission_currency) }}
-                                                        {{ $formattedAmount }}
-                                                    </span>
-                                                @else
-                                                    <span class="gen-badge price">Free</span>
-                                                @endif
-                                            </div>
-                                            @php
-                                                $isOnline = $event->session_format == 'online';
-                                                $isInPerson = $event->session_format == 'in_person';
-                                            @endphp
-                                            <div class="thumb-format">
-                                                @if($isOnline)
-                                                    <i class="fi fi-rr-computer"></i>
-                                                @elseif($isInPerson)
-                                                    <i class="fi fi-rr-marker"></i>
-                                                @endif
-                                                {{ $isOnline ? 'Online' : 'In Person' }}
-                                                @if($isInPerson)
-                                                    · {{ $event->venue_city }}, {{ optional($event->venueCountry)->name }}
-                                                @endif
+                                            <div class="date-badge">
+                                                {{ $startDateTime->format('d M Y') }}
+                                                <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }}  – {{ $endDateTime->format('g:i A') }}</span>
                                             </div>
                                         </div>
                                         <div class="card-body">
-                                            <div class="gen-badge workshop mb-2">
-                                                @if($event->session_type == "espresso")
-                                                    <i class="fi fi-rr-mug-hot-alt me-2"></i>
-                                                    Espresso Session
-                                                @elseif($event->session_type == "double_shot")
-                                                    <i class="fi fi-rr-coffee-beans me-2"></i>
-                                                    Double Shot
-                                                @elseif($event->session_type == "cafe_talk")
-                                                    <i class="fi fi-rr-pending me-2"></i>
-                                                    Café Talk
-                                                @endif
+                                            <div class="row">
+                                                <div class="col-md-9">
+                                                    <div class="gen-badge workshop mb-2">
+                                                        @if($event->session_type == "espresso")
+                                                            <i class="fi fi-rr-mug-hot-alt me-2"></i>
+                                                            Espresso Session
+                                                        @elseif($event->session_type == "double_shot")
+                                                            <i class="fi fi-rr-coffee-beans me-2"></i>
+                                                            Double Shot
+                                                        @elseif($event->session_type == "cafe_talk")
+                                                            <i class="fi fi-rr-pending me-2"></i>
+                                                            Café Talk
+                                                        @endif
+                                                    </div>
+                                                    @php
+                                                        $isOnline = $event->session_format == 'online';
+                                                        $isInPerson = $event->session_format == 'in_person';
+                                                    @endphp
+                                                    {{-- <div class="thumb-format">
+                                                        @if($isOnline)
+                                                            <i class="fi fi-rr-computer"></i>
+                                                        @elseif($isInPerson)
+                                                            <i class="fi fi-rr-marker"></i>
+                                                        @endif
+                                                        {{ $isOnline ? 'Online' : 'In Person' }}
+                                                    </div> --}}
+                                                </div>
+                                                <div class="col-md-3 text-end">
+                                                    @if(!$isFree && !empty($amount))
+                                                        <span class="gen-badge price">
+                                                            {{ getCurrencyLabel($event->admission_currency) }}
+                                                            {{ $formattedAmount }}
+                                                        </span>
+                                                    @else
+                                                        <span class="gen-badge price">Free</span>
+                                                    @endif
+                                                </div>
                                             </div>
                                             <a href="{{ url('/event/details/'. $event->id) }}" >
                                                 <div class="title">{{ $event->title }}</div>
                                             </a>
                                             <div class="icon-text mb-2">
-                                                <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong>
-                                                    @if($isEnded)
-                                                        Expired
-                                                    @else
-                                                        @php
-                                                            $duration = $startDateTime->diff($endDateTime);
-                                                            $hours = $duration->h;
-                                                            $minutes = $duration->i;
-                                                            $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
-                                                            $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
-                                                        @endphp
-                                                        {{ $hourLabel . $minuteLabel }}
-                                                    @endif
+                                                <div class="d-flex">
+                                                    <div>
+                                                        <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong>
+                                                            @if($isEnded)
+                                                                Expired
+                                                            @else
+                                                                @php
+                                                                    $duration = $startDateTime->diff($endDateTime);
+                                                                    $hours = $duration->h;
+                                                                    $minutes = $duration->i;
+                                                                    $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                                    $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                                @endphp
+                                                                {{ $hourLabel . $minuteLabel }}
+                                                            @endif
+                                                        </div>
+                                                    </div>
+                                                    <div class="ms-auto">
+                                                        <div class="item">
+                                                            @if($isOnline)
+                                                                <i class="fi fi-rr-computer"></i>
+                                                            @elseif($isInPerson)
+                                                                <i class="fi fi-rr-marker"></i>
+                                                            @endif
+                                                            <strong>{{ $isOnline ? 'Online' : 'In Person' }}</strong>
+                                                        </div>
+                                                    </div>
                                                 </div>
+                                                
+                                                {{-- @if($isInPerson)
+                                                    <div class="item"><i class="fi fi-rr-marker"></i><strong>Venue</strong>
+                                                        {{ $event->venue_city }}, {{ optional($event->venueCountry)->name }}
+                                                    </div>
+                                                @endif --}}
+                                                
                                                 <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong>
                                                     @if(!empty($regDeadline))
                                                         Closes {{ $regDeadline->format('d M Y') }}
@@ -696,7 +721,10 @@ font-size: .9rem;
                                                         </div>
                                                     @endif
                                                 </div> --}}
-                                                @php
+                                                {{-- <div class="host-country">
+                                                    <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($event,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ cn($event, 'audienceCountry.name', '') }}" onerror="this.style.display='none';">
+                                                </div> --}}
+                                                {{-- @php
                                                     $hasSpeakers = $event->speakers && $event->speakers->isNotEmpty();
                                                 @endphp
                                                 @if($hasSpeakers)
@@ -713,7 +741,7 @@ font-size: .9rem;
                                                             @endif
                                                         @endforeach
                                                     </div>
-                                                @endif
+                                                @endif --}}
                                             </div>
                                         </div>
                                     </div>
