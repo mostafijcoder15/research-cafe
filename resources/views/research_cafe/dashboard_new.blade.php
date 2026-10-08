@@ -1776,8 +1776,8 @@
                             @php
                                 $tz = event_timezone($latestWorkshopSession->time_zone);
                                 $now = \Carbon\Carbon::now($tz);
-                                $startDateTime = \Carbon\Carbon::parse($latestWorkshopSession->start_date, $tz);
-                                $endDateTime = \Carbon\Carbon::parse($latestWorkshopSession->end_date, $tz);
+                                $startDateTime = event_session_start($latestWorkshopSession);
+                                $endDateTime = event_session_end($latestWorkshopSession);
                                 if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
                                     $endDateTime->addDay(); // handle overnight event
                                 } 
@@ -1872,7 +1872,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Date </div>
                                                     <span class="bold-line-sm">
-                                                        {{ $startDateTime->format('d M Y') }}
+                                                        {{ $startDateTime ? $startDateTime->format('d M Y') : '' }}
                                                     </span>
                                                 </div>
                                             </div>
@@ -1883,12 +1883,12 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Time &amp; Duration </div>
                                                     <span class="bold-line-sm">
-                                                        {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
+                                                        {{ $startDateTime ? $startDateTime->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->format('h:i A') : '' }} 
                    
                                                         @php
-                                                            $duration = $startDateTime->diff($endDateTime);
-                                                            $hours = $duration->h;
-                                                            $minutes = $duration->i;
+                                                            $duration = ($startDateTime && $endDateTime) ? $startDateTime->diff($endDateTime) : null;
+                                                            $hours = $duration->h ?? 0;
+                                                            $minutes = $duration->i ?? 0;
                                                             $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
                                                             $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
                                                         @endphp
@@ -2173,12 +2173,14 @@
                                             @php
                                                 $tz = event_timezone($workshop->time_zone);
                                                 $now = \Carbon\Carbon::now($tz);
-                                                $startDateTime = \Carbon\Carbon::parse($workshop->start_date, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($workshop->end_date, $tz);
-                                                if($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
+                                                $startDateTime = event_session_start($workshop);
+                                                $endDateTime = event_session_end($workshop);
+                                                if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
                                                     $endDateTime->addDay(); // handle overnight event
                                                 }
-                                                $isEnded = $now->greaterThan($endDateTime);
+                                                $isEnded = $startDateTime && $endDateTime
+                                                    ? \Carbon\Carbon::now('UTC')->greaterThan($endDateTime->copy()->utc())
+                                                    : false;
 
                                                 $isOnline = $workshop->session_format == 'online';
                                                 $isInPerson = $workshop->session_format == 'in_person';
@@ -2209,8 +2211,8 @@
                                                 }
                                             @endphp
                                             <div class="date-badge">
-                                                {{ $startDateTime->format('d M Y') }}
-                                                <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}</span>
+                                                {{ $startDateTime ? $startDateTime->format('d M Y') : '' }}
+                                                <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->format('D') : '' }} · {{ $startDateTime ? $startDateTime->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->format('h:i A') : '' }} · {{ format_event_timezone_label($workshop->time_zone) }}</span>
                                             </div>
                                         </div>
                                         <div class="card-body">
