@@ -629,9 +629,9 @@
 	font-size: 12px !important;
 }
 .upcoming-section .card .card-body .card-footer .host-country img {
-	width: 32px;
-	height: 32px;
-    border-radius: 50%;
+	width: 26px;
+    height: 20px;
+    border-radius: 4px;
 }
 /* ─── Event ─── */
 .upcoming-section.event .card .card-thumb .date-badge {
@@ -2230,14 +2230,14 @@
                                                             Café Talk
                                                         @endif
                                                     </div>
-                                                    <div class="thumb-format">
+                                                    {{-- <div class="thumb-format">
                                                         @if($isOnline)
                                                             <i class="fi fi-rr-computer"></i>
                                                         @elseif($isInPerson)
                                                             <i class="fi fi-rr-marker"></i>
                                                         @endif
                                                         {{ $isOnline ? 'Online' : 'In Person' }}
-                                                    </div>
+                                                    </div> --}}
                                                 </div>
                                                 <div class="col-md-3 text-end">
                                                     @if(!$isFree && !empty($amount))
@@ -2251,39 +2251,57 @@
                                             </div>
                                             <a href="{{ url('/event/details/'. $workshop->id) }}" class="title hov_clr d-block">{{ $workshop->title }}</a>
                                             <div class="icon-text mb-2">
-
-                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Duration</strong>
-                                                @if($isEnded)
-                                                    Expired
-                                                @else
-                                                    @php
-                                                        $duration = $startDateTime->diff($endDateTime);
-                                                        $hours = $duration->h;
-                                                        $minutes = $duration->i;
-                                                        $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
-                                                        $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
-
-                                                    @endphp
-
-                                                    {{ $hourLabel . $minuteLabel }}
-
-                                                    {{-- @if($duration->days || $duration->h || $duration->i)
-                                                        @if($duration->days)
-                                                            {{ $duration->days }}d
-                                                        @endif
-
-                                                        @if($duration->h)
-                                                            {{ $duration->h }}h
-                                                        @endif
-
-                                                        @if($duration->i)
-                                                            {{ $duration->i }}m
-                                                        @endif
-
-                                                    @endif  --}}
-                                                     
-                                                @endif
+                                                <div class="d-flex">
+                                                    <div>
+                                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Duration</strong>
+                                                            @if($isEnded)
+                                                                Expired
+                                                            @else
+                                                                @php
+                                                                    $duration = $startDateTime->diff($endDateTime);
+                                                                    $hours = $duration->h;
+                                                                    $minutes = $duration->i;
+                                                                    $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                                    $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+        
+                                                                @endphp
+        
+                                                                {{ $hourLabel . $minuteLabel }}
+        
+                                                                {{-- @if($duration->days || $duration->h || $duration->i)
+                                                                    @if($duration->days)
+                                                                        {{ $duration->days }}d
+                                                                    @endif
+        
+                                                                    @if($duration->h)
+                                                                        {{ $duration->h }}h
+                                                                    @endif
+        
+                                                                    @if($duration->i)
+                                                                        {{ $duration->i }}m
+                                                                    @endif
+        
+                                                                @endif  --}}
+                                                                
+                                                            @endif
+                                                        </div>
+                                                    </div>
+                                                    <div class="ms-auto">
+                                                        <div class="item">
+                                                            @if($isOnline)
+                                                                <i class="fi fi-rr-computer"></i>
+                                                            @elseif($isInPerson)
+                                                                <i class="fi fi-rr-marker"></i>
+                                                            @endif
+                                                            <strong>{{ $isOnline ? 'Online' : 'In Person' }}</strong>
+                                                        </div>
+                                                    </div>
                                                 </div>
+                                                {{-- @if($isInPerson)
+                                                    <div class="item"><i class="fi fi-rr-marker"></i><strong>Venue</strong>
+                                                        {{ $workshop->venue_city }}, {{ optional($workshop->venueCountry)->name }}
+                                                    </div>
+                                                @endif --}}
                                                 @if(!empty($regDeadline) && !$is_booked)
                                                     <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes {{ $regDeadline->format('d M Y') }}</div>
                                                 @elseif($reserved)
@@ -2339,9 +2357,9 @@
                                                 </div>
                                                 @endif
 
-                                                <div class="host-country">
+                                                {{-- <div class="host-country">
                                                     <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($workshop,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ cn($workshop, 'audienceCountry.name', '') }}" onerror="this.style.display='none';">
-                                                </div>
+                                                </div> --}}
                                                 {{-- @php
                                                     $hasSpeakers = $workshop->speakers && $workshop->speakers->isNotEmpty();
                                                 @endphp
@@ -2987,14 +3005,14 @@
                                                     $isOnline = $event->session_format == 'online';
                                                     $isInPerson = $event->session_format == 'in_person';
                                                 @endphp
-                                                <div class="thumb-format">
+                                                {{-- <div class="thumb-format">
                                                     @if($isOnline)
                                                         <i class="fi fi-rr-computer"></i>
                                                     @elseif($isInPerson)
                                                         <i class="fi fi-rr-marker"></i>
                                                     @endif
                                                     {{ $isOnline ? 'Online' : 'In Person' }}
-                                                </div>
+                                                </div> --}}
                                             </div>
                                             <div class="col-md-3 text-end">
                                                 @if(!$isFree && !empty($amount))
@@ -3009,38 +3027,57 @@
                                         </div>
                                         <a href="{{ url('/event/details/'. $event->id) }}" class="title hov_clr">{{ $event->title }}</a>
                                         <div class="icon-text mb-2">
-                                            <div class="item"><i class="fi fi-rr-clock"></i><strong>Duration</strong>
-
-                                                @if($isEnded)
-                                                    Expired
-                                                @else
-                                                    @php
-                                                        $duration = $startDateTime->diff($endDateTime);
-                                                        $hours = $duration->h;
-                                                        $minutes = $duration->i;
-                                                        $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
-                                                        $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
-                                                        
-                                                    @endphp
-                                                     {{ $hourLabel . $minuteLabel }}
-                                                    {{-- @if($duration->days || $duration->h || $duration->i)
-                                                        (
-                                                        @if($duration->days)
-                                                            {{ $duration->days }}d
+                                            <div class="d-flex">
+                                                <div>
+                                                    <div class="item"><i class="fi fi-rr-clock"></i><strong>Duration</strong>
+        
+                                                        @if($isEnded)
+                                                            Expired
+                                                        @else
+                                                            @php
+                                                                $duration = $startDateTime->diff($endDateTime);
+                                                                $hours = $duration->h;
+                                                                $minutes = $duration->i;
+                                                                $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                                $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                                
+                                                            @endphp
+                                                             {{ $hourLabel . $minuteLabel }}
+                                                            {{-- @if($duration->days || $duration->h || $duration->i)
+                                                                (
+                                                                @if($duration->days)
+                                                                    {{ $duration->days }}d
+                                                                @endif
+        
+                                                                @if($duration->h)
+                                                                    {{ $duration->h }}h
+                                                                @endif
+        
+                                                                @if($duration->i)
+                                                                    {{ $duration->i }}m
+                                                                @endif
+                                                                )
+                                                            @endif  --}}
+                                                             
                                                         @endif
-
-                                                        @if($duration->h)
-                                                            {{ $duration->h }}h
+                                                    </div>
+                                                </div>
+                                                <div class="ms-auto">
+                                                    <div class="item">
+                                                        @if($isOnline)
+                                                            <i class="fi fi-rr-computer"></i>
+                                                        @elseif($isInPerson)
+                                                            <i class="fi fi-rr-marker"></i>
                                                         @endif
-
-                                                        @if($duration->i)
-                                                            {{ $duration->i }}m
-                                                        @endif
-                                                        )
-                                                    @endif  --}}
-                                                     
-                                                @endif
+                                                        <strong>{{ $isOnline ? 'Online' : 'In Person' }}</strong>
+                                                    </div>
+                                                </div>
                                             </div>
+                                            {{-- @if($isInPerson)
+                                                <div class="item"><i class="fi fi-rr-marker"></i><strong>Venue</strong>
+                                                    {{ $event->venue_city }}, {{ optional($event->venueCountry)->name }}
+                                                </div>
+                                            @endif --}}
                                             @if(!empty($event->registration_deadline) && !$is_booked)
                                                 @php
                                                     $deadlineDate = event_registration_deadline($event);
@@ -3594,14 +3631,14 @@
                                                     <div class="gen-badge workshop mb-2">
                                                         Workshop
                                                     </div>
-                                                    <div class="thumb-format">
+                                                    {{-- <div class="thumb-format">
                                                         @if($isOnline)
                                                             <i class="fi fi-rr-computer"></i>
                                                         @elseif($isInPerson)
                                                             <i class="fi fi-rr-marker"></i>
                                                         @endif
                                                         {{ $isOnline ? 'Online' : 'In Person' }}
-                                                    </div>
+                                                    </div> --}}
                                                 </div>
                                                 <div class="col-md-3 text-end">
                                                     @if(!$isFree && !empty($amount))
@@ -3615,39 +3652,57 @@
                                             </div>
                                             <a href="{{ url('/event/details/'. $workshop->id) }}" class="title hov_clr d-block">{{ $workshop->title }}</a>
                                             <div class="icon-text mb-2">
-
-                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Duration</strong>
-                                                @if($isEnded)
-                                                    Expired
-                                                @else
-                                                    @php
-                                                        $duration = $startDateTime->diff($endDateTime);
-                                                        $hours = $duration->h;
-                                                        $minutes = $duration->i;
-                                                        $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
-                                                        $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
-
-                                                    @endphp
-
-                                                    {{ $hourLabel . $minuteLabel }}
-
-                                                    {{-- @if($duration->days || $duration->h || $duration->i)
-                                                        @if($duration->days)
-                                                            {{ $duration->days }}d
-                                                        @endif
-
-                                                        @if($duration->h)
-                                                            {{ $duration->h }}h
-                                                        @endif
-
-                                                        @if($duration->i)
-                                                            {{ $duration->i }}m
-                                                        @endif
-
-                                                    @endif  --}}
-                                                     
-                                                @endif
+                                                <div class="d-flex">
+                                                    <div>
+                                                        <div class="item"><i class="fi fi-rr-clock"></i><strong>Duration</strong>
+                                                            @if($isEnded)
+                                                                Expired
+                                                            @else
+                                                                @php
+                                                                    $duration = $startDateTime->diff($endDateTime);
+                                                                    $hours = $duration->h;
+                                                                    $minutes = $duration->i;
+                                                                    $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                                    $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+        
+                                                                @endphp
+        
+                                                                {{ $hourLabel . $minuteLabel }}
+        
+                                                                {{-- @if($duration->days || $duration->h || $duration->i)
+                                                                    @if($duration->days)
+                                                                        {{ $duration->days }}d
+                                                                    @endif
+        
+                                                                    @if($duration->h)
+                                                                        {{ $duration->h }}h
+                                                                    @endif
+        
+                                                                    @if($duration->i)
+                                                                        {{ $duration->i }}m
+                                                                    @endif
+        
+                                                                @endif  --}}
+                                                                
+                                                            @endif
+                                                        </div>
+                                                    </div>
+                                                    <div class="ms-auto">
+                                                        <div class="item">
+                                                            @if($isOnline)
+                                                                <i class="fi fi-rr-computer"></i>
+                                                            @elseif($isInPerson)
+                                                                <i class="fi fi-rr-marker"></i>
+                                                            @endif
+                                                            <strong>{{ $isOnline ? 'Online' : 'In Person' }}</strong>
+                                                        </div>
+                                                    </div>
                                                 </div>
+                                                {{-- @if($isInPerson)
+                                                    <div class="item"><i class="fi fi-rr-marker"></i><strong>Venue</strong>
+                                                        {{ $workshop->venue_city }}, {{ optional($workshop->venueCountry)->name }}
+                                                    </div>
+                                                @endif --}}
                                                 @if(!empty($regDeadline) && !$is_booked)
                                                     <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes {{ $regDeadline->format('d M Y') }}</div>
                                                 @elseif($reserved)
@@ -3703,9 +3758,9 @@
                                                 </div>
                                                 @endif
 
-                                                <div class="host-country">
+                                                {{-- <div class="host-country">
                                                     <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($workshop,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ cn($workshop, 'audienceCountry.name', '') }}" onerror="this.style.display='none';">
-                                                </div>
+                                                </div> --}}
                                                 {{-- @php
                                                     $hasSpeakers = $workshop->speakers && $workshop->speakers->isNotEmpty();
                                                 @endphp
@@ -4192,14 +4247,14 @@
                                                     <div class="gen-badge course mb-2">
                                                         Course
                                                     </div>
-                                                    <div class="thumb-format">
+                                                    {{-- <div class="thumb-format">
                                                         @if($isOnline)
                                                             <i class="fi fi-rr-computer"></i>
                                                         @elseif($isInPerson)
                                                             <i class="fi fi-rr-marker"></i>
                                                         @endif
                                                         {{ $isOnline ? 'Online' : 'In Person' }}
-                                                    </div>
+                                                    </div> --}}
                                                 </div>
                                                 <div class="col-md-3 text-end">
                                                     @if(!$isFree && !empty($amount))
@@ -4213,49 +4268,59 @@
                                             </div>
                                             <a href="{{ url('/event/details/'. $course->id) }}" class="title hov_clr d-block">{{ $course->title }}</a>
                                             <div class="icon-text mb-2">
-                                                <div class="item"><i class="fi fi-rr-clock"></i>
-                                                    Duration
-                                                    <strong>
-                                                        @php
-                                                            $duration = $startDateTime->diff($endDateTime);
-                                                            $hours = $duration->h;
-                                                            $minutes = $duration->i;
-                                                            $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
-                                                            $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
-
-                                                        @endphp
-                                                       {{ $hourLabel . $minuteLabel }}
-                                                        
-                                                        {{-- @if($duration->days || $duration->h || $duration->i)
-                                                            @if($duration->days)
-                                                                {{ $duration->days }}d
-                                                            @endif
-
-                                                            @if($duration->h)
-                                                                {{ $duration->h }}h
-                                                            @endif
-
-                                                            @if($duration->i)
-                                                                {{ $duration->i }}m
-                                                            @endif
-
-                                                        @endif --}}
-                                                         
-                                                    </strong>
-                                                    @if(!empty($regDeadline) && !$is_booked)
-                                                        <div class="col-auto">
-                                                            <div class="icon-text reg-close">
-                                                                <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong>Closes {{ $regDeadline->format('d M Y') }}</div>
-                                                            </div>
+                                                <div class="d-flex">
+                                                    <div>
+                                                        <div class="item"><i class="fi fi-rr-clock"></i>Duration
+                                                            <strong>
+                                                                @php
+                                                                    $duration = $startDateTime->diff($endDateTime);
+                                                                    $hours = $duration->h;
+                                                                    $minutes = $duration->i;
+                                                                    $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                                    $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+        
+                                                                @endphp
+                                                               {{ $hourLabel . $minuteLabel }}
+                                                                
+                                                                {{-- @if($duration->days || $duration->h || $duration->i)
+                                                                    @if($duration->days)
+                                                                        {{ $duration->days }}d
+                                                                    @endif
+        
+                                                                    @if($duration->h)
+                                                                        {{ $duration->h }}h
+                                                                    @endif
+        
+                                                                    @if($duration->i)
+                                                                        {{ $duration->i }}m
+                                                                    @endif
+        
+                                                                @endif --}}
+                                                                 
+                                                            </strong>
                                                         </div>
-                                                    @elseif($reserved)
-                                                      <div class="col-auto">
-                                                            <div class="icon-text reg-close">
-                                                                <div class="item"><i class="fi fi-rr-check"></i><strong style="color: var(--accent-c); font-weight: 500">Enrolment Confirmed</strong></div>
-                                                            </div>
+                                                    </div>
+                                                    <div class="ms-auto">
+                                                        <div class="item">
+                                                            @if($isOnline)
+                                                                <i class="fi fi-rr-computer"></i>
+                                                            @elseif($isInPerson)
+                                                                <i class="fi fi-rr-marker"></i>
+                                                            @endif
+                                                            <strong>{{ $isOnline ? 'Online' : 'In Person' }}</strong>
                                                         </div>
-                                                    @endif
+                                                    </div>
                                                 </div>
+                                                {{-- @if($isInPerson)
+                                                    <div class="item"><i class="fi fi-rr-marker"></i><strong>Venue</strong>
+                                                        {{ $course->venue_city }}, {{ optional($course->venueCountry)->name }}
+                                                    </div>
+                                                @endif --}}
+                                                @if(!empty($regDeadline) && !$is_booked)
+                                                    <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong>Closes {{ $regDeadline->format('d M Y') }}</div>
+                                                @elseif($reserved)
+                                                    <div class="item"><i class="fi fi-rr-check"></i><strong style="color: var(--accent-c); font-weight: 500">Enrolment Confirmed</strong></div>
+                                                @endif
                                             </div>
                                             <div class="card-footer">
                                                 @php
@@ -4307,9 +4372,9 @@
                                                 </div>
                                                 @endif
 
-                                                <div class="host-country">
+                                                {{-- <div class="host-country">
                                                     <img src="{{ asset('/assets/img/flags/4x3').'/'.strtolower(cn($course,'audienceCountry.iso_3166_2','')).'.svg' }}" class="img-fluid" alt="Flag" data-tooltip="{{ cn($course, 'audienceCountry.name', '') }}" onerror="this.style.display='none';">
-                                                </div>
+                                                </div> --}}
                                                 {{-- @php
                                                     $hasSpeakers = $course->speakers && $course->speakers->isNotEmpty();
                                                 @endphp

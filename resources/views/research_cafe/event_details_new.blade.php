@@ -792,6 +792,7 @@
 .session-user .spk-row{
     border-bottom: none;
     margin-bottom: 0;
+    align-items: end;
 }
 .workshop-page .session-user{
     background: var(--success-soft);
@@ -815,6 +816,9 @@
     margin: -26px -28px 14px;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
+}
+.session-user .spk-row .d-flex .spk-role{
+    margin-top: 1px;
 }
 .event-page .host-sec-title{
     background: var(--primary-soft);
@@ -876,10 +880,12 @@
 .workshop-page .session-user .spk-row .spk-ava{
     background: #2e9e61;
     color: #fff;
+    border-color: var(--success-soft);
 }
 .course-page .session-user .spk-row .spk-ava{
     background: #c0392b;
     color: #fff;
+    border-color: var(--accent-soft);
 }
 .host-row {
 	display: flex;
@@ -1064,6 +1070,7 @@
 .workshop-page.espresso .session-user .spk-row .spk-ava {
     background: #0377e9;
     color: #fff;
+    border-color: #d1e8ff;
 }
 .workshop-page.espresso .req-dot{
     background: #0377e9;
@@ -1114,6 +1121,7 @@
 .workshop-page.double-shot .session-user .spk-row .spk-ava {
     background: #8d6400;
     color: #fff;
+    border-color: #fff1cf;
 }
 .workshop-page.double-shot .req-dot{
     background: #8d6400;
@@ -1164,6 +1172,7 @@
 .workshop-page.cafe-talk .session-user .spk-row .spk-ava {
     background: #006a6a;
     color: #fff;
+    border-color: #e0e4e4;
 }
 .workshop-page.cafe-talk .req-dot{
     background: #006a6a;
@@ -1805,17 +1814,21 @@ course-page
                                                     @endif
                                                 </div>
                                                 <div>
-                                                    <div class="spk-name">
+                                                    <div class="d-flex">
+                                                        <span class="spk-name">
+                                                            @if($eventDetails->host_member_id && $member)
+                                                                {{ $member->first_name }}
+                                                                {{ $member->last_name }}
+                                                            @elseif($eventDetails->host_company_id && $company)
+                                                                {{ $company->name }}
+                                                            @endif
+                                                        </span>
                                                         @if($eventDetails->host_member_id && $member)
-                                                            {{ $member->first_name }}
-                                                            {{ $member->last_name }}
-                                                        @elseif($eventDetails->host_company_id && $company)
-                                                            {{ $company->name }}
+                                                            <span class="spk-role ms-2">{{ $member->designation ?? '' }}</span>
                                                         @endif
                                                     </div>
 
                                                     @if($eventDetails->host_member_id && $member)
-                                                        <div class="spk-role">{{ $member->designation ?? '' }}</div>
                                                         <span class="spk-role">{{ $member->university ?? '' }} &bull; </span>
                                                         <span class="spk-role">{{ optional($member->instituteCountry)->name ?? '' }}</span>
                                                     @endif
