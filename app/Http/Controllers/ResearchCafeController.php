@@ -256,6 +256,7 @@ class ResearchCafeController extends Controller
 
     public function researchAllEvent(Request $request){
 
+        $cafeUser = Auth::guard('researchcafe')->user();
         $now = Carbon::now();
         $startOfWeek = Carbon::now()->startOfWeek();
         $endOfWeek = Carbon::now()->endOfWeek();
@@ -350,12 +351,14 @@ class ResearchCafeController extends Controller
             'todayUpcoming' => $todayUpcoming,
             'thisWeekUpcoming' => $thisWeekUpcoming,
             'countries' => $countries,
+            'cafeUser' => $cafeUser,
         ];
 
         return view('research_cafe.all_event', $data);
     }
 
     public function researchAllCourse(Request $request){
+        $cafeUser = Auth::guard('researchcafe')->user();
         $now = Carbon::now();
         $startOfWeek = Carbon::now()->startOfWeek();
         $endOfWeek = Carbon::now()->endOfWeek();
@@ -450,11 +453,13 @@ class ResearchCafeController extends Controller
             'todayUpcoming' => $todayUpcoming,
             'thisWeekUpcoming' => $thisWeekUpcoming,
             'countries' => $countries,
+            'cafeUser' => $cafeUser,
         ];
         return view('research_cafe.all_course', $data);
     }
 
     public function researchAllWorkshop(Request $request){
+        $cafeUser = Auth::guard('researchcafe')->user();
         $now = Carbon::now();
         $startOfWeek = Carbon::now()->startOfWeek();
         $endOfWeek = Carbon::now()->endOfWeek();
@@ -557,6 +562,7 @@ class ResearchCafeController extends Controller
             'todayUpcoming' => $todayUpcoming,
             'thisWeekUpcoming' => $thisWeekUpcoming,
             'countries' => $countries,
+            'cafeUser' => $cafeUser,
         ];
         return view('research_cafe.all_workshop', $data);
     }
@@ -816,6 +822,7 @@ class ResearchCafeController extends Controller
             'thisWeekUpcoming' => $thisWeekUpcoming,
             'latestEvent' => $latestEvent,
             'hasEventBooked' => $hasEventBooked,
+            'cafeUser' => $cafeUser,
         ];
 
         return view('research_cafe.by_all_event', $data);
@@ -893,6 +900,7 @@ class ResearchCafeController extends Controller
             'thisWeekUpcoming' => $thisWeekUpcoming,
             'latestWorkshop' => $latestWorkshop,
             'hastWorkshopBooked' => $hastWorkshopBooked,
+            'cafeUser' => $cafeUser,
         ];
 
         return view('research_cafe.by_all_workshop', $data);
@@ -963,6 +971,7 @@ class ResearchCafeController extends Controller
             'todayUpcoming' => $todayUpcoming,
             'thisWeekUpcoming' => $thisWeekUpcoming,
             'latestCourse' => $latestCourse,
+            'cafeUser' => $cafeUser,
         ];
 
         return view('research_cafe.by_all_course', $data);

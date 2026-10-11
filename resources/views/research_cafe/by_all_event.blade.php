@@ -546,6 +546,9 @@ font-size: .9rem;
 </style>
 @endpush
 @section('content')
+@php
+    $memberTz = local_tz($cafeUser ?? null);
+@endphp
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="row">
@@ -988,12 +991,14 @@ font-size: .9rem;
                                             @php
                                                 $tz = event_timezone($event->time_zone);
                                                 $now = \Carbon\Carbon::now($tz);
-                                                $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                                $startDateTime = event_session_start($event);
+                                                $endDateTime = event_session_end($event);
                                                 if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
                                                     $endDateTime->addDay(); // handle overnight event
                                                 }
-                                                $isEnded = $now->greaterThan($endDateTime);
+                                                $isEnded = $startDateTime && $endDateTime
+                                                    ? \Carbon\Carbon::now('UTC')->greaterThan($endDateTime->copy()->utc())
+                                                    : false;
 
                                                 $isFree = $event->admission_type === 'free';
                                                 $amount = $event->admission_amount;
@@ -1005,8 +1010,8 @@ font-size: .9rem;
                                             @endphp
                                             <div class="thumb-badges">
                                                 <div class="date-badge">
-                                                    {{ $startDateTime->format('d M Y') }}
-                                                    <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }}  – {{ $endDateTime->format('g:i A') }}</span>
+                                                    {{ $startDateTime ? $startDateTime->format('d M Y') : '' }}
+                                                    <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->format('D') : '' }} · {{ $startDateTime ? $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') : '' }}</span>
                                                 </div>
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">
@@ -1042,7 +1047,7 @@ font-size: .9rem;
                                                 <div class="item"><i class="fi fi-rr-stats"></i><strong>Duration</strong>
                                                     @if($isEnded)
                                                         Expired
-                                                    @else
+                                                    @elseif($startDateTime && $endDateTime)
                                                         @php
                                                             $duration = $startDateTime->diff($endDateTime);
                                                             $hours = $duration->h;
@@ -1053,11 +1058,11 @@ font-size: .9rem;
                                                         {{ $hourLabel . $minuteLabel }}
                                                     @endif
                                                 </div>
+                                                @if(!empty($regDeadline))
                                                 <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong>
-                                                    @if(!empty($regDeadline))
-                                                       Closes {{ $regDeadline->format('d M Y') }}
-                                                    @endif
+                                                    Closes {{ $regDeadline->copy()->setTimezone($memberTz)->format('d M Y') }}
                                                 </div>
+                                                @endif
                                             </div>
                                             <div class="card-footer">
                                                 @php

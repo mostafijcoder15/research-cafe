@@ -1922,7 +1922,16 @@
                                         <div class="col-md-5">
                                             <div class="spk-row">
                                                 <div class="spk-ava">
-                                                    {{ $firstInitial }}{{ $lastInitial }}
+                                                    @php
+                                                        $host_photo = optional($workshopDetails->hostMember)->profile_photo;
+                                                    @endphp
+                                                    @if($workshopDetails->host_type === 'member')
+                                                        @if($host_photo)
+                                                            <img src="{{tmp_aws_media($host_photo) }}" class="img-fluid" alt="Logo">
+                                                        @else
+                                                            {{ $firstInitial }}{{ $lastInitial }}
+                                                        @endif
+                                                    @endif
                                                 </div>
                                                 <div>
                                                     <a href="{{ url('admin/member-profile')}}/{{$member->id}}" class="spk-name hov_clr">{{ $member->first_name ?? '' }} {{ $member->last_name ?? '' }}</a>

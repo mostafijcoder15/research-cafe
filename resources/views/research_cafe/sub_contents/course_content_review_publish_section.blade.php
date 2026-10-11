@@ -173,30 +173,35 @@
                     </div>
                 </div>
                 <div class="review-divider"></div>
+                @php
+                    $sessionStart = event_session_start($editCourse);
+                    $sessionEnd = event_session_end($editCourse);
+                    $regDeadlineAt = event_registration_deadline($editCourse);
+                @endphp
                 <div class="row g-3 mb-3">
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">Start Date</div>
-                        <div class="review-meta-val-lg">{{ $editCourse->start_date ? \Carbon\Carbon::parse($editCourse->start_date)->format('d M Y') : '' }}</div>
+                        <div class="review-meta-val-lg">{{ $sessionStart ? $sessionStart->format('d M Y') : '' }}</div>
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">Start Time</div>
-                        <div class="review-meta-val-lg">{{ $editCourse->start_date ? \Carbon\Carbon::parse($editCourse->start_date)->setTimezone('UTC')->format('H:i A') : '' }}</div>
+                        <div class="review-meta-val-lg">{{ $sessionStart ? $sessionStart->format('h:i A') : '' }}</div>
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">End Date</div>
-                        <div class="review-meta-val-lg">{{ $editCourse->end_date ? \Carbon\Carbon::parse($editCourse->end_date)->format('d M Y') : '' }}</div>
+                        <div class="review-meta-val-lg">{{ $sessionEnd ? $sessionEnd->format('d M Y') : '' }}</div>
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="review-meta-key">End Time</div>
-                        <div class="review-meta-val-lg">{{ $editCourse->end_date ? \Carbon\Carbon::parse($editCourse->end_date)->setTimezone('UTC')->format('H:i A') : '' }}</div>
+                        <div class="review-meta-val-lg">{{ $sessionEnd ? $sessionEnd->format('h:i A') : '' }}</div>
                     </div>
                 </div>
                 <div class="review-divider"></div>
                 <div class="row g-3 mb-3">
-                    @if(isset($editCourse->registration_deadline) && $editCourse->registration_deadline != '')
+                    @if($regDeadlineAt)
                         <div class="col-md-3">
                             <div class="review-meta-key">Reg. Deadline</div>
-                            <div class="review-meta-val-lg">{{ \Carbon\Carbon::parse($editCourse->registration_deadline)->format('d M Y')  }} . {{ \Carbon\Carbon::parse($editCourse->registration_deadline)->setTimezone('UTC')->format('H:i A') }}</div>
+                            <div class="review-meta-val-lg">{{ $regDeadlineAt->format('d M Y') }} . {{ $regDeadlineAt->format('h:i A') }}</div>
                         </div>
                     @endif
                     @if(isset($editCourse->time_zone) && $editCourse->time_zone != '')
@@ -356,9 +361,9 @@
                     @foreach($editCourse->sessions as $sns)
                         <div class="review-agenda-item">
                             <div class="gen-bdg-bold">
-                                {{ \Carbon\Carbon::parse($sns->start_time )->format('h:i A') }}
+                                {{ !empty($sns->start_time) ? \Carbon\Carbon::parse($sns->start_time)->format('h:i A') : '' }}
                                  -
-                                {{ \Carbon\Carbon::parse($sns->end_time )->format('h:i A') }}
+                                {{ !empty($sns->end_time) ? \Carbon\Carbon::parse($sns->end_time)->format('h:i A') : '' }}
                             </div>
                             <div>
                                 <div class="review-agenda-title">{{ $sns->session}}</div>
@@ -534,16 +539,19 @@
                 <div class="snapshot-row"><span class="snapshot-label">Date</span><span class="snapshot-val">{{ $editCourse->start_date ?  date('d M Y', strtotime($editCourse->start_date)) : ''}}</span></div>
                 <div class="snapshot-row"><span class="snapshot-label">Duration</span>
                     @php
-                        $tz = 'UTC';
-                        $now = \Carbon\Carbon::now($tz);
-                        $start = \Carbon\Carbon::parse($editCourse->start_date, $tz);
-                        $end = \Carbon\Carbon::parse($editCourse->end_date, $tz);
-                        $isEnded = $now->greaterThan($end);
+                        $start = event_session_start($editCourse);
+                        $end = event_session_end($editCourse);
+                        if ($start && $end && $end->lessThan($start)) {
+                            $end->addDay(); // handle overnight event
+                        }
+                        $isEnded = $start && $end
+                            ? \Carbon\Carbon::now('UTC')->greaterThan($end->copy()->utc())
+                            : false;
                     @endphp
 
                     @if($isEnded)
                         <span class="snapshot-val">Expired</span>
-                    @else
+                    @elseif($start && $end)
                         @php
                             $duration = $start->diff($end);
                             $hours    = $duration->h;

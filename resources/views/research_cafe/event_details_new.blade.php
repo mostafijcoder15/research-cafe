@@ -1961,7 +1961,9 @@ course-page
                                         </div>
                                     @elseif(!empty($eventDetails->registration_deadline) && !$is_booked)
                                         @php
-                                            $regDeadlineAt = $deadlineInEventTz ?? \Carbon\Carbon::parse($eventDetails->registration_deadline);
+                                            $regDeadlineAt = ($deadlineInEventTz ?? \Carbon\Carbon::parse($eventDetails->registration_deadline, event_timezone($eventDetails->time_zone ?? null)))
+                                                ->copy()
+                                                ->setTimezone($memberTz ?? local_tz($cafeUser ?? null));
                                         @endphp
                                         @if($registrationClosed)
                                         <div class="info-item">

@@ -1942,7 +1942,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Registration Closes </div>
                                                     <span class="bold-line-sm">
-                                                        {{$deadline->format('d M Y')}}, {{ $deadline->format('g:i A') }}
+                                                        {{ $deadline->copy()->setTimezone($memberTz)->format('d M Y, g:i A') }}
                                                         @if($workDaysLeft > 0)
                                                             <div class="text-success">{{ $workDaysLeft }} days left</div>
                                                         @elseif($workDaysLeft == 0)
@@ -2303,7 +2303,7 @@
                                                     </div>
                                                 @endif --}}
                                                 @if(!empty($regDeadline) && !$is_booked)
-                                                    <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes {{ $regDeadline->format('d M Y') }}</div>
+                                                    <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes {{ $regDeadline->copy()->setTimezone($memberTz)->format('d M Y') }}</div>
                                                 @elseif($reserved)
                                                    <div class="item"><i class="fi fi-rr-check"></i><strong style="color: var(--success); font-weight: 500">Registration Confirmed</strong></div>
                                                 @endif
@@ -2632,7 +2632,7 @@
                                             <div class="flex-info">
                                                 <div class="flex-label">Registration Closes </div>
                                                 <span class="bold-line-sm">
-                                                    {{ $deadlineDate->format('d M Y, g:i A') }}
+                                                    {{ $deadlineDate->copy()->setTimezone($memberTz)->format('d M Y, g:i A') }}
                                                     @if($daysLeft > 0)
                                                         <div class="text-success">{{ $daysLeft }} days left</div>
                                                     @elseif($daysLeft == 0)
@@ -2659,6 +2659,12 @@
                                                 5 => 'Academic Faculty',
                                                 6 => 'Research Professional',
                                             ];
+                                            $selectedAudienceIds = $latestEvent->audiences
+                                                ->pluck('audience')
+                                                ->map(fn ($id) => (int) $id)
+                                                ->unique()
+                                                ->all();
+                                            $isAllAudience = empty(array_diff(array_keys($audienceList), $selectedAudienceIds));
                                         @endphp
                                         <div class="flex-box">
                                             <div class="flex-icon">
@@ -2667,12 +2673,16 @@
                                             <div class="flex-info">
                                                 <div class="flex-label">Suitable for </div>
                                                 <div class="bold-line-sm">
-                                                    {{
-                                                        $latestEvent->audiences
-                                                            ->pluck('audience')
-                                                            ->map(fn ($id) => $audienceList[$id] ?? '')
-                                                            ->implode(', ')
-                                                    }}
+                                                    @if($isAllAudience)
+                                                        All Members
+                                                    @else
+                                                        {{
+                                                            collect($selectedAudienceIds)
+                                                                ->map(fn ($id) => $audienceList[$id] ?? '')
+                                                                ->filter()
+                                                                ->implode(', ')
+                                                        }}
+                                                    @endif
                                                 </div>
                                             </div>
                                         </div>
@@ -2824,18 +2834,20 @@
                                     @endphp
 
                                     <div class="col d-flex justify-content-end align-items-center gap-3">
+                                        @if($maxCapacity > 0)
                                         <span class="gen-badge {{ $isFull ? 'gray' : 'red' }} for-seats">
                                             <i class="fi fi-rr-ticket"></i>
                                             @if($isFull)
                                                 Full · Seats Available {{ $maxCapacity }}
                                             @else
-                                                @if($showLimited)
-                                                    {{ $remaining }} Seats remaining
-                                                @endif
+                                                {{-- @if($showLimited) --}}
+                                                    {{-- {{ $remaining }} Seats remaining --}}
+                                                {{-- @endif --}}
                                                 Seats Available {{ $maxCapacity }}
                                             @endif
                                         </span>
-                                        <span class="gen-badge">Live Q&amp;A</span>
+                                        @endif
+                                        {{-- <span class="gen-badge">Live Q&amp;A</span> --}}
 
                                         {{-- <a href="{{ $isFull ? 'javascript:void(0)' : url('reserve-a-seat-new') . '/' . $latestEvent->id }}">
                                             <button class="btn-rc btn-rc-primary {{ $isFull ? 'pointer-events-none opacity-50' : '' }}">
@@ -3084,7 +3096,7 @@
                                                 @endphp
                                                 <div class="item">
                                                     <i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes
-                                                    {{ $deadlineDate->format('d M Y')}}
+                                                    {{ $deadlineDate->copy()->setTimezone($memberTz)->format('d M Y') }}
                                                 </div>
                                             @elseif($reserved)
                                                 <div class="item"><i class="fi fi-rr-check"></i><strong style="    color: var(--primary); font-weight: 500;">Registration Confirmed</strong></div> 
@@ -3364,7 +3376,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Registration Closes </div>
                                                     <span class="bold-line-sm">
-                                                        {{$deadline->format('d M Y')}}, {{ $deadline->format('g:i A') }}
+                                                        {{ $deadline->copy()->setTimezone($memberTz)->format('d M Y, g:i A') }}
                                                         @if($workDaysLeft > 0)
                                                             <div class="text-success">{{ $workDaysLeft }} days left</div>
                                                         @elseif($workDaysLeft == 0)
@@ -3704,7 +3716,7 @@
                                                     </div>
                                                 @endif --}}
                                                 @if(!empty($regDeadline) && !$is_booked)
-                                                    <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes {{ $regDeadline->format('d M Y') }}</div>
+                                                    <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong> Closes {{ $regDeadline->copy()->setTimezone($memberTz)->format('d M Y') }}</div>
                                                 @elseif($reserved)
                                                    <div class="item"><i class="fi fi-rr-check"></i><strong style="color: var(--success); font-weight: 500">Registration Confirmed</strong></div>
                                                 @endif
@@ -3977,7 +3989,7 @@
                                                     <div class="flex-info">
                                                         <div class="flex-label">Enrolment Closes </div>
                                                         <span class="bold-line-sm">
-                                                            {{ $deadline->format('d M Y , g:i A') }}
+                                                            {{ $deadline->copy()->setTimezone($memberTz)->format('d M Y, g:i A') }}
                                                             @if($courseDaysLeft > 0)
                                                                 <div class="text-success">{{ $courseDaysLeft }} days left</div>
                                                             @elseif($courseDaysLeft == 0)
@@ -4317,7 +4329,7 @@
                                                     </div>
                                                 @endif --}}
                                                 @if(!empty($regDeadline) && !$is_booked)
-                                                    <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong>Closes {{ $regDeadline->format('d M Y') }}</div>
+                                                    <div class="item"><i class="fi fi-rr-clock"></i><strong>Enrolment </strong>Closes {{ $regDeadline->copy()->setTimezone($memberTz)->format('d M Y') }}</div>
                                                 @elseif($reserved)
                                                     <div class="item"><i class="fi fi-rr-check"></i><strong style="color: var(--accent-c); font-weight: 500">Enrolment Confirmed</strong></div>
                                                 @endif

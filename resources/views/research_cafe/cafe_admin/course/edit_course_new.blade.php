@@ -2353,8 +2353,8 @@ textarea {
                                     <div class="form-group col-md-4 mb-2">
                                         <label class="form-label">Language<span class="hint">Press Enter to add</span></label>
                                         <div class="tag-input-wrap" id="p1-lang">
-                                            <div class="tag">English <span class="tag-x" onclick="this.closest('.tag').remove()">×</span></div>
                                             <input class="tag-input" class="form-control" placeholder="Add language…" onkeydown="addTagLanguage(event,'p1-lang')"/>
+                                            <div id="language-hidden"></div>
                                         </div>
                                     </div>
                                     <div class="form-group col-md-4 mb-2">

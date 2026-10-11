@@ -510,7 +510,7 @@ font-size: .9rem;
                         </div>
                         <div class="row mt-3">
                             <div class="col-md-12 text-end">
-                                <a href="{{ route('cafe-all-workshop') }}" class="btn gen_btn_cl ref_button"><i class="fi fi-rr-refresh"></i></a>
+                                <a href="{{ route('cafe-all-workshop-by-session-type') }}" class="btn gen_btn_cl ref_button"><i class="fi fi-rr-refresh"></i></a>
                                 <button type="button" class="btn gen_btn search_button">Search</button>
                             </div>
                         </div>
@@ -549,12 +549,14 @@ font-size: .9rem;
                                             @php
                                                 $tz = event_timezone($event->time_zone);
                                                 $now = \Carbon\Carbon::now($tz);
-                                                $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                                $startDateTime = event_session_start($event);
+                                                $endDateTime = event_session_end($event);
                                                 if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
                                                     $endDateTime->addDay(); // handle overnight event
                                                 }
-                                                $isEnded = $now->greaterThan($endDateTime);
+                                                $isEnded = $startDateTime && $endDateTime
+                                                    ? \Carbon\Carbon::now('UTC')->greaterThan($endDateTime->copy()->utc())
+                                                    : false;
 
                                                 $isFree = $event->admission_type === 'free';
                                                 $amount = $event->admission_amount;
@@ -565,8 +567,8 @@ font-size: .9rem;
                                                 $regDeadline = event_registration_deadline($event);
                                             @endphp
                                             <div class="date-badge">
-                                                {{ $startDateTime->format('d M Y') }}
-                                                <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->format('g:i A') }}  – {{ $endDateTime->format('g:i A') }}</span>
+                                                {{ $startDateTime ? $startDateTime->format('d M Y') : '' }}
+                                                <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->format('D') : '' }} · {{ $startDateTime ? $startDateTime->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->format('h:i A') : '' }}</span>
                                             </div>
                                         </div>
                                         <div class="card-body">
@@ -647,11 +649,11 @@ font-size: .9rem;
                                                     </div>
                                                 @endif --}}
                                                 
+                                                @if(!empty($regDeadline))
                                                 <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong>
-                                                    @if(!empty($regDeadline))
-                                                        Closes {{ $regDeadline->format('d M Y') }}
-                                                    @endif
+                                                    Closes {{ $regDeadline->format('d M Y') }}
                                                 </div>
+                                                @endif
                                             </div>
                                             <div class="card-footer">
                                                 @php
@@ -794,9 +796,16 @@ $(document).ready(function () {
         if (admissionType) params.set('admission_type', admissionType);
         if (audienceCountry) params.set('audience_country', audienceCountry);
 
-        var baseUrl = @json(route('cafe-all-workshop'));
+        var baseUrl = @json(route('cafe-all-workshop-by-session-type'));
         var query = params.toString();
         window.location.href = query ? baseUrl + '?' + query : baseUrl;
+    });
+
+    $('#search_text').on('keydown', function (e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            $('.search_button').trigger('click');
+        }
     });
 });
 </script>
