@@ -350,6 +350,9 @@
 	font-size: 13px;
 	font-weight: 500;
 	color: #4e4b6e;
+    display: block;
+    padding-left: 6.5rem;
+    text-indent: -6.5rem;
 }
 .audience-flex-box .meta-item strong {
 	font-weight: 500;
@@ -358,8 +361,9 @@
 .audience-flex-box .meta-item i {
 	color: var(--primary);
 	font-size: 14px;
-	line-height: 1;
-    margin-top: 2px;
+	margin-right: 4px;
+    top: 1px;
+    position: relative;
 }
 
 .sec-label::before{
@@ -1637,7 +1641,7 @@ course-page
                             </div>
                             <div class="about-bottom">
                                 <div class="row">
-                                    <div class="col-md-8">
+                                    <div class="col-md-12">
                                         @if($eventDetails->audiences && $eventDetails->audiences->isNotEmpty())
                                         <div class="audience-flex-box">
                                             <div class="meta-row">
@@ -1661,9 +1665,6 @@ course-page
                                             </div>
                                         </div>
                                         @endif
-                                    </div>
-                                    <div class="col-md-4">
-
                                     </div>
                                 </div>
                             </div>
