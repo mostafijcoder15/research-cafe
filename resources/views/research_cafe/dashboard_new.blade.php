@@ -2388,6 +2388,19 @@
                 </div>
                 
                 <!-- Featured Event -->
+                <div class="row">
+                    <div class="col-md-10 pe-0">
+                        <div class="sec-label">Research Skill Development — Events</div>
+                    </div>
+                    @if($upcomingEvents->count() > 3)
+                        <div class="col-md-2">
+                            <a href="{{ url('/all-event') }}" class="view-all">
+                                View All
+                                <i class="fi fi-rr-angle-small-right"></i>
+                            </a>
+                        </div>
+                    @endif
+                </div>
                 @if($latestEvent && !empty($latestEvent))
                     <div class="featured-section mb-4">
                         @php
@@ -2921,19 +2934,6 @@
                 <!-- Upcoming Events -->
                 @if($upcomingEvents->count() > 0)
                 <div class="upcoming-section event mb-4">
-                    <div class="row">
-                        <div class="col-md-10 pe-0">
-                            <div class="sec-label">Upcoming Events</div>
-                        </div>
-                        @if($upcomingEvents->count() > 3)
-                            <div class="col-md-2">
-                                <a href="{{ url('/all-event') }}" class="view-all">
-                                    View All
-                                    <i class="fi fi-rr-angle-small-right"></i>
-                                </a>
-                            </div>
-                        @endif
-                    </div>
                     <div class="row g-3">
                         <!-- Card 1 -->
                         @forelse($upcomingEvents->take(3) as $event)
