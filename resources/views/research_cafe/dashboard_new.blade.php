@@ -2211,8 +2211,8 @@
                                                 }
                                             @endphp
                                             <div class="date-badge">
-                                                {{ $startDateTime ? $startDateTime->format('d M Y') : '' }}
-                                                <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->format('D') : '' }} · {{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->setTimezone($memberTz)->format('h:i A') : '' }} </span>
+                                                {{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('d M Y') : '' }}
+                                                <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('D') : '' }} · {{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->setTimezone($memberTz)->format('h:i A') : '' }} </span>
                                             </div>
                                         </div>
                                         <div class="card-body">
@@ -2960,8 +2960,8 @@
                                         @php
                                             $tz = event_timezone($event->time_zone);
                                             $now = \Carbon\Carbon::now($tz);
-                                            $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-                                            $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+                                            $startDateTime = event_session_start($event);
+                                            $endDateTime = event_session_end($event);
                                             if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
                                                 $endDateTime->addDay(); // handle overnight event
                                             }
@@ -2991,8 +2991,8 @@
                                             }
                                         @endphp
                                         <div class="date-badge">
-                                            {{ $startDateTime->format('d M Y') }}
-                                            <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}</span>
+                                            {{ $startDateTime->setTimezone($memberTz)->format('d M Y') }}
+                                            <span class="date-badge-sub">{{ $startDateTime->setTimezone($memberTz)->format('D') }} · {{ $startDateTime->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->setTimezone($memberTz)->format('h:i A') }}</span>
                                         </div>
                                         
                                         {{-- <div class="thumb-format">
@@ -3227,8 +3227,8 @@
                             @php
                                 $tz = event_timezone($latestWorkshop->time_zone);
                                 $now = \Carbon\Carbon::now($tz);
-                                $startDateTime = \Carbon\Carbon::parse($latestWorkshop->start_date, $tz);
-                                $endDateTime = \Carbon\Carbon::parse($latestWorkshop->end_date, $tz);
+                                $startDateTime = event_session_start($latestWorkshop);
+                                $endDateTime = event_session_end($latestWorkshop);
                                 if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
                                     $endDateTime->addDay(); // handle overnight event
                                 } 
@@ -3306,7 +3306,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Date </div>
                                                     <span class="bold-line-sm">
-                                                        {{ $startDateTime->format('d M Y') }}
+                                                        {{ $startDateTime->setTimezone($memberTz)->format('d M Y') }}
                                                     </span>
                                                 </div>
                                             </div>
@@ -3597,8 +3597,8 @@
                                             @php
                                                 $tz = event_timezone($workshop->time_zone);
                                                 $now = \Carbon\Carbon::now($tz);
-                                                $startDateTime = \Carbon\Carbon::parse($workshop->start_date, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($workshop->end_date, $tz);
+                                                $startDateTime = event_session_start($workshop);
+                                                $endDateTime = event_session_end($workshop);
                                                 if($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
                                                     $endDateTime->addDay(); // handle overnight event
                                                 }
@@ -3633,8 +3633,8 @@
                                                 }
                                             @endphp
                                             <div class="date-badge">
-                                                {{ $startDateTime->format('d M Y') }}
-                                                <span class="date-badge-sub">{{ $startDateTime->format('D') }} · {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}</span>
+                                                {{ $startDateTime->setTimezone($memberTz)->format('d M Y') }}
+                                                <span class="date-badge-sub">{{ $startDateTime->setTimezone($memberTz)->format('D') }} · {{ $startDateTime->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->setTimezone($memberTz)->format('h:i A') }}</span>
                                             </div>
                                         </div>
                                         <div class="card-body">
@@ -3863,8 +3863,8 @@
                             @php
                                 $tz = event_timezone($latestCourse->time_zone);
                                 $now = \Carbon\Carbon::now($tz);
-                                $startDateTime = \Carbon\Carbon::parse($latestCourse->start_date, $tz);
-                                $endDateTime = \Carbon\Carbon::parse($latestCourse->end_date, $tz);
+                                $startDateTime = event_session_start($latestCourse);
+                                $endDateTime = event_session_end($latestCourse);
                                 if($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
                                     $endDateTime->addDay(); // handle overnight event
                                 } 
@@ -3935,7 +3935,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Date </div>
                                                     <span class="bold-line-sm">
-                                                        {{ $startDateTime->format('d M Y')}}
+                                                        {{ $startDateTime->setTimezone($memberTz)->format('d M Y')}}
                                                     </span>
                                                 </div>
                                             </div>
@@ -3989,7 +3989,7 @@
                                                     <div class="flex-info">
                                                         <div class="flex-label">Enrolment Closes </div>
                                                         <span class="bold-line-sm">
-                                                            {{ $deadline->copy()->setTimezone($memberTz)->format('d M Y, g:i A') }}
+                                                            {{ $deadline->copy()->setTimezone($memberTz)->format('d M Y, h:i A') }}
                                                             @if($courseDaysLeft > 0)
                                                                 <div class="text-success">{{ $courseDaysLeft }} days left</div>
                                                             @elseif($courseDaysLeft == 0)
@@ -4207,8 +4207,8 @@
                                             @php
                                                 $tz = event_timezone($course->time_zone);
                                                 $now = \Carbon\Carbon::now($tz);
-                                                $startDateTime = \Carbon\Carbon::parse($course->start_date, $tz);
-                                                $endDateTime = \Carbon\Carbon::parse($course->end_date, $tz);
+                                                $startDateTime = event_session_start($course);
+                                                $endDateTime = event_session_end($course);
 
                                                 if($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
                                                     $endDateTime->addDay(); // handle overnight event
@@ -4247,9 +4247,9 @@
                                                 }
                                             @endphp
                                             <div class="date-badge">
-                                                {{ $startDateTime->format('d M Y') }}
+                                                {{ $startDateTime->setTimezone($memberTz)->format('d M Y') }}
                                                 <span class="date-badge-sub">
-                                                    {{ $startDateTime->format('D') }} · {{ $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') }}
+                                                    {{ $startDateTime->setTimezone($memberTz)->format('D') }} · {{ $startDateTime->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->setTimezone($memberTz)->format('h:i A') }}
                                                 </span>
                                             </div>
                                         </div>

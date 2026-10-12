@@ -1620,7 +1620,7 @@
                                     </div>
                                     <div>
                                         <div class="stat-label mt-0">Date</div>
-                                        <div class="hero-stat-val">{{ $sessionStart ? $sessionStart->format('d M Y') : ($startAdminLocal ? $startAdminLocal->format('d M Y') : '') }}</div>
+                                        <div class="hero-stat-val">{{ $sessionStart ? $sessionStart->setTimezone($adminTz)->format('d M Y') : ($startAdminLocal ? $startAdminLocal->format('d M Y') : '') }}</div>
                                     </div>
                                 </div>
                             </div>
