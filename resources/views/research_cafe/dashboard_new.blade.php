@@ -2212,7 +2212,7 @@
                                             @endphp
                                             <div class="date-badge">
                                                 {{ $startDateTime ? $startDateTime->format('d M Y') : '' }}
-                                                <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->format('D') : '' }} · {{ $startDateTime ? $startDateTime->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->format('h:i A') : '' }} · {{ format_event_timezone_label($workshop->time_zone) }}</span>
+                                                <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->format('D') : '' }} · {{ $startDateTime ? $startDateTime->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->format('h:i A') : '' }} </span>
                                             </div>
                                         </div>
                                         <div class="card-body">
