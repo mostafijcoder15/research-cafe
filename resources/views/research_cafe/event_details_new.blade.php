@@ -1181,6 +1181,11 @@
 .workshop-page.cafe-talk .req-dot{
     background: #006a6a;
 }
+.back-btn .fi {
+    top: 2px;
+    position: relative;
+    margin-right: 6px;
+}
 </style>
 @endpush
 @section('content')
@@ -1211,7 +1216,7 @@ course-page
 
                 $contentType = $create_type[$eventDetails->create_type] ?? 'Event';
             @endphp
-            <div class="col-md-12">
+            <div class="col-md-9">
                 <nav aria-label="breadcrumb" class="d-inline-block">
                     <ul class="breadcrumb rounded p-0 mb-4">
                         @php
@@ -1228,6 +1233,23 @@ course-page
                         <li class="breadcrumb-item active" aria-current="page">{{$contentType}} Details</li>
                     </ul>
                 </nav>
+            </div>
+            <div class="col-md-3 text-end">
+                @if($eventDetails->create_type=="event")
+                    <a href="{{ url('all-event') }}" class="btn-rc-light back-btn"><i class="fi fi-rr-arrow-small-left"></i>Back to List</a>
+                @elseif($eventDetails->create_type=="workshop")
+                    @if($eventDetails->session_type == "espresso")
+                        <a href="{{ url('all-workshop-by-session-type') }}" class="btn-rc-light back-btn"><i class="fi fi-rr-arrow-small-left"></i>Back to List</a>
+                    @elseif($eventDetails->session_type == "double_shot")
+                        <a href="{{ url('all-workshop-by-session-type') }}" class="btn-rc-light back-btn"><i class="fi fi-rr-arrow-small-left"></i>Back to List</a>
+                    @elseif($eventDetails->session_type == "cafe_talk")
+                        <a href="{{ url('all-workshop-by-session-type') }}" class="btn-rc-light back-btn"><i class="fi fi-rr-arrow-small-left"></i>Back to List</a>
+                    @else
+                        <a href="{{ url('all-workshop') }}" class="btn-rc-light back-btn"><i class="fi fi-rr-arrow-small-left"></i>Back to List</a>
+                    @endif
+                @elseif($eventDetails->create_type=="course")
+                    <a href="{{ url('all-course') }}" class="btn-rc-light back-btn"><i class="fi fi-rr-arrow-small-left"></i>Back to List</a>
+                @endif
             </div>
             <div class="col-md-12">
 
