@@ -1872,7 +1872,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Date </div>
                                                     <span class="bold-line-sm">
-                                                        {{ $startDateTime ? $startDateTime->format('d M Y') : '' }}
+                                                        {{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('d M Y') : '' }}
                                                     </span>
                                                 </div>
                                             </div>
@@ -1883,7 +1883,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Time &amp; Duration </div>
                                                     <span class="bold-line-sm">
-                                                        {{ $startDateTime ? $startDateTime->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->format('h:i A') : '' }} 
+                                                        {{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->setTimezone($memberTz)->format('h:i A') : '' }} 
                    
                                                         @php
                                                             $duration = ($startDateTime && $endDateTime) ? $startDateTime->diff($endDateTime) : null;
@@ -1942,7 +1942,7 @@
                                                 <div class="flex-info">
                                                     <div class="flex-label">Registration Closes </div>
                                                     <span class="bold-line-sm">
-                                                        {{ $deadline->copy()->setTimezone($memberTz)->format('d M Y, g:i A') }}
+                                                        {{ $deadline->copy()->setTimezone($memberTz)->format('d M Y, h:i A') }}
                                                         @if($workDaysLeft > 0)
                                                             <div class="text-success">{{ $workDaysLeft }} days left</div>
                                                         @elseif($workDaysLeft == 0)
@@ -2212,7 +2212,7 @@
                                             @endphp
                                             <div class="date-badge">
                                                 {{ $startDateTime ? $startDateTime->format('d M Y') : '' }}
-                                                <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->format('D') : '' }} · {{ $startDateTime ? $startDateTime->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->format('h:i A') : '' }} </span>
+                                                <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->format('D') : '' }} · {{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->setTimezone($memberTz)->format('h:i A') : '' }} </span>
                                             </div>
                                         </div>
                                         <div class="card-body">
@@ -2535,8 +2535,8 @@
                                                     @php
                                                         $tz = event_timezone($latestEvent->time_zone);
                                                         $now = \Carbon\Carbon::now($tz);
-                                                        $startDateTime = \Carbon\Carbon::parse($latestEvent->start_date , $tz);
-                                                        $endDateTime = \Carbon\Carbon::parse($latestEvent->end_date, $tz);
+                                                        $startDateTime =event_session_start($latestEvent);
+                                                        $endDateTime = event_session_end($latestEvent);
                                                         $isEnded = $now->greaterThan($endDateTime);
                                                         $duration = $startDateTime->diff($endDateTime);
                                                     @endphp
@@ -2645,7 +2645,7 @@
                                             <div class="flex-info">
                                                 <div class="flex-label">Registration Closes </div>
                                                 <span class="bold-line-sm">
-                                                    {{ $deadlineDate->copy()->setTimezone($memberTz)->format('d M Y, g:i A') }}
+                                                    {{ $deadlineDate->copy()->setTimezone($memberTz)->format('d M Y, h:i A') }}
                                                     @if($daysLeft > 0)
                                                         <div class="text-success">{{ $daysLeft }} days left</div>
                                                     @elseif($daysLeft == 0)
