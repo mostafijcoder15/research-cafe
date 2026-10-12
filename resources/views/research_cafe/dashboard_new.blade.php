@@ -1759,7 +1759,7 @@
                                 <div class="col-md-2">
                                     <a href="{{ url('/all-workshop-by-session-type') }}" class="view-all">
                                         View All
-                                        <span class="count">{{ $upcomingWorkshopSession->count() }}</span>
+                                        <span class="count">{{ $upcomingWorkshopSession->count() + ($latestWorkshopSession ? 1 : 0) }}</span>
                                         <i class="fi fi-rr-angle-small-right"></i>
                                     </a>
                                 </div>
@@ -2412,7 +2412,7 @@
                         <div class="col-md-2">
                             <a href="{{ url('/all-event') }}" class="view-all">
                                 View All
-                                <span class="count">{{ $upcomingEvents->count() }}</span>
+                                <span class="count">{{ $upcomingEvents->count() + ($latestEvent ? 1 : 0) }}</span>
                                 <i class="fi fi-rr-angle-small-right"></i>
                             </a>
                         </div>
@@ -3220,7 +3220,7 @@
                                 <div class="col-md-2">
                                     <a href="{{ url('/all-workshop') }}" class="view-all">
                                         View All
-                                        <span class="count">{{ $upcomingWorkshop->count() }}</span>
+                                        <span class="count">{{ $upcomingWorkshop->count() + ($latestWorkshop ? 1 : 0) }}</span>
                                         <i class="fi fi-rr-angle-small-right"></i>
                                     </a>
                                 </div>
@@ -3856,7 +3856,7 @@
                                 <div class="col-md-2">
                                     <a href="{{ url('/all-course') }}" class="view-all">
                                         View All
-                                        <span class="count">{{ $upcomingCourse->count() }}</span>
+                                        <span class="count">{{ $upcomingCourse->count() + ($latestCourse ? 1 : 0) }}</span>
                                         <i class="fi fi-rr-angle-small-right"></i>
                                     </a>
                                 </div>
