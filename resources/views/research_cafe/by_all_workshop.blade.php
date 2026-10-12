@@ -550,8 +550,8 @@ font-size: .9rem;
                         @php
                             $tz = event_timezone($latestWorkshop->time_zone);
                             $now = \Carbon\Carbon::now($tz);
-                            $startDateTime = \Carbon\Carbon::parse($latestWorkshop->start_date, $tz);
-                            $endDateTime = \Carbon\Carbon::parse($latestWorkshop->end_date, $tz);
+                            $startDateTime = event_session_start($latestWorkshop);
+                            $endDateTime = event_session_end($latestWorkshop);
                             if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
                                 $endDateTime->addDay(); // handle overnight event
                             }
@@ -616,7 +616,7 @@ font-size: .9rem;
                                             <div class="flex-info">
                                                 <div class="flex-label">Date </div>
                                                 <span class="bold-line-sm">
-                                                    {{ $startDateTime->format('d M Y') }}
+                                                    {{ $startDateTime->setTimezone($memberTz)->format('d M Y') }}
                                                 </span>
                                             </div>
                                         </div>
@@ -627,7 +627,7 @@ font-size: .9rem;
                                             <div class="flex-info">
                                                 <div class="flex-label">Time &amp; Duration </div>
                                                 <span class="bold-line-sm">
-                                                    {{ $startDateTime->format('g:i A') }} – {{ $endDateTime->format('g:i A') }}
+                                                    {{ $startDateTime->setTimezone($memberTz)->format('h:i A') }} – {{ $endDateTime->setTimezone($memberTz)->format('h:i A') }}
                                                     @php
                                                         $hours = $duration->h;
                                                         $minutes = $duration->i;
@@ -665,7 +665,7 @@ font-size: .9rem;
                                             <div class="flex-info">
                                                 <div class="flex-label">Registration Closes </div>
                                                 <span class="bold-line-sm">
-                                                    {{$deadline->format('d M Y')}}, {{ $deadline->format('g:i A') }}
+                                                    {{$deadline->setTimezone($memberTz)->format('d M Y')}}, {{ $deadline->setTimezone($memberTz)->format('h:i A') }}
                                                     @if($workDaysLeft > 0)
                                                         <span class="text-success">({{ $workDaysLeft }} days left)</span>
                                                     @elseif($workDaysLeft == 0)
@@ -913,8 +913,8 @@ font-size: .9rem;
                                             @endphp
                                             <div class="thumb-badges">
                                                 <div class="date-badge">
-                                                    {{ $startDateTime ? $startDateTime->format('d M Y') : '' }}
-                                                    <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->format('D') : '' }} · {{ $startDateTime ? $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') : '' }}</span>
+                                                    {{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('d M Y') : '' }}
+                                                    <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('D') : '' }} · {{ $startDateTime ? $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') : '' }}</span>
                                                 </div>
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">

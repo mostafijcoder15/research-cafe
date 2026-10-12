@@ -661,13 +661,13 @@ font-size: .9rem;
                                             <div class="flex-info">
                                                 <div class="flex-label">Date </div>
                                                 @php
-                                                    $eventStartDate = \Carbon\Carbon::parse($latestEvent->start_date);
-                                                    $eventEndDate = \Carbon\Carbon::parse($latestEvent->end_date);
+                                                    $eventStartDate = event_session_start($latestEvent);
+                                                    $eventEndDate = event_session_end($latestEvent);
                                                 @endphp
                                                 <span class="bold-line-sm">
-                                                    {{ $eventStartDate->format('d M Y') }}
+                                                    {{ $eventStartDate ? $eventStartDate->setTimezone($memberTz)->format('d M Y') : '' }}
                                                 </span>
-                                                <span class="gen-badge ms-2">{{ $eventStartDate->format('l') }}</span>
+                                                <span class="gen-badge ms-2">{{ $eventStartDate->setTimezone($memberTz)->format('l') }}</span>
                                             </div>
                                         </div>
                                         <div class="flex-box">
@@ -680,8 +680,8 @@ font-size: .9rem;
                                                     @php
                                                         $tz = event_timezone($latestEvent->time_zone);
                                                         $now = \Carbon\Carbon::now($tz);
-                                                        $startDateTime = \Carbon\Carbon::parse($latestEvent->start_date , $tz);
-                                                        $endDateTime = \Carbon\Carbon::parse($latestEvent->end_date, $tz);
+                                                        $startDateTime = event_session_start($latestEvent);
+                                                        $endDateTime = event_session_end($latestEvent);
                                                         if ($startDateTime && $endDateTime && $endDateTime->lessThan($startDateTime)) {
                                                             $endDateTime->addDay(); // handle overnight event
                                                         }
@@ -689,9 +689,9 @@ font-size: .9rem;
                                                         $duration = $startDateTime->diff($endDateTime);
                                                     @endphp
 
-                                                    {{ $startDateTime->format('g:i A') }}
+                                                    {{ $startDateTime->setTimezone($memberTz)->format('h:i A') }}
                                                     -
-                                                    {{ $endDateTime->format('g:i A') }}
+                                                    {{ $endDateTime->setTimezone($memberTz)->format('h:i A') }}
                                                     @php
                                                         $hours = $duration->h;
                                                         $minutes = $duration->i;
@@ -1010,8 +1010,8 @@ font-size: .9rem;
                                             @endphp
                                             <div class="thumb-badges">
                                                 <div class="date-badge">
-                                                    {{ $startDateTime ? $startDateTime->format('d M Y') : '' }}
-                                                    <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->format('D') : '' }} · {{ $startDateTime ? $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') : '' }}</span>
+                                                    {{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('d M Y') : '' }}
+                                                    <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('D') : '' }} · {{ $startDateTime ? $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') : '' }}</span>
                                                 </div>
                                                 @if(!$isFree && !empty($amount))
                                                     <span class="gen-badge price">

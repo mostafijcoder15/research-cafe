@@ -512,8 +512,8 @@ font-size: .9rem;
                                                 $regDeadline = event_registration_deadline($event);
                                             @endphp
                                             <div class="date-badge">
-                                                {{ $startDateTime ? $startDateTime->format('d M Y') : '' }}
-                                                <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->format('D') : '' }} · {{ $startDateTime ? $startDateTime->copy()->setTimezone($memberTz)->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->copy()->setTimezone($memberTz)->format('h:i A') : '' }}</span>
+                                                {{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('d M Y') : '' }}
+                                                <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('D') : '' }} · {{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->setTimezone($memberTz)->format('h:i A') : '' }}</span>
                                             </div>
                                         </div>
                                         <div class="card-body">
