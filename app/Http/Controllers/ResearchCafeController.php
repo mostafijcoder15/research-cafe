@@ -568,6 +568,7 @@ class ResearchCafeController extends Controller
     }
 
     public function researchAllWorkshopSessionType(Request $request){
+        $cafeUser = Auth::guard('researchcafe')->user();
         $now = Carbon::now();
         $startOfWeek = Carbon::now()->startOfWeek();
         $endOfWeek = Carbon::now()->endOfWeek();
@@ -667,6 +668,7 @@ class ResearchCafeController extends Controller
             'todayUpcoming' => $todayUpcoming,
             'thisWeekUpcoming' => $thisWeekUpcoming,
             'countries' => $countries,
+            'cafeUser' => $cafeUser,
         ];
         return view('research_cafe.all_workshop_session_type', $data);
     }

@@ -527,6 +527,10 @@ font-size: .9rem;
                         </div>
                     </div>
                     <div class="row g-3 mb-4">
+
+                        @php
+                            $memberTz = local_tz($cafeUser ?? null);
+                        @endphp
                         <!-- Card 1 -->
                         @if($events->count() > 0)
                             @forelse($events as $event)
@@ -568,7 +572,7 @@ font-size: .9rem;
                                             @endphp
                                             <div class="date-badge">
                                                 {{ $startDateTime ? $startDateTime->format('d M Y') : '' }}
-                                                <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->format('D') : '' }} · {{ $startDateTime ? $startDateTime->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->format('h:i A') : '' }}</span>
+                                                <span class="date-badge-sub">{{ $startDateTime ? $startDateTime->format('D') : '' }} · {{ $startDateTime ? $startDateTime->setTimezone($memberTz)->format('h:i A') : '' }} – {{ $endDateTime ? $endDateTime->setTimezone($memberTz)->format('h:i A') : '' }}</span>
                                             </div>
                                         </div>
                                         <div class="card-body">
@@ -651,7 +655,7 @@ font-size: .9rem;
                                                 
                                                 @if(!empty($regDeadline))
                                                 <div class="item"><i class="fi fi-rr-clock"></i><strong>Registration</strong>
-                                                    Closes {{ $regDeadline->format('d M Y') }}
+                                                    Closes {{ $regDeadline->setTimezone($memberTz)->format('d M Y') }}
                                                 </div>
                                                 @endif
                                             </div>

@@ -1415,9 +1415,9 @@ course-page
                                                 : false;
                                         @endphp
                                         <div class="hero-stat-val">
-                                            {{ $startDateTime ? $startDateTime->format('h:i A') : '' }}
+                                            {{ $startMemberLocal ? $startMemberLocal->format('h:i A') : '' }}
                                             –
-                                            {{ $endDateTime ? $endDateTime->format('h:i A') : '' }}
+                                            {{ $endMemberLocal ? $endMemberLocal->format('h:i A') : '' }}
 
                                             {{-- {{ $eventDetails->time_zone }} --}}
                                         </div>
@@ -2179,9 +2179,9 @@ course-page
                                         }
                                     @endphp
                                     <div class="info-val">
-                                        {{ $startDateTime ? $startDateTime->format('h:i A') : '' }}
+                                        {{ $startMemberLocal ? $startMemberLocal->format('h:i A') : '' }}
                                         –
-                                        {{ $endDateTime ? $endDateTime->format('h:i A') : '' }}
+                                        {{ $endMemberLocal ? $endMemberLocal->format('h:i A') : '' }}
                                         · {{ format_event_timezone_label($eventDetails->time_zone) }}
                                         @if(!empty($durationParts))
                                             <div>{{ implode(' ', $durationParts) }}</div>

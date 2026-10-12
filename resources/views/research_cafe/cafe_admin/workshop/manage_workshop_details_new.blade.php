@@ -1632,9 +1632,9 @@
                                     <div>
                                         <div class="stat-label mt-0">Time</div>
                                         <div class="hero-stat-val">
-                                            {{ $sessionStart ? $sessionStart->format('h:i A') : '' }}
+                                            {{ $startAdminLocal ? $startAdminLocal->format('h:i A') : '' }}
                                             -
-                                            {{ $sessionEnd ? $sessionEnd->format('h:i A') : '' }}
+                                            {{ $endAdminLocal ? $endAdminLocal->format('h:i A') : '' }}
                                         </div>
                                     </div>
                                 </div>
