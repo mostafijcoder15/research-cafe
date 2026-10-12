@@ -470,6 +470,21 @@
 	background: var(--accent-soft);
 	border: 1px solid #f5b89a;
 }
+.upcoming-section .view-all .count {
+    color: #fff;
+    padding: 0 .5rem;
+    border-radius: .25rem;
+    margin-left: .25rem;
+}
+.upcoming-section.event .view-all .count {
+	background: var(--primary);
+}
+.upcoming-section.workshop .view-all .count {
+	background: var(--success);
+}
+.upcoming-section.course .view-all .count {
+	background: var(--accent-c);
+}
 /* ─── CARDS ─── */
 .upcoming-section .card {
 	position: relative;
@@ -1744,6 +1759,7 @@
                                 <div class="col-md-2">
                                     <a href="{{ url('/all-workshop-by-session-type') }}" class="view-all">
                                         View All
+                                        <span class="count">{{ $upcomingWorkshopSession->count() }}</span>
                                         <i class="fi fi-rr-angle-small-right"></i>
                                     </a>
                                 </div>
@@ -2388,7 +2404,7 @@
                 </div>
                 
                 <!-- Featured Event -->
-                <div class="row">
+                <div class="row upcoming-section event">
                     <div class="col-md-10 pe-0">
                         <div class="sec-label">Research Skill Development — Events</div>
                     </div>
@@ -2396,6 +2412,7 @@
                         <div class="col-md-2">
                             <a href="{{ url('/all-event') }}" class="view-all">
                                 View All
+                                <span class="count">{{ $upcomingEvents->count() }}</span>
                                 <i class="fi fi-rr-angle-small-right"></i>
                             </a>
                         </div>
@@ -3203,6 +3220,7 @@
                                 <div class="col-md-2">
                                     <a href="{{ url('/all-workshop') }}" class="view-all">
                                         View All
+                                        <span class="count">{{ $upcomingWorkshop->count() }}</span>
                                         <i class="fi fi-rr-angle-small-right"></i>
                                     </a>
                                 </div>
@@ -3838,6 +3856,7 @@
                                 <div class="col-md-2">
                                     <a href="{{ url('/all-course') }}" class="view-all">
                                         View All
+                                        <span class="count">{{ $upcomingCourse->count() }}</span>
                                         <i class="fi fi-rr-angle-small-right"></i>
                                     </a>
                                 </div>
