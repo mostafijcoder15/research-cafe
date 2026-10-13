@@ -2073,6 +2073,14 @@
                                                 // Registration deadline check
                                                 $registrationClosed = is_event_registration_closed($latestWorkshopSession);
                                                 $isClosed = $registrationClosed;
+                                                // No registration deadline: close booking once the session is live (member timezone)
+                                                if (!$isClosed && !event_registration_deadline($latestWorkshopSession) && $startDateTime) {
+                                                    $memberNow = \Carbon\Carbon::now($memberTz);
+                                                    $sessionStartMember = $startDateTime->copy()->setTimezone($memberTz);
+                                                    if ($memberNow->greaterThanOrEqualTo($sessionStartMember)) {
+                                                        $isClosed = true;
+                                                    }
+                                                }
                                                 $isFull = $capacity > 0 && $seatsLeft === 0;
 
                                                 $hastWorkshopBooked = false;
@@ -2891,7 +2899,17 @@
                                         // Registration deadline check
                                         $registrationClosed = is_event_registration_closed($latestEvent);
                                         $isClosed = $registrationClosed;
-
+                                        // No registration deadline: close booking once the session is live (member timezone)
+                                        if (!$isClosed && !event_registration_deadline($latestEvent)) {
+                                            $memberNow = \Carbon\Carbon::now($memberTz);
+                                            $eventStartAt = event_session_start($latestEvent);
+                                            if ($eventStartAt) {
+                                                $eventStartMember = $eventStartAt->copy()->setTimezone($memberTz);
+                                                if ($memberNow->greaterThanOrEqualTo($eventStartMember)) {
+                                                    $isClosed = true;
+                                                }
+                                            }
+                                        }
 
                                     @endphp
 
@@ -3519,6 +3537,14 @@
                                                 // Registration deadline check
                                                 $registrationClosed = is_event_registration_closed($latestWorkshop);
                                                 $isClosed = $registrationClosed;
+                                                // No registration deadline: close booking once the session is live (member timezone)
+                                                if (!$isClosed && !event_registration_deadline($latestWorkshop) && $startDateTime) {
+                                                    $memberNow = \Carbon\Carbon::now($memberTz);
+                                                    $sessionStartMember = $startDateTime->copy()->setTimezone($memberTz);
+                                                    if ($memberNow->greaterThanOrEqualTo($sessionStartMember)) {
+                                                        $isClosed = true;
+                                                    }
+                                                }
                                                 $isFull = $capacity > 0 && $seatsLeft === 0;
 
                                                 $hastWorkshopBooked = false;

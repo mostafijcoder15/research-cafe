@@ -1366,6 +1366,15 @@ course-page
                                     $registrationClosed = is_event_registration_closed($eventDetails);
                                     $sessionStartDateTime = event_session_start($eventDetails);
                                     $sessionEndDateTime = event_session_end($eventDetails);
+                                    // No registration deadline: close when session is live (member timezone)
+                                    if (!$registrationClosed && !event_registration_deadline($eventDetails) && $sessionStartDateTime) {
+                                        $memberTz = local_tz($cafeUser ?? null);
+                                        $memberNow = \Carbon\Carbon::now($memberTz);
+                                        $sessionStartMember = $sessionStartDateTime->copy()->setTimezone($memberTz);
+                                        if ($memberNow->greaterThanOrEqualTo($sessionStartMember)) {
+                                            $registrationClosed = true;
+                                        }
+                                    }
                                     $sessionEnded = $sessionStartDateTime && $sessionEndDateTime
                                         ? \Carbon\Carbon::now('UTC')->greaterThanOrEqualTo($sessionEndDateTime->copy()->utc())
                                         : false;
