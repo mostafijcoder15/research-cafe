@@ -182,6 +182,33 @@ font-size: .9rem;
 .upcoming-section .card:hover .thumb-bg {
 	transform: scale(1.04);
 }
+.upcoming-section .card .thumb-bg.no-banner{
+    background: #433e6b;
+    max-height: 120px;
+    z-index: 0;
+}
+.upcoming-section .card .thumb-bg.no-banner::before{
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 295px;
+    top: -165px;
+    left: 215px;
+    border-radius: 50%;
+    z-index: 9999;
+    background: rgb(56 51 93);
+}
+.upcoming-section .card .thumb-bg.no-banner::after{
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 200px;
+    top: -120px;
+    right: -130px;
+    border-radius: 50%;
+    z-index: 9999;
+    background: #433e6b;
+}
 .upcoming-section .card .card-thumb .thumb-overlay {
 	position: absolute;
 	inset: 0;
@@ -545,10 +572,15 @@ font-size: .9rem;
                                     @endif
                                     ">
                                         <div class="card-thumb">
-                                            <div class="thumb-bg">
-                                                @php $bannerUrl = !empty($event->banner) ? tmp_aws_media($event->banner) : ''; @endphp
-                                                <img src="{{ $bannerUrl ?: asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
+                                            @php $bannerUrl = !empty($event->banner) ? tmp_aws_media($event->banner) : ''; @endphp
+                                            <div class="thumb-bg {{ empty($bannerUrl) ? 'no-banner' : '' }}">
+                                                @if(!empty($bannerUrl))
+                                                    <img src="{{ $bannerUrl }}" class="img-fluid" alt="">
+                                                @endif
                                             </div>
+                                            {{-- <div class="thumb-bg">
+                                                <img src="{{ $bannerUrl ?: asset('web/images/workshop_bg.jfif') }}" class="img-fluid" alt="">
+                                            </div> --}}
                                             <div class="thumb-overlay"></div>
                                             @php
                                                 $tz = event_timezone($event->time_zone);
