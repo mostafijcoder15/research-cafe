@@ -1298,6 +1298,7 @@ course-page
                                         $hostDes = null;
                                         $hostCoun = null;
                                         $hostPhoto = null;
+                                        $isSessionType = $featuredEvent->create_type === 'workshop' && in_array($featuredEvent->session_type, [\App\Models\Event::SESSION_TYPE_ESPRESSO, \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT, \App\Models\Event::SESSION_TYPE_CAFE_TALK], true);
 
                                         if ($featuredEvent->host_type === 'member' && !empty($featuredEvent->host_member_id)) {
 
@@ -1344,8 +1345,8 @@ course-page
                                                         'event'    => 'Host',
                                                         'workshop' => 'Tutor',
                                                         'course'   => 'Instructor',
-                                                    ]; 
-                                                    $userType = $roleMeta[$featuredEvent->create_type] ?? '';
+                                                    ];
+                                                    $userType = $isSessionType ? 'Speaker' : ($roleMeta[$featuredEvent->create_type] ?? '');
                                                 @endphp
                                                 <div class="light-text">{{ $userType }}</div>
                                                 <div class="bold-line-sm">{{ $hostName }}</div>
@@ -1370,15 +1371,17 @@ course-page
                                             </div>
                                         </div>
                                     @endif
-                                    <div class="user-info-item">
-                                        <div class="left">
-                                            <img src="{{ asset('/web/images/ra-square-logo-blue.png') }}" height="32" alt="">
+                                    @if(!$isSessionType)
+                                        <div class="user-info-item">
+                                            <div class="left">
+                                                <img src="{{ asset('/web/images/ra-square-logo-blue.png') }}" height="32" alt="">
+                                            </div>
+                                            <div class="right">
+                                                <div class="light-text">{{ ($type[$featuredEvent->create_type] ?? 'Event') }} By</div>
+                                                <div class="bold-line-sm">{{ $featuredEvent->event_by ?: 'Research Café' }}</div>
+                                            </div>
                                         </div>
-                                        <div class="right">
-                                            <div class="light-text">{{ ($type[$featuredEvent->create_type] ?? 'Event') }} By</div>
-                                            <div class="bold-line-sm">Research Café</div>
-                                        </div>
-                                    </div>
+                                    @endif
                                 </div>
                                 <div class="order_other">
                                     <div class="light_text mb-3 light_title">Order Summary</div>
@@ -1403,20 +1406,22 @@ course-page
                                 </div>
                             </div>
 
-                            <div class="assurance_box mt-4">
-                                <div class="item">
-                                    <i class="fi fi-rr-shield"></i>
-                                    Secure Payment
+                            @if(!($isSessionType && $featuredEvent->admission_type !== 'paid'))
+                                <div class="assurance_box mt-4">
+                                    <div class="item">
+                                        <i class="fi fi-rr-shield"></i>
+                                        Secure Payment
+                                    </div>
+                                    <div class="item">
+                                        <i class="fi fi-rr-rotate-right"></i>
+                                        Full Refund <br>If not attended
+                                    </div>
+                                    <div class="item">
+                                        <i class="fi fi-rr-shield-trust"></i>
+                                        Instant Confirmation
+                                    </div>
                                 </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-rotate-right"></i>
-                                    Full Refund <br>If not attended
-                                </div>
-                                <div class="item">
-                                    <i class="fi fi-rr-shield-trust"></i>
-                                    Instant Confirmation
-                                </div>
-                            </div>
+                            @endif
                         </div>
                     </div>
                 </div>
