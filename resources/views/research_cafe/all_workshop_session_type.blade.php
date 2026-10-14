@@ -107,6 +107,12 @@ font-size: .9rem;
 .form_box .float_item select:focus {
     border-color: #afaad6;
 }
+.form_box .float_item select:not(.has-value):not(:focus) {
+    color: transparent;
+}
+.form_box .float_item select option {
+    color: rgb(57, 59, 62);
+}
 .form_box .float_item select + label {
     position: absolute;
     left: 0.55rem;
@@ -483,7 +489,7 @@ font-size: .9rem;
                             </div>
                             <div class="col-md-3">
                                 <div class="float_item mt-2 no_logo">
-                                    <select name="format" id="session_format">
+                                    <select name="format" id="session_format" class="{{ request('format') ? 'has-value' : '' }}">
                                         <option value="" {{ !request('format') ? 'selected' : '' }} disabled>Choose one....</option>
                                         <option value="online" {{ request('format') === 'online' ? 'selected' : '' }}>Online</option>
                                         <option value="in_person" {{ request('format') === 'in_person' ? 'selected' : '' }}>In Person</option>
@@ -501,7 +507,7 @@ font-size: .9rem;
                             </div>
                             <div class="col-md-3">
                                 <div class="float_item mt-2 no_logo">
-                                    <select name="suitable_for" id="suitable_for">
+                                    <select name="suitable_for" id="suitable_for" class="{{ request('suitable_for') ? 'has-value' : '' }}">
                                         <option value="" {{ !request('suitable_for') ? 'selected' : '' }} disabled>Choose one....</option>
                                         <option value="1" {{ request('suitable_for') == '1' ? 'selected' : '' }}>Student</option>
                                         <option value="2" {{ request('suitable_for') == '2' ? 'selected' : '' }}>PhD Applicant</option>
@@ -515,7 +521,7 @@ font-size: .9rem;
                             </div>
                             <div class="col-md-3">
                                 <div class="float_item mt-2 no_logo">
-                                    <select name="admission_type" id="admission_type">
+                                    <select name="admission_type" id="admission_type" class="{{ request('admission_type') ? 'has-value' : '' }}">
                                         <option value="" {{ !request('admission_type') ? 'selected' : '' }} disabled>Choose one....</option>
                                         <option value="free" {{ request('admission_type') === 'free' ? 'selected' : '' }}>Free</option>
                                         <option value="paid" {{ request('admission_type') === 'paid' ? 'selected' : '' }}>Paid</option>
@@ -525,7 +531,7 @@ font-size: .9rem;
                             </div>
                             <div class="col-md-3">
                                 <div class="float_item mt-2 no_logo">
-                                    <select name="audience_country" id="audience_country">
+                                    <select name="audience_country" id="audience_country" class="{{ request('audience_country') ? 'has-value' : '' }}">
                                         <option value="" {{ !request('audience_country') ? 'selected' : '' }} disabled>Choose one....</option>
                                         @foreach($countries as $country)
                                             <option value="{{ $country->id }}" {{ (string) request('audience_country') === (string) $country->id ? 'selected' : '' }}>{{ $country->name }}</option>
@@ -790,13 +796,23 @@ font-size: .9rem;
                                 <div class="d-flex justify-content-center align-items-center" style="min-height: 250px;">
                                     <div class="text-center">
                                         <div style="font-size: 60px;">📅</div>
-                                        <h4 class="text-danger fw-bold mt-3">No Upcoming Workshops</h4>
-                                        <p class="text-muted">Stay tuned! New workshops will be added soon.</p>
+                                        @if(request()->hasAny(['search_text', 'format', 'date_range', 'suitable_for', 'admission_type', 'audience_country']))
+                                            <h4 class="text-danger fw-bold mt-3">No Sessions Found</h4>
+                                            <p class="text-muted">No sessions match your search. Try changing or resetting the filters.</p>
+                                        @else
+                                            <h4 class="text-danger fw-bold mt-3">No Upcoming Sessions</h4>
+                                            <p class="text-muted">Stay tuned! New sessions will be added soon.</p>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
                         @endif 
                     </div>
+                    @if($events->hasPages())
+                        <div class="d-flex justify-content-center">
+                            {{ $events->links('pagination::bootstrap-5') }}
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -814,6 +830,10 @@ $(document).ready(function () {
         minDate: 'today',
         allowInput: false,
         defaultDate: @json(request('date_range') ? explode(' to ', request('date_range')) : [])
+    });
+
+    $('#session_format, #suitable_for, #admission_type, #audience_country').on('change', function () {
+        $(this).toggleClass('has-value', !!$(this).val());
     });
 
     $('.search_button').on('click', function () {
