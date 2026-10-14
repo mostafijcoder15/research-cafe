@@ -35,7 +35,7 @@
         background: var(--accent-soft);
         color: var(--accent-c);
     }
-    .event-page .hero .hero-content .sec-eyebrow {
+    /* .event-page .hero .hero-content .sec-eyebrow {
         color: var(--primary);
     }
     .event-page .hero .hero-content .sec-eyebrow::before {
@@ -46,7 +46,7 @@
     }
     .workshop-page .hero .hero-content .sec-eyebrow::before {
         background: var(--success);
-    }
+    } */
 
     .page_title .sub_line{
         color: #737578;
@@ -306,7 +306,7 @@
         color: #fff;
     }
     .reserve_a_seat .right_box .event_box .user-info-item .right .light-text{
-        color: #bcb9d9;
+        color: #e6e6e7;
     }
     .event-page .reserve_a_seat .right_box .event_box {
         background: linear-gradient(135deg, #232045 0%, #5b5bd6 40%, #5b5bd6 100%);
@@ -789,6 +789,45 @@
         align-self: flex-start;
         line-height: 1.25;
     }
+
+    .event-page .hero .hero-sub .fi{
+        color: var(--primary);
+    }
+    .workshop-page .hero .hero-sub .fi{
+        color: var(--success);
+    }
+    .course-page .hero .hero-sub .fi{
+        color: var(--accent-c);
+    }
+    .workshop-page .user-info-item .left .fi{
+        background: #e4f7ee;
+        color: #2e9e61;
+    }
+    .course-page .user-info-item .left .fi{
+        background: #fdecea;
+        color: #c0392b;
+    }
+    .workshop-page.espresso .hero .gen-badge{
+        background: #d1e8ff;
+        color: #0377e9;
+    }
+    .workshop-page.double-shot .hero .gen-badge{
+        background: #fff1cf;
+        color: #8d6400;
+    }
+    .workshop-page.cafe-talk .hero .gen-badge{
+        background: #e0e4e4;
+        color: #006a6a;
+    }
+    .workshop-page.espresso .reserve_a_seat .right_box .event_box {
+        background: linear-gradient(135deg, #232045 0%, #1e90ff 40%, #1e90ff 100%);
+    }
+    .workshop-page.double-shot .reserve_a_seat .right_box .event_box {
+        background: linear-gradient(135deg, #232045 0%, #8d6400 40%, #8d6400c2 100%);
+    }
+    .workshop-page.cafe-talk .reserve_a_seat .right_box .event_box {
+        background: linear-gradient(135deg, #232045 0%, #008b8b 40%, #008b8bc9 100%);
+    }
 </style>
 @endpush
 @section('content')
@@ -797,6 +836,13 @@
 event-page
 @elseif($featuredEvent->create_type=="workshop")
 workshop-page
+    @if($featuredEvent->session_type == "espresso")
+        espresso
+    @elseif($featuredEvent->session_type == "double_shot")
+        double-shot
+    @elseif($featuredEvent->session_type == "cafe_talk")
+        cafe-talk
+    @endif
 @elseif($featuredEvent->create_type=="course")
 course-page
 @endif
