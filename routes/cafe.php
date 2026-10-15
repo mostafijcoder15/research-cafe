@@ -1,8 +1,8 @@
 <?php
 
-Route::get('/register-cafe',
-        [App\Http\Controllers\HomeController::class,'signupFormCafe']
-)->name('signup-form-cafe');
+// Route::get('/register-cafe',
+//         [App\Http\Controllers\HomeController::class,'signupFormCafe']
+// )->name('signup-form-cafe');
 
 
 
