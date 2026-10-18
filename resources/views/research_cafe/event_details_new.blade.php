@@ -1448,9 +1448,8 @@ course-page
                                         <div class="hero-stat-val">
                                             {{ $startMemberLocal ? $startMemberLocal->format('h:i A') : '' }}
                                             –
-                                            {{ $endMemberLocal ? $endMemberLocal->format('h:i A') : '' }}
-
-                                            {{-- {{ $eventDetails->time_zone }} --}}
+                                            {{ $endMemberLocal ? $endMemberLocal->format('h:i A') : '' }} 
+                                            
                                         </div>
                                     </div>
                                 </div>
@@ -2000,12 +1999,12 @@ course-page
                                         @if($registrationClosed)
                                         <div class="info-item">
                                             <i class="fi fi-rr-clock"></i>
-                                            <div><strong>Registration closed on</strong> <br> {{ $regDeadlineAt->format('d M Y') }},&nbsp;{{ $regDeadlineAt->format('g:i A') }}</div>
+                                            <div><strong>Registration closed on</strong> <br> {{ $regDeadlineAt->format('d M Y') }},&nbsp;{{ $regDeadlineAt->format('h:i A') }}</div>
                                         </div>
                                         @else
                                         <div class="info-item">
                                             <i class="fi fi-rr-clock"></i>
-                                            <div><strong>Registration closes</strong> <br> {{ $regDeadlineAt->format('d M Y') }},&nbsp;{{ $regDeadlineAt->format('g:i A') }}</div>
+                                            <div><strong>Registration closes</strong> <br> {{ $regDeadlineAt->format('d M Y') }},&nbsp;{{ $regDeadlineAt->format('h:i A') }}</div>
                                         </div>
                                         @endif
                                     @elseif($registrationClosed && !$is_booked)
@@ -2016,7 +2015,7 @@ course-page
                                     @elseif($reserved)
                                         <div class="info-item">
                                             <i class="fi fi-rr-clock"></i>
-                                            <div><strong>Booked on:</strong> {{ \Carbon\Carbon::parse($reserved->reserved_at,'UTC')->format('d M Y, g:i A') }}</div>
+                                            <div><strong>Booked on:</strong> {{ \Carbon\Carbon::parse($reserved->reserved_at,'UTC')->format('d M Y, h:i A') }}</div>
                                         </div>
                                     @endif
 
@@ -2163,7 +2162,7 @@ course-page
                                             @endphp
 
                                             @if(!$registrationClosed && $regCancelBeforeBokking)
-                                                <div class="reg-note">You can cancel your registration any time <span class="reg-note-em">before</span> {{ $regCancelBeforeBokking->format('d M Y, g:i A') }}.</div>
+                                                <div class="reg-note">You can cancel your registration any time <span class="reg-note-em">before</span> {{ $regCancelBeforeBokking->format('d M Y, h:i A') }}.</div>
                                             @endif
                                         @endif
                                         @if($is_booked)
