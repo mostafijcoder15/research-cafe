@@ -644,7 +644,7 @@ class ResearchCafeController extends Controller
 
         $events = (clone $baseQuery)
                 ->orderBy('start_date', 'asc')
-                ->paginate(10)
+                ->paginate(30)
                 ->appends($request->query());
 
         $totalUpcoming = (clone $baseQuery)->count();
