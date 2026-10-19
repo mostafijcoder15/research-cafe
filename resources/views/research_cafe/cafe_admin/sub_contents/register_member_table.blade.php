@@ -45,7 +45,9 @@
                                             @endif
                                             <div class="d-flex flex-column gap-1">
                                                 @if($hasName)
-                                                <span class="theme-bold">{{$row->first_name }} {{$row->last_name }}</span>
+                                                <a href="{{ route('admin.cafe-member-profile', $row->id) }}" class="theme-bold" style="color: inherit; text-decoration: none;">
+                                                    {{$row->first_name }} {{$row->last_name }}
+                                                </a>
                                                 @endif
                                                 <span class="light-text mt-0">
                                                     @if($row->membership_number)
