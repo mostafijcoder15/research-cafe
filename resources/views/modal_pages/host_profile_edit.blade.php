@@ -97,7 +97,7 @@
                 >{{ $hostUser->about_yourself }}</textarea>
                 <div class="d-flex justify-content-between align-items-start gap-3">
                     <div class="rc-hint">This help members to learn about your background and expertise before they reserve their spot.</div>
-                    <div class="rc-hint text-nowrap"><span id="bio-word-count">0</span> / 60 words</div>
+                    <div class="rc-hint text-nowrap"><span id="bio-word-count">0</span> / 150 words</div>
                 </div>
             </div>
             <div class="col-12 col-sm-12 form-group mb-3">
@@ -135,29 +135,40 @@
         <button  class="btn-modal-rc"><i class="fi fi-rr-disk"></i>Update</button>
     </div>
 </form>
-@endsection
 
 <script>
     function toggleCheckItem(input) {
         input.closest('.rc-check-item').classList.toggle('checked', input.checked);
     }
 
-    const BIO_MAX_WORDS = 60;
+    window.BIO_MAX_WORDS = 150;
 
     function countWords(text) {
         return text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
     }
 
-    // Hard-blocks ANY new character once the word limit is reached
+    // Block input only when it would push the bio past 150 words
     function blockBioWordLimit(e, el) {
-        // Always allow deletions/backspace/cut
-        if (e.inputType && e.inputType.startsWith('delete')) {
+        if (e.inputType && (
+            e.inputType.startsWith('delete') ||
+            e.inputType === 'historyUndo' ||
+            e.inputType === 'historyRedo'
+        )) {
             return true;
         }
 
-        const currentWordCount = countWords(el.value);
+        // Paste/drop: allow, then hard-trim in limitBioWords
+        if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') {
+            return true;
+        }
 
-        if (currentWordCount >= BIO_MAX_WORDS) {
+        const max = window.BIO_MAX_WORDS || 150;
+        const start = el.selectionStart ?? el.value.length;
+        const end = el.selectionEnd ?? el.value.length;
+        const insert = (typeof e.data === 'string') ? e.data : '';
+        const tentative = el.value.slice(0, start) + insert + el.value.slice(end);
+
+        if (countWords(tentative) > max) {
             e.preventDefault();
             return false;
         }
@@ -167,9 +178,10 @@
 
     // Fallback safety net (covers paste, drag-and-drop, older browsers without beforeinput)
     function limitBioWords(el) {
+        const max = window.BIO_MAX_WORDS || 150;
         const words = el.value.trim() === '' ? [] : el.value.trim().split(/\s+/);
-        if (words.length > BIO_MAX_WORDS) {
-            el.value = words.slice(0, BIO_MAX_WORDS).join(' ');
+        if (words.length > max) {
+            el.value = words.slice(0, max).join(' ');
         }
         const countEl = document.getElementById('bio-word-count');
         if (countEl) {
@@ -177,23 +189,22 @@
         }
     }
 
-
-
-    $(function(){
+    (function () {
         const bioEl = document.getElementById('about_yourself');
         if (bioEl) {
             limitBioWords(bioEl);
         }
 
-        $('.host_profile_form').on('submit', function(event){
+        $('.host_profile_form').off('submit.hostBio').on('submit.hostBio', function(event){
             event.preventDefault();
             var self = $(this);
             const bio = this.querySelector('[name="about_yourself"]');
-            if (bio && countWords(bio.value) > 60) {
+            const max = window.BIO_MAX_WORDS || 150;
+            if (bio && countWords(bio.value) > max) {
                 if (typeof pop_up_error_msg === 'function') {
-                    pop_up_error_msg('Short bio must be 60 words or fewer.');
+                    pop_up_error_msg('Short bio must be 150 words or fewer.');
                 } else {
-                    alert('Short bio must be 60 words or fewer.');
+                    alert('Short bio must be 150 words or fewer.');
                 }
                 return;
             }
@@ -202,93 +213,87 @@
                 window.location.reload();
             });
         });
-    });
 
-    const host = document.getElementById('host_share');
-    const research = document.getElementById('research_share');
-
-    const hostPercent = document.getElementById('host_percent');
-    const researchPercent = document.getElementById('research_percent');
-
-    function updatePercentLabels() {
-        hostPercent.textContent = (host.value || 0) + '%';
-        researchPercent.textContent = (research.value || 0) + '%';
-    }
-
-    // Prevent mutual-update loops
-    let syncing = false;
-
-    function clamp(n) {
-        if (Number.isNaN(n)) return null;
-        return Math.max(0, Math.min(100, n));
-    }
-
-    function format(n) {
-        // use integer or two decimals; change to Math.round(n) if you want integers
-        return Math.round(n * 100) / 100;
-    }
-
-    function onHostInput() {
-        if (syncing) return;
-        syncing = true;
-        const v = parseFloat(host.value);
-        const n = clamp(v);
-        if (n === null) {
-        // empty input -> clear other or set to 100
-        research.value = '';
-        } else {
-        research.value = format(100 - n);
-        }
-        updatePercentLabels();
-        syncing = false;
-    }
-
-    function onResearchInput() {
-        if (syncing) return;
-        syncing = true;
-        const v = parseFloat(research.value);
-        const n = clamp(v);
-        if (n === null) {
-        host.value = '';
-        } else {
-        host.value = format(100 - n);
-        }
-        updatePercentLabels();
-        syncing = false;
-    }
-
-    function onBlurClamp(e) {
-        const el = e.target;
-        const v = parseFloat(el.value);
-        const n = clamp(v);
-        if (n === null) {
-        // If empty, treat as 0 and other = 100 (or keep as-is)
-        el.value = '';
-        } else {
-        el.value = format(n);
-        // ensure other is exact complement
-        if (el === host) research.value = format(100 - n);
-        else host.value = format(100 - n);
+        const host = document.getElementById('host_share');
+        const research = document.getElementById('research_share');
+        const hostPercent = document.getElementById('host_percent');
+        const researchPercent = document.getElementById('research_percent');
+        if (!host || !research || !hostPercent || !researchPercent) {
+            return;
         }
 
-        updatePercentLabels();
-    }
+        function updatePercentLabels() {
+            hostPercent.textContent = (host.value || 0) + '%';
+            researchPercent.textContent = (research.value || 0) + '%';
+        }
 
-    host.addEventListener('input', onHostInput);
-    research.addEventListener('input', onResearchInput);
+        let syncing = false;
 
-    host.addEventListener('blur', onBlurClamp);
-    research.addEventListener('blur', onBlurClamp);
+        function clamp(n) {
+            if (Number.isNaN(n)) return null;
+            return Math.max(0, Math.min(100, n));
+        }
 
-    // Optional: enforce initial complement on page load
-    (function init() {
+        function format(n) {
+            return Math.round(n * 100) / 100;
+        }
+
+        function onHostInput() {
+            if (syncing) return;
+            syncing = true;
+            const v = parseFloat(host.value);
+            const n = clamp(v);
+            if (n === null) {
+                research.value = '';
+            } else {
+                research.value = format(100 - n);
+            }
+            updatePercentLabels();
+            syncing = false;
+        }
+
+        function onResearchInput() {
+            if (syncing) return;
+            syncing = true;
+            const v = parseFloat(research.value);
+            const n = clamp(v);
+            if (n === null) {
+                host.value = '';
+            } else {
+                host.value = format(100 - n);
+            }
+            updatePercentLabels();
+            syncing = false;
+        }
+
+        function onBlurClamp(e) {
+            const el = e.target;
+            const v = parseFloat(el.value);
+            const n = clamp(v);
+            if (n === null) {
+                el.value = '';
+            } else {
+                el.value = format(n);
+                if (el === host) research.value = format(100 - n);
+                else host.value = format(100 - n);
+            }
+            updatePercentLabels();
+        }
+
+        host.addEventListener('input', onHostInput);
+        research.addEventListener('input', onResearchInput);
+        host.addEventListener('blur', onBlurClamp);
+        research.addEventListener('blur', onBlurClamp);
+
         const hv = parseFloat(host.value);
         if (!Number.isNaN(hv)) {
-        research.value = format(100 - clamp(hv));
+            research.value = format(100 - clamp(hv));
         } else {
-        const rv = parseFloat(research.value);
-        if (!Number.isNaN(rv)) host.value = format(100 - clamp(rv));
+            const rv = parseFloat(research.value);
+            if (!Number.isNaN(rv)) host.value = format(100 - clamp(rv));
         }
+        updatePercentLabels();
     })();
 </script>
+@endsection
 
