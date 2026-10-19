@@ -186,7 +186,7 @@
                         <li class="list-inline-item mb-0">
                             <a href="{{ url('admin/moderator') }}" class="{{ request()->is(['admin/moderator', 'admin/moderator/*', 'admin/manage-event', 'admin/manage-workshop', 'admin/manage-course', 'admin/manage-service', 'admin/create-event', 'admin/create-workshop', 'admin/create-course', 'admin/manage-event-details']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
-                                Course / Event / Workshop
+                                Sessions
                             </a>
                         </li>
 
