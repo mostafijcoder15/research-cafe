@@ -1010,6 +1010,8 @@
                     <button class="login_button my-3">Get Started</button>
                 </form>
 
+                <p>Already have an account? <a href="https://researchadmission.com/login" class="link">Log In</a></p>
+
                 <div class="message_box">
                     <div class="left">
                         <i class="fi fi-rr-info"></i>

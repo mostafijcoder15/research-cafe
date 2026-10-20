@@ -102,6 +102,31 @@
 	background: linear-gradient(to right, transparent 0%, rgba(91, 91, 214, 0.25) 25%, rgba(139, 92, 246, 0.2) 50%, rgba(192, 57, 43, 0.18) 75%, transparent 100%);
 }
 
+.hero .hero-content .sec-eyebrow .gen-badge.espresso{
+    background: #d1e8ff;
+    color: #0377e9;
+    border: 1px solid #0377e95c;
+    text-transform: capitalize;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+.hero .hero-content .sec-eyebrow .gen-badge.double-shot{
+    background: #fff1cf;
+    color: #8d6400;
+    border: 1px solid #8d64006b;
+    text-transform: capitalize;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+.hero .hero-content .sec-eyebrow .gen-badge.cafe-talk{
+    background: #e0e4e4;
+    color: #006a6a;
+    border: 1px solid #006a6a47;
+    text-transform: capitalize;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
 /* ═══════════════════════════════════════
    PAGE SYSTEM
 ═══════════════════════════════════════ */
@@ -1954,7 +1979,15 @@ textarea {
                         <div class="row align-items-end g-4">
                             <div class="col-lg-12">
                                 <div class="sec-eyebrow">
-                                    <span class="gen-badge workshop">Workshop</span>
+                                    @if($editEvent->session_type == "espresso")
+                                        <span class="gen-badge espresso">Espresso</span>
+                                    @elseif($editEvent->session_type == "double_shot")
+                                        <span class="gen-badge double-shot">Double Shot</span>
+                                    @elseif($editEvent->session_type == "cafe_talk")
+                                        <span class="gen-badge cafe-talk">Cafe Talk</span>
+                                    @else
+                                        <span class="gen-badge workshop">Workshop</span>
+                                    @endif
                                      ·
                                     <span class="gen-bdg-bold">{{ $editEvent->generate_code }}</span>
                                     @php
