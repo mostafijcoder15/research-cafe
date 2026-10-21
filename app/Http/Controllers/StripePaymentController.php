@@ -77,6 +77,7 @@ class StripePaymentController extends Controller
         $user->save();
 
         // Booking confirmation email
+        // Colors match cai.css / session-type badges across the app
         $typeMap = [
             'event' => [
                 'label' => 'Event',
@@ -97,11 +98,37 @@ class StripePaymentController extends Controller
                 'role' => 'Instructor',
             ],
         ];
-        $typeMeta = $typeMap[$event->create_type] ?? $typeMap['event'];
+        $sessionTypeMap = [
+            Event::SESSION_TYPE_ESPRESSO => [
+                'label' => 'Espresso Session',
+                'bg' => '#d1e8ff',
+                'color' => '#0377e9',
+                'role' => 'Speaker',
+            ],
+            Event::SESSION_TYPE_DOUBLE_SHOT => [
+                'label' => 'Double Shot',
+                'bg' => '#fff1cf',
+                'color' => '#8d6400',
+                'role' => 'Speaker',
+            ],
+            Event::SESSION_TYPE_CAFE_TALK => [
+                'label' => 'Café Talk',
+                'bg' => '#e0e4e4',
+                'color' => '#006a6a',
+                'role' => 'Speaker',
+            ],
+        ];
+        $sessionType = normalize_event_session_type($event->session_type ?? null);
+        $typeMeta = $sessionTypeMap[$sessionType]
+            ?? ($typeMap[$event->create_type] ?? $typeMap['event']);
 
-        $start = Carbon::parse($event->start_date);
-        $end = Carbon::parse($event->end_date);
-        $totalMinutes = abs($start->diffInMinutes($end));
+        $start = event_session_start($event);
+        $end = event_session_end($event);
+        $memberTz = local_tz($user);
+        $startLocal = $start ? $start->copy()->setTimezone($memberTz) : null;
+        $endLocal = $end ? $end->copy()->setTimezone($memberTz) : null;
+
+        $totalMinutes = ($start && $end) ? abs($start->diffInMinutes($end)) : 0;
         $hours = intdiv($totalMinutes, 60);
         $mins = $totalMinutes % 60;
 
@@ -114,9 +141,11 @@ class StripePaymentController extends Controller
         }
         $durationText = implode(' ', $durationParts);
 
-        $timeText = $start->format('g:i A') . ' – ' . $end->format('g:i A');
+        $timeText = ($startLocal && $endLocal)
+            ? ($startLocal->format('h:i A') . ' – ' . $endLocal->format('h:i A'))
+            : '';
         if ($durationText !== '') {
-            $timeText .= ' (' . $durationText . ')';
+            $timeText .= ($timeText !== '' ? ' ' : '') . '(' . $durationText . ')';
         }
 
         if ($event->host_member_id && $event->hostMember) {
@@ -151,7 +180,7 @@ class StripePaymentController extends Controller
             'type_bg' => $typeMeta['bg'],
             'type_color' => $typeMeta['color'],
             'title' => $event->title,
-            'date' => $start->format('l, d M Y'),
+            'date' => $start ? $start->format('l, d M Y') : '',
             'time' => $timeText,
             'format' => $event->session_format === 'online' ? 'Online' : 'In Person',
             'role_label' => $typeMeta['role'],

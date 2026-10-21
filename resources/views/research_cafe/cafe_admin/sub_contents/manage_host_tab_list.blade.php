@@ -7,7 +7,29 @@
                 'course'=>'Course',
             ];
 
-            $levelType = $level[$event->create_type] ?? '';
+            $sessionType = normalize_event_session_type($event->session_type ?? null);
+            $sessionTypeMeta = [
+                \App\Models\Event::SESSION_TYPE_ESPRESSO => [
+                    'label' => 'Espresso Session',
+                    'class' => 'espresso',
+                ],
+                \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT => [
+                    'label' => 'Double Shot',
+                    'class' => 'double-shot',
+                ],
+                \App\Models\Event::SESSION_TYPE_CAFE_TALK => [
+                    'label' => 'Café Talk',
+                    'class' => 'cafe-talk',
+                ],
+            ];
+
+            if ($sessionType && isset($sessionTypeMeta[$sessionType])) {
+                $levelType = $sessionTypeMeta[$sessionType]['label'];
+                $levelBadgeClass = $sessionTypeMeta[$sessionType]['class'];
+            } else {
+                $levelType = $level[$event->create_type] ?? '';
+                $levelBadgeClass = $event->create_type;
+            }
 
             $detailsPaths = [
                 'event'    => 'admin/manage-event/details/',
@@ -65,7 +87,7 @@
             }
         @endphp
         <div class="item-col">
-            <div class="item-card {{ $event->create_type }}-card">
+            <div class="item-card {{ $event->create_type }}-card{{ $sessionType ? ' '.$levelBadgeClass : '' }}">
                 <div class="item-card-body">
                     <div class="flex-box">
                         <div class="left">
@@ -77,7 +99,7 @@
                         <div class="right">
                             <div class="item-card-head">
                                 <div>
-                                    <span class="gen-badge {{ $event->create_type }}">{{$levelType}}</span>
+                                    <span class="gen-badge {{ $levelBadgeClass }}">{{ $levelType }}</span>
                                     <span class="gen-badge green ms-1">
                                         <i class="fi fi-rr-calendar-xmark"></i>
                                         

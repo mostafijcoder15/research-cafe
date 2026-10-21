@@ -388,7 +388,7 @@
                           </table>
                         </div>
                         <!--[if mso | IE]></td><td class="" style="vertical-align:top;width:300px;" ><![endif]-->
-                        <div class="mj-column-per-50 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
+                        <!-- <div class="mj-column-per-50 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
                           <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
                             <tbody>
                               <tr>
@@ -403,7 +403,7 @@
                               </tr>
                             </tbody>
                           </table>
-                        </div>
+                        </div> -->
                         <!--[if mso | IE]></td></tr></table><![endif]-->
                       </td>
                     </tr>
