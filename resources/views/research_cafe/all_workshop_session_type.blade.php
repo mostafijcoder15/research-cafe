@@ -521,12 +521,13 @@ font-size: .9rem;
                             </div>
                             <div class="col-md-3">
                                 <div class="float_item mt-2 no_logo">
-                                    <select name="admission_type" id="admission_type" class="{{ request('admission_type') ? 'has-value' : '' }}">
-                                        <option value="" {{ !request('admission_type') ? 'selected' : '' }} disabled>Choose one....</option>
-                                        <option value="free" {{ request('admission_type') === 'free' ? 'selected' : '' }}>Free</option>
-                                        <option value="paid" {{ request('admission_type') === 'paid' ? 'selected' : '' }}>Paid</option>
+                                    <select name="session_type" id="session_type" class="{{ request('session_type') ? 'has-value' : '' }}">
+                                        <option value="" {{ !request('session_type') ? 'selected' : '' }} disabled>Choose one....</option>
+                                        <option value="espresso" {{ request('session_type') === 'espresso' ? 'selected' : '' }}>Espresso</option>
+                                        <option value="double_shot" {{ request('session_type') === 'double_shot' ? 'selected' : '' }}>Double Shot</option>
+                                        <option value="cafe_talk" {{ request('session_type') === 'cafe_talk' ? 'selected' : '' }}>Café Talk</option>
                                     </select>
-                                    <label for="admission_type">Admission Type</label>
+                                    <label for="session_type">Session Type</label>
                                 </div>
                             </div>
                             <div class="col-md-3">
@@ -701,6 +702,9 @@ font-size: .9rem;
                                                 @php
                                                     $hostName = null;
                                                     $hostType = null;
+                                                    $isSpeaker = !empty($cafeUser?->id)
+                                                        && !empty($event->host_member_id)
+                                                        && (int) $event->host_member_id === (int) $cafeUser->id;
 
                                                     if ($event->host_type === 'member' && !empty($event->host_member_id)) {
                                                         $hostName = trim(($event->hostMember->first_name ?? '') . ' ' . ($event->hostMember->last_name ?? ''));
@@ -730,7 +734,11 @@ font-size: .9rem;
                                                     <div class="flex-info">
                                                         <div class="flex-label">Speaker</div>
                                                         <span class="bold-line-sm">
-                                                            {{ $hostName }}
+                                                            @if($isSpeaker)
+                                                                You're the Speaker
+                                                            @else
+                                                                {{ $hostName }}
+                                                            @endif
                                                         </span>
                                                     </div>
                                                     <div class="drop-popup">
@@ -796,7 +804,7 @@ font-size: .9rem;
                                 <div class="d-flex justify-content-center align-items-center" style="min-height: 250px;">
                                     <div class="text-center">
                                         <div style="font-size: 60px;">📅</div>
-                                        @if(request()->hasAny(['search_text', 'format', 'date_range', 'suitable_for', 'admission_type', 'audience_country']))
+                                        @if(request()->hasAny(['search_text', 'format', 'date_range', 'suitable_for', 'session_type', 'audience_country']))
                                             <h4 class="text-danger fw-bold mt-3">No Sessions Found</h4>
                                             <p class="text-muted">No sessions match your search. Try changing or resetting the filters.</p>
                                         @else
@@ -832,7 +840,7 @@ $(document).ready(function () {
         defaultDate: @json(request('date_range') ? explode(' to ', request('date_range')) : [])
     });
 
-    $('#session_format, #suitable_for, #admission_type, #audience_country').on('change', function () {
+    $('#session_format, #suitable_for, #session_type, #audience_country').on('change', function () {
         $(this).toggleClass('has-value', !!$(this).val());
     });
 
@@ -842,14 +850,14 @@ $(document).ready(function () {
         var format = $('#session_format').val();
         var dateRange = $('#date_range').val().trim();
         var suitableFor = $('#suitable_for').val();
-        var admissionType = $('#admission_type').val();
+        var sessionType = $('#session_type').val();
         var audienceCountry = $('#audience_country').val();
 
         if (searchText) params.set('search_text', searchText);
         if (format) params.set('format', format);
         if (dateRange) params.set('date_range', dateRange);
         if (suitableFor) params.set('suitable_for', suitableFor);
-        if (admissionType) params.set('admission_type', admissionType);
+        if (sessionType) params.set('session_type', sessionType);
         if (audienceCountry) params.set('audience_country', audienceCountry);
 
         var baseUrl = @json(route('cafe-all-workshop-by-session-type'));

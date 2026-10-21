@@ -24,24 +24,28 @@
                     ];
 
             $format = $formats[$event->session_format] ?? null;
-            
-            $tz = 'UTC';
 
+            $adminUser = $adminUser ?? Auth::guard('admin')->user();
+            $memberTz = local_tz($adminUser ?? null);
+            $tz = event_timezone($event->time_zone ?? null);
             $now = \Carbon\Carbon::now($tz);
-
-            $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-            $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+            $startDateTime = event_session_start($event);
+            $endDateTime = event_session_end($event);
+            $startMemberLocal = $startDateTime ? $startDateTime->copy()->setTimezone($memberTz) : null;
+            $endMemberLocal = $endDateTime ? $endDateTime->copy()->setTimezone($memberTz) : null;
             $regDateTime = event_registration_deadline($event);
 
-            $duration = $startDateTime->diff($endDateTime);
+            $duration = ($startDateTime && $endDateTime) ? $startDateTime->diff($endDateTime) : null;
 
-            $isEnded = $now->greaterThan($endDateTime);  
+            $isEnded = $startDateTime && $endDateTime
+                ? \Carbon\Carbon::now('UTC')->greaterThan($endDateTime->copy()->utc())
+                : false;
             
             $daysLeft = event_registration_days_left($event);
             $registrationClosed = is_event_registration_closed($event);
 
-            $month = $startDateTime->format('M');      // May
-            $day = $startDateTime->format('d');        // 17
+            $month = $startDateTime ? $startDateTime->format('M') : '';
+            $day = $startDateTime ? $startDateTime->format('d') : '';
 
             $totalReg = $event->event_reg_members_count ?? 0;
             $maxCapacity = (int) ($event->capacity ?? 0);
@@ -96,11 +100,11 @@
                             <div class="icon-text mt-2">
                                 <span class="item">
                                     <i class="fi fi-rr-clock"></i>
-                                    {{ $startDateTime->format('g:i A') }}
-                                        -
-                                    {{ $endDateTime->format('g:i A') }}
+                                    {{ $startMemberLocal ? $startMemberLocal->format('h:i A') : '' }}
+                                        –
+                                    {{ $endMemberLocal ? $endMemberLocal->format('h:i A') : '' }}
                                     
-                                    @if($duration->days || $duration->h || $duration->i) 
+                                    @if($duration && ($duration->days || $duration->h || $duration->i))
                                         <span class="mx-1">&bull;</span> 
                                         @if($duration->days)
                                             {{ $duration->days }}d
@@ -136,10 +140,19 @@
                                 <span class="item">
                                     <i class="{{ $format['icon'] }}"></i>
                                     {{ $format['label'] }}
-                                    @if($event->session_format === 'online' && $event->venue_session_link)
-                                        <a href="{{ $event->venue_session_link }}" class="ms-2" target="_blank">
-                                            {{ $event->venue_session_link }}
-                                        </a> 
+                                    @if($event->session_format === 'online')
+                                        @if($event->venue_session_link)
+                                            <a href="{{ $event->venue_session_link }}" class="ms-2" target="_blank">
+                                                {{ $event->venue_session_link }}
+                                            </a>
+                                        @endif
+                                        <a href="javascript:void(0)"
+                                           class="ms-2 open_modal_page"
+                                           data-url="{{ route('admin.modal-get', ['name' => 'edit_meeting_link', 'id' => $event->id]) }}"
+                                           data-title="Update Meeting Link"
+                                           title="Edit meeting link">
+                                            <i class="fi fi-rr-pencil"></i>
+                                        </a>
                                     @else
                                         @php
                                             $venueAddressParts = array_filter([
@@ -195,7 +208,7 @@
                             </div>
                         </div>
                         @php
-                            $isUpcoming = !$isEnded && $startDateTime->greaterThan($now);
+                            $isUpcoming = !$isEnded && $startDateTime && $startDateTime->greaterThan($now);
                             $isCompleted = $event->action_type === 'publish';
                             $isApprovalAwaiting = in_array($event->action_type, ['pending', 'updated'], true);
                             $isDraft = $event->action_type === 'draft';

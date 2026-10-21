@@ -2227,6 +2227,32 @@ class AjaxController extends Controller
                 \Log::error('Host profile update failed: ' . $e->getMessage());
                 return response(['msg' => 'Failed to update host application.'], 500);
             }
+        }elseif($name=="update_meeting_link"){
+            try {
+                $validator = \Validator::make($req->all(), [
+                    'id' => 'required|integer|exists:events,id',
+                    'venue_session_link' => 'required|url',
+                ], [
+                    'venue_session_link.required' => 'Meeting link is required.',
+                    'venue_session_link.url' => 'Please enter a valid URL.',
+                ]);
+
+                if ($validator->fails()) {
+                    $errors = $validator->errors()->all();
+                    return response(['msg' => $errors[0]], 422);
+                }
+
+                $event = Event::findOrFail($req->id);
+                $event->venue_session_link = $req->venue_session_link;
+                $event->save();
+
+                return response([
+                    'msg' => 'Meeting link updated successfully.',
+                ]);
+            } catch (\Throwable $e) {
+                \Log::error('Meeting link update failed: ' . $e->getMessage());
+                return response(['msg' => 'Failed to update meeting link.'], 500);
+            }
         }elseif($name=="delete_host_member"){
 
             $host = HostManagement::find($req->delete_id);

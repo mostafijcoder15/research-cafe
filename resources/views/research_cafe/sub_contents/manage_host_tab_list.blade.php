@@ -16,24 +16,28 @@
                     ];
 
             $format = $formats[$event->session_format] ?? null;
-            
-            $tz = 'UTC';
 
+            $cafeUser = $cafeUser ?? Auth::guard('researchcafe')->user();
+            $memberTz = local_tz($cafeUser ?? null);
+            $tz = event_timezone($event->time_zone ?? null);
             $now = \Carbon\Carbon::now($tz);
-
-            $startDateTime = \Carbon\Carbon::parse($event->start_date, $tz);
-            $endDateTime = \Carbon\Carbon::parse($event->end_date, $tz);
+            $startDateTime = event_session_start($event);
+            $endDateTime = event_session_end($event);
+            $startMemberLocal = $startDateTime ? $startDateTime->copy()->setTimezone($memberTz) : null;
+            $endMemberLocal = $endDateTime ? $endDateTime->copy()->setTimezone($memberTz) : null;
             $regDateTime = event_registration_deadline($event);
 
-            $duration = $startDateTime->diff($endDateTime);
+            $duration = ($startDateTime && $endDateTime) ? $startDateTime->diff($endDateTime) : null;
 
-            $isEnded = $now->greaterThan($endDateTime);  
+            $isEnded = $startDateTime && $endDateTime
+                ? \Carbon\Carbon::now('UTC')->greaterThan($endDateTime->copy()->utc())
+                : false;
             
             $daysLeft = event_registration_days_left($event);
             $registrationClosed = is_event_registration_closed($event);
 
-            $month = $startDateTime->format('M');      // May
-            $day = $startDateTime->format('d');        // 17
+            $month = $startDateTime ? $startDateTime->format('M') : '';
+            $day = $startDateTime ? $startDateTime->format('d') : '';
 
             $totalReg = $event->event_reg_members_count ?? 0;
             $maxCapacity = (int) ($event->capacity ?? 0);
@@ -75,13 +79,13 @@
                             <div class="icon-text mt-2">
                                 <span class="item">
                                     <i class="fi fi-rr-clock"></i>
-                                    {{ $startDateTime->format('g:i A') }}
+                                    {{ $startMemberLocal ? $startMemberLocal->format('h:i A') : '' }}
                                         –
-                                    {{ $endDateTime->format('g:i A') }}
+                                    {{ $endMemberLocal ? $endMemberLocal->format('h:i A') : '' }}
 
                                     @php
-                                        $hours = $duration->h;
-                                        $minutes = $duration->i;
+                                        $hours = $duration->h ?? 0;
+                                        $minutes = $duration->i ?? 0;
                                         $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
                                         $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
                                     @endphp
@@ -157,7 +161,7 @@
                             </div>
                         </div>
                         @php
-                            $isUpcoming = !$isEnded && $startDateTime->greaterThan($now);
+                            $isUpcoming = !$isEnded && $startDateTime && $startDateTime->greaterThan($now);
                             $isCompleted = $event->action_type === 'publish';
                             $isApprovalAwaiting = in_array($event->action_type, ['pending', 'updated'], true);
                             $isDraft = $event->action_type === 'draft';
