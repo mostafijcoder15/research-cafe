@@ -2184,27 +2184,21 @@
                                     </div>
                                 @endif 
                                 <div class="info-row info-row--block-sm">
-                                    @php 
-                                        $classType = $workshopDetails->action_type == 'publish'
-                                            ? 'green'
-                                            : (($workshopDetails->host_status == 1 && $workshopDetails->action_type == 'pending') ? 'dark-blue' : 'orange');
-                                    @endphp
-                                    
                                     <div class="info-row-inner">
-                                        @if($workshopDetails->host_status == 1 && $workshopDetails->action_type == 'pending')
-                                            <span class="gen-badge {{ $classType }}">
-                                                In Review
-                                            </span>
-                                        @elseif($isPublished && !$isEventEnded)
-                                            <span class="gen-badge {{ $classType }}">
-                                                Published
-                                            </span>
-                                        @elseif(!$isPublished && !$isEventEnded)
-                                            <span class="gen-badge {{ $classType }}">
-                                                Draft
-                                            </span>
+                                        @if($isEventEnded)
+                                            <span class="gen-badge red">Expired</span>
+                                        @else
+                                            @if($workshopDetails->host_status == 1 && $workshopDetails->action_type == 'pending')
+                                                <span class="gen-badge dark-blue">In Review</span>
+                                            @elseif($workshopDetails->action_type == 'updated')
+                                                <span class="gen-badge orange">In Review - Updated</span>
+                                            @elseif($workshopDetails->action_type == 'publish')
+                                                <span class="gen-badge green">Published</span>
+                                            @else
+                                                <span class="gen-badge orange">Pending</span>
+                                            @endif
                                         @endif
-                                    </div> 
+                                    </div>
                                 </div>
                             </div>
                         </div>

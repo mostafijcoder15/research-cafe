@@ -1388,10 +1388,18 @@
                                         </span>
                                     @endif
                                     
-                                    @if($isPublished && !$isEventEnded)
-                                        <span class="gen-badge green ms-1">Published</span>
-                                    @elseif(!$isPublished && !$isEventEnded)
-                                        <span class="gen-badge orange ms-1">Draft</span>
+                                    @if($isEventEnded)
+                                        <span class="gen-badge red ms-1">Expired</span>
+                                    @else
+                                        @if($eventDetails->host_status == 1 && $eventDetails->action_type == 'pending')
+                                            <span class="gen-badge dark-blue ms-1">In Review</span>
+                                        @elseif($eventDetails->action_type == 'updated')
+                                            <span class="gen-badge orange ms-1">In Review - Updated</span>
+                                        @elseif($eventDetails->action_type == 'publish')
+                                            <span class="gen-badge green ms-1">Published</span>
+                                        @else
+                                            <span class="gen-badge orange ms-1">Pending</span>
+                                        @endif
                                     @endif
                                 </div>
                             </div>

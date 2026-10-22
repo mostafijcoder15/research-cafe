@@ -419,10 +419,12 @@
                                     @endif
                                     @if($sessionDetails->host_status == 1 && $sessionDetails->action_type == 'pending')
                                         <span class="gen-badge dark-blue me-1 ms-2">Awaiting Approval</span>
+                                    @elseif($sessionDetails->action_type == 'updated')
+                                        <span class="gen-badge orange me-1 ms-2">In Review - Updated</span>
                                     @elseif($sessionDetails->action_type == 'publish')
                                         <span class="gen-badge green me-1 ms-2">Published</span>
                                     @else
-                                        <span class="gen-badge orange me-1 ms-2">Draft</span>
+                                        <span class="gen-badge orange me-1 ms-2">Pending</span>
                                     @endif
                                 <br>
                                 @if($isOnline && !empty($sessionDetails->venue_session_link))
