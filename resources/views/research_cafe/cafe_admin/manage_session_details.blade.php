@@ -489,7 +489,8 @@
                             @endphp
                             <div class="col">
                                 <div class="sec-eyebrow">Manage Session</div>
-                                <a href="{{ url('/event/details/'. $sessionDetails->id) }}" class="title hov_clr"><h1>{{ $sessionDetails->title }}</h1></a>
+                                {{-- Live public pages are on the root domain (no /cafe prefix). --}}
+                                <a href="{{ rtrim(preg_replace('#/login/?$#i', '', (string) config('cafe.applicant_login_url')), '/') }}/event/details/{{ $sessionDetails->id }}" class="title hov_clr" target="_blank"><h1>{{ $sessionDetails->title }}</h1></a>
                                 <span class="hero-sub">
                                     <i class="fi fi-rr-calendar"></i>
                                     Date 
