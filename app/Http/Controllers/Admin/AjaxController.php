@@ -2203,7 +2203,7 @@ class AjaxController extends Controller
                     return response(['msg'=>$errors[0]], 422);
                  }
 
-                $user = Auth::guard('researchcafe')->user();
+                $user = Auth::guard('admin')->user();
 
                 $hostUser = HostManagement::find($req->id);
                 $hostUser->field_of_research = $req->field_of_research;
