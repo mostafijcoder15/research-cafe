@@ -53,7 +53,7 @@
 @section('main')
 <form class="host_profile_form" action="{{route('admin.ajax-post', ['name'=>'host_profile_update']) }}" method="POST">
     {{ csrf_field() }}
-    <input type="text" name="id" value="{{ $hostUser->id }}">
+    <input type="hidden" name="id" value="{{ $hostUser->id }}">
     <div class="body-inner">
         <div class="row">
             <div class="col-12 col-sm-12 form-group mb-3">

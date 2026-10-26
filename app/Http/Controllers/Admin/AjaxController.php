@@ -2180,7 +2180,7 @@ class AjaxController extends Controller
                     : 'Host application rejected successfully.'
             ]);
         }elseif($name=="host_profile_update"){
-            try {
+            // try {
                 $validator = \Validator::make($req->all(), [
                     'field_of_research' => 'required|string',
                     'like_to_host_workshop'=> 'nullable|string|required_without:like_to_host_course',
@@ -2223,10 +2223,10 @@ class AjaxController extends Controller
                 return response([
                     'msg' => 'Host application updated successfully.',
                 ]);
-            } catch (\Throwable $e) {
-                \Log::error('Host profile update failed: ' . $e->getMessage());
-                return response(['msg' => 'Failed to update host application.'], 500);
-            }
+            // } catch (\Throwable $e) {
+            //     \Log::error('Host profile update failed: ' . $e->getMessage());
+            //     return response(['msg' => 'Failed to update host application.'], 500);
+            // }
         }elseif($name=="update_meeting_link"){
             try {
                 $validator = \Validator::make($req->all(), [
