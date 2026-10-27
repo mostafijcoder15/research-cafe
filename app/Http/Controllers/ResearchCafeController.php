@@ -606,8 +606,11 @@ class ResearchCafeController extends Controller
             $baseQuery->where('session_format', $request->format);
         }
 
-        if ($request->filled('admission_type')) {
-            $baseQuery->where('admission_type', $request->admission_type);
+        if ($request->filled('session_type')) {
+            $sessionType = normalize_event_session_type($request->session_type);
+            if ($sessionType !== null) {
+                $baseQuery->where('session_type', $sessionType);
+            }
         }
 
         if ($request->filled('audience_country')) {
@@ -1674,6 +1677,7 @@ class ResearchCafeController extends Controller
 
         $data = [
             'sessionDetails' => $sessionDetails,
+            'cafeUser' => Auth::guard('researchcafe')->user(),
             'earnings' => [
                 'currency' => $currency,
                 'fee_per_member' => $feePerMember,

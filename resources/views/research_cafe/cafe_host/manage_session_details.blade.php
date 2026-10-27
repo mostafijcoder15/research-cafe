@@ -344,22 +344,20 @@
                                     optional($sessionDetails->venueCountry)->name,
                                 ]));
 
-                                $tz = $sessionDetails->time_zone ?: config('app.timezone', 'UTC');
-                                try {
-                                    new \DateTimeZone($tz);
-                                } catch (\Exception $e) {
-                                    $tz = 'UTC';
-                                }
-
-                                
+                                $memberTz = local_tz($cafeUser ?? null);
+                                $tz = event_timezone($sessionDetails->time_zone ?? null);
                                 $now = \Carbon\Carbon::now($tz);
-                                $startDateTime = \Carbon\Carbon::parse($sessionDetails->start_date, $tz);
-                                $endDateTime = \Carbon\Carbon::parse($sessionDetails->end_date, $tz);
+                                $startDateTime = event_session_start($sessionDetails);
+                                $endDateTime = event_session_end($sessionDetails);
+                                $startMemberLocal = $startDateTime ? $startDateTime->copy()->setTimezone($memberTz) : null;
+                                $endMemberLocal = $endDateTime ? $endDateTime->copy()->setTimezone($memberTz) : null;
                                 $regDateTime = event_registration_deadline($sessionDetails);
 
-                                $duration = $startDateTime->diff($endDateTime);
+                                $duration = ($startDateTime && $endDateTime) ? $startDateTime->diff($endDateTime) : null;
 
-                                $isEnded = $now->greaterThan($endDateTime);
+                                $isEnded = $startDateTime && $endDateTime
+                                    ? \Carbon\Carbon::now('UTC')->greaterThan($endDateTime->copy()->utc())
+                                    : false;
 
                                 $daysLeft = event_registration_days_left($sessionDetails);
                                 $registrationClosed = is_event_registration_closed($sessionDetails);
@@ -374,15 +372,15 @@
                                 <span class="hero-sub">
                                     <i class="fi fi-rr-calendar"></i>
                                     Date 
-                                    <span class="bold">{{ $startDateTime->format('d M Y') }}</span>
+                                    <span class="bold">{{ $startDateTime ? $startDateTime->format('d M Y') : '' }}</span>
                                 </span>
                                 <span class="hero-sub ms-2">
                                     <i class="fi fi-rr-clock"></i>
                                     Time
                                     <span class="bold">
-                                        {{ $startDateTime->format('g:i A') }}
-                                        -
-                                        {{ $endDateTime->format('g:i A') }}
+                                        {{ $startMemberLocal ? $startMemberLocal->format('h:i A') : '' }}
+                                        –
+                                        {{ $endMemberLocal ? $endMemberLocal->format('h:i A') : '' }}
                                     </span>
                                 </span>
                                 <span class="hero-sub ms-2">
@@ -421,10 +419,12 @@
                                     @endif
                                     @if($sessionDetails->host_status == 1 && $sessionDetails->action_type == 'pending')
                                         <span class="gen-badge dark-blue me-1 ms-2">Awaiting Approval</span>
+                                    @elseif($sessionDetails->action_type == 'updated')
+                                        <span class="gen-badge orange me-1 ms-2">In Review - Updated</span>
                                     @elseif($sessionDetails->action_type == 'publish')
                                         <span class="gen-badge green me-1 ms-2">Published</span>
                                     @else
-                                        <span class="gen-badge orange me-1 ms-2">Draft</span>
+                                        <span class="gen-badge orange me-1 ms-2">Pending</span>
                                     @endif
                                 <br>
                                 @if($isOnline && !empty($sessionDetails->venue_session_link))
@@ -444,14 +444,18 @@
                             </div>
                             <div class="col-auto">
                                 <div class="hero-stats">
+                                    @if($totalReg > 0)
                                     <div class="stat-card">
                                         <div class="stat-value">{{ $totalReg }}</div>
                                         <div class="stat-label">Registered</div>
                                     </div>
+                                    @endif
+                                    @if($maxCapacity > 0)
                                     <div class="stat-card">
-                                        <div class="stat-value">{{ $maxCapacity}}</div>
+                                        <div class="stat-value">{{ $maxCapacity }}</div>
                                         <div class="stat-label">Capacity</div>
                                     </div>
+                                    @endif
                                     @if($daysLeft > 0)
                                         <div class="stat-card">
                                             <div class="stat-value">{{ $daysLeft }}</div>
@@ -464,7 +468,7 @@
                                         </div> 
                                     @elseif($registrationClosed)
                                         <div class="stat-card">
-                                            <div class="stat-value">0</div>
+                                            <div class="stat-value">Registration</div>
                                             <div class="stat-label">Closed</div>
                                         </div>
                                     @endif 
@@ -484,8 +488,12 @@
                                 $isCancelled = $storedStatus === 3;
                                 $isCompleted = $storedStatus === 2;
 
-                                $isUpcoming = !$isCancelled && !$isCompleted && $now->lt($startDateTime);
+                                $isUpcoming = !$isCancelled && !$isCompleted
+                                    && $startDateTime
+                                    && $now->lt($startDateTime);
                                 $isOngoing  = !$isCancelled && !$isCompleted
+                                    && $startDateTime
+                                    && $endDateTime
                                     && $now->gte($startDateTime)
                                     && $now->lte($endDateTime);
 

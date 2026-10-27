@@ -408,6 +408,18 @@
         background: var(--accent-soft);
         color: var(--accent-c);
     }
+    .list-view .item-card .item-card-body .item-card-head .gen-badge.espresso {
+        background: #d1e8ff;
+        color: #0377e9;
+    }
+    .list-view .item-card .item-card-body .item-card-head .gen-badge.double-shot {
+        background: #fff1cf;
+        color: #8d6400;
+    }
+    .list-view .item-card .item-card-body .item-card-head .gen-badge.cafe-talk {
+        background: #e0e4e4;
+        color: #006a6a;
+    }
     .list-view .item-card .item-card-body .item-card-head .gen-badge.green {
         text-transform: none;
         letter-spacing: normal;
@@ -461,6 +473,42 @@
     }
     .list-view .item-card.workshop-card .item-card-body .icon-text .item a {
         color: var(--success);
+    }
+    .list-view .item-card.espresso .item-card-body .flex-box .left .date-box{
+        background: #d1e8ff;
+        border-color: #0377e9;
+    }
+    .list-view .item-card.espresso .item-card-body .flex-box .left .date-box .date,
+    .list-view .item-card.espresso .item-card-body .flex-box .left .date-box .month{
+        color: #0377e9;
+    }
+    .list-view .item-card.espresso .item-card-body .icon-text .item i,
+    .list-view .item-card.espresso .item-card-body .icon-text .item a {
+        color: #0377e9;
+    }
+    .list-view .item-card.double-shot .item-card-body .flex-box .left .date-box{
+        background: #fff1cf;
+        border-color: #8d6400;
+    }
+    .list-view .item-card.double-shot .item-card-body .flex-box .left .date-box .date,
+    .list-view .item-card.double-shot .item-card-body .flex-box .left .date-box .month{
+        color: #8d6400;
+    }
+    .list-view .item-card.double-shot .item-card-body .icon-text .item i,
+    .list-view .item-card.double-shot .item-card-body .icon-text .item a {
+        color: #8d6400;
+    }
+    .list-view .item-card.cafe-talk .item-card-body .flex-box .left .date-box{
+        background: #e0e4e4;
+        border-color: #006a6a;
+    }
+    .list-view .item-card.cafe-talk .item-card-body .flex-box .left .date-box .date,
+    .list-view .item-card.cafe-talk .item-card-body .flex-box .left .date-box .month{
+        color: #006a6a;
+    }
+    .list-view .item-card.cafe-talk .item-card-body .icon-text .item i,
+    .list-view .item-card.cafe-talk .item-card-body .icon-text .item a {
+        color: #006a6a;
     }
     .list-view .item-card .item-card-body .submitted-on {
         font-size: 12px;

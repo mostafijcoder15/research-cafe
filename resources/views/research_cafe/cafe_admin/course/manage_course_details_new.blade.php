@@ -1463,7 +1463,7 @@
                                     @elseif($isPublished && !$isEventEnded)
                                         <span class="gen-badge green ms-1">Published</span>
                                     @elseif(!$isPublished && !$isEventEnded) 
-                                        <span class="gen-badge orange ms-1">Draft</span>
+                                        <span class="gen-badge orange ms-1">Pending</span>
                                     @endif
                                 </div>
                             </div>
@@ -2074,27 +2074,21 @@
                                     </div>
                                 @endif 
                                 <div class="info-row info-row--block-sm">
-                                    @php 
-                                        $classType = $courseDetails->action_type == 'publish'
-                                            ? 'green'
-                                            : (($courseDetails->host_status == 1 && $courseDetails->action_type == 'pending') ? 'dark-blue' : 'orange');
-                                    @endphp
-                                    
                                     <div class="info-row-inner">
-                                        @if($courseDetails->host_status == 1 && $courseDetails->action_type == 'pending')
-                                            <span class="gen-badge {{ $classType }}">
-                                                In Review
-                                            </span>
-                                        @elseif($isPublished && !$isEventEnded)
-                                            <span class="gen-badge {{ $classType }}">
-                                                Published
-                                            </span>
-                                        @elseif(!$isPublished && !$isEventEnded)
-                                            <span class="gen-badge {{ $classType }}">
-                                                Draft
-                                            </span>
+                                        @if($isEventEnded)
+                                            <span class="gen-badge red">Expired</span>
+                                        @else
+                                            @if($courseDetails->host_status == 1 && $courseDetails->action_type == 'pending')
+                                                <span class="gen-badge dark-blue">In Review</span>
+                                            @elseif($courseDetails->action_type == 'updated')
+                                                <span class="gen-badge orange">In Review - Updated</span>
+                                            @elseif($courseDetails->action_type == 'publish')
+                                                <span class="gen-badge green">Published</span>
+                                            @else
+                                                <span class="gen-badge orange">Pending</span>
+                                            @endif
                                         @endif
-                                    </div> 
+                                    </div>
                                 </div>
                             </div>
                         </div>

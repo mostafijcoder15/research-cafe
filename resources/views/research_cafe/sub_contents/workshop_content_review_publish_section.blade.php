@@ -1,4 +1,8 @@
-@php $canSubmitForReview = !empty($agreementSigned); @endphp
+@php
+    $canSubmitForReview = !empty($agreementSigned);
+    $sessionType = normalize_event_session_type($editEvent->session_type ?? null);
+    $previewLabel = $sessionType ? event_session_type_label($sessionType) : 'Workshop';
+@endphp
 <div class="page-container">
     <div class="form-topbar">
         <div class="form-topbar-left">
@@ -6,12 +10,12 @@
             <i class="fi fi-rr-calendar d-flex" style="font-size:20px;"></i>
             </div>
             <div>
-            <div class="form-topbar-title">Preview Workshop</div>
+            <div class="form-topbar-title">Preview {{ $previewLabel }}</div>
             <div class="form-topbar-sub">
                 @if(in_array(($editEvent->action_type ?? ''), ['draft', 'updated'], true))
-                    This workshop is not yet published.
+                    This {{ strtolower($previewLabel) }} is not yet published.
                 @else
-                    This workshop is live. Any updates require review by the Research Cafe team before they are published.
+                    This {{ strtolower($previewLabel) }} is live. Any updates require review by the Research Cafe team before they are published.
                 @endif
             </div>
             </div>

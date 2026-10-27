@@ -529,13 +529,32 @@
         .full_body .order_left .input-box {
             position: relative;
         }
-        .full_body .order_left .input-box .fi {
+        .full_body .order_left .input-box > .fi:not(.password-toggle) {
             position: absolute;
             top: .6rem;
             left: 0.75rem;
         }
         .full_body .order_left .input-box input[type=text], .full_body .order_left .input-box input[type=password], .full_body .order_left .input-box select, .full_body .order_left .input-box input[type=email] {
             padding-left: 2.25rem;
+        }
+        .full_body .order_left .input-box.has-password-toggle input[type=text],
+        .full_body .order_left .input-box.has-password-toggle input[type=password] {
+            padding-right: 2.5rem;
+        }
+        .full_body .order_left .input-box .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 0.75rem;
+            left: auto;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #6c6c8a;
+            font-size: 1rem;
+            line-height: 1;
+            z-index: 2;
+        }
+        .full_body .order_left .input-box .password-toggle:hover {
+            color: #50519e;
         }
 
         .full_body .order_right .logo_box {
@@ -1201,13 +1220,15 @@
                     {{ csrf_field() }}
                     <input type="hidden" id="request_email_hidden_4" name="email" value="">
                     <input type="hidden" id="current_level_4" name="current_level" value="">
-                    <div class="input-box">
+                    <div class="input-box has-password-toggle">
                         <input type="password" id="password" name="password" placeholder="Enter Password" autocomplete="off">
                         <i class="fi fi-rr-lock"></i>
+                        <i class="fi fi-rr-eye password-toggle" data-target="password" role="button" tabindex="0" aria-label="Show password"></i>
                     </div>
-                    <div class="input-box">
+                    <div class="input-box has-password-toggle">
                         <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Confirm Password" autocomplete="off">
                         <i class="fi fi-rr-padlock-check"></i>
+                        <i class="fi fi-rr-eye password-toggle" data-target="password_confirmation" role="button" tabindex="0" aria-label="Show password"></i>
                     </div>
                     <div class="row mb-4 d-none" id="sugg_div">
                         <span>
@@ -2211,6 +2232,28 @@
                     $('.confirm-success').hide();
                     $('.confirm-warning').show();
                     // $(".btn-submit").attr("disabled", true);
+                }
+            });
+
+            function togglePasswordVisibility(toggle) {
+                var input = document.getElementById(toggle.getAttribute('data-target'));
+                if (!input) return;
+
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                toggle.classList.toggle('fi-rr-eye', !show);
+                toggle.classList.toggle('fi-rr-eye-crossed', show);
+                toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            }
+
+            $(document).on('click', '.password-toggle', function() {
+                togglePasswordVisibility(this);
+            });
+
+            $(document).on('keydown', '.password-toggle', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    togglePasswordVisibility(this);
                 }
             });
         });

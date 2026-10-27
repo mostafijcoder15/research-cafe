@@ -659,16 +659,63 @@
     font-weight: 500;
 }
 .reg-card .info-item.status {
-    background: #ddd2db;
-    color: inherit;
-    margin-top: 0;
-    padding: 6px 22px;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    color: #374151;
+    font-weight: 400;
+    line-height: 1.4;
+}
+.reg-card .info-item.status .fi {
+    margin-top: 2px;
+    font-size: 16px;
+}
+.reg-card .info-item.status .status-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.reg-card .info-item.status .status-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.reg-card .info-item.status .status-desc {
+    font-size: 12px;
+    font-weight: 400;
+    color: #4b5563;
+    line-height: 1.45;
 }
 .reg-card .info-item.status.green {
-    color: #1e7a6a;
+    background: #e8f7ef;
+    border-color: #b7e4c7;
+    color: #1e7a4a;
+}
+.reg-card .info-item.status.green .fi,
+.reg-card .info-item.status.green .status-title {
+    color: #1e7a4a;
 }
 .reg-card .info-item.status.red {
-    color: #d4472a;
+    background: #fdecee;
+    border-color: #f5c2c7;
+    color: #c0392b;
+}
+.reg-card .info-item.status.red .fi,
+.reg-card .info-item.status.red .status-title {
+    color: #c0392b;
+}
+.reg-card .info-item.status.gray {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    color: #4b5563;
+}
+.reg-card .info-item.status.gray .fi,
+.reg-card .info-item.status.gray .status-title {
+    color: #4b5563;
 }
 .reg-card .reg-body {
 	padding: 18px 22px 20px;
@@ -2021,24 +2068,31 @@ course-page
 
                                 </div>
 
-                                @if($is_booked)
-                                    @if(in_array($registrationNote, ['attended', 'withdrawn', 'absent'], true))
-                                        @if($registrationNote === 'attended')
-                                            <div class="info-item status green">
-                                                <i class="fi fi-rr-check"></i>
-                                                <div>Thank you for attending the session.</div>
+                                @if($is_booked && in_array($registrationNote, ['attended', 'withdrawn', 'absent'], true))
+                                    @if($registrationNote === 'attended')
+                                        <div class="info-item status green">
+                                            <i class="fi fi-rr-check-circle"></i>
+                                            <div class="status-text">
+                                                <span class="status-title">Attended</span>
+                                                <span class="status-desc">You attended this session. Thank you for joining.</span>
                                             </div>
-                                        @elseif($registrationNote === 'withdrawn')
-                                            <div class="info-item status red">
-                                                <i class="fi fi-rr-cross"></i>
-                                                <div>You have cancelled your booking.</div>
+                                        </div>
+                                    @elseif($registrationNote === 'absent')
+                                        <div class="info-item status red">
+                                            <i class="fi fi-rr-cross-circle"></i>
+                                            <div class="status-text">
+                                                <span class="status-title">Absent</span>
+                                                <span class="status-desc">You were marked absent for this session.</span>
                                             </div>
-                                        @elseif($registrationNote === 'absent')
-                                            <div class="info-item status">
-                                                <i class="fi fi-rr-eye-crossed"></i>
-                                                <div>You didn't show up.</div>
+                                        </div>
+                                    @elseif($registrationNote === 'withdrawn')
+                                        <div class="info-item status gray">
+                                            <i class="fi fi-rr-sign-out-alt"></i>
+                                            <div class="status-text">
+                                                <span class="status-title">Withdrawn</span>
+                                                <span class="status-desc">You withdrew from this session before it started.</span>
                                             </div>
-                                        @endif
+                                        </div>
                                     @endif
                                 @endif
 

@@ -2180,7 +2180,7 @@ class AjaxController extends Controller
                     : 'Host application rejected successfully.'
             ]);
         }elseif($name=="host_profile_update"){
-            try {
+            // try {
                 $validator = \Validator::make($req->all(), [
                     'field_of_research' => 'required|string',
                     'like_to_host_workshop'=> 'nullable|string|required_without:like_to_host_course',
@@ -2203,7 +2203,7 @@ class AjaxController extends Controller
                     return response(['msg'=>$errors[0]], 422);
                  }
 
-                $user = Auth::guard('researchcafe')->user();
+                $user = Auth::guard('admin')->user();
 
                 $hostUser = HostManagement::find($req->id);
                 $hostUser->field_of_research = $req->field_of_research;
@@ -2213,7 +2213,7 @@ class AjaxController extends Controller
                 $hostUser->academic_profile_linkedin = $req->academic_profile_linkedin;
                 $hostUser->university_profile_link = $req->university_profile_link;
                 // Posted as "_link": live ModSecurity returns 406 for any param ending in "id" whose value is a URL
-                $hostUser->academic_profile_orcid = $req->academic_profile_orcid;
+                $hostUser->academic_profile_orcid = $req->input('academic_profile_orcid_link', $req->academic_profile_orcid);
                 $hostUser->academic_profile_google_scholar = $req->academic_profile_google_scholar;
                 $hostUser->host_notes = $req->host_notes;
                 $hostUser->host_share  = $req->host_share;
@@ -2223,9 +2223,35 @@ class AjaxController extends Controller
                 return response([
                     'msg' => 'Host application updated successfully.',
                 ]);
+            // } catch (\Throwable $e) {
+            //     \Log::error('Host profile update failed: ' . $e->getMessage());
+            //     return response(['msg' => 'Failed to update host application.'], 500);
+            // }
+        }elseif($name=="update_meeting_link"){
+            try {
+                $validator = \Validator::make($req->all(), [
+                    'id' => 'required|integer|exists:events,id',
+                    'venue_session_link' => 'required|url',
+                ], [
+                    'venue_session_link.required' => 'Meeting link is required.',
+                    'venue_session_link.url' => 'Please enter a valid URL.',
+                ]);
+
+                if ($validator->fails()) {
+                    $errors = $validator->errors()->all();
+                    return response(['msg' => $errors[0]], 422);
+                }
+
+                $event = Event::findOrFail($req->id);
+                $event->venue_session_link = $req->venue_session_link;
+                $event->save();
+
+                return response([
+                    'msg' => 'Meeting link updated successfully.',
+                ]);
             } catch (\Throwable $e) {
-                \Log::error('Host profile update failed: ' . $e->getMessage());
-                return response(['msg' => 'Failed to update host application.'], 500);
+                \Log::error('Meeting link update failed: ' . $e->getMessage());
+                return response(['msg' => 'Failed to update meeting link.'], 500);
             }
         }elseif($name=="delete_host_member"){
 
