@@ -1590,7 +1590,7 @@
                                     @elseif($isPublished && !$isEventEnded)
                                         <span class="gen-badge green ms-1">Published</span>
                                     @elseif(!$isPublished && !$isEventEnded) 
-                                        <span class="gen-badge orange ms-1">Draft</span>
+                                        <span class="gen-badge orange ms-1">Pending</span>
                                     @endif
                                 </div>
                             </div>
@@ -1966,7 +1966,7 @@
                                                 <div class="info-row d-block">
                                                     <div class="info-key">Bio / Areas of Expertise</div>
                                                     <div class="info-val text-start">
-                                                        {{ $host->about_yourself }}text-start
+                                                        {{ $host->about_yourself }}
                                                     </div>
                                                 </div>
                                             </div>

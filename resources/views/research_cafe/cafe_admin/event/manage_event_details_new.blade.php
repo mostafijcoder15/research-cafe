@@ -1885,7 +1885,7 @@
                                             </span>
                                         @elseif(!$isPublished && !$isEventEnded)
                                             <span class="gen-badge {{ $classType }}">
-                                                Draft
+                                                Pendign
                                             </span>
                                         @endif
                                     </div>
