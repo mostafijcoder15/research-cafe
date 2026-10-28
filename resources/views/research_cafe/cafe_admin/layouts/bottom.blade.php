@@ -399,6 +399,7 @@
     document.addEventListener('DOMContentLoaded', function () {
         const othersCheckbox = document.getElementById('others');
         const othersReason = document.getElementById('others_reaseons');
+        if (!othersCheckbox || !othersReason) return;
 
         function toggleOthersReason() {
             if (othersCheckbox.checked) {
