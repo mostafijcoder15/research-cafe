@@ -539,7 +539,6 @@
 	background: var(--surface);
 	border-radius: var(--radius);
 	overflow: hidden;
-	margin-bottom: 16px;
 	border: 1px solid var(--border);
 	box-shadow: 0 4px 24px rgba(91, 91, 214, 0.08);
 }
@@ -663,7 +662,6 @@
     gap: 10px;
     margin: 0;
     padding: 12px 16px;
-    border: 1px solid transparent;
     border-radius: 0;
     color: #374151;
     font-weight: 400;
@@ -671,23 +669,22 @@
 }
 .reg-card .info-item.status .fi {
     margin-top: 2px;
-    font-size: 16px;
+    font-size: 14px;
 }
 .reg-card .info-item.status .status-text {
     display: flex;
     flex-direction: column;
-    gap: 2px;
     min-width: 0;
 }
 .reg-card .info-item.status .status-title {
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 500;
     line-height: 1.3;
 }
 .reg-card .info-item.status .status-desc {
     font-size: 12px;
-    font-weight: 400;
-    color: #4b5563;
+    font-weight: 300;
+    color: var(--text-muted);
     line-height: 1.45;
 }
 .reg-card .info-item.status.green {
@@ -1694,7 +1691,7 @@ course-page
 
                 <div class="row g-4 align-items-start">
                     <!-- ── LEFT COLUMN ── -->
-                    <div class="col-12 col-lg-8 col-xl-9">
+                    <div class="col-12 col-lg-8 col-xl-8">
                         <!-- About -->
                         <div class="rc-card pb mb-4">
                             <div class="sec-label">About This {{$contentType}}</div>
@@ -1945,10 +1942,10 @@ course-page
                     </div>
                     <!-- /left col -->
                     <!-- ── SIDEBAR ── -->
-                    <div class="col-12 col-lg-4 col-xl-3">
+                    <div class="col-12 col-lg-4 col-xl-4">
                         <div class="sidebar-col">
                             <!-- Registration Card -->
-                            <div class="reg-card">
+                            <div class="reg-card mb-4">
                                 @php
                                     $capacity = (int) ($eventDetails->capacity ?? 0);
                                     $totalRegMembers = (int) ($eventDetails->event_reg_members_count ?? 0);
@@ -2068,8 +2065,8 @@ course-page
 
                                 </div>
 
-                                @if($is_booked && in_array($registrationNote, ['attended', 'withdrawn', 'absent'], true))
-                                    @if($registrationNote === 'attended')
+                                {{-- @if($is_booked && in_array($registrationNote, ['attended', 'withdrawn', 'absent'], true))
+                                    @if($registrationNote === 'attended') --}}
                                         <div class="info-item status green">
                                             <i class="fi fi-rr-check-circle"></i>
                                             <div class="status-text">
@@ -2077,7 +2074,7 @@ course-page
                                                 <span class="status-desc">You attended this session. Thank you for joining.</span>
                                             </div>
                                         </div>
-                                    @elseif($registrationNote === 'absent')
+                                    {{-- @elseif($registrationNote === 'absent')
                                         <div class="info-item status red">
                                             <i class="fi fi-rr-cross-circle"></i>
                                             <div class="status-text">
@@ -2094,7 +2091,7 @@ course-page
                                             </div>
                                         </div>
                                     @endif
-                                @endif
+                                @endif --}}
 
                                 <div class="reg-body">
 
