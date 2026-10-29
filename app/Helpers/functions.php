@@ -557,7 +557,7 @@ if(!function_exists('diff_in_days')){
 
 if(!function_exists('res_msg')){
 
-	function res_msg(String $msg, Int $code=200, Array $data=NULL){
+	function res_msg(String $msg, Int $code=200, ?array $data=null){
 
 		return response(['msg'=>$msg, 'data'=>$data], $code);
 	}
@@ -583,7 +583,7 @@ function active($url, $active_class="active"){
 function upload_aws_media(
 	\Illuminate\Http\UploadedFile $file,
 	$args=[],
-	string $folder_path=NULL
+	?string $folder_path=null
 ){
 
 	if(empty($folder_path)) $folder_path='aws_media';
@@ -667,7 +667,7 @@ if(!function_exists('named_aws_media')){
 
 }
 
-function download_aws_media($aws_media_id, string $suffix=NULL){
+function download_aws_media($aws_media_id, ?string $suffix=null){
 
 	$aws_media=\App\Models\AwsMedia::find($aws_media_id);
 
