@@ -659,9 +659,9 @@
 }
 .reg-card .info-item.status {
     align-items: flex-start;
-    gap: 10px;
+    gap: 8px;
     margin: 0;
-    padding: 12px 16px;
+    padding: 12px 22px;
     border-radius: 0;
     color: #374151;
     font-weight: 400;
@@ -669,7 +669,7 @@
 }
 .reg-card .info-item.status .fi {
     margin-top: 2px;
-    font-size: 14px;
+    font-size: 11px;
 }
 .reg-card .info-item.status .status-text {
     display: flex;
@@ -2065,8 +2065,8 @@ course-page
 
                                 </div>
 
-                                {{-- @if($is_booked && in_array($registrationNote, ['attended', 'withdrawn', 'absent'], true))
-                                    @if($registrationNote === 'attended') --}}
+                                @if($is_booked && in_array($registrationNote, ['attended', 'withdrawn', 'absent'], true))
+                                    @if($registrationNote === 'attended')
                                         <div class="info-item status green">
                                             <i class="fi fi-rr-check-circle"></i>
                                             <div class="status-text">
@@ -2074,7 +2074,7 @@ course-page
                                                 <span class="status-desc">You attended this session. Thank you for joining.</span>
                                             </div>
                                         </div>
-                                    {{-- @elseif($registrationNote === 'absent')
+                                    @elseif($registrationNote === 'absent')
                                         <div class="info-item status red">
                                             <i class="fi fi-rr-cross-circle"></i>
                                             <div class="status-text">
@@ -2091,7 +2091,7 @@ course-page
                                             </div>
                                         </div>
                                     @endif
-                                @endif --}}
+                                @endif
 
                                 <div class="reg-body">
 
