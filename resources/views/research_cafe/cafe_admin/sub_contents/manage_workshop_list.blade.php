@@ -212,24 +212,22 @@
                                 @endphp
 
                                 <div class="reg-bar">
-                                    <div class="reg-label">
-                                        {{ $capacity > 0 ? $totalRegMembers . ' / ' . $capacity : '' }}
-                                    </div>
-
-                                    @if($capacity > 0 && $percentage > 0)
+                                    @if($totalRegMembers > 0 && $capacity > 0)
+                                        <div class="reg-label">
+                                            {{ $totalRegMembers }} / {{ $capacity }}
+                                        </div>
                                         <div class="bar-track">
                                             <div class="bar-fill {{ $barClass }}"
                                                 style="width: {{ $percentage }}%">
                                             </div>
                                         </div>
-
                                         <span class="reg-pct-muted">
                                             {{ $percentage }}% full
                                         </span>
+                                    @elseif($totalRegMembers > 0)
+                                        <div class="reg-label">{{ $totalRegMembers }}</div>
                                     @else
-                                        <span class="reg-pct-muted">
-                                            {{ $capacity > 0 ? 'No registrations yet' : '' }}
-                                        </span>
+                                        <div class="reg-label">-</div>
                                     @endif
                                 </div>
                             </td>
