@@ -256,6 +256,7 @@
 	height: 100%;
 	border-radius: 10px;
 	background: linear-gradient(90deg, #5b5bd6, #7c7ce8);
+	transform-origin: left center;
 	animation: barFill .8s ease-out both;
     transition: width 0.6s ease;
 }
@@ -273,7 +274,10 @@
 }
 @keyframes barFill {
 	from {
-		width: 0;
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
 	}
 }
 .reg-bar {
