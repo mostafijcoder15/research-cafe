@@ -738,6 +738,7 @@
                 <div class="row">
                     @forelse($communities as $community)
                         @php
+                            $memberTz = local_tz($cafeUser ?? null);
                             $isCountry = $community->community_type === 'country';
                             $isCampus = $community->community_type === 'campus';
                             $boxClass = $isCampus ? 'campus' : 'country';
@@ -914,14 +915,25 @@
                                         <span class="upcoming light-text">{{ $upcomingCount }} Upcoming</span>
                                         @foreach($upcomingEvents as $event)
                                             @php
-                                                $startDateTime = \Carbon\Carbon::parse($event->start_date);
-                                                $endDateTime = \Carbon\Carbon::parse($event->end_date);
-                                                $duration = $startDateTime->diff($endDateTime);
-                                                $hours = $duration->h;
-                                                $minutes = $duration->i;
-                                                $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') : '';
-                                                $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
-                                                $durationLabel = trim($hourLabel . ' ' . $minuteLabel);
+                                                $startDateTime = event_session_start($event);
+                                                $endDateTime = event_session_end($event);
+                                                $startMemberLocal = $startDateTime ? $startDateTime->copy()->setTimezone($memberTz) : null;
+                                                $endMemberLocal = $endDateTime ? $endDateTime->copy()->setTimezone($memberTz) : null;
+                                                $eventDate = $startDateTime ?: $startMemberLocal;
+                                                $durationStart = $startDateTime ? $startDateTime->copy() : null;
+                                                $durationEnd = $endDateTime ? $endDateTime->copy() : null;
+                                                if ($durationStart && $durationEnd && $durationEnd->lessThan($durationStart)) {
+                                                    $durationEnd->addDay();
+                                                }
+                                                $durationLabel = '';
+                                                if ($durationStart && $durationEnd) {
+                                                    $diff = $durationStart->diff($durationEnd);
+                                                    $hours = $diff->h;
+                                                    $minutes = $diff->i;
+                                                    $hourLabel = $hours ? $hours . ' ' . ($hours == 1 ? 'hr' : 'hrs') . ' ' : '';
+                                                    $minuteLabel = $minutes ? $minutes . ' ' . ($minutes == 1 ? 'min' : 'mins') : '';
+                                                    $durationLabel = trim($hourLabel . $minuteLabel);
+                                                }
                                                 $formats = [
                                                     'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
                                                     'in_person' => ['icon' => 'fi fi-rr-users', 'label' => 'In Person'],
@@ -930,18 +942,26 @@
                                             @endphp
                                             <div class="flex-box mb-3">
                                                 <div class="flex-ava">
-                                                    <div class="day">{{ $startDateTime->format('D') }}</div>
-                                                    <div class="date">{{ $startDateTime->format('d') }}</div>
-                                                    <div class="month">{{ $startDateTime->format('M') }}</div>
+                                                    <div class="day">{{ $eventDate ? $eventDate->format('D') : '—' }}</div>
+                                                    <div class="date">{{ $eventDate ? $eventDate->format('d') : '—' }}</div>
+                                                    <div class="month">{{ $eventDate ? $eventDate->format('M') : '—' }}</div>
                                                 </div>
                                                 <div>
                                                     <div class="bold-line-sm">{{ $event->title }}</div>
                                                     <div class="icon-text mt-0">
                                                         <div class="item">
                                                             <i class="fi fi-rr-clock"></i>
-                                                            {{ $startDateTime->format('g:i A') }}
+                                                            @if($startMemberLocal && $endMemberLocal)
+                                                                {{ $startMemberLocal->format('h:i A') }}
+                                                                –
+                                                                {{ $endMemberLocal->format('h:i A') }}
+                                                            @elseif($startMemberLocal)
+                                                                {{ $startMemberLocal->format('h:i A') }}
+                                                            @else
+                                                                —
+                                                            @endif
                                                             @if($durationLabel)
-                                                                &bull; {{ $durationLabel }}
+                                                                · {{ $durationLabel }}
                                                             @endif
                                                         </div>
                                                         <div class="item">

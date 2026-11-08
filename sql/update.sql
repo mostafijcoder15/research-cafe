@@ -678,3 +678,29 @@ WHERE `has_community_ambassador_advisor_access` = 1;
 ALTER TABLE `research_cafes`
   DROP COLUMN `has_community_ambassador_advisor_access`;
 
+
+  CREATE TABLE `community_posts` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `community_id` BIGINT UNSIGNED NOT NULL,
+  `member_id` BIGINT UNSIGNED NULL DEFAULT NULL COMMENT 'feed author (research_cafes)',
+  `created_by` BIGINT UNSIGNED NULL DEFAULT NULL COMMENT 'admin audit',
+  `updated_by` BIGINT UNSIGNED NULL DEFAULT NULL COMMENT 'admin audit',
+  `type` VARCHAR(20) NOT NULL DEFAULT 'post' COMMENT 'post | resource',
+  `title` VARCHAR(255) NULL DEFAULT NULL,
+  `body` LONGTEXT NULL DEFAULT NULL,
+  `image` BIGINT UNSIGNED NULL DEFAULT NULL COMMENT 'media id (AWS)',
+  `link_url` VARCHAR(500) NULL DEFAULT NULL,
+  `link_title` VARCHAR(255) NULL DEFAULT NULL,
+  `link_meta` VARCHAR(255) NULL DEFAULT NULL,
+  `is_pinned` TINYINT(1) NOT NULL DEFAULT 0,
+  `likes_count` INT UNSIGNED NOT NULL DEFAULT 0,
+  `comments_count` INT UNSIGNED NOT NULL DEFAULT 0,
+  `status` TINYINT NOT NULL DEFAULT 1 COMMENT '1 = active, 0 = hidden',
+  `created_at` TIMESTAMP NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `community_posts_community_id_index` (`community_id`),
+  KEY `community_posts_community_id_type_status_index` (`community_id`, `type`, `status`),
+  KEY `community_posts_community_id_is_pinned_created_at_index` (`community_id`, `is_pinned`, `created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
