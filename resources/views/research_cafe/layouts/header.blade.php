@@ -1172,7 +1172,7 @@
                                 </ul>
                             </li> --}}
                             {{-- <li class="{{ request()->is(['my-community', 'my-community-details']) ? 'active' : '' }}"><a href="{{ url('my-community') }}" class="sub-menu-item">Café Community</a></li> --}}
-                            <li><a href="{{ url('my-community-new') }}" class="sub-menu-item">My Community</a></li>
+                            {{-- <li><a href="{{ url('my-community-new') }}" class="sub-menu-item">My Community</a></li> --}}
                             {{-- <li><a href="javascript:void()" class="sub-menu-item modal_view" data-link="{{ url('header-resource-modal') }}">Resource</a></li> --}}
                             {{-- @php
                                 $cafeUser = \Auth::guard('researchcafe')->user();
