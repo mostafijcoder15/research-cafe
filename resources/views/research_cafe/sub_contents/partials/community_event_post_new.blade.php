@@ -152,6 +152,12 @@
                 {{ $eventPostedAt }}
             </span>
         </div>
+        @php
+            $showEventManage = isset($canManageCommunityEvent)
+                ? (bool) $canManageCommunityEvent
+                : (auth('admin')->check() || community_member_can_lead($cafeUser ?? auth('researchcafe')->user(), $community ?? null));
+        @endphp
+        @if($showEventManage)
         <div class="dropdown action_btn custom_drop">
             <a class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fi fi-rr-menu-dots-vertical"></i>
@@ -165,6 +171,7 @@
                 </li>
             </ul>
         </div>
+        @endif
     </div>
     <div class="event-body-view">
         <div class="body-box">

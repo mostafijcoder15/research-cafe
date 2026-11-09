@@ -19,11 +19,16 @@ class CommunityGroupMember extends Model
         'joined_at',
         'approved_at',
         'status', // 0 = Pending; 1 = Approved; 2 = Denied
+        'is_blocked',
+        'blocked_at',
+        'blocked_by',
     ];
 
     protected $casts = [
         'joined_at' => 'datetime',
         'approved_at' => 'datetime',
+        'blocked_at' => 'datetime',
+        'is_blocked' => 'boolean',
     ];
 
     public function community()

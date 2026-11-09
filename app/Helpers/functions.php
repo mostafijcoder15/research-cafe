@@ -216,6 +216,92 @@ if (!function_exists('validate_event_session_type_duration')) {
     }
 }
 
+if (!function_exists('community_member_is_ambassador')) {
+    /**
+     * Account flag plus assignment on this community.
+     * research_cafes.has_community_ambassador_access = 1
+     * and communities.ambassador_id = this member.
+     */
+    function community_member_is_ambassador($member, $community): bool
+    {
+        if (!$member || !$community) {
+            return false;
+        }
+
+        if ((int) ($member->has_community_ambassador_access ?? 0) !== 1) {
+            return false;
+        }
+
+        return (int) ($community->ambassador_id ?? 0) === (int) $member->id;
+    }
+}
+
+if (!function_exists('community_member_is_advisor')) {
+    /**
+     * Account flag plus assignment on this community.
+     * research_cafes.has_community_advisor_access = 1
+     * and community_advisors.advisor_id or communities.advisor_id = this member.
+     */
+    function community_member_is_advisor($member, $community): bool
+    {
+        if (!$member || !$community) {
+            return false;
+        }
+
+        if ((int) ($member->has_community_advisor_access ?? 0) !== 1) {
+            return false;
+        }
+
+        $advisorIds = [];
+        if ($community->advisors) {
+            foreach ($community->advisors as $row) {
+                $advisorIds[] = (int) ($row->advisor_id ?? 0);
+            }
+        }
+        $advisorIds[] = (int) ($community->advisor_id ?? 0);
+        $advisorIds = array_values(array_unique(array_filter($advisorIds)));
+
+        return in_array((int) $member->id, $advisorIds, true);
+    }
+}
+
+if (!function_exists('community_member_can_lead')) {
+    /**
+     * Ambassador or advisor for this community (flag plus assignment).
+     */
+    function community_member_can_lead($member, $community): bool
+    {
+        return community_member_is_ambassador($member, $community)
+            || community_member_is_advisor($member, $community);
+    }
+}
+
+if (!function_exists('community_member_can_pin_post')) {
+    /**
+     * Only an assigned advisor may pin or unpin a community post.
+     * Ambassador-only members and regular members cannot.
+     */
+    function community_member_can_pin_post($member, $community): bool
+    {
+        return community_member_is_advisor($member, $community);
+    }
+}
+
+if (!function_exists('community_member_is_blocked')) {
+    function community_member_is_blocked($member, $communityId): bool
+    {
+        if (!$member || !$communityId) {
+            return false;
+        }
+
+        return \App\Models\CommunityGroupMember::query()
+            ->where('community_id', $communityId)
+            ->where('member_id', $member->id)
+            ->where('is_blocked', 1)
+            ->exists();
+    }
+}
+
 if (!function_exists('community_member_can_manage_post')) {
     /**
      * Post author or community leadership (advisor, ambassador, secretary).
@@ -226,33 +312,27 @@ if (!function_exists('community_member_can_manage_post')) {
      */
     function community_member_can_manage_post($member, $post, $community = null): bool
     {
-        if (!$member || !$post) {
+        if (!$member || !$post || !$community) {
             return false;
         }
 
-        if ($post->member_id && (int) $post->member_id === (int) $member->id) {
+        // Advisor can edit or delete any post or resource, including one an ambassador wrote.
+        if (community_member_is_advisor($member, $community)) {
             return true;
         }
 
-        if (!$community) {
+        // Ambassador does not create, edit, or delete posts or resources,
+        // and cannot change a post an advisor wrote.
+        if (community_member_is_ambassador($member, $community)) {
             return false;
         }
 
-        $advisorIds = ($community->advisors && $community->advisors->isNotEmpty())
-            ? $community->advisors->pluck('advisor_id')->filter()->all()
-            : array_filter([$community->advisor_id]);
-
-        if (in_array($member->id, $advisorIds, true) || (int) $community->advisor_id === (int) $member->id) {
-            return true;
-        }
-        if ((int) $community->ambassador_id === (int) $member->id) {
-            return true;
-        }
-        if ((int) $community->secretary_id === (int) $member->id) {
-            return true;
+        $type = strtolower(trim((string) ($post->type ?? 'post')));
+        if (in_array($type, ['resource', 'resourse', 'resources'], true)) {
+            return false;
         }
 
-        return false;
+        return $post->member_id && (int) $post->member_id === (int) $member->id;
     }
 }
 

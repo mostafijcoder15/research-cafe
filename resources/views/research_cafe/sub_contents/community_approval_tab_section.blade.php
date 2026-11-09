@@ -76,10 +76,12 @@
                     <div class="bold-line-sm">{{ $member->full_name }}</div>
                     <div class="light-text mt-0">{{ $member->designation }} · {{ $member->university }}</div>
                 </div>
+                @if(community_member_can_lead($cafeUser ?? auth('researchcafe')->user(), $community))
                 <div class="action-area" data-id="{{ $groupMember->id }}"> 
                     <button class="gen_btn approve-btn approve-deny-btn" data-id="{{ $groupMember->id }}" data-val="1">Approve</button>
                     <button class="gen_btn deny-btn approve-deny-btn" data-id="{{ $groupMember->id }}" data-val="2">Deny</button>
                 </div>
+                @endif
             </div>
         @empty
             <p class="light-text text-danger">No members waiting for approval.</p>

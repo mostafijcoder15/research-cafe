@@ -704,3 +704,19 @@ ALTER TABLE `research_cafes`
   KEY `community_posts_community_id_is_pinned_created_at_index` (`community_id`, `is_pinned`, `created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+ALTER TABLE `community_group_members`
+  ADD COLUMN `is_blocked` TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER `status`,
+  ADD COLUMN `blocked_at` DATETIME NULL DEFAULT NULL AFTER `is_blocked`,
+  ADD COLUMN `blocked_by` BIGINT UNSIGNED NULL DEFAULT NULL AFTER `blocked_at`;
+
+CREATE TABLE IF NOT EXISTS `community_member_removal_logs` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `community_id` BIGINT UNSIGNED NOT NULL,
+  `member_id` BIGINT UNSIGNED NOT NULL,
+  `removed_by` BIGINT UNSIGNED NOT NULL,
+  `removed_at` DATETIME NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `community_member_removal_logs_community_id_index` (`community_id`),
+  KEY `community_member_removal_logs_member_id_index` (`member_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

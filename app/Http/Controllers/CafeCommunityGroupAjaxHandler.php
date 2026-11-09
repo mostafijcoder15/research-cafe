@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Community;
 use App\Models\CommunityGroupMember;
+use App\Models\CommunityMemberRemovalLog;
 use App\Models\CommunityPost;
 use App\Models\CommunityPostComment;
 use App\Models\CommunityPostLike;
@@ -31,8 +32,10 @@ class CafeCommunityGroupAjaxHandler
         'community_post_comment_update',
         'community_post_comment_delete',
         'community_post_delete',
+        'community_post_pin',
         'community_member_approve',
         'community_member_delete',
+        'community_member_block',
     ];
 
     public function handles(string $name): bool
@@ -52,6 +55,11 @@ class CafeCommunityGroupAjaxHandler
             return $deny;
         }
 
+        $blocked = $this->denyIfMemberBlocked($req, $member, $name);
+        if ($blocked) {
+            return $blocked;
+        }
+
         if ($name === 'community_event_store') {
             return $this->communityEventStore($req, $member);
         }
@@ -59,7 +67,7 @@ class CafeCommunityGroupAjaxHandler
             return $this->communityEventUpdate($req, $member);
         }
         if ($name === 'delete_community_event') {
-            return $this->deleteCommunityEvent($req);
+            return $this->deleteCommunityEvent($req, $member);
         }
         if ($name === 'community_event_register_free') {
             return $this->communityEventRegisterFree($req, $member);
@@ -88,11 +96,17 @@ class CafeCommunityGroupAjaxHandler
         if ($name === 'community_post_delete') {
             return $this->communityPostDelete($req, $member);
         }
+        if ($name === 'community_post_pin') {
+            return $this->communityPostPin($req, $member);
+        }
         if ($name === 'community_member_approve') {
-            return $this->communityMemberApprove($req);
+            return $this->communityMemberApprove($req, $member);
         }
         if ($name === 'community_member_delete') {
-            return $this->communityMemberDelete($req);
+            return $this->communityMemberDelete($req, $member);
+        }
+        if ($name === 'community_member_block') {
+            return $this->communityMemberBlock($req, $member);
         }
 
         return response(['msg' => 'No name argument found.'], 403);
@@ -132,6 +146,12 @@ class CafeCommunityGroupAjaxHandler
 
         if ($validator->fails()) {
             return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $community = Community::find($req->community_id);
+        $denied = $this->denyUnlessCommunityLeader($member, $community);
+        if ($denied) {
+            return $denied;
         }
 
         $start_datetime = Carbon::parse($req->start_date_online . ' ' . $req->start_time_online)->format('Y-m-d H:i:s');
@@ -227,6 +247,11 @@ class CafeCommunityGroupAjaxHandler
         }
 
         $editEvent = Event::findOrFail($req->id);
+        $community = Community::find($editEvent->community_id);
+        $denied = $this->denyUnlessCommunityLeader($member, $community);
+        if ($denied) {
+            return $denied;
+        }
 
         $editEvent->update([
             'title'        => $req->title,
@@ -299,9 +324,15 @@ class CafeCommunityGroupAjaxHandler
         }
     }
 
-    private function deleteCommunityEvent(Request $req)
+    private function deleteCommunityEvent(Request $req, ResearchCafe $member)
     {
         $event = Event::findOrFail($req->delete_id);
+        $community = Community::find($event->community_id);
+        $denied = $this->denyUnlessCommunityLeader($member, $community);
+        if ($denied) {
+            return $denied;
+        }
+
         $event->audiences()->delete();
         $event->delete();
 
@@ -465,6 +496,19 @@ class CafeCommunityGroupAjaxHandler
             return response(['msg' => $validator->errors()->first()], 422);
         }
 
+        $community = Community::with(['advisors'])->find($req->community_id);
+        $isAdvisor = community_member_is_advisor($member, $community);
+        $canPin = community_member_can_pin_post($member, $community);
+        $isAmbassadorOnly = community_member_is_ambassador($member, $community) && !$isAdvisor;
+
+        if ($type === CommunityPost::TYPE_RESOURCE && !$isAdvisor) {
+            return response(['msg' => 'Only an advisor can share a resource.'], 403);
+        }
+
+        if ($isAmbassadorOnly) {
+            return response(['msg' => 'Ambassadors cannot create posts.'], 403);
+        }
+
         $plainBody = trim(strip_tags($req->body ?? ''));
         if ($plainBody === '' && !$req->filled('title') && !$req->hasFile('file') && !$req->filled('link_url')) {
             return response(['msg' => 'Please write something before posting.'], 422);
@@ -487,8 +531,8 @@ class CafeCommunityGroupAjaxHandler
             'body'         => $req->body,
             'image'        => $imageId,
             'link_url'     => $req->link_url,
-            'is_pinned'    => $type === CommunityPost::TYPE_POST
-                ? (int) ((bool) $req->is_pinned)
+            'is_pinned'    => ($type === CommunityPost::TYPE_POST && $canPin && $this->requestWantsCommunityPin($req))
+                ? 1
                 : 0,
             'status'       => CommunityPost::STATUS_ACTIVE,
         ]);
@@ -540,6 +584,12 @@ class CafeCommunityGroupAjaxHandler
             return response(['msg' => 'You are not allowed to edit this post.'], 403);
         }
 
+        $isAdvisor = community_member_is_advisor($member, $community);
+        $canPin = community_member_can_pin_post($member, $community);
+        if ($type === CommunityPost::TYPE_RESOURCE && !$isAdvisor) {
+            return response(['msg' => 'Only an advisor can edit a resource.'], 403);
+        }
+
         if ($req->hasFile('file')) {
             $media = upload_aws_media($req->file('file'), [
                 'model' => CommunityPost::class,
@@ -552,9 +602,11 @@ class CafeCommunityGroupAjaxHandler
         $post->title = $req->title;
         $post->body = $req->body;
         $post->link_url = $req->link_url;
-        $post->is_pinned = $type === CommunityPost::TYPE_POST
-            ? (int) ((bool) $req->is_pinned)
-            : 0;
+        if ($type === CommunityPost::TYPE_POST && $canPin) {
+            $post->is_pinned = $this->requestWantsCommunityPin($req) ? 1 : 0;
+        } elseif ($type !== CommunityPost::TYPE_POST) {
+            $post->is_pinned = 0;
+        }
         $post->save();
 
         $msg = $type === CommunityPost::TYPE_RESOURCE
@@ -664,8 +716,11 @@ class CafeCommunityGroupAjaxHandler
         }
 
         $comment = CommunityPostComment::active()->findOrFail($req->comment_id);
-        if ((int) $comment->member_id !== (int) $member->id) {
-            return response(['msg' => 'You can only edit your own comments.'], 403);
+        $post = CommunityPost::find($comment->community_post_id);
+        $community = $post ? Community::with(['advisors'])->find($post->community_id) : null;
+        $isOwner = (int) $comment->member_id === (int) $member->id;
+        if (!$isOwner && !community_member_can_lead($member, $community)) {
+            return response(['msg' => 'You are not allowed to edit this comment.'], 403);
         }
 
         $comment->body = trim($req->body);
@@ -690,8 +745,11 @@ class CafeCommunityGroupAjaxHandler
         }
 
         $comment = CommunityPostComment::active()->findOrFail($req->comment_id);
-        if ((int) $comment->member_id !== (int) $member->id) {
-            return response(['msg' => 'You can only delete your own comments.'], 403);
+        $commentPost = CommunityPost::find($comment->community_post_id);
+        $commentCommunity = $commentPost ? Community::with(['advisors'])->find($commentPost->community_id) : null;
+        $isOwner = (int) $comment->member_id === (int) $member->id;
+        if (!$isOwner && !community_member_can_lead($member, $commentCommunity)) {
+            return response(['msg' => 'You are not allowed to delete this comment.'], 403);
         }
 
         $comment->status = CommunityPostComment::STATUS_DELETED;
@@ -710,6 +768,38 @@ class CafeCommunityGroupAjaxHandler
             'comment_id' => (int) $comment->id,
             'post_id' => (int) $comment->community_post_id,
             'comments_count' => (int) ($post->comments_count ?? 0),
+        ]);
+    }
+
+    private function communityPostPin(Request $req, ResearchCafe $member)
+    {
+        $validator = \Validator::make($req->all(), [
+            'post_id' => 'required|integer|exists:community_posts,id',
+        ]);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $post = CommunityPost::active()->findOrFail($req->post_id);
+        $community = Community::with(['advisors'])->findOrFail($post->community_id);
+
+        if (!community_member_can_pin_post($member, $community)) {
+            return response(['msg' => 'Only an advisor can pin a post.'], 403);
+        }
+
+        $type = strtolower(trim((string) $post->type));
+        if (in_array($type, ['resource', 'resourse', 'resources'], true)) {
+            return response(['msg' => 'Only a post can be pinned.'], 422);
+        }
+
+        $post->is_pinned = $this->requestWantsCommunityPin($req) ? 1 : 0;
+        $post->save();
+
+        return response([
+            'msg' => $post->is_pinned ? 'Post pinned.' : 'Post unpinned.',
+            'post_id' => (int) $post->id,
+            'is_pinned' => (int) $post->is_pinned,
         ]);
     }
 
@@ -744,9 +834,15 @@ class CafeCommunityGroupAjaxHandler
         ]);
     }
 
-    private function communityMemberApprove(Request $req)
+    private function communityMemberApprove(Request $req, ResearchCafe $member)
     {
         $groupMember = CommunityGroupMember::findOrFail($req->id);
+        $community = Community::find($groupMember->community_id);
+        $denied = $this->denyUnlessCommunityLeader($member, $community);
+        if ($denied) {
+            return $denied;
+        }
+
         $groupMember->status = $req->status;
         if ((int) $req->status === 1) {
             $groupMember->approved_at = now();
@@ -759,12 +855,134 @@ class CafeCommunityGroupAjaxHandler
         return response(['msg' => "Member {$statusLabel} successfully."]);
     }
 
-    private function communityMemberDelete(Request $req)
+    private function communityMemberDelete(Request $req, ResearchCafe $member)
     {
         $groupMember = CommunityGroupMember::findOrFail($req->id);
-        $groupMember->delete();
+        $community = Community::find($groupMember->community_id);
+        $denied = $this->denyUnlessAmbassador($member, $community);
+        if ($denied) {
+            return $denied;
+        }
 
-        return response(['msg' => 'Member permanently deleted successfully.']);
+        if ((int) $groupMember->member_id === (int) $member->id) {
+            return response(['msg' => 'You cannot remove yourself.'], 422);
+        }
+
+        \DB::transaction(function () use ($groupMember, $member) {
+            CommunityMemberRemovalLog::create([
+                'community_id' => $groupMember->community_id,
+                'member_id' => $groupMember->member_id,
+                'removed_by' => $member->id,
+                'removed_at' => now(),
+            ]);
+            $groupMember->delete();
+        });
+
+        return response(['msg' => 'Member removed from the community.']);
+    }
+
+    private function communityMemberBlock(Request $req, ResearchCafe $member)
+    {
+        $validator = \Validator::make($req->all(), [
+            'id' => 'required|integer|exists:community_group_members,id',
+            'blocked' => 'required|in:0,1',
+        ]);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $groupMember = CommunityGroupMember::findOrFail($req->id);
+        $community = Community::find($groupMember->community_id);
+        $denied = $this->denyUnlessCommunityLeader($member, $community);
+        if ($denied) {
+            return $denied;
+        }
+
+        if ((int) $groupMember->member_id === (int) $member->id) {
+            return response(['msg' => 'You cannot block yourself.'], 422);
+        }
+
+        if ((int) $groupMember->status !== 1) {
+            return response(['msg' => 'Only approved members can be blocked.'], 422);
+        }
+
+        $blocked = (int) $req->blocked === 1;
+        $groupMember->is_blocked = $blocked ? 1 : 0;
+        $groupMember->blocked_at = $blocked ? now() : null;
+        $groupMember->blocked_by = $blocked ? $member->id : null;
+        $groupMember->save();
+
+        return response(['msg' => $blocked ? 'Member blocked.' : 'Member unblocked.']);
+    }
+
+    private function denyUnlessCommunityLeader(ResearchCafe $member, ?Community $community)
+    {
+        if (!$community || !community_member_can_lead($member, $community)) {
+            return response(['msg' => 'You are not allowed to do this.'], 403);
+        }
+
+        return null;
+    }
+
+    private function denyUnlessAmbassador(ResearchCafe $member, ?Community $community)
+    {
+        if (!$community || !community_member_is_ambassador($member, $community)) {
+            return response(['msg' => 'You are not allowed to do this.'], 403);
+        }
+
+        return null;
+    }
+
+    private function denyIfMemberBlocked(Request $req, ResearchCafe $member, string $name)
+    {
+        if (in_array($name, ['community_member_approve', 'community_member_delete', 'community_member_block'], true)) {
+            return null;
+        }
+
+        $communityId = $this->resolveCommunityId($req, $name);
+        if ($communityId && community_member_is_blocked($member, $communityId)) {
+            return response(['msg' => 'You are blocked from this community.'], 403);
+        }
+
+        return null;
+    }
+
+    private function resolveCommunityId(Request $req, string $name): ?int
+    {
+        if ($req->filled('community_id')) {
+            return (int) $req->community_id;
+        }
+
+        if ($name === 'community_event_update' && $req->filled('id')) {
+            $event = Event::find($req->id);
+            return $event ? (int) $event->community_id : null;
+        }
+
+        if ($name === 'delete_community_event' && $req->filled('delete_id')) {
+            $event = Event::find($req->delete_id);
+            return $event ? (int) $event->community_id : null;
+        }
+
+        if ($req->filled('event_id')) {
+            $event = Event::find($req->event_id);
+            return $event ? (int) $event->community_id : null;
+        }
+
+        if ($req->filled('post_id')) {
+            $post = CommunityPost::find($req->post_id);
+            return $post ? (int) $post->community_id : null;
+        }
+
+        if ($req->filled('comment_id')) {
+            $comment = CommunityPostComment::find($req->comment_id);
+            if ($comment) {
+                $post = CommunityPost::find($comment->community_post_id);
+                return $post ? (int) $post->community_id : null;
+            }
+        }
+
+        return null;
     }
 
     private function denyUnlessCommunityPublished(Request $req, string $name)
@@ -818,5 +1036,14 @@ class CafeCommunityGroupAjaxHandler
         }
 
         return null;
+    }
+
+    private function requestWantsCommunityPin(Request $req): bool
+    {
+        $value = $req->input('is_pinned');
+
+        return $value === 1
+            || $value === true
+            || (is_string($value) && in_array(strtolower(trim($value)), ['1', 'true', 'on', 'yes'], true));
     }
 }

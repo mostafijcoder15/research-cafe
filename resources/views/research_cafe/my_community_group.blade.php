@@ -1498,16 +1498,20 @@
                                 <i class="fi fi-rr-info"></i>
                                 About
                             </button>
+                            @if(!empty($isCommunityLeader))
                             <button type="button" class="ctab switch_tab" data-status="approval_waiting" onclick="switchTab('approval_waiting', this)">
                                 <i class="fi fi-rr-info"></i>
                                 Approval Waiting
                                 <span class="ctab-badge" id="approvalWaitingCount" @if((int)($community->approval_waiting_count ?? 0) < 1) style="display:none" @endif>{{ (int)($community->approval_waiting_count ?? 0) > 0 ? (int)$community->approval_waiting_count : '' }}</span>
                             </button>
+                            @endif
                         </div>
+                        @if(!empty($isCommunityLeader))
                         <button class="btn gen_btn manage-btn">
                             <i class="fi fi-rr-process"></i>
                             Manage Event
                         </button>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -1718,6 +1722,7 @@
                     </div>
                     <!-- /sidebar -->
                 </div>
+                @if(!empty($isCommunityLeader))
                 <div class="row manage-event d-none">
                     <div class="col-md-12">
                         <!-- Events Table -->
@@ -1879,6 +1884,7 @@
                         </div>
                     </div>
                 </div>
+                @endif
             </div>
         </div>
     </div>
@@ -2102,8 +2108,10 @@
             }
         }
         var pinWrap = document.getElementById('composePinWrap');
+        var composeBox = document.getElementById('composeBox');
+        var canPin = composeBox && composeBox.getAttribute('data-can-pin') === '1';
         if (pinWrap) {
-            pinWrap.style.display = (type === 'post') ? '' : 'none';
+            pinWrap.style.display = (canPin && type === 'post') ? '' : 'none';
             if (type !== 'post') {
                 var pinCheck = document.getElementById('composePinCheck');
                 var pinHidden = document.getElementById('composeIsPinned');
@@ -2537,6 +2545,30 @@
         });
     };
 
+    function pinCommunityPost(postId, pinned, el) {
+        $.post("{{ route('ajax-post', ['name' => 'community_post_pin']) }}", {
+            _token: "{{ csrf_token() }}",
+            post_id: postId,
+            is_pinned: pinned ? 1 : 0
+        })
+        .done(function (res) {
+            if (typeof pop_up_msg === 'function') {
+                pop_up_msg(res.msg);
+            }
+            if (typeof loadedCommunityTabs !== 'undefined') {
+                delete loadedCommunityTabs['feed_' + community_id];
+            }
+            if (typeof loadCommunityTab === 'function') {
+                loadCommunityTab('feed', community_id, true);
+            }
+        })
+        .fail(function (err) {
+            if (typeof pop_up_msg === 'function') {
+                pop_up_msg(typeof err_msg === 'function' ? err_msg(err) : 'Unable to pin this post.', 'error');
+            }
+        });
+    }
+
     function deleteCommunityPost(postId, el) {
         swal({
             title: "Are you sure?",
@@ -2844,7 +2876,8 @@
     });
 
     /* ── MANAGE EVENT ── */
-    document.querySelector('.manage-btn').addEventListener('click', function () {
+    var manageBtn = document.querySelector('.manage-btn');
+    if (manageBtn) manageBtn.addEventListener('click', function () {
 
         const tabContent = document.querySelector('.tab-content');
         const manageEvent = document.querySelector('.manage-event');
@@ -2969,7 +3002,7 @@
     const sessionLinkField = document.getElementById('sessionLinkField');
     const venueField = document.getElementById('venueField');
 
-    sessionFormat.addEventListener('change', function () {
+    if (sessionFormat) sessionFormat.addEventListener('change', function () {
 
         // Hide both first
         sessionLinkField.classList.add('d-none');
@@ -2995,7 +3028,8 @@
     });
 
     if (typeof initCommunityEventBannerField === 'function') {
-        initCommunityEventBannerField(document.getElementById('community-create-event-wrap'));
+        var createEventWrap = document.getElementById('community-create-event-wrap');
+        if (createEventWrap) initCommunityEventBannerField(createEventWrap);
     }
 
     /* ── ADMISSION TYPE ── */
@@ -3003,7 +3037,7 @@
     const ticketPrice = document.getElementById('ticketPrice');
     const admissionCurrency = document.getElementById('admissionCurrency');
 
-    admissionType.addEventListener('change', function () {
+    if (admissionType) admissionType.addEventListener('change', function () {
 
         if (this.value === 'paid') {
             ticketPrice.classList.remove('d-none');

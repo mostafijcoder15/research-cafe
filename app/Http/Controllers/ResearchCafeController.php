@@ -1460,9 +1460,11 @@ class ResearchCafeController extends Controller
         $community->feed_count = (int) ($community->feed_posts_count ?? 0)
             + (int) ($community->feed_events_count ?? 0);
 
-        $registerMemberId = Auth::guard('researchcafe')->check()
-            ? (int) Auth::guard('researchcafe')->id()
-            : null;
+        $cafeUser = Auth::guard('researchcafe')->user();
+        $registerMemberId = $cafeUser ? (int) $cafeUser->id : null;
+        $isCommunityAmbassador = community_member_is_ambassador($cafeUser, $community);
+        $isCommunityAdvisor = community_member_is_advisor($cafeUser, $community);
+        $isCommunityLeader = $isCommunityAmbassador || $isCommunityAdvisor;
 
         $audienceLabels = [
             1 => 'Student',
@@ -1477,7 +1479,11 @@ class ResearchCafeController extends Controller
             'community' => $community,
             'type' => $type,
             'upcommingEvents' => $upcommingEvents,
+            'cafeUser' => $cafeUser,
             'registerMemberId' => $registerMemberId,
+            'isCommunityAmbassador' => $isCommunityAmbassador,
+            'isCommunityAdvisor' => $isCommunityAdvisor,
+            'isCommunityLeader' => $isCommunityLeader,
             'audienceLabels' => $audienceLabels,
         ];
 

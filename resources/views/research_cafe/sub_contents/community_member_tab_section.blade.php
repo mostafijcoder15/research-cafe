@@ -145,18 +145,33 @@
                             </span>
                         </div>
                     </div>
+                    @php
+                        $memberViewer = $cafeUser ?? auth('researchcafe')->user();
+                        $canBlockMember = community_member_can_lead($memberViewer, $community);
+                        $canRemoveMember = community_member_is_ambassador($memberViewer, $community);
+                        $isSelf = $memberViewer && (int) $member->id === (int) $memberViewer->id;
+                    @endphp
+                    @if(($groupMember->is_blocked) || ((!$isSelf) && ($canBlockMember || $canRemoveMember)))
                     <div class="d-flex">
-                        <div class="action_btn suspend-btn" data-tooltip="Suspend" data-id="">
+                        @if($groupMember->is_blocked)
+                            <span class="gen-badge red me-1">Blocked</span>
+                        @endif
+                        @if($canBlockMember && !$isSelf)
+                        <div class="action_btn block-member-btn" data-tooltip="{{ $groupMember->is_blocked ? 'Unblock' : 'Block' }}" data-id="{{ $groupMember->id }}" data-blocked="{{ $groupMember->is_blocked ? 1 : 0 }}">
                             <a href="javascript:void(0)">
-                                <i class="fi fi-rr-user-forbidden"></i>
+                                <i class="fi {{ $groupMember->is_blocked ? 'fi-rr-unlock' : 'fi-rr-user-forbidden' }}"></i>
                             </a>
                         </div>
-                        <div class="action_btn delete-member-btn" data-tooltip="Delete" data-id="{{ $groupMember->id }}">
+                        @endif
+                        @if($canRemoveMember && !$isSelf)
+                        <div class="action_btn delete-member-btn" data-tooltip="Remove" data-id="{{ $groupMember->id }}">
                             <a href="javascript:void(0)">
                                 <i class="fi fi-rr-trash"></i>
                             </a>
                         </div>
+                        @endif
                     </div>
+                    @endif
                 </div>
             </div>
         @empty
@@ -171,16 +186,17 @@
     $(function(){
         var community_id = "{{ $community->id }}";
 
-        $('.delete-member-btn').on('click', function(){
-            var id = $(this).attr("data-id");
-
-            var form_data={
+        $('.block-member-btn').on('click', function(){
+            var id = $(this).attr('data-id');
+            var blocked = $(this).attr('data-blocked') === '1' ? 0 : 1;
+            var form_data = {
                 _token: "{{ csrf_token() }}",
                 id: id,
-            }
+                blocked: blocked,
+            };
             swal({
                 title: "Are you sure?",
-                text: "You want to delete this data!",
+                text: blocked ? "You want to block this member." : "You want to unblock this member.",
                 type: "warning",
                 showCancelButton: true,
                 confirmButtonClass: "btn-danger",
@@ -189,7 +205,40 @@
                 cancelButtonText: "No!",
             }, function(isConfirm){
                 if(isConfirm){
-                    $.post("{{ route('ajax-post', ['name'=>'community_member_delete']) }}",form_data
+                    $.post("{{ route('ajax-post', ['name'=>'community_member_block']) }}", form_data
+                    ).done(function(res){
+                        pop_up_msg(res.msg);
+                        setTimeout(function(){
+                           fetch_sub_content(
+                            '#memberContainer',
+                                "{!! route('cafe.sub-content', ['name'=>'community_member_tab_section']) !!}"+ "?community_id=" + community_id,
+                            );
+                        }, 800);
+                    }).fail(function(err){
+                        pop_up_msg(err_msg(err), 'error');
+                    });
+                }
+            });
+        });
+
+        $('.delete-member-btn').on('click', function(){
+            var id = $(this).attr('data-id');
+            var form_data = {
+                _token: "{{ csrf_token() }}",
+                id: id,
+            };
+            swal({
+                title: "Are you sure?",
+                text: "This member will be removed from the community.",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                cancelButtonClass: "btn-info",
+                confirmButtonText: "Yes!",
+                cancelButtonText: "No!",
+            }, function(isConfirm){
+                if(isConfirm){
+                    $.post("{{ route('ajax-post', ['name'=>'community_member_delete']) }}", form_data
                     ).done(function(res){
                         pop_up_msg(res.msg);
                         setTimeout(function(){
@@ -199,7 +248,7 @@
                             );
                             var nextMembers = Math.max(0, getCommunityTabBadgeCount('#membersCount') - 1);
                             setCommunityTabBadge('#membersCount', nextMembers);
-                        }, 1500); // 1.5 seconds delay
+                        }, 800);
                     }).fail(function(err){
                         pop_up_msg(err_msg(err), 'error');
                     });

@@ -29,7 +29,10 @@
         $cPhoto = null;
         $cRole = '';
     }
-    $canManage = !empty($cafeUser) && $comment->member_id && (int) $comment->member_id === (int) $cafeUser->id;
+    $canManage = !empty($cafeUser) && (
+        ($comment->member_id && (int) $comment->member_id === (int) $cafeUser->id)
+        || community_member_can_lead($cafeUser, $community ?? null)
+    );
 @endphp
 <div class="comment-row" data-comment-id="{{ $comment->id }}">
     <div class="comment-av">

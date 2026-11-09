@@ -13,6 +13,14 @@
     <button class="welcome-close" onclick="document.getElementById('welcomeBanner').remove()">×</button>
 </div>
 
+@php
+    $composeUser = $cafeUser ?? auth('researchcafe')->user();
+    $composeIsAdvisor = community_member_is_advisor($composeUser, $community);
+    $composeIsAmbassador = community_member_is_ambassador($composeUser, $community);
+    $canPinPost = community_member_can_pin_post($composeUser, $community);
+    $canComposePost = !($composeIsAmbassador && !$composeIsAdvisor);
+@endphp
+@if($canComposePost)
 <!-- Compose box -->
 <form
     class="compose-box"
@@ -20,6 +28,7 @@
     method="post"
     enctype="multipart/form-data"
     action="{{ route('ajax-post', ['name' => 'community_post_store']) }}"
+    data-can-pin="{{ $canPinPost ? '1' : '0' }}"
 >
     @csrf
     <input type="hidden" name="community_id" value="{{ $community->id }}">
@@ -28,7 +37,6 @@
 
     <div class="compose-head">
         @php
-            $composeUser = $cafeUser ?? auth('researchcafe')->user();
             $composeDisplayName = trim(($composeUser->first_name ?? '') . ' ' . ($composeUser->last_name ?? '')) ?: 'Member';
             $composeInitials = name_initials($composeUser->first_name ?? 'M', $composeUser->last_name ?? '');
             $composePhotoUrl = !empty($composeUser->profile_photo) ? tmp_aws_media($composeUser->profile_photo) : null;
@@ -46,7 +54,9 @@
         <div class="compose-type-tabs">
             <button type="button" class="ctype-tab act" data-type="post" onclick="setComposeType('post',this)"><i class="fi fi-rr-document"></i> Post</button>
             {{-- <button class="ctype-tab event" onclick="openEventModal()"><i class="fi fi-rr-calendar"></i> Create Event</button> --}}
+            @if($composeIsAdvisor)
             <button type="button" class="ctype-tab" data-type="resource" onclick="setComposeType('resource',this)"><i class="fi fi-rr-link"></i> Resource</button>
+            @endif
             {{-- <button class="ctype-tab" onclick="setComposeType('poll',this)"><i class="fi fi-rr-chart-pie"></i> Poll</button> --}}
         </div>
         <input
@@ -84,15 +94,18 @@
             <div class="compose-tool link-field p-0" id="composeLinkField" style="display:none;">
                 <input type="text" class="form-control" name="link_url" id="composeLinkUrl" placeholder="Enter link here">
             </div>
+            @if($canPinPost)
             <label class="compose-tool ms-2" id="composePinWrap" style="cursor:pointer;">
                 <input type="checkbox" id="composePinCheck" style="margin-right:4px;"> Pin (Announcement)
             </label>
+            @endif
             {{-- <button class="compose-tool"><i class="fi fi-rr-tags"></i> Tag</button> --}}
             <button type="button" class="btn gen_btn_cl ms-auto" id="composeCancelBtn"><i class="fi fi-rr-cross"></i></button>
             <button type="submit" class="btn gen_btn compose-submit btn-submit"><i class="fi fi-rr-paper-plane me-1"></i> Post</button>
         </div>
     </div>
 </form>
+@endif
 <!-- Feed filter -->
 <div class="feed-filter mb-4">
     <span class="filter-label">Filter:</span>
@@ -262,8 +275,16 @@
         @elseif($item->kind === 'announcement')
             <!-- POST: Pinned announcement -->
             <div class="rc-card post" data-type="announcements" data-post-id="{{ $post->id }}">
-                @if($canManagePost)
+                @if($canManagePost || ($canPinPost && $editPostType === 'post'))
                 <div class="btns">
+                    @if($canPinPost && $editPostType === 'post')
+                    <div class="action_btn" data-tooltip="{{ $post->is_pinned ? 'Unpin' : 'Pin' }}">
+                        <a href="javascript:void(0)" onclick="pinCommunityPost({{ (int) $post->id }}, {{ $post->is_pinned ? 0 : 1 }}, this)">
+                            <i class="fi fi-rr-thumbtack"></i>
+                        </a>
+                    </div>
+                    @endif
+                    @if($canManagePost)
                     <div class="action_btn" data-tooltip="Edit">
                         <a href="javascript:void(0)" onclick='editCommunityPost(@json($editPostPayload), this)'>
                             <i class="fi fi-rr-pencil"></i>
@@ -274,6 +295,7 @@
                             <i class="fi fi-rr-trash"></i>
                         </a>
                     </div>
+                    @endif
                 </div>
                 @endif
                 <div class="flex-item">
@@ -336,8 +358,16 @@
         @elseif($item->kind === 'post')
             <!-- REGULAR POST -->
             <div class="rc-card post" data-type="posts" data-post-id="{{ $post->id }}">
-                @if($canManagePost)
+                @if($canManagePost || ($canPinPost && $editPostType === 'post'))
                 <div class="btns">
+                    @if($canPinPost && $editPostType === 'post')
+                    <div class="action_btn" data-tooltip="{{ $post->is_pinned ? 'Unpin' : 'Pin' }}">
+                        <a href="javascript:void(0)" onclick="pinCommunityPost({{ (int) $post->id }}, {{ $post->is_pinned ? 0 : 1 }}, this)">
+                            <i class="fi fi-rr-thumbtack"></i>
+                        </a>
+                    </div>
+                    @endif
+                    @if($canManagePost)
                     <div class="action_btn" data-tooltip="Edit">
                         <a href="javascript:void(0)" onclick='editCommunityPost(@json($editPostPayload), this)'>
                             <i class="fi fi-rr-pencil"></i>
@@ -348,6 +378,7 @@
                             <i class="fi fi-rr-trash"></i>
                         </a>
                     </div>
+                    @endif
                 </div>
                 @endif
                 <div class="flex-item">
@@ -422,6 +453,7 @@
         method="post"
         enctype="multipart/form-data"
         action="{{ route('ajax-post', ['name' => 'community_post_update']) }}"
+        data-can-pin="{{ $canPinPost ? '1' : '0' }}"
     >
         @csrf
         <input type="hidden" name="community_id" value="{{ $community->id }}">
@@ -468,9 +500,11 @@
                 <div class="compose-tool link-field p-0" id="inlineEditLinkField" style="display:none;">
                     <input type="text" class="form-control" name="link_url" id="inlineEditLinkUrl" placeholder="Enter link here">
                 </div>
+                @if($canPinPost)
                 <label class="compose-tool ms-2" id="inlineEditPinWrap" style="cursor:pointer;">
                     <input type="checkbox" id="inlineEditPinCheck" style="margin-right:4px;"> Pin (Announcement)
                 </label>
+                @endif
                 <div class="compose-toolbar-actions">
                     <button type="button" class="btn gen_btn_cl compose-cancel-btn" id="inlineEditCancelBtn" title="Cancel">
                         <i class="fi fi-rr-cross"></i>
@@ -537,6 +571,10 @@
             $('#inlineEditType').val('post');
             $('#inlineEditIsPinned').val('0');
             $('#inlineEditPinCheck').prop('checked', false);
+            if (String($inlineForm.attr('data-can-pin')) !== '1') {
+                $('#inlineEditPinWrap').hide();
+                $('#inlineEditIsPinned').val('0');
+            }
             $('#inlineEditTitle').val('');
             $('#inlineEditBody').val('');
             $('#inlineEditLinkUrl').val('');
@@ -544,7 +582,12 @@
             $('#inlineEditFileText').text('').removeClass('is-visible');
             $('#inlineEditPhotoLabel').attr('title', '').removeClass('has-existing');
             $('#inlineEditLinkField').hide();
-            $('#inlineEditPinWrap').show();
+            if (String($inlineForm.attr('data-can-pin')) === '1') {
+                $('#inlineEditPinWrap').show();
+            } else {
+                $('#inlineEditPinWrap').hide();
+                $('#inlineEditIsPinned').val('0');
+            }
             $inlineForm.find('.ctype-tab').removeClass('act');
             $inlineForm.find('.ctype-tab[data-type="post"]').addClass('act');
         }
@@ -593,9 +636,15 @@
             if (type === 'resource') {
                 $('#inlineEditLinkField').show();
                 $('#inlineEditPinWrap').hide();
+                $('#inlineEditIsPinned').val('0');
             } else {
                 $('#inlineEditLinkField').toggle(!!payload.link_url);
-                $('#inlineEditPinWrap').show();
+                if (String($inlineForm.attr('data-can-pin')) === '1') {
+                    $('#inlineEditPinWrap').show();
+                } else {
+                    $('#inlineEditPinWrap').hide();
+                    $('#inlineEditIsPinned').val('0');
+                }
             }
 
             var $editSlot = $card.find('.post-body-edit').first();
@@ -644,7 +693,8 @@
                 activeType = 'post';
             }
             $('#inlineEditType').val(activeType);
-            $('#inlineEditIsPinned').val($('#inlineEditPinCheck').is(':checked') && activeType === 'post' ? 1 : 0);
+            var inlineCanPin = String($inlineForm.attr('data-can-pin')) === '1';
+            $('#inlineEditIsPinned').val(inlineCanPin && $('#inlineEditPinCheck').is(':checked') && activeType === 'post' ? 1 : 0);
 
             ajax_form($(this), function () {
                 closeInlinePostEdit();
@@ -682,7 +732,8 @@
                 activeType = 'post';
             }
             $('#composeType').val(activeType);
-            $('#composeIsPinned').val($('#composePinCheck').is(':checked') && activeType === 'post' ? 1 : 0);
+            var composeCanPin = String($form.attr('data-can-pin')) === '1';
+            $('#composeIsPinned').val(composeCanPin && $('#composePinCheck').is(':checked') && activeType === 'post' ? 1 : 0);
             ajax_form($(this), function () {
                 resetComposeCreateForm();
                 if (typeof loadedCommunityTabs !== 'undefined') {
@@ -706,7 +757,13 @@
             $form.find('.ctype-tab').removeClass('act');
             $form.find('.ctype-tab[data-type="post"]').addClass('act');
             $('#composeLinkField').hide();
-            $('#composePinWrap').show();
+            if (String($form.attr('data-can-pin')) === '1') {
+                $('#composePinWrap').show();
+            } else {
+                $('#composePinWrap').hide();
+                $('#composeIsPinned').val('0');
+                $('#composePinCheck').prop('checked', false);
+            }
             $form.find('.compose-submit').html('<i class="fi fi-rr-paper-plane me-1"></i> Post');
             $('#composeExpanded').removeClass('open');
             $form.removeClass('focused');
