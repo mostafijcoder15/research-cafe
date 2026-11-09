@@ -489,13 +489,13 @@
                                 $isCompleted = $storedStatus === 2;
 
                                 $isUpcoming = !$isCancelled && !$isCompleted
-                                    && $startDateTime
-                                    && $now->lt($startDateTime);
+                                    && $startMemberLocal
+                                    && $now->lt($startMemberLocal);
                                 $isOngoing  = !$isCancelled && !$isCompleted
-                                    && $startDateTime
-                                    && $endDateTime
-                                    && $now->gte($startDateTime)
-                                    && $now->lte($endDateTime);
+                                    && $startMemberLocal
+                                    && $endMemberLocal
+                                    && $now->gte($startMemberLocal)
+                                    && $now->lte($endMemberLocal);
 
                                 if ($isCancelled) {
                                     $selectedStatus = 'cancelled';
