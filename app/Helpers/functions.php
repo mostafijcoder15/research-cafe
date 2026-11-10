@@ -589,6 +589,63 @@ if (!function_exists('is_event_registration_closed')) {
     }
 }
 
+if (!function_exists('member_absent_count_for_year')) {
+    /**
+     * Sessions this member registered for and was marked Absent,
+     * in one calendar year (the session start year).
+     */
+    function member_absent_count_for_year($memberId, ?int $year = null): int
+    {
+        if (empty($memberId)) {
+            return 0;
+        }
+
+        $year = $year ?? (int) \Carbon\Carbon::now()->year;
+
+        return (int) \App\Models\SeatReservationMembership::query()
+            ->where('member_id', $memberId)
+            ->where('attendance_status', 'absent')
+            ->whereHas('event', function ($query) use ($year) {
+                $query->whereYear('start_date', $year);
+            })
+            ->count();
+    }
+}
+
+if (!function_exists('member_blocked_from_free_sessions')) {
+    /**
+     * Two Absents in the same year block registration for free sessions.
+     * Paid sessions are not affected.
+     */
+    function member_blocked_from_free_sessions($memberId, ?int $year = null): bool
+    {
+        return member_absent_count_for_year($memberId, $year) >= 2;
+    }
+}
+
+if (!function_exists('free_session_absence_resume_date')) {
+    /**
+     * First day of the year after the absence year.
+     * Two absences in 2026 block free bookings until 1st Jan 2027.
+     */
+    function free_session_absence_resume_date(?int $year = null): string
+    {
+        $year = $year ?? (int) \Carbon\Carbon::now()->year;
+
+        return \Carbon\Carbon::create($year + 1, 1, 1)->format('jS M Y');
+    }
+}
+
+if (!function_exists('free_session_absence_block_message')) {
+    function free_session_absence_block_message(int $year, int $absentCount): string
+    {
+        $sessions = $absentCount === 1 ? 'free session' : 'free sessions';
+        $resumeOn = free_session_absence_resume_date($year);
+
+        return "You missed {$absentCount} {$sessions} this year, so you can't register for more free sessions until {$resumeOn}.";
+    }
+}
+
 if (!function_exists('event_registration_days_left')) {
     function event_registration_days_left($event): ?int
     {

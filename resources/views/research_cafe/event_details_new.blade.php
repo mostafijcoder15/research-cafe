@@ -794,6 +794,30 @@
 	font-size: 15px;
 	font-weight: 700;
 }
+.reg-card .free-session-block {
+    text-align: center;
+    margin-bottom: 12px;
+}
+.reg-card .free-session-block .gen-badge {
+    background: #eceaf3;
+    color: #6b6888;
+    padding: 8px 16px;
+    font-size: 13px;
+}
+.reg-card .free-session-block .gen-badge .fi {
+    margin-right: 6px;
+    top: 1px;
+    position: relative;
+}
+.reg-card .reg-note .reg-note-missed {
+    color: #d4472a;
+    font-weight: 700;
+}
+.reg-card .reg-note .reg-note-date {
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 700;
+}
 
 /* Event Details card */
 .info-row {
@@ -1972,6 +1996,11 @@ course-page
                                     $registrationNote = ($is_booked && $reserved)
                                         ? booked_registration_note($eventDetails, $reserved)
                                         : null;
+                                    $detailsFreeAbsenceYear = (int) now()->year;
+                                    $detailsAbsentCount = !empty($cafeUser?->id)
+                                        ? member_absent_count_for_year($cafeUser->id, $detailsFreeAbsenceYear)
+                                        : 0;
+                                    $detailsBlockedFromFree = $isFree && $detailsAbsentCount >= 2;
                                 @endphp
                                 <div class="reg-card-hero">
                                     @if(!$is_booked)
@@ -2187,6 +2216,20 @@ course-page
                                                         $detailsItemLabel = 'course';
                                                     }
                                                 @endphp
+                                                @if($detailsBlockedFromFree)
+                                                    @php
+                                                        $detailsFreeResumeDate = free_session_absence_resume_date($detailsFreeAbsenceYear);
+                                                    @endphp
+                                                    <div class="free-session-block">
+                                                        <span class="gen-badge">
+                                                            <i class="fi fi-rr-ban"></i>
+                                                            Not Eligible for Free Sessions
+                                                        </span>
+                                                    </div>
+                                                    <div class="reg-note">
+                                                        You missed <span class="reg-note-missed">{{ $detailsAbsentCount }} free {{ $detailsAbsentCount === 1 ? 'session' : 'sessions' }}</span> this year, so you can't register for more free sessions until <span class="reg-note-date">{{ $detailsFreeResumeDate }}</span>.
+                                                    </div>
+                                                @else
                                                 <a href="{{ $detailsNeedsValidationGate ? 'javascript:void(0)' : $detailsReserveUrl }}"
                                                    @if(!$isFull && $detailsNeedsValidationGate)
                                                        class="js-reserve-seat-location-check"
@@ -2207,12 +2250,13 @@ course-page
                                                         {{ $formattedAmount }} @else Free @endif
                                                     </button>
                                                 </a>
+                                                @endif
                                             @endif
                                             @php
                                             $regCancelBeforeBokking = $startDateTime?->copy()->subHours(48);
                                             @endphp
 
-                                            @if(!$registrationClosed && $regCancelBeforeBokking)
+                                            @if(!$registrationClosed && !$detailsBlockedFromFree && $regCancelBeforeBokking)
                                                 <div class="reg-note">You can cancel your registration any time <span class="reg-note-em">before</span> {{ $regCancelBeforeBokking->format('d M Y, h:i A') }}.</div>
                                             @endif
                                         @endif

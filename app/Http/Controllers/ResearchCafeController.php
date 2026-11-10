@@ -1016,6 +1016,16 @@ class ResearchCafeController extends Controller
                 ->with('error', 'Registration has closed for this session.');
         }
 
+        $isFreeSession = strtolower(trim((string) ($featuredEvent->admission_type ?? ''))) === 'free';
+        $absenceYear = (int) now()->year;
+        if ($isFreeSession && $cafeUser && member_blocked_from_free_sessions($cafeUser->id, $absenceYear)) {
+            return redirect('/event/details/' . $id)
+                ->with('error', free_session_absence_block_message(
+                    $absenceYear,
+                    member_absent_count_for_year($cafeUser->id, $absenceYear)
+                ));
+        }
+
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
 
         $data =[

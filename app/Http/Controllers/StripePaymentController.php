@@ -29,6 +29,15 @@ class StripePaymentController extends Controller
             return back()->with('error', 'Registration has closed for this session.');
         }
 
+        $isFreeSession = strtolower(trim((string) ($event->admission_type ?? ''))) === 'free';
+        $absenceYear = (int) now()->year;
+        if ($isFreeSession && member_blocked_from_free_sessions($user->id, $absenceYear)) {
+            return back()->with('error', free_session_absence_block_message(
+                $absenceYear,
+                member_absent_count_for_year($user->id, $absenceYear)
+            ));
+        }
+
         $payment_status = 'free';
         $payment_method = null;
         $amount = null;

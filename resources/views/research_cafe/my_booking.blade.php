@@ -225,6 +225,77 @@
 }
 
 /* ─────────────────────────────────────────
+   FREE SESSION NOTICE
+───────────────────────────────────────── */
+.free-session-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+.free-session-notice.info {
+    background: #eef0fb;
+    color: #5c5a82;
+}
+.free-session-notice.warn {
+    background: #fdf6ee;
+    color: #8a5a32;
+}
+.free-session-notice .notice-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.free-session-notice .notice-icon {
+    flex-shrink: 0;
+    font-size: 16px;
+    top: 1px;
+    position: relative;
+}
+.free-session-notice.info .notice-icon {
+    color: #5b5bd6;
+}
+.free-session-notice.warn .notice-icon {
+    color: #c97a10;
+}
+.free-session-notice .notice-pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: #fff;
+    white-space: nowrap;
+}
+.free-session-notice.info .notice-pill {
+    background: #5b5bd6;
+}
+.free-session-notice.warn .notice-pill {
+    background: #c97a10;
+}
+.free-session-notice .notice-copy {
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 500;
+}
+@media (max-width: 767px) {
+    .free-session-notice {
+        flex-wrap: wrap;
+    }
+    .free-session-notice .notice-main {
+        flex-wrap: wrap;
+    }
+}
+
+/* ─────────────────────────────────────────
    CONTROLS ROW
 ───────────────────────────────────────── */
 .controls-row {
@@ -832,7 +903,36 @@
                 <!-- MAIN LAYOUT -->
                 <div class="row g-4 align-items-start">
                     <!-- Main column -->
+                    @php
+                        $bookingAbsenceYear = (int) now()->year;
+                        $bookingAbsentCount = member_absent_count_for_year(auth('researchcafe')->id(), $bookingAbsenceYear);
+                        $bookingAbsenceLabel = $bookingAbsentCount === 1 ? '1 Absence' : $bookingAbsentCount . ' Absences';
+                    @endphp
+                    @if($bookingAbsentCount >= 2)
+                        <div class="free-session-notice warn">
+                            <div class="notice-main">
+                                <i class="fi fi-rr-triangle-warning notice-icon"></i>
+                                <span class="notice-pill">{{ $bookingAbsenceLabel }}</span>
+                                <span class="notice-copy">
+                                    @if($bookingAbsentCount === 1)
+                                        You were absent from 1 free session. Missing another one will prevent you from registering for further free sessions this year.
+                                    @else
+                                        You were absent from {{ $bookingAbsentCount }} free sessions. Missing another one will prevent you from registering for further free sessions this year.
+                                    @endif
+                                </span>
+                            </div>
+                        </div>
+                    @else
+                        <div class="free-session-notice info">
+                            <div class="notice-main">
+                                <i class="fi fi-rr-info notice-icon"></i>
+                                <span class="notice-pill">Free sessions</span>
+                                <span class="notice-copy">If you register but don't show up to more than 2 free sessions in a year, you'll be ineligible for further free sessions for the rest of that year.</span>
+                            </div>
+                        </div>
+                    @endif
                     <div class="col-12 col-lg-8 col-xl-9">
+                       
                         <!-- Controls -->
                         <div class="controls-row">
                             <div class="tabs">

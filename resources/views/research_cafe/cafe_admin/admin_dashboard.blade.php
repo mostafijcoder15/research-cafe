@@ -131,6 +131,29 @@
         background: var(--primary-soft);
         color: var(--primary);
     }
+    .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-label .espresso,
+    .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-label .double-shot,
+    .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-label .cafe-talk {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 400;
+        white-space: nowrap;
+    }
+    .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-label .espresso {
+        background: #e8f4ff;
+        color: dodgerblue;
+    }
+    .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-label .double-shot {
+        background: #fdf4e3;
+        color: #8d6400;
+    }
+    .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-label .cafe-talk {
+        background: #e6f5f5;
+        color: darkcyan;
+    }
     .rc-card .rc-card-body .list-rows .list-row .type-event {
         color: var(--primary);
         font-size: 12px;
@@ -145,6 +168,22 @@
         color: var(--accent-c);
         font-size: 12px;
         font-weight: 400;
+    }
+    .rc-card .rc-card-body .list-rows .list-row .espresso,
+    .rc-card .rc-card-body .list-rows .list-row .double-shot,
+    .rc-card .rc-card-body .list-rows .list-row .cafe-talk {
+        font-size: 12px;
+        font-weight: 400;
+        background: none;
+    }
+    .rc-card .rc-card-body .list-rows .list-row .espresso {
+        color: dodgerblue;
+    }
+    .rc-card .rc-card-body .list-rows .list-row .double-shot {
+        color: #8d6400;
+    }
+    .rc-card .rc-card-body .list-rows .list-row .cafe-talk {
+        color: darkcyan;
     }
     .rc-card .rc-card-body .list-rows.fill-rate .list-row .list-val{
         font-size: 12.5px;
@@ -508,8 +547,16 @@
                                                 <span class="list-label">
                                                     {{ $event->title }}
                                                     <div class="mt-1">
-                                                        @if($event->create_type=="workshop")
-                                                            <span class="gen-badge workshop me-1">Workshop</span>
+                                                        @if($event->create_type=="workshop") 
+                                                            @if($event->session_type === "espresso")
+                                                                <span class="espresso me-1">Espresso Session</span>
+                                                            @elseif($event->session_type === "double_shot")
+                                                                <span class="double-shot me-1">Double Shot</span>
+                                                            @elseif($event->session_type === "cafe_talk")
+                                                                <span class="cafe-talk me-1">Café Talk</span>
+                                                            @else
+                                                                <span class="gen-badge workshop me-1">Workshop</span>
+                                                            @endif
                                                         @elseif($event->create_type=="course")
                                                             <span class="gen-badge course me-1">Course</span>
                                                         @elseif($event->create_type=="event")
@@ -698,8 +745,19 @@
                                                     <a href="{{ url($routeMap[$session->create_type] . $session->id) }}">
                                                     <div class="bold-line-sm">{{ $session->title }}</div>
                                                     </a>
-                                                @endif                             
-                                                <span class="{{ $levelClasses[$session->create_type] ?? '' }}">{{ $levelLabels[$session->create_type] ?? '' }}</span>
+                                                @endif
+                                                
+                                                {{-- @if($session->create_type === "workshop") --}}
+                                                    @if($session->session_type === "espresso")
+                                                        <span class="espresso">Espresso Session</span>
+                                                    @elseif($session->session_type === "double_shot")
+                                                        <span class="double-shot">Double Shot</span>
+                                                    @elseif($session->session_type === "cafe_talk")
+                                                        <span class="cafe-talk">Café Talk</span>
+                                                    {{-- @endif --}}
+                                                    @else
+                                                        <span class="{{ $levelClasses[$session->create_type] ?? '' }}">{{ $levelLabels[$session->create_type] ?? '' }}</span>
+                                                    @endif
                                                 @if($session->hostMember)
                                                     <span class="light-text mt-0"> · </span>
                                                     <a href="{{ route('admin.cafe-member-profile', $session->hostMember->id) }}" class="light-text mt-0">
