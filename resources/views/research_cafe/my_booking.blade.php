@@ -906,28 +906,21 @@
                     @php
                         $bookingAbsenceYear = (int) now()->year;
                         $bookingAbsentCount = member_absent_count_for_year(auth('researchcafe')->id(), $bookingAbsenceYear);
-                        $bookingAbsenceLabel = $bookingAbsentCount === 1 ? '1 Absence' : $bookingAbsentCount . ' Absences';
                     @endphp
-                    @if($bookingAbsentCount >= 2)
-                        <div class="free-session-notice warn">
-                            <div class="notice-main">
-                                <i class="fi fi-rr-triangle-warning notice-icon"></i>
-                                <span class="notice-pill">{{ $bookingAbsenceLabel }}</span>
-                                <span class="notice-copy">
-                                    @if($bookingAbsentCount === 1)
-                                        You were absent from 1 free session. Missing another one will prevent you from registering for further free sessions this year.
-                                    @else
-                                        You were absent from {{ $bookingAbsentCount }} free sessions. Missing another one will prevent you from registering for further free sessions this year.
-                                    @endif
-                                </span>
-                            </div>
-                        </div>
-                    @else
+                    @if($bookingAbsentCount === 0)
                         <div class="free-session-notice info">
                             <div class="notice-main">
                                 <i class="fi fi-rr-info notice-icon"></i>
                                 <span class="notice-pill">Free sessions</span>
                                 <span class="notice-copy">If you register but don't show up to more than 2 free sessions in a year, you'll be ineligible for further free sessions for the rest of that year.</span>
+                            </div>
+                        </div>
+                    @elseif($bookingAbsentCount === 1)
+                        <div class="free-session-notice warn">
+                            <div class="notice-main">
+                                <i class="fi fi-rr-triangle-warning notice-icon"></i>
+                                <span class="notice-pill">1 Absence</span>
+                                <span class="notice-copy">You were absent from 1 free session. Missing another one will prevent you from registering for further free sessions this year.</span>
                             </div>
                         </div>
                     @endif
