@@ -450,11 +450,11 @@
                         <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
                           <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
                             <tbody>
-                              <tr>
+                              <!-- <tr>
                                 <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                                   <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:22px;text-align:center;color:#555555;">If you use this site regularly and would like to help keep the site on the Internet, please consider donating a small sum to help pay for the hosting and bandwidth bill.</div>
                                 </td>
-                              </tr>
+                              </tr> -->
                               <tr>
                                 <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                                   <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:22px;text-align:center;color:#555555;">© {{ date('Y') }} Research Café</div>
