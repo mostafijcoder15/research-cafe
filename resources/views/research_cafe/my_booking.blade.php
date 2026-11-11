@@ -234,7 +234,21 @@
     gap: 1rem;
     padding: 12px 16px;
     border-radius: 12px;
-    margin-bottom: 1rem;
+    background: #fff;
+}
+.free-session-notice.free {
+    color: var(--primary);
+}
+.free-session-notice.absent {
+    color: var(--accent);
+}
+.free-session-notice.free .gen-badge {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+.free-session-notice.absent .gen-badge {
+    background: var(--accent-soft);
+    color: var(--accent);
 }
 .free-session-notice.info {
     background: #eef0fb;
@@ -293,8 +307,7 @@
 }
 .free-session-notice .notice-copy {
     font-size: 13px;
-    line-height: 1.45;
-    font-weight: 500;
+    font-weight: 400;
 }
 @media (max-width: 767px) {
     .free-session-notice {
@@ -943,29 +956,35 @@
                         $bookingFreeResumeOn = free_session_absence_resume_date($bookingAbsenceYear);
                     @endphp
                     @if($bookingAbsentCount === 0)
-                        <div class="free-session-notice info">
+                    <div class="col-md-12">
+                        <div class="free-session-notice free">
                             <div class="notice-main">
                                 <i class="fi fi-rr-info notice-icon"></i>
-                                <span class="notice-pill">Free sessions</span>
+                                <span class="notice-badge">Free sessions</span>
                                 <span class="notice-copy">If you register but don't show up to more than 2 free sessions in a year, you'll be ineligible for further free sessions for the rest of that year.You can still register for paid sessions.</span>
                             </div>
                         </div>
+                    </div>
                     @elseif($bookingAbsentCount === 1)
-                        <div class="free-session-notice warn">
+                    <div class="col-md-12">
+                        <div class="free-session-notice absent">
                             <div class="notice-main">
                                 <i class="fi fi-rr-triangle-warning notice-icon"></i>
-                                <span class="notice-pill">1 Absence</span>
+                                <span class="gen-badge">1 Absent</span>
                                 <span class="notice-copy">You were absent from 1 free session. Missing another one will prevent you from registering for further free sessions this year.</span>
                             </div>
                         </div>
+                    </div>
                     @elseif($bookingAbsentCount >= 2)
+                    <div class="col-md-12">
                         <div class="free-session-notice blocked">
                             <div class="notice-main">
                                 <i class="fi fi-rr-ban notice-icon"></i>
-                                <span class="notice-pill">Not eligible</span>
+                                <span class="gen-badge">Not eligible</span>
                                 <span class="notice-copy">You were absent from {{ $bookingAbsentCount }} free sessions this year, so you can't register for more free sessions until {{ $bookingFreeResumeOn }}.You can still register for paid sessions.</span>
                             </div>
                         </div>
+                    </div>
                     @endif
                     <div class="col-12 col-lg-8 col-xl-9">
                        
