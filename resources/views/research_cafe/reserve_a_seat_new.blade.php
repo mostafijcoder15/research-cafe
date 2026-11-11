@@ -1093,7 +1093,7 @@ course-page
                             <div class="notice-main">
                                 <i class="fi fi-rr-ban notice-icon"></i>
                                 <span class="notice-pill">Not eligible</span>
-                                <span class="notice-copy">You were absent from {{ $bookingAbsentCount }} free sessions this year, so you can't register for more free sessions until {{ $bookingFreeResumeOn }}.</span>
+                                <span class="notice-copy">You were absent from {{ $bookingAbsentCount }} free sessions this year, so you can't register for more free sessions until {{ $bookingFreeResumeOn }}.You can still register for paid sessions.</span>
                             </div>
                         </div>
                     @endif

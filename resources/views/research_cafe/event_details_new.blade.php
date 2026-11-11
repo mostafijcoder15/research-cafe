@@ -2227,7 +2227,7 @@ course-page
                                                         </span>
                                                     </div>
                                                     <div class="reg-note">
-                                                        You missed <span class="reg-note-missed">{{ $detailsAbsentCount }} free {{ $detailsAbsentCount === 1 ? 'session' : 'sessions' }}</span> this year, so you can't register for more free sessions until <span class="reg-note-date">{{ $detailsFreeResumeDate }}</span>.
+                                                        You missed <span class="reg-note-missed">{{ $detailsAbsentCount }} free {{ $detailsAbsentCount === 1 ? 'session' : 'sessions' }}</span> this year, so you can't register for more free sessions until <span class="reg-note-date">{{ $detailsFreeResumeDate }}</span>.You can still register for paid sessions.
                                                     </div>
                                                 @else
                                                 <a href="{{ $detailsNeedsValidationGate ? 'javascript:void(0)' : $detailsReserveUrl }}"
