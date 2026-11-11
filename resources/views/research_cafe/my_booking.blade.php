@@ -234,7 +234,21 @@
     gap: 1rem;
     padding: 12px 16px;
     border-radius: 12px;
-    margin-bottom: 1rem;
+    background: #fff;
+}
+.free-session-notice.free {
+    color: var(--primary);
+}
+.free-session-notice.absent {
+    color: var(--accent);
+}
+.free-session-notice.free .gen-badge {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+.free-session-notice.absent .gen-badge {
+    background: var(--accent-soft);
+    color: var(--accent);
 }
 .free-session-notice.info {
     background: #eef0fb;
@@ -283,8 +297,7 @@
 }
 .free-session-notice .notice-copy {
     font-size: 13px;
-    line-height: 1.45;
-    font-weight: 500;
+    font-weight: 400;
 }
 @media (max-width: 767px) {
     .free-session-notice {
@@ -908,21 +921,25 @@
                         $bookingAbsentCount = member_absent_count_for_year(auth('researchcafe')->id(), $bookingAbsenceYear);
                     @endphp
                     @if($bookingAbsentCount === 0)
-                        <div class="free-session-notice info">
+                    <div class="col-md-12">
+                        <div class="free-session-notice free">
                             <div class="notice-main">
                                 <i class="fi fi-rr-info notice-icon"></i>
-                                <span class="notice-pill">Free sessions</span>
+                                <span class="gen-badge">Free sessions</span>
                                 <span class="notice-copy">If you register but don't show up to more than 2 free sessions in a year, you'll be ineligible for further free sessions for the rest of that year.</span>
                             </div>
                         </div>
+                    </div>
                     @elseif($bookingAbsentCount === 1)
-                        <div class="free-session-notice warn">
+                    <div class="col-md-12">
+                        <div class="free-session-notice absent">
                             <div class="notice-main">
                                 <i class="fi fi-rr-triangle-warning notice-icon"></i>
-                                <span class="notice-pill">1 Absence</span>
+                                <span class="gen-badge">1 Absent</span>
                                 <span class="notice-copy">You were absent from 1 free session. Missing another one will prevent you from registering for further free sessions this year.</span>
                             </div>
                         </div>
+                    </div>
                     @endif
                     <div class="col-12 col-lg-8 col-xl-9">
                        
