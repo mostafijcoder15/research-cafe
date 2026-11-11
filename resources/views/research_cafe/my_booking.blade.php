@@ -244,6 +244,10 @@
     background: #fdf6ee;
     color: #8a5a32;
 }
+.free-session-notice.blocked {
+    background: #fdeeee;
+    color: #9b3a3a;
+}
 .free-session-notice .notice-main {
     display: flex;
     align-items: center;
@@ -261,6 +265,9 @@
 }
 .free-session-notice.warn .notice-icon {
     color: #c97a10;
+}
+.free-session-notice.blocked .notice-icon {
+    color: #c23b3b;
 }
 .free-session-notice .notice-pill {
     flex-shrink: 0;
@@ -280,6 +287,9 @@
 }
 .free-session-notice.warn .notice-pill {
     background: #c97a10;
+}
+.free-session-notice.blocked .notice-pill {
+    background: #c23b3b;
 }
 .free-session-notice .notice-copy {
     font-size: 13px;
@@ -413,6 +423,30 @@
 .big-date .date-box.date-box-course .date,
 .big-date .date-box.date-box-course .month {
 	color: var(--accent-c);
+}
+.big-date .date-box.date-box-espresso {
+    background: #e8f4ff;
+    border-color: #b9dcff;
+}
+.big-date .date-box.date-box-espresso .date,
+.big-date .date-box.date-box-espresso .month {
+    color: dodgerblue;
+}
+.big-date .date-box.date-box-double-shot {
+    background: #fdf4e3;
+    border-color: #f0ddb0;
+}
+.big-date .date-box.date-box-double-shot .date,
+.big-date .date-box.date-box-double-shot .month {
+    color: #8d6400;
+}
+.big-date .date-box.date-box-cafe-talk {
+    background: #e6f5f5;
+    border-color: #b7dede;
+}
+.big-date .date-box.date-box-cafe-talk .date,
+.big-date .date-box.date-box-cafe-talk .month {
+    color: darkcyan;
 }
 .big-date .date-box.date-box-past {
 	background: var(--surface-alt);
@@ -906,6 +940,7 @@
                     @php
                         $bookingAbsenceYear = (int) now()->year;
                         $bookingAbsentCount = member_absent_count_for_year(auth('researchcafe')->id(), $bookingAbsenceYear);
+                        $bookingFreeResumeOn = free_session_absence_resume_date($bookingAbsenceYear);
                     @endphp
                     @if($bookingAbsentCount === 0)
                         <div class="free-session-notice info">
@@ -923,15 +958,23 @@
                                 <span class="notice-copy">You were absent from 1 free session. Missing another one will prevent you from registering for further free sessions this year.</span>
                             </div>
                         </div>
+                    @elseif($bookingAbsentCount >= 2)
+                        <div class="free-session-notice blocked">
+                            <div class="notice-main">
+                                <i class="fi fi-rr-ban notice-icon"></i>
+                                <span class="notice-pill">Not eligible</span>
+                                <span class="notice-copy">You were absent from {{ $bookingAbsentCount }} free sessions this year, so you can't register for more free sessions until {{ $bookingFreeResumeOn }}.</span>
+                            </div>
+                        </div>
                     @endif
                     <div class="col-12 col-lg-8 col-xl-9">
                        
                         <!-- Controls -->
                         <div class="controls-row">
                             <div class="tabs">
-                                <button class="tab active tab_section_filter" data-status="all">All Bookings <span class="cnt">{{ $allTabBookings ?? 0}}</span></button>
-                                <button class="tab tab_section_filter" data-status="upcoming">Upcoming <span class="cnt">{{ $upcomingTabBooking ?? 0}}</span></button>
-                                <button class="tab tab_section_filter" data-status="past">Past <span class="cnt">{{ $pastTabBooking ?? 0}}</span></button>
+                                <button class="tab active tab_section_filter" data-status="all">All Bookings @if(($allTabBookings ?? 0) > 0)<span class="cnt">{{ $allTabBookings }}</span>@endif</button>
+                                <button class="tab tab_section_filter" data-status="upcoming">Upcoming @if(($upcomingTabBooking ?? 0) > 0)<span class="cnt">{{ $upcomingTabBooking }}</span>@endif</button>
+                                <button class="tab tab_section_filter" data-status="past">Past @if(($pastTabBooking ?? 0) > 0)<span class="cnt">{{ $pastTabBooking }}</span>@endif</button>
                             </div>
                             <div class="filter-row toolbar">
                                 <select class="filter-select filter-type">

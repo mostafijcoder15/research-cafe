@@ -2,6 +2,83 @@
 @push('title') Reserve Your Seat @endpush
 @push('css')
 <style>
+    .free-session-notice {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 12px 16px;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+    }
+    .free-session-notice.info {
+        background: #eef0fb;
+        color: #5c5a82;
+    }
+    .free-session-notice.warn {
+        background: #fdf6ee;
+        color: #8a5a32;
+    }
+    .free-session-notice.blocked {
+        background: #fdeeee;
+        color: #9b3a3a;
+    }
+    .free-session-notice .notice-main {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+    }
+    .free-session-notice .notice-icon {
+        flex-shrink: 0;
+        font-size: 16px;
+        top: 1px;
+        position: relative;
+    }
+    .free-session-notice.info .notice-icon {
+        color: #5b5bd6;
+    }
+    .free-session-notice.warn .notice-icon {
+        color: #c97a10;
+    }
+    .free-session-notice.blocked .notice-icon {
+        color: #c23b3b;
+    }
+    .free-session-notice .notice-pill {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .4px;
+        text-transform: uppercase;
+        color: #fff;
+        white-space: nowrap;
+    }
+    .free-session-notice.info .notice-pill {
+        background: #5b5bd6;
+    }
+    .free-session-notice.warn .notice-pill {
+        background: #c97a10;
+    }
+    .free-session-notice.blocked .notice-pill {
+        background: #c23b3b;
+    }
+    .free-session-notice .notice-copy {
+        font-size: 13px;
+        line-height: 1.45;
+        font-weight: 500;
+    }
+    @media (max-width: 767px) {
+        .free-session-notice {
+            flex-wrap: wrap;
+        }
+        .free-session-notice .notice-main {
+            flex-wrap: wrap;
+        }
+    }
 
     .hero .hero-content h1{
         font-size: 1.25rem !important;
@@ -990,7 +1067,37 @@ course-page
                 </div>
 
                 <div class="reserve_a_seat">
-                    <div class="row">
+                    @php
+                        $bookingAbsenceYear = (int) now()->year;
+                        $bookingAbsentCount = member_absent_count_for_year(auth('researchcafe')->id(), $bookingAbsenceYear);
+                        $bookingFreeResumeOn = free_session_absence_resume_date($bookingAbsenceYear);
+                    @endphp
+                    @if($bookingAbsentCount === 0)
+                        <div class="free-session-notice info">
+                            <div class="notice-main">
+                                <i class="fi fi-rr-info notice-icon"></i>
+                                <span class="notice-pill">Free sessions</span>
+                                <span class="notice-copy">If you register but don't show up to more than 2 free sessions in a year, you'll be ineligible for further free sessions for the rest of that year.</span>
+                            </div>
+                        </div>
+                    @elseif($bookingAbsentCount === 1)
+                        <div class="free-session-notice warn">
+                            <div class="notice-main">
+                                <i class="fi fi-rr-triangle-warning notice-icon"></i>
+                                <span class="notice-pill">1 Absence</span>
+                                <span class="notice-copy">You were absent from 1 free session. Missing another one will prevent you from registering for further free sessions this year.</span>
+                            </div>
+                        </div>
+                    @elseif($bookingAbsentCount >= 2)
+                        <div class="free-session-notice blocked">
+                            <div class="notice-main">
+                                <i class="fi fi-rr-ban notice-icon"></i>
+                                <span class="notice-pill">Not eligible</span>
+                                <span class="notice-copy">You were absent from {{ $bookingAbsentCount }} free sessions this year, so you can't register for more free sessions until {{ $bookingFreeResumeOn }}.</span>
+                            </div>
+                        </div>
+                    @endif
+                    <div class="row"> 
                         <div class="col-md-8"> 
                             
                             <form action="{{ route('stripe.post') }}" method="post"  id="checkout-form">

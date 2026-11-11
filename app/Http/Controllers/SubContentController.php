@@ -130,7 +130,7 @@ class SubContentController extends Controller
                     ->orderBy('e.start_date', 'desc')
                     ->select(
                         'sr.event_id', 'sr.paid_amount', 'sr.currency', 'sr.ref_no',
-                        'e.id', 'e.start_date', 'e.end_date', 'e.title', 'e.create_type',
+                        'e.id', 'e.start_date', 'e.end_date', 'e.time_zone', 'e.title', 'e.create_type', 'e.session_type',
                         'e.session_format', 'e.host_type', 'e.host_member_id', 'e.host_company_id','e.admission_type',
                         'e.level','e.venue_session_link',
                         'e.venue_name',

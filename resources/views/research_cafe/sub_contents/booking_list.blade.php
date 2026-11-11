@@ -27,35 +27,53 @@
         flex-direction: column;
         justify-content: flex-end;
     }
+    .bk-top-row .gen-badge.espresso {
+        background: #e8f4ff;
+        color: dodgerblue;
+    }
+    .bk-top-row .gen-badge.double-shot {
+        background: #fdf4e3;
+        color: #8d6400;
+    }
+    .bk-top-row .gen-badge.cafe-talk {
+        background: #e6f5f5;
+        color: darkcyan;
+    }
 </style>
 
 @if($allBookingList->count() > 0)
     @foreach($allBookingList as $booking)
             @php
-                $tz = 'UTC';
-                $now = \Carbon\Carbon::now($tz);  
-                $startDateTime = \Carbon\Carbon::parse($booking->start_date, $tz);
-                $eventStartDate =  $startDateTime;
-                $endDateTime = \Carbon\Carbon::parse($booking->end_date, $tz);  
+                $memberTz = local_tz(auth('researchcafe')->user());
+                $startDateTime = event_session_start($booking);
+                $endDateTime = event_session_end($booking);
+                $startMemberLocal = $startDateTime ? $startDateTime->copy()->setTimezone($memberTz) : null;
+                $endMemberLocal = $endDateTime ? $endDateTime->copy()->setTimezone($memberTz) : null;
+                $eventStartDate = $startDateTime;
 
-                $duration = $startDateTime->diff($endDateTime); 
+                $durationStart = $startDateTime ? $startDateTime->copy() : null;
+                $durationEnd = $endDateTime ? $endDateTime->copy() : null;
+                if ($durationStart && $durationEnd && $durationEnd->lessThan($durationStart)) {
+                    $durationEnd->addDay();
+                }
+                $duration = ($durationStart && $durationEnd) ? $durationStart->diff($durationEnd) : null;
 
-                $hours = $duration->h;
-                $minutes = $duration->i; 
+                $hours = $duration->h ?? 0;
+                $minutes = $duration->i ?? 0;
 
-                $isEnded = $now->greaterThan($endDateTime);
+                $nowUtc = \Carbon\Carbon::now('UTC');
+                $startUtc = $startDateTime ? $startDateTime->copy()->utc() : null;
+                $endUtc = $endDateTime ? $endDateTime->copy()->utc() : null;
+
+                $isEnded = $startUtc && $endUtc ? $nowUtc->greaterThan($endUtc) : false;
+                $eventEnded = $isEnded;
 
                 $isOnline = $booking->session_format == 'online';
-                $isInPerson = $booking->session_format == 'in_person'; 
+                $isInPerson = $booking->session_format == 'in_person';
 
-                $showMeetingLink = false;  
-
-                $showMeetingLink = $now->between(
-                    $startDateTime->copy()->subHours(2),
-                    $endDateTime
-                );
-
-                $eventEnded = $now->greaterThan($endDateTime); 
+                $showMeetingLink = $startUtc && $endUtc
+                    ? $nowUtc->between($startUtc->copy()->subHours(2), $endUtc)
+                    : false; 
 
                 $hostName = null;
                 $hostMeta = null;
@@ -97,8 +115,17 @@
 
                 $dateClass = $dateClassLevel[$booking->create_type] ?? '';
 
-                // Event ended হলে
-                if ($now->greaterThan($endDateTime)) {
+                if ($booking->create_type === 'workshop') {
+                    if ($booking->session_type === 'espresso') {
+                        $dateClass = 'date-box-espresso';
+                    } elseif ($booking->session_type === 'double_shot') {
+                        $dateClass = 'date-box-double-shot';
+                    } elseif ($booking->session_type === 'cafe_talk') {
+                        $dateClass = 'date-box-cafe-talk';
+                    }
+                }
+
+                if ($eventEnded) {
                     $dateClass = 'date-box-past';
                 }
 
@@ -112,15 +139,28 @@
             <div class="row g-3 align-items-start">
                 <div class="col-auto big-date">
                     <div class="date-box {{ $dateClass ?? ''}}">
-                        <div class="date">{{ $startDateTime->format('d') }}</div>
-                        <div class="month">{{ $startDateTime->format('M') }}</div>
-                        <div class="year">{{ $startDateTime->format('Y') }}</div>
+                        <div class="date">{{ $startMemberLocal ? $startMemberLocal->format('d') : '' }}</div>
+                        <div class="month">{{ $startMemberLocal ? $startMemberLocal->format('M') : '' }}</div>
+                        <div class="year">{{ $startMemberLocal ? $startMemberLocal->format('Y') : '' }}</div>
                     </div>
                     {{-- <div class="time"><i class="fi fi-rr-clock"></i>{{ $startDateTime->format('g:i') }} – {{ $endDateTime->format('g:i') }}</div> --}}
                 </div> 
                 <div class="col card-info">
                     <div class="bk-top-row">
-                        <span class="gen-badge {{$typeClassLevel[$booking->create_type] ?? ''}}">{{ $create_type[$booking->create_type] ?? '' }}</span>
+                        
+                        @if($booking->create_type === 'workshop')
+                            @if($booking->session_type === 'espresso')
+                                <span class="gen-badge espresso">Espresso Session</span>
+                            @elseif($booking->session_type === 'double_shot')
+                                <span class="gen-badge double-shot">Double Shot</span>
+                            @elseif($booking->session_type === 'cafe_talk')
+                                <span class="gen-badge cafe-talk">Café Talk</span>
+                            @else
+                                <span class="gen-badge {{$typeClassLevel[$booking->create_type] ?? ''}}">{{ $create_type[$booking->create_type] ?? '' }}</span>
+                            @endif
+                        @else
+                            <span class="gen-badge {{$typeClassLevel[$booking->create_type] ?? ''}}">{{ $create_type[$booking->create_type] ?? '' }}</span>
+                        @endif
                         <span class="gen-badge green">✓ Confirmed @if(!$isFree) &amp; Paid @endif</span>
                         <span class="gen-bdg-semi">Booking ref. {{ $booking->ref_no ?? 'N/A'}}</span>
                     </div>
@@ -143,7 +183,7 @@
                     <div class="icon-text mb-2">
                         <div class="item">
                             <i class="fi fi-rr-clock"></i>
-                            {{ $startDateTime->format('g:i') }} – {{ $endDateTime->format('g:i') }}
+                            {{ $startMemberLocal ? $startMemberLocal->format('h:i A') : '' }} – {{ $endMemberLocal ? $endMemberLocal->format('h:i A') : '' }}
                             <span class="mx-1">&bull;</span>
                             @if($hours > 0)
                                 {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
