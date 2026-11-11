@@ -947,7 +947,7 @@
                             <div class="notice-main">
                                 <i class="fi fi-rr-info notice-icon"></i>
                                 <span class="notice-pill">Free sessions</span>
-                                <span class="notice-copy">If you register but don't show up to more than 2 free sessions in a year, you'll be ineligible for further free sessions for the rest of that year.</span>
+                                <span class="notice-copy">If you register but don't show up to more than 2 free sessions in a year, you'll be ineligible for further free sessions for the rest of that year.You can still register for paid sessions.</span>
                             </div>
                         </div>
                     @elseif($bookingAbsentCount === 1)
