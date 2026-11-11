@@ -261,6 +261,39 @@
     .rc-card .rc-card-body .list-rows .list-row.course .event-item .info a {
         color: var(--accent-c);
     }
+    .rc-card .rc-card-body .list-rows .list-row.espresso .event-item .date {
+        background: #e8f4ff;
+        border-color: #b9dcff;
+    }
+    .rc-card .rc-card-body .list-rows .list-row.espresso .event-item .date * {
+        color: dodgerblue;
+    }
+    .rc-card .rc-card-body .list-rows .list-row.espresso .event-item .info .icon-text .item i,
+    .rc-card .rc-card-body .list-rows .list-row.espresso .event-item .info a {
+        color: dodgerblue;
+    }
+    .rc-card .rc-card-body .list-rows .list-row.double-shot .event-item .date {
+        background: #fdf4e3;
+        border-color: #f0ddb0;
+    }
+    .rc-card .rc-card-body .list-rows .list-row.double-shot .event-item .date * {
+        color: #8d6400;
+    }
+    .rc-card .rc-card-body .list-rows .list-row.double-shot .event-item .info .icon-text .item i,
+    .rc-card .rc-card-body .list-rows .list-row.double-shot .event-item .info a {
+        color: #8d6400;
+    }
+    .rc-card .rc-card-body .list-rows .list-row.cafe-talk .event-item .date {
+        background: #e6f5f5;
+        border-color: #b7dede;
+    }
+    .rc-card .rc-card-body .list-rows .list-row.cafe-talk .event-item .date * {
+        color: darkcyan;
+    }
+    .rc-card .rc-card-body .list-rows .list-row.cafe-talk .event-item .info .icon-text .item i,
+    .rc-card .rc-card-body .list-rows .list-row.cafe-talk .event-item .info a {
+        color: darkcyan;
+    }
     .community-card {
         background: #ffffff;
         border-radius: 12px;
@@ -615,6 +648,15 @@
                                                 ];
 
                                                 $levelType = $level[$upcomingSession->create_type] ?? '';
+                                                $sessionType = normalize_event_session_type($upcomingSession->session_type ?? null);
+                                                $sessionDateClass = [
+                                                    'espresso' => 'espresso',
+                                                    'double_shot' => 'double-shot',
+                                                    'cafe_talk' => 'cafe-talk',
+                                                ];
+                                                if ($upcomingSession->create_type === 'workshop' && isset($sessionDateClass[$sessionType])) {
+                                                    $levelType = $sessionDateClass[$sessionType];
+                                                }
 
                                                 $formats = [
                                                     'online' => ['icon' => 'fi fi-rr-computer', 'label' => 'Online'],
