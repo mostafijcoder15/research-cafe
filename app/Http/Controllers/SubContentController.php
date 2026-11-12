@@ -385,6 +385,8 @@ class SubContentController extends Controller
                 ->when($req->filled('payment'), function ($query) use ($req) {
                     if ($req->payment === 'paid') {
                         $query->where('payment_status', 'paid');
+                    } elseif ($req->payment === 'free') {
+                        $query->where('payment_status', 'free');
                     } elseif ($req->payment === 'waived') {
                         $query->where('payment_status', 'waived');
                     } elseif ($req->payment === 'pending') {

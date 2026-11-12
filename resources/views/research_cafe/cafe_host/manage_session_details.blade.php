@@ -658,6 +658,7 @@
                                 <select class="t-filter-sel" id="memberPaymentFilter">
                                     <option value="">All Payments</option>
                                     <option value="paid">Paid</option>
+                                    <option value="free">Free</option>
                                     <option value="waived">Waived</option>
                                     <option value="pending">Pending</option>
                                 </select>
@@ -722,8 +723,46 @@ function setAttStatus(item, val) {
     // Store value on the element so updateAttendedCount() can read it
     toggle.dataset.val = val;
 
+    const tr = toggle.closest('tr');
+    if (tr && tr.dataset.withdrawn !== '1') {
+        tr.classList.toggle('row-withdrawn', val === 'withdrawn');
+    }
+
     if (drop) drop.classList.remove('open');
     updateAttendedCount();
+}
+
+function lockHostWithdrawnRow(tr, label) {
+    if (!tr) return;
+    tr.classList.add('row-withdrawn');
+    tr.dataset.withdrawn = '1';
+
+    const toggle = tr.querySelector('.att-sel');
+    if (toggle && !toggle.classList.contains('is-locked')) {
+        const locked = document.createElement('span');
+        locked.className = 'gen-badge att-sel att-withdrawn is-locked';
+        locked.dataset.val = 'withdrawn';
+        locked.textContent = 'Withdrawn';
+        const drop = toggle.closest('.att-drop');
+        (drop || toggle).replaceWith(locked);
+    }
+
+    const saveBtn = tr.querySelector('.save-row-btn');
+    if (saveBtn) saveBtn.remove();
+
+    if (!label) return;
+    let timeEl = tr.querySelector('.withdrawn-time');
+    if (!timeEl) {
+        const reg = tr.querySelector('td .light-text.tooltips');
+        timeEl = document.createElement('span');
+        timeEl.className = 'withdrawn-time tooltips';
+        timeEl.setAttribute('data-bs-toggle', 'tooltip');
+        timeEl.setAttribute('data-bs-placement', 'top');
+        timeEl.title = 'Withdrawn time.';
+        if (reg && reg.parentElement) reg.parentElement.appendChild(timeEl);
+        if (window.bootstrap && bootstrap.Tooltip) new bootstrap.Tooltip(timeEl);
+    }
+    timeEl.textContent = label;
 }
 
 // ── STATUS SELECTOR ──
@@ -840,6 +879,7 @@ function resetBulkSaveButton(btn) {
 function saveAllAttendance(btnEl) {
     const items = [];
     document.querySelectorAll('#membersBody tr[data-id]').forEach(tr => {
+        if (tr.dataset.withdrawn === '1') return;
         const toggle = tr.querySelector('.att-sel');
         if (!toggle) return;
         items.push({
@@ -871,6 +911,10 @@ function saveAllAttendance(btnEl) {
             setTimeout(() => { b.textContent = 'Save'; b.classList.remove('saved'); }, 2500);
         });
         showToast(res.msg || ('Attendance saved for ' + items.length + ' members.'), 'success');
+        (res.withdrawn || []).forEach(function (row) {
+            const tr = document.querySelector('#membersBody tr[data-id="' + row.id + '"]');
+            lockHostWithdrawnRow(tr, row.withdrawn_at_label || '');
+        });
         updateAttendedCount();
         updateBannerStats();
     }).fail(function (err) {
@@ -902,11 +946,16 @@ function saveRow(btn) {
         id: id,
         attendance_status: attendanceStatus,
     }).done(function (res) {
-        btn.textContent = 'Saved ✓';
-        btn.classList.add('saved');
+        const savedStatus = res.attendance_status || attendanceStatus;
+        if (savedStatus === 'withdrawn') {
+            lockHostWithdrawnRow(tr, res.withdrawn_at_label || '');
+        } else {
+            btn.textContent = 'Saved ✓';
+            btn.classList.add('saved');
+            setTimeout(() => { btn.textContent = 'Save'; btn.classList.remove('saved'); }, 3000);
+        }
         updateAttendedCount();
         updateBannerStats();
-        setTimeout(() => { btn.textContent = 'Save'; btn.classList.remove('saved'); }, 3000);
         if (typeof pop_up_msg === 'function') {
             pop_up_msg(res.msg || 'Attendance saved successfully.');
         } else {
@@ -921,7 +970,7 @@ function saveRow(btn) {
         }
         btn.textContent = 'Save';
     }).always(function () {
-        btn.disabled = false;
+        if (btn.isConnected) btn.disabled = false;
     });
 }
 

@@ -1986,13 +1986,13 @@ class AjaxController extends Controller
                         'msg' => 'You are already registered for this event.',
                         'registered' => true,
                         'event_id' => (int) $event->id,
-                        'registrations_count' => (int) SeatReservationMembership::where('event_id', $event->id)->count(),
+                        'registrations_count' => (int) SeatReservationMembership::holdingSeat()->where('event_id', $event->id)->count(),
                     ], 422);
                 }
             }
 
             $maxCapacity = (int) ($event->capacity ?? 0);
-            $currentReg = (int) SeatReservationMembership::where('event_id', $event->id)->count();
+            $currentReg = (int) SeatReservationMembership::holdingSeat()->where('event_id', $event->id)->count();
             if ($maxCapacity > 0 && $currentReg >= $maxCapacity) {
                 return response(['msg' => 'This event is full.'], 422);
             }
@@ -2019,7 +2019,7 @@ class AjaxController extends Controller
                 'created_by' => $adminUser->id,
             ]);
 
-            $registrationsCount = (int) SeatReservationMembership::where('event_id', $event->id)->count();
+            $registrationsCount = (int) SeatReservationMembership::holdingSeat()->where('event_id', $event->id)->count();
 
             return response([
                 'msg' => 'Successfully registered for this event.',
@@ -2688,6 +2688,18 @@ class AjaxController extends Controller
                         ? null
                         : $item['host_fee'];
                 }
+                if ($item['attendance_status'] === 'pending') {
+                    $data['status'] = 'active';
+                    $data['cancelled_at'] = null;
+                } elseif ($item['attendance_status'] === 'withdrawn') {
+                    $data['status'] = 'cancelled';
+                    $existing = SeatReservationMembership::where('id', $item['id'])
+                        ->where('event_id', $event->id)
+                        ->first(['cancelled_at']);
+                    if ($existing && empty($existing->cancelled_at)) {
+                        $data['cancelled_at'] = now();
+                    }
+                }
 
                 $updated = SeatReservationMembership::where('id', $item['id'])
                     ->where('event_id', $event->id)
@@ -2720,6 +2732,15 @@ class AjaxController extends Controller
             $reservation = SeatReservationMembership::where('id', $req->id)->firstOrFail();
 
             $reservation->attendance_status = $req->attendance_status;
+            if ($req->attendance_status === 'pending') {
+                $reservation->status = 'active';
+                $reservation->cancelled_at = null;
+            } elseif ($req->attendance_status === 'withdrawn') {
+                $reservation->status = 'cancelled';
+                if (empty($reservation->cancelled_at)) {
+                    $reservation->cancelled_at = now();
+                }
+            }
             if ($req->has('host_fee')) {
                 $reservation->host_fee = $req->host_fee === '' || $req->host_fee === null
                     ? null

@@ -702,7 +702,9 @@ class ResearchCafeController extends Controller
             'requirements',
             'sessions',
             'speakers',
-        ])->withCount('event_reg_members')->find($id);
+        ])->withCount(['event_reg_members as event_reg_members_count' => function ($query) {
+            $query->holdingSeat();
+        }])->find($id);
 
         if (!$eventDetails) {
             return redirect()->route('cafe-dashboard');
@@ -1009,7 +1011,9 @@ class ResearchCafeController extends Controller
         $featuredEvent = Event::with([
             'hostMember',
             'hostCompany',
-        ])->withCount('event_reg_members')->findOrFail($id);
+        ])->withCount(['event_reg_members as event_reg_members_count' => function ($query) {
+            $query->holdingSeat();
+        }])->findOrFail($id);
 
         if (is_event_registration_closed($featuredEvent)) {
             return redirect('/event/details/' . $id)

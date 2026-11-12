@@ -29,6 +29,21 @@ class StripePaymentController extends Controller
             return back()->with('error', 'Registration has closed for this session.');
         }
 
+        $alreadyReserved = SeatReservationMembership::where('event_id', $event->id)
+            ->where('member_id', $user->id)
+            ->exists();
+        if ($alreadyReserved) {
+            return back()->with('error', 'You already have a reservation for this session.');
+        }
+
+        $holdingSeats = SeatReservationMembership::holdingSeat()
+            ->where('event_id', $event->id)
+            ->count();
+        $maxCapacity = (int) ($event->capacity ?? 0);
+        if ($maxCapacity > 0 && $holdingSeats >= $maxCapacity) {
+            return back()->with('error', 'This session is full.');
+        }
+
         $isFreeSession = strtolower(trim((string) ($event->admission_type ?? ''))) === 'free';
         $absenceYear = (int) now()->year;
         if ($isFreeSession && member_blocked_from_free_sessions($user->id, $absenceYear)) {

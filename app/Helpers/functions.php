@@ -413,7 +413,12 @@ function local_tz($user=NULL, $default='UTC'){
     if(empty($user)) $user=\Auth::user();
 
     if($user && $user->last_logged_timezone){
-        return $user->last_logged_timezone;
+        try {
+            new \DateTimeZone($user->last_logged_timezone);
+            return $user->last_logged_timezone;
+        } catch (\Throwable $e) {
+            return $default;
+        }
     }
 
     return $default;

@@ -825,14 +825,44 @@ const attMap = {
     withdrawn : { cls: 'att-withdrawn', label: 'Withdrawn' },
 };
 
+function setOpenAttCell(drop, open) {
+    if (!drop) return;
+    const td = drop.closest('td');
+    const tr = drop.closest('tr');
+    if (td) {
+        td.style.position = 'relative';
+        td.style.zIndex = open ? '40' : '';
+    }
+    if (tr) tr.style.zIndex = open ? '40' : '';
+}
+
+function closeAttMenus(except) {
+    document.querySelectorAll('#membersTableContainer .att-drop.open').forEach(function (el) {
+        if (el === except) return;
+        el.classList.remove('open');
+        setOpenAttCell(el, false);
+    });
+}
+
 function toggleAttMenu(btn) {
     const drop = btn.closest('.att-drop');
     if (!drop) return;
 
-    document.querySelectorAll('#membersTableContainer .att-drop.open').forEach(function (el) {
-        if (el !== drop) el.classList.remove('open');
-    });
-    drop.classList.toggle('open');
+    const willOpen = !drop.classList.contains('open');
+    closeAttMenus(drop);
+    drop.classList.toggle('open', willOpen);
+    setOpenAttCell(drop, willOpen);
+}
+
+function applyWithdrawnLook(tr, val) {
+    if (!tr) return;
+    const timeEl = tr.querySelector('.withdrawn-time');
+    const wasWithdrawn = tr.dataset.wasWithdrawn === '1';
+    const showWithdrawn = val === 'withdrawn' || (wasWithdrawn && val !== 'pending');
+
+    tr.classList.toggle('row-withdrawn', showWithdrawn);
+    if (timeEl) timeEl.hidden = !showWithdrawn;
+    if (val === 'withdrawn') tr.dataset.wasWithdrawn = '1';
 }
 
 function setAttStatus(item, val) {
@@ -840,13 +870,9 @@ function setAttStatus(item, val) {
     const toggle = drop ? drop.querySelector('.att-sel') : null;
     if (!toggle || !attMap[val]) return;
 
-    // Remove all old status classes
     toggle.classList.remove('att-attended', 'att-absent', 'att-pending', 'att-withdrawn');
-
-    // Apply new class
     toggle.classList.add(attMap[val].cls);
 
-    // Update label text (keep the icon element)
     const icon = toggle.querySelector('.fi');
     toggle.textContent = attMap[val].label + ' ';
     if (icon) {
@@ -857,10 +883,14 @@ function setAttStatus(item, val) {
         toggle.appendChild(newIcon);
     }
 
-    // Store value on the element so updateAttendedCount() can read it
     toggle.dataset.val = val;
+    toggle.setAttribute('data-val', val);
+    applyWithdrawnLook(toggle.closest('tr'), val);
 
-    if (drop) drop.classList.remove('open');
+    if (drop) {
+        drop.classList.remove('open');
+        setOpenAttCell(drop, false);
+    }
     updateAttendedCount();
 }
 
@@ -1119,6 +1149,13 @@ function saveAllAttendance(btnEl) {
             setTimeout(() => { b.textContent = 'Save'; b.classList.remove('saved'); }, 2500);
         });
         showToast(res.msg || ('Attendance saved for ' + items.length + ' members.'), 'success');
+        items.forEach(function (item) {
+            const tr = document.querySelector('#membersBody tr[data-id="' + item.id + '"]');
+            if (!tr) return;
+            if (item.attendance_status === 'pending') tr.dataset.wasWithdrawn = '0';
+            if (item.attendance_status === 'withdrawn') tr.dataset.wasWithdrawn = '1';
+            applyWithdrawnLook(tr, item.attendance_status);
+        });
         updateAttendedCount();
         updateBannerStats(
             typeof res.paid_count === 'number' ? res.paid_count : undefined,
@@ -1161,6 +1198,16 @@ function saveRow(btn) {
     }).done(function (res) {
         btn.textContent = 'Saved ✓';
         btn.classList.add('saved');
+        const savedStatus = res.attendance_status || attendanceStatus;
+        if (toggle) {
+            toggle.dataset.val = savedStatus;
+            toggle.setAttribute('data-val', savedStatus);
+        }
+        if (tr) {
+            if (savedStatus === 'pending') tr.dataset.wasWithdrawn = '0';
+            if (savedStatus === 'withdrawn') tr.dataset.wasWithdrawn = '1';
+            applyWithdrawnLook(tr, savedStatus);
+        }
         updateAttendedCount();
         updateBannerStats(
             typeof res.paid_count === 'number' ? res.paid_count : undefined,
@@ -1296,9 +1343,17 @@ $(function(){
         if (href) fetch_sub_content('#membersTableContainer', href);
     });
 
+    document.addEventListener('mousedown', function (e) {
+        const opt = e.target.closest('#membersTableContainer .att-status-opt');
+        if (!opt) return;
+        e.preventDefault();
+        e.stopPropagation();
+        setAttStatus(opt, opt.getAttribute('data-status'));
+    }, true);
+
     $(document).off('click.sessionAttClose').on('click.sessionAttClose', function (e) {
         if (!$(e.target).closest('#membersTableContainer .att-drop').length) {
-            $('#membersTableContainer .att-drop.open').removeClass('open');
+            closeAttMenus(null);
         }
     });
 });

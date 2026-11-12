@@ -25,8 +25,24 @@ class SeatReservationMembership extends Model
         'payment_method',
         'transaction_id',
         'reserved_at',
+        'cancelled_at',
         'created_by',
     ];
+
+    protected $casts = [
+        'cancelled_at' => 'datetime',
+    ];
+
+    public function scopeHoldingSeat($query)
+    {
+        return $query
+            ->where(function ($q) {
+                $q->whereNull('status')->orWhere('status', '!=', 'cancelled');
+            })
+            ->where(function ($q) {
+                $q->whereNull('attendance_status')->orWhere('attendance_status', '!=', 'withdrawn');
+            });
+    }
 
     //  Relationships
     // public function user()

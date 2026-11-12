@@ -56,6 +56,61 @@
         background: #eaeaf9;
         color: var(--navy, #1e1b3a);
     }
+    #membersTableContainer tr.row-withdrawn .member-name,
+    #membersTableContainer tr.row-withdrawn .gen-badge.user-type,
+    #membersTableContainer tr.row-withdrawn td .gen-badge:not(.att-sel) {
+        color: #8b8b9a !important;
+        background: #f1f1f4 !important;
+    }
+    #membersTableContainer tr.row-withdrawn .member-name {
+        background: transparent !important;
+    }
+    #membersTableContainer .table-card .avatar,
+    #membersTable .avatar {
+        position: relative;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: hidden;
+        line-height: 1;
+        border: 0;
+        background: var(--primary-soft, #eaeaf9);
+    }
+    #membersTableContainer .table-card .avatar img,
+    #membersTable .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border: 0;
+        border-radius: 0;
+    }
+    #membersTableContainer tr.row-withdrawn .avatar::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(156, 156, 166, 0.42);
+        border-radius: inherit;
+        pointer-events: none;
+    }
+    #membersTableContainer tr.row-withdrawn .att-sel.is-locked {
+        background: #f3f4f6 !important;
+        color: #6b7280 !important;
+        cursor: default;
+        pointer-events: none;
+    }
+    #membersTableContainer .withdrawn-time {
+        display: block;
+        margin-top: 4px;
+        font-size: 11px;
+        line-height: 1.3;
+        color: #8b8b9a;
+        cursor: help;
+    }
 </style>
 @php
     $levelMap = [
@@ -130,8 +185,20 @@
                                 'pending' => 'Pending',
                                 'withdrawn' => 'Withdrawn',
                             ];
+                            $isWithdrawn = ($reservation->attendance_status ?? '') === 'withdrawn'
+                                || ($reservation->status ?? '') === 'cancelled';
+                            $withdrawnAtLabel = '';
+                            if ($isWithdrawn) {
+                                $withdrawnAt = $reservation->cancelled_at ?: $reservation->updated_at;
+                                if ($withdrawnAt) {
+                                    $viewerTz = local_tz(\Auth::guard('researchcafe')->user());
+                                    $withdrawnAtLabel = \Carbon\Carbon::parse($withdrawnAt)
+                                        ->timezone($viewerTz)
+                                        ->format('d M Y, h:i A');
+                                }
+                            }
                         @endphp
-                        <tr data-payment="{{ $paymentKey }}" data-type="{{ $typeLabel }}" data-id="{{ $reservation->id }}">
+                        <tr class="{{ $isWithdrawn ? 'row-withdrawn' : '' }}" data-withdrawn="{{ $isWithdrawn ? '1' : '0' }}" data-payment="{{ $paymentKey }}" data-type="{{ $typeLabel }}" data-id="{{ $reservation->id }}">
                             <td><span class="sl-num">{{ str_pad($sl, 2, '0', STR_PAD_LEFT) }}</span></td>
                             <td>
                                 <div class="d-flex gap-3">
@@ -139,9 +206,20 @@
                                         <div class="avatar">
                                             <img src="{{ asset('assets/img/flags/4x3/' . $flagIso . '.svg') }}" class="img-fluid" alt="Profile">
                                         </div>
+                                    @else
+                                        <div class="avatar">
+                                            <span>
+                                                {{
+                                                    strtoupper(
+                                                        substr($member->first_name ?? '', 0, 1) .
+                                                        substr($member->last_name ?? '', 0, 1)
+                                                    )
+                                                }}
+                                            </span>
+                                        </div>
                                     @endif
                                     <div class="d-flex flex-column gap-1">
-                                        <span class="bold-line-sm">{{ $member->first_name }} {{ $member->last_name }}</span>
+                                        <span class="bold-line-sm member-name">{{ $member->first_name }} {{ $member->last_name }}</span>
                                         @if(!empty($member->membership_number) || !empty($reservation->ref_no))
                                             <span class="light-text mt-0">
                                                 @if(!empty($member->membership_number))
@@ -179,28 +257,37 @@
                                 @endif
                             </td>
                             <td class="text-center">
-                                <div class="att-drop">
-                                    <button type="button"
-                                        class="gen-badge att-sel att-{{ $attStatus }}"
-                                        data-val="{{ $attStatus }}"
-                                        onclick="toggleAttMenu(this)">
-                                        {{ $attLabels[$attStatus] }} <i class="fi fi-rr-angle-small-down"></i>
-                                    </button>
-                                    <ul class="att-drop-menu">
-                                        <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'attended')">Attended</a></li>
-                                        <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'absent')">Absent</a></li>
-                                        <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'pending')">Pending</a></li>
-                                        <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'withdrawn')">Withdrawn</a></li>
-                                    </ul>
-                                </div>
+                                @if($isWithdrawn)
+                                    <span class="gen-badge att-sel att-withdrawn is-locked" data-val="withdrawn">Withdrawn</span>
+                                @else
+                                    <div class="att-drop">
+                                        <button type="button"
+                                            class="gen-badge att-sel att-{{ $attStatus }}"
+                                            data-val="{{ $attStatus }}"
+                                            onclick="toggleAttMenu(this)">
+                                            {{ $attLabels[$attStatus] }} <i class="fi fi-rr-angle-small-down"></i>
+                                        </button>
+                                        <ul class="att-drop-menu">
+                                            <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'attended')">Attended</a></li>
+                                            <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'absent')">Absent</a></li>
+                                            <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'pending')">Pending</a></li>
+                                            <li><a href="javascript:void(0)" onclick="setAttStatus(this, 'withdrawn')">Withdrawn</a></li>
+                                        </ul>
+                                    </div>
+                                @endif
                             </td>
                             <td class="text-center">
-                                <span class="light-text">
+                                <span class="light-text tooltips" data-bs-toggle="tooltip" data-bs-placement="top" title="Registration time">
                                     {{ !empty($reservation->created_at) ? \Carbon\Carbon::parse($reservation->created_at)->format('d M Y') : '' }}
                                 </span>
+                                @if($isWithdrawn && $withdrawnAtLabel !== '')
+                                    <span class="withdrawn-time tooltips" data-bs-toggle="tooltip" data-bs-placement="top" title="Withdrawn time.">{{ $withdrawnAtLabel }}</span>
+                                @endif
                             </td>
                             <td class="text-center">
-                                <button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)" data-id="{{ $reservation->id }}">Save</button>
+                                @unless($isWithdrawn)
+                                    <button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)" data-id="{{ $reservation->id }}">Save</button>
+                                @endunless
                             </td>
                         </tr>
                     @endif
@@ -232,5 +319,10 @@
     if (typeof updateAttendedCount === 'function') updateAttendedCount();
     if (typeof updateBannerStats === 'function') {
         updateBannerStats({{ (int) ($paidCount ?? 0) }}, {{ (int) ($waivedCount ?? 0) }});
+    }
+    if (window.bootstrap && bootstrap.Tooltip) {
+        document.querySelectorAll('#membersTableContainer .tooltips').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
     }
 </script>

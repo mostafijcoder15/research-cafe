@@ -818,6 +818,210 @@
     font-size: 15px;
     font-weight: 700;
 }
+.reg-card .reg-body .cancel-reservation-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 2px;
+    background: #fff;
+    color: #e24b4a;
+    border: 1.5px solid #f3b4b0;
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    box-shadow: none;
+}
+.reg-card .reg-body .cancel-reservation-btn .fi {
+    font-size: 1rem;
+    position: relative;
+    top: 1px;
+}
+.reg-card .reg-body .cancel-reservation-btn:hover,
+.reg-card .reg-body .cancel-reservation-btn:focus {
+    background: #fff6f6;
+    color: #d4472a;
+    border-color: #e24b4a;
+    box-shadow: none;
+}
+.reg-card .reg-body .cancel-reservation-btn.is-cancelled,
+.reg-card .reg-body .cancel-reservation-btn.is-cancelled:hover,
+.reg-card .reg-body .cancel-reservation-btn.is-cancelled:focus {
+    background: #fff;
+    color: #9aa0a6;
+    border-color: #d9dde3;
+    cursor: default;
+    font-weight: 500;
+    opacity: 1;
+}
+.reg-card .reg-cancelled-note {
+    font-size: 14px;
+    color: #2c2c2c;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+.reg-card .reg-cancelled-note strong {
+    font-weight: 700;
+}
+.res-cancel-overlay[hidden] {
+    display: none !important;
+}
+.res-cancel-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(17, 24, 39, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+.res-cancel-dialog {
+    width: min(440px, 100%);
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+    padding: 22px 22px 18px;
+}
+.res-cancel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.res-cancel-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.3;
+}
+.res-cancel-close {
+    border: 0;
+    background: transparent;
+    color: #6b7280;
+    font-size: 20px;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+}
+.res-cancel-copy {
+    margin: 0 0 16px;
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.45;
+}
+.res-cancel-copy strong {
+    color: #1a1a1a;
+    font-weight: 700;
+}
+.res-cancel-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 500;
+}
+.res-cancel-input {
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #1a1a1a;
+    outline: none;
+}
+.res-cancel-input:focus {
+    border-color: #c7c9d1;
+}
+.res-cancel-error {
+    min-height: 18px;
+    margin: 6px 0 0;
+    color: #d4472a;
+    font-size: 12px;
+}
+.res-cancel-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+.res-cancel-actions button {
+    flex: 1;
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+.res-cancel-keep {
+    background: #fff;
+    color: #374151;
+    border: 1px solid #d9dde3;
+}
+.res-cancel-keep:hover {
+    background: #f9fafb;
+}
+.res-cancel-confirm {
+    background: #d9433a;
+    color: #fff;
+    border: 1px solid #d9433a;
+}
+.res-cancel-confirm:hover {
+    background: #c7362e;
+    color: #fff;
+}
+.res-cancel-confirm:disabled {
+    opacity: 0.7;
+}
+.res-cancel-success-panel {
+    background: #eefbf3;
+    border-radius: 12px;
+    padding: 16px;
+}
+.res-cancel-success-panel h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 4px;
+    color: #178a49;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.res-cancel-success-panel h3 .fi {
+    color: #1f9d55;
+    font-size: 1.15rem;
+    line-height: 1;
+    position: relative;
+    top: 0;
+    flex-shrink: 0;
+}
+.res-cancel-success-panel p {
+    margin: 0;
+    padding-left: calc(1.15rem + 8px);
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.45;
+}
+.res-cancel-done {
+    width: 100%;
+    margin-top: 16px;
+    background: #2f6bff;
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 600;
+}
+.res-cancel-done:hover {
+    background: #2457db;
+    color: #fff;
+}
 
 /* Event Details card */
 .info-row {
@@ -2253,15 +2457,61 @@ course-page
                                                 @endif
                                             @endif
                                             @php
-                                            $regCancelBeforeBokking = $startDateTime?->copy()->subHours(48);
+                                            $memberTz = $memberTz ?? local_tz($cafeUser ?? null);
+                                            $regCancelBeforeBokking = $startDateTime?->copy()->subHours($isFree ? 24 : 48);
+                                            if ($isFree && $regCancelBeforeBokking) {
+                                                $regCancelBeforeBokking = $regCancelBeforeBokking->setTimezone($memberTz);
+                                            }
                                             @endphp
 
                                             @if(!$registrationClosed && !$detailsBlockedFromFree && $regCancelBeforeBokking)
-                                                <div class="reg-note">You can cancel your registration any time <span class="reg-note-em">before</span> {{ $regCancelBeforeBokking->format('d M Y, h:i A') }}.</div>
+                                                @if($isFree)
+                                                    <div class="reg-note">You can cancel your reservation anytime <span class="reg-note-em">before</span> {{ $regCancelBeforeBokking->format('d M Y, h:i A') }}.</div>
+                                                @else
+                                                    <div class="reg-note">You can cancel your registration anytime <span class="reg-note-em">before</span> {{ $regCancelBeforeBokking->format('d M Y, h:i A') }}.</div>
+                                                @endif
                                             @endif
                                         @endif
                                         @if($is_booked)
-                                            @if($registrationNote === 'before_48_hours')
+                                            @if($isFree)
+                                                @php
+                                                    $memberTz = $memberTz ?? local_tz($cafeUser ?? null);
+                                                    $freeCancelBefore = $startDateTime
+                                                        ? $startDateTime->copy()->subHours(24)->setTimezone($memberTz)
+                                                        : null;
+                                                    $freeCancelOpen = $freeCancelBefore
+                                                        && \Carbon\Carbon::now($memberTz)->lt($freeCancelBefore);
+                                                    $freeReservationWithdrawn = ($reserved->attendance_status ?? '') === 'withdrawn'
+                                                        || ($reserved->status ?? '') === 'cancelled';
+                                                    $freeCancelledLabel = '';
+                                                    if ($freeReservationWithdrawn) {
+                                                        $freeCancelledSource = $reserved->cancelled_at ?? $reserved->updated_at ?? null;
+                                                        $freeCancelledLabel = $freeCancelledSource
+                                                            ? \Carbon\Carbon::parse($freeCancelledSource, 'UTC')->setTimezone($memberTz)->format('j M Y, h:i A')
+                                                            : '';
+                                                    }
+                                                @endphp
+                                                <div id="free-reservation-panel"
+                                                     data-reservation-id="{{ $reserved->id }}"
+                                                     data-ref="{{ $reserved->ref_no }}"
+                                                     data-cancel-url="{{ route('ajax-post', ['name' => 'cancel_free_reservation']) }}">
+                                                    @if($freeReservationWithdrawn)
+                                                        <div class="reg-cancelled-note">Your reservation was cancelled on <strong>{{ $freeCancelledLabel }}</strong>. This seat has been released.</div>
+                                                        <button type="button" class="btn cancel-reservation-btn is-cancelled" disabled>
+                                                            <i class="fi fi-rr-check-circle"></i>
+                                                            Reservation cancelled
+                                                        </button>
+                                                    @elseif($freeCancelOpen)
+                                                        <div class="reg-note">You can cancel your reservation anytime before {{ $freeCancelBefore->format('d M Y, h:i A') }}.</div>
+                                                        <button type="button" class="btn cancel-reservation-btn js-open-cancel-reservation">
+                                                            <i class="fi fi-rr-cross-circle"></i>
+                                                            Cancel Your Reservation
+                                                        </button>
+                                                    @elseif($registrationNote === 'session_in_progress')
+                                                        <div class="reg-note">This session is currently in progress.</div>
+                                                    @endif
+                                                </div>
+                                            @elseif($registrationNote === 'before_48_hours')
                                                 <div class="reg-note">To cancel your booking, please email support@researchadmission.com and include your booking reference number in the email.</div>
                                             @elseif($registrationNote === 'from_48h_to_6h')
                                                 <div class="reg-note">You can cancel your booking. Please note that a 15% administration fee will be deducted from your refund.</div>
@@ -2466,6 +2716,33 @@ course-page
         </div>
     </div>
 </div>
+@if(!empty($freeCancelOpen) && empty($freeReservationWithdrawn))
+    <div class="res-cancel-overlay" id="cancelReservationModal" hidden>
+        <div class="res-cancel-dialog" role="dialog" aria-modal="true" aria-labelledby="cancelReservationTitle">
+            <div class="res-cancel-head">
+                <h2 id="cancelReservationTitle">Cancel your reservation</h2>
+                <button type="button" class="res-cancel-close" data-close-cancel aria-label="Close">&times;</button>
+            </div>
+            <p class="res-cancel-copy">Booking Ref. <strong>{{ $reserved->ref_no }}</strong>. Enter your membership number to confirm.</p>
+            <label class="res-cancel-label" for="cancelMembershipNumber">Membership number</label>
+            <input id="cancelMembershipNumber" class="res-cancel-input" name="membership_number" type="text" autocomplete="off">
+            <div class="res-cancel-error" role="alert"></div>
+            <div class="res-cancel-actions">
+                <button type="button" class="res-cancel-keep" data-close-cancel>Keep reservation</button>
+                <button type="button" class="res-cancel-confirm js-confirm-cancellation">Confirm cancellation</button>
+            </div>
+        </div>
+    </div>
+    <div class="res-cancel-overlay" id="cancelReservationSuccessModal" hidden>
+        <div class="res-cancel-dialog" role="dialog" aria-modal="true" aria-labelledby="cancelReservationSuccessTitle">
+            <div class="res-cancel-success-panel">
+                <h3 id="cancelReservationSuccessTitle"><i class="fi fi-rr-check-circle"></i> Reservation cancelled</h3>
+                <p class="js-cancel-success-text">Your booking {{ $reserved->ref_no }} has been cancelled successfully.</p>
+            </div>
+            <button type="button" class="res-cancel-done js-cancel-done">Done</button>
+        </div>
+    </div>
+@endif
 @endsection
 
 @push('js')
@@ -2523,6 +2800,111 @@ course-page
             type: 'warning',
             confirmButtonText: 'OK'
         });
+    });
+})();
+</script>
+<script>
+(function () {
+    var panel = document.getElementById('free-reservation-panel');
+    var confirmModal = document.getElementById('cancelReservationModal');
+    var successModal = document.getElementById('cancelReservationSuccessModal');
+    if (!panel || !confirmModal || !successModal) return;
+
+    var openBtn = panel.querySelector('.js-open-cancel-reservation');
+    var membershipInput = confirmModal.querySelector('[name="membership_number"]');
+    var errorEl = confirmModal.querySelector('.res-cancel-error');
+    var confirmBtn = confirmModal.querySelector('.js-confirm-cancellation');
+    var token = @json(csrf_token());
+
+    function escapeHtml(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+            return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+        });
+    }
+
+    function openModal(el) {
+        el.hidden = false;
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(el) {
+        el.hidden = true;
+        if (confirmModal.hidden && successModal.hidden) {
+            document.body.style.overflow = '';
+        }
+    }
+
+    function showCancelled(label) {
+        panel.innerHTML = ''
+            + '<div class="reg-cancelled-note">Your reservation was cancelled on <strong>' + escapeHtml(label) + '</strong>. This seat has been released.</div>'
+            + '<button type="button" class="btn cancel-reservation-btn is-cancelled" disabled>'
+            + '<i class="fi fi-rr-check-circle"></i> Reservation cancelled</button>';
+    }
+
+    if (openBtn) {
+        openBtn.addEventListener('click', function () {
+            errorEl.textContent = '';
+            membershipInput.value = '';
+            openModal(confirmModal);
+            membershipInput.focus();
+        });
+    }
+
+    confirmModal.querySelectorAll('[data-close-cancel]').forEach(function (btn) {
+        btn.addEventListener('click', function () { closeModal(confirmModal); });
+    });
+    confirmModal.addEventListener('click', function (e) {
+        if (e.target === confirmModal) closeModal(confirmModal);
+    });
+
+    confirmBtn.addEventListener('click', function () {
+        var number = (membershipInput.value || '').trim();
+        errorEl.textContent = '';
+        if (!number) {
+            errorEl.textContent = 'Enter your membership number.';
+            membershipInput.focus();
+            return;
+        }
+
+        confirmBtn.disabled = true;
+        $.post(panel.getAttribute('data-cancel-url'), {
+            _token: token,
+            reservation_id: panel.getAttribute('data-reservation-id'),
+            membership_number: number
+        }).done(function (res) {
+            closeModal(confirmModal);
+            showCancelled(res.cancelled_at_label || '');
+            var successText = successModal.querySelector('.js-cancel-success-text');
+            if (successText) {
+                successText.textContent = 'Your booking ' + (res.ref_no || panel.getAttribute('data-ref') || '') + ' has been cancelled successfully.';
+            }
+            openModal(successModal);
+        }).fail(function (err) {
+            var msg = (err.responseJSON && err.responseJSON.msg) ? err.responseJSON.msg : 'Unable to cancel this reservation.';
+            errorEl.textContent = msg;
+        }).always(function () {
+            confirmBtn.disabled = false;
+        });
+    });
+
+    membershipInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            confirmBtn.click();
+        }
+    });
+
+    successModal.querySelector('.js-cancel-done').addEventListener('click', function () {
+        closeModal(successModal);
+    });
+    successModal.addEventListener('click', function (e) {
+        if (e.target === successModal) closeModal(successModal);
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (!confirmModal.hidden) closeModal(confirmModal);
+        else if (!successModal.hidden) closeModal(successModal);
     });
 })();
 </script>

@@ -37,6 +37,7 @@ use App\Models\EventSession;
 use App\Models\EventSkill;
 use App\Models\EventSpeaker;
 use App\Models\SeatReservationMembership;
+use App\Models\SeatReservationCancellationLog;
 use App\Models\EventTag;
 use App\Models\HostManagement;
 use App\Country;
@@ -1262,13 +1263,26 @@ class AjaxController extends Controller
                 })
                 ->firstOrFail();
 
-            $reservation->attendance_status = $req->attendance_status;
-            $reservation->save();
+            if (($reservation->attendance_status ?? '') !== 'withdrawn') {
+                $reservation->attendance_status = $req->attendance_status;
+                $reservation->save();
+            }
+
+            $withdrawnAtLabel = null;
+            if (($reservation->attendance_status ?? '') === 'withdrawn') {
+                $withdrawnAt = $reservation->cancelled_at ?: $reservation->updated_at;
+                if ($withdrawnAt) {
+                    $withdrawnAtLabel = \Carbon\Carbon::parse($withdrawnAt)
+                        ->timezone(local_tz($user))
+                        ->format('d M Y, h:i A');
+                }
+            }
 
             return response([
                 'msg' => 'Attendance saved successfully.',
                 'id' => $reservation->id,
                 'attendance_status' => $reservation->attendance_status,
+                'withdrawn_at_label' => $withdrawnAtLabel,
             ]);
 
         }elseif($name=="save_session_attendance_bulk"){
@@ -1291,19 +1305,42 @@ class AjaxController extends Controller
                 ->firstOrFail();
 
             $saved = 0;
+            $withdrawnIds = [];
             foreach ($req->items as $item) {
                 $updated = SeatReservationMembership::where('id', $item['id'])
                     ->where('event_id', $event->id)
+                    ->where(function ($q) {
+                        $q->whereNull('attendance_status')->orWhere('attendance_status', '!=', 'withdrawn');
+                    })
                     ->update(['attendance_status' => $item['attendance_status']]);
 
                 if ($updated) {
                     $saved++;
+                    if ($item['attendance_status'] === 'withdrawn') {
+                        $withdrawnIds[] = $item['id'];
+                    }
                 }
             }
+
+            $viewerTz = local_tz($user);
+            $withdrawn = SeatReservationMembership::where('event_id', $event->id)
+                ->whereIn('id', $withdrawnIds ?: [0])
+                ->get()
+                ->map(function ($reservation) use ($viewerTz) {
+                    $withdrawnAt = $reservation->cancelled_at ?: $reservation->updated_at;
+                    return [
+                        'id' => $reservation->id,
+                        'withdrawn_at_label' => $withdrawnAt
+                            ? \Carbon\Carbon::parse($withdrawnAt)->timezone($viewerTz)->format('d M Y, h:i A')
+                            : '',
+                    ];
+                })
+                ->values();
 
             return response([
                 'msg' => "Attendance saved for {$saved} member" . ($saved !== 1 ? 's' : '') . '.',
                 'saved' => $saved,
+                'withdrawn' => $withdrawn,
             ]);
 
         }elseif($name=="update_about_yourself"){
@@ -1560,6 +1597,75 @@ class AjaxController extends Controller
 
             return response([
                 'msg' => 'Campus suggestion submitted successfully. Our team will review it shortly.',
+            ]);
+
+        } elseif ($name == 'cancel_free_reservation') {
+
+            $user = Auth::guard('researchcafe')->user();
+            if (!$user) {
+                return response(['msg' => 'Please sign in again.'], 401);
+            }
+
+            $validator = \Validator::make($req->all(), [
+                'reservation_id' => 'required|integer',
+                'membership_number' => 'required|string|max:100',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $reservation = SeatReservationMembership::where('id', $req->reservation_id)
+                ->where('member_id', $user->id)
+                ->first();
+
+            if (!$reservation) {
+                return response(['msg' => 'Booking not found.'], 404);
+            }
+
+            if (($reservation->attendance_status ?? '') === 'withdrawn' || ($reservation->status ?? '') === 'cancelled') {
+                return response(['msg' => 'This reservation is already cancelled.'], 422);
+            }
+
+            $event = Event::find($reservation->event_id);
+            if (!$event || strtolower(trim((string) ($event->admission_type ?? ''))) !== 'free') {
+                return response(['msg' => 'Only free reservations can be cancelled here.'], 422);
+            }
+
+            $start = event_session_start($event);
+            $memberTz = local_tz($user);
+            $cancelBefore = $start ? $start->copy()->subHours(24)->setTimezone($memberTz) : null;
+            if (!$cancelBefore || Carbon::now($memberTz)->greaterThanOrEqualTo($cancelBefore)) {
+                return response(['msg' => 'This reservation can no longer be cancelled.'], 422);
+            }
+
+            $givenNumber = strtolower(trim((string) $req->membership_number));
+            $actualNumber = strtolower(trim((string) ($user->membership_number ?? '')));
+            if ($actualNumber === '' || $givenNumber !== $actualNumber) {
+                return response(['msg' => 'Membership number does not match.'], 422);
+            }
+
+            $cancelledAt = Carbon::now('UTC');
+
+            DB::transaction(function () use ($reservation, $user, $cancelledAt) {
+                SeatReservationCancellationLog::create([
+                    'reservation_id' => $reservation->id,
+                    'event_id' => $reservation->event_id,
+                    'member_id' => $user->id,
+                    'ref_no' => $reservation->ref_no,
+                    'cancelled_at' => $cancelledAt,
+                ]);
+
+                $reservation->attendance_status = 'withdrawn';
+                $reservation->status = 'cancelled';
+                $reservation->cancelled_at = $cancelledAt;
+                $reservation->save();
+            });
+
+            return response([
+                'msg' => 'Your booking ' . $reservation->ref_no . ' has been cancelled successfully.',
+                'ref_no' => $reservation->ref_no,
+                'cancelled_at_label' => $cancelledAt->copy()->setTimezone($memberTz)->format('j M Y, h:i A'),
             ]);
 
         } else {

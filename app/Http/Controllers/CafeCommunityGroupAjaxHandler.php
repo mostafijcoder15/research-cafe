@@ -377,12 +377,12 @@ class CafeCommunityGroupAjaxHandler
                 'msg' => 'You are already registered for this event.',
                 'registered' => true,
                 'event_id' => (int) $event->id,
-                'registrations_count' => (int) SeatReservationMembership::where('event_id', $event->id)->count(),
+                'registrations_count' => (int) SeatReservationMembership::holdingSeat()->where('event_id', $event->id)->count(),
             ], 422);
         }
 
         $maxCapacity = (int) ($event->capacity ?? 0);
-        $currentReg = (int) SeatReservationMembership::where('event_id', $event->id)->count();
+        $currentReg = (int) SeatReservationMembership::holdingSeat()->where('event_id', $event->id)->count();
         if ($maxCapacity > 0 && $currentReg >= $maxCapacity) {
             return response(['msg' => 'This event is full.'], 422);
         }
@@ -413,7 +413,7 @@ class CafeCommunityGroupAjaxHandler
             'registered' => true,
             'event_id' => (int) $event->id,
             'member_id' => (int) $member->id,
-            'registrations_count' => (int) SeatReservationMembership::where('event_id', $event->id)->count(),
+            'registrations_count' => (int) SeatReservationMembership::holdingSeat()->where('event_id', $event->id)->count(),
         ]);
     }
 
@@ -451,7 +451,7 @@ class CafeCommunityGroupAjaxHandler
                 'msg' => 'You are not registered for this event.',
                 'registered' => false,
                 'event_id' => (int) $event->id,
-                'registrations_count' => (int) SeatReservationMembership::where('event_id', $event->id)->count(),
+                'registrations_count' => (int) SeatReservationMembership::holdingSeat()->where('event_id', $event->id)->count(),
             ], 422);
         }
 
@@ -462,7 +462,7 @@ class CafeCommunityGroupAjaxHandler
             'registered' => false,
             'event_id' => (int) $event->id,
             'member_id' => (int) $member->id,
-            'registrations_count' => (int) SeatReservationMembership::where('event_id', $event->id)->count(),
+            'registrations_count' => (int) SeatReservationMembership::holdingSeat()->where('event_id', $event->id)->count(),
         ]);
     }
 
