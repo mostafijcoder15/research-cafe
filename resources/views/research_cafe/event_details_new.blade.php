@@ -601,8 +601,13 @@
     padding: 5px 14px 7px;
     border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.22);
-    width: fit-content;
+    /* width: fit-content; */
     margin-bottom: 12px;
+}
+.reg-card .reg-heading .fi{
+    top: 2px;
+    position: relative;
+    margin-right: 8px;
 }
 .reg-card .booking-ref {
 	margin-top: 10px;
@@ -831,7 +836,7 @@
     border-radius: 10px;
     padding: 0.7rem 1rem;
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.2;
     box-shadow: none;
 }
@@ -858,13 +863,14 @@
     opacity: 1;
 }
 .reg-card .reg-cancelled-note {
-    font-size: 14px;
-    color: #2c2c2c;
+    font-size: 13px;
+    color: var(--text-muted);
     line-height: 1.5;
     margin-bottom: 14px;
 }
 .reg-card .reg-cancelled-note strong {
-    font-weight: 700;
+    font-weight: 500;
+    color: #2c2c2c;
 }
 .res-cancel-overlay[hidden] {
     display: none !important;
@@ -873,7 +879,8 @@
     position: fixed;
     inset: 0;
     z-index: 2000;
-    background: rgba(17, 24, 39, 0.45);
+    /* background: rgba(17, 24, 39, 0.45); */
+    background: rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -894,11 +901,11 @@
     margin-bottom: 8px;
 }
 .res-cancel-head h2 {
-    margin: 0;
-    font-size: 18px;
+    font-size: 16px !important;
     font-weight: 700;
     color: #1a1a1a;
-    line-height: 1.3;
+    line-height: 1.35;
+    text-transform: uppercase;
 }
 .res-cancel-close {
     border: 0;
@@ -910,33 +917,32 @@
     cursor: pointer;
 }
 .res-cancel-copy {
-    margin: 0 0 16px;
-    color: #4b5563;
     font-size: 14px;
-    line-height: 1.45;
 }
 .res-cancel-copy strong {
     color: #1a1a1a;
     font-weight: 700;
 }
 .res-cancel-label {
-    display: block;
-    margin-bottom: 6px;
-    color: #374151;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
 }
 .res-cancel-input {
-    width: 100%;
+    /* width: 100%;
     border: 1px solid #e5e7eb;
     border-radius: 8px;
     padding: 10px 12px;
     font-size: 14px;
     color: #1a1a1a;
-    outline: none;
+    outline: none; */
+    background: #fff;
 }
 .res-cancel-input:focus {
-    border-color: #c7c9d1;
+    /* border-color: #c7c9d1; */
 }
 .res-cancel-error {
     min-height: 18px;
@@ -947,15 +953,16 @@
 .res-cancel-actions {
     display: flex;
     gap: 12px;
-    margin-top: 16px;
 }
 .res-cancel-actions button {
     flex: 1;
     border-radius: 10px;
-    padding: 11px 12px;
-    font-size: 14px;
-    font-weight: 600;
+    padding: 8px 20px;
+    font-size: 0.825rem;
+    font-weight: 500;
     line-height: 1.2;
+    font-family: "Inter", sans-serif;
+    letter-spacing: .2px;
 }
 .res-cancel-keep {
     background: #fff;
@@ -978,7 +985,7 @@
     opacity: 0.7;
 }
 .res-cancel-success-panel {
-    background: #eefbf3;
+    background: #fff6f6;
     border-radius: 12px;
     padding: 16px;
 }
@@ -986,24 +993,24 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 0 0 4px;
-    color: #178a49;
-    font-size: 16px;
-    font-weight: 700;
+    margin: 0 0 2px;
+    font-size: 18px !important;
+    color: #d4472a;
+    font-weight: 500;
     line-height: 1.3;
 }
 .res-cancel-success-panel h3 .fi {
-    color: #1f9d55;
-    font-size: 1.15rem;
+    color: #d4472a;
+    font-size: 16px;
     line-height: 1;
     position: relative;
-    top: 0;
+    top: 1px;
     flex-shrink: 0;
 }
 .res-cancel-success-panel p {
     margin: 0;
-    padding-left: calc(1.15rem + 8px);
-    color: #4b5563;
+    padding-left: calc(1.15rem + 6px);
+    color: #585757;
     font-size: 14px;
     line-height: 1.45;
 }
@@ -1021,6 +1028,11 @@
 .res-cancel-done:hover {
     background: #2457db;
     color: #fff;
+}
+.js-cancel-done{
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 20px;
 }
 
 /* Event Details card */
@@ -2232,6 +2244,7 @@ course-page
                                             Status
                                         </div> --}}
                                         <div class="reg-heading">
+                                            <i class="fi fi-rr-badge-check"></i>
                                             Registration Confirmed
                                         </div>
                                         @if(!empty($reserved->ref_no))
@@ -2496,7 +2509,7 @@ course-page
                                                      data-ref="{{ $reserved->ref_no }}"
                                                      data-cancel-url="{{ route('ajax-post', ['name' => 'cancel_free_reservation']) }}">
                                                     @if($freeReservationWithdrawn)
-                                                        <div class="reg-cancelled-note">Your reservation was cancelled on <strong>{{ $freeCancelledLabel }}</strong>. This seat has been released.</div>
+                                                        <div class="reg-cancelled-note">Your reservation was cancelled on <span>{{ $freeCancelledLabel }}</span>. This seat has been released.</div>
                                                         <button type="button" class="btn cancel-reservation-btn is-cancelled" disabled>
                                                             <i class="fi fi-rr-check-circle"></i>
                                                             Reservation cancelled
@@ -2725,21 +2738,21 @@ course-page
             </div>
             <p class="res-cancel-copy">Booking Ref. <strong>{{ $reserved->ref_no }}</strong>. Enter your membership number to confirm.</p>
             <label class="res-cancel-label" for="cancelMembershipNumber">Membership number</label>
-            <input id="cancelMembershipNumber" class="res-cancel-input" name="membership_number" type="text" autocomplete="off">
+            <input id="cancelMembershipNumber" class="res-cancel-input form-control" name="membership_number" type="text" autocomplete="off">
             <div class="res-cancel-error" role="alert"></div>
             <div class="res-cancel-actions">
-                <button type="button" class="res-cancel-keep" data-close-cancel>Keep reservation</button>
-                <button type="button" class="res-cancel-confirm js-confirm-cancellation">Confirm cancellation</button>
+                <button type="button" class="res-cancel-keep" data-close-cancel>Keep Reservation</button>
+                <button type="button" class="res-cancel-confirm js-confirm-cancellation">Confirm Cancellation</button>
             </div>
         </div>
     </div>
     <div class="res-cancel-overlay" id="cancelReservationSuccessModal" hidden>
         <div class="res-cancel-dialog" role="dialog" aria-modal="true" aria-labelledby="cancelReservationSuccessTitle">
             <div class="res-cancel-success-panel">
-                <h3 id="cancelReservationSuccessTitle"><i class="fi fi-rr-check-circle"></i> Reservation cancelled</h3>
+                <h3 id="cancelReservationSuccessTitle"><i class="fi fi-rr-check-circle"></i> Reservation Cancelled</h3>
                 <p class="js-cancel-success-text">Your booking {{ $reserved->ref_no }} has been cancelled successfully.</p>
             </div>
-            <button type="button" class="res-cancel-done js-cancel-done">Done</button>
+            <button type="button" class="js-cancel-done gen_btn">Done</button>
         </div>
     </div>
 @endif
@@ -2836,7 +2849,7 @@ course-page
 
     function showCancelled(label) {
         panel.innerHTML = ''
-            + '<div class="reg-cancelled-note">Your reservation was cancelled on <strong>' + escapeHtml(label) + '</strong>. This seat has been released.</div>'
+            + '<div class="reg-cancelled-note">Your reservation was cancelled on <span>' + escapeHtml(label) + '</span>. This seat has been released.</div>'
             + '<button type="button" class="btn cancel-reservation-btn is-cancelled" disabled>'
             + '<i class="fi fi-rr-check-circle"></i> Reservation cancelled</button>';
     }
