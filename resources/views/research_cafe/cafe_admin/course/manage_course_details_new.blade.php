@@ -1458,11 +1458,13 @@
                                         </span>
                                     @endif
                                     
-                                    @if($courseDetails->host_status == 1 && $courseDetails->action_type == 'pending')
+                                    @if($isEventEnded)
+                                        <span class="gen-badge red ms-1">Expired</span>
+                                    @elseif($courseDetails->host_status == 1 && $courseDetails->action_type == 'pending')
                                         <span class="gen-badge dark-blue ms-1">In Review</span>
-                                    @elseif($isPublished && !$isEventEnded)
+                                    @elseif($isPublished)
                                         <span class="gen-badge green ms-1">Published</span>
-                                    @elseif(!$isPublished && !$isEventEnded) 
+                                    @else
                                         <span class="gen-badge orange ms-1">Pending</span>
                                     @endif
                                 </div>
@@ -1574,15 +1576,30 @@
                                             $endDateTime = $countdownEnd
                                                 ? $countdownEnd->copy()->setTimezone($adminTz)->format('Y-m-d\TH:i:sP')
                                                 : '';
+
+                                            if ($countdownStart && $countdownEnd && $countdownEnd->lt($countdownStart)) {
+                                                $countdownEnd = $countdownEnd->copy()->addDay();
+                                                $endDateTime = $countdownEnd->copy()->setTimezone($adminTz)->format('Y-m-d\TH:i:sP');
+                                            }
+
+                                            $countdownNow = \Carbon\Carbon::now('UTC');
+                                            $countdownEnded = $countdownEnd && $countdownNow->greaterThanOrEqualTo($countdownEnd->copy()->utc());
+                                            $countdownLive = !$countdownEnded && $countdownStart && $countdownNow->greaterThanOrEqualTo($countdownStart->copy()->utc());
                                         @endphp
                                         <div class="cd-units" id="countdown-units">
-                                            <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-unit-lbl">Days</span></div>
-                                            <div class="cd-sep">:</div>
-                                            <div class="cd-unit"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit-lbl">Hours</span></div>
-                                            <div class="cd-sep">:</div>
-                                            <div class="cd-unit"><span class="cd-num" id="cd-mins">--</span><span class="cd-unit-lbl">Mins</span></div>
-                                            <div class="cd-sep">:</div>
-                                            <div class="cd-unit"><span class="cd-num" id="cd-secs">--</span><span class="cd-unit-lbl">Secs</span></div>
+                                            @if($countdownEnded)
+                                                <strong>Expired</strong>
+                                            @elseif($countdownLive)
+                                                <strong>🔴 Live Now</strong>
+                                            @else
+                                                <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-unit-lbl">Days</span></div>
+                                                <div class="cd-sep">:</div>
+                                                <div class="cd-unit"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit-lbl">Hours</span></div>
+                                                <div class="cd-sep">:</div>
+                                                <div class="cd-unit"><span class="cd-num" id="cd-mins">--</span><span class="cd-unit-lbl">Mins</span></div>
+                                                <div class="cd-sep">:</div>
+                                                <div class="cd-unit"><span class="cd-num" id="cd-secs">--</span><span class="cd-unit-lbl">Secs</span></div>
+                                            @endif
                                         </div>
                                         {{-- @if($courseDetails->start_date)
                                             <div class="cd-footer">
@@ -2330,6 +2347,8 @@
     const eventStartStr = @json($startDateTime);
     const eventEndStr   = @json($endDateTime);
     const adminTimeZone = @json($adminTz);
+    const sessionEnded = @json((bool) ($countdownEnded ?? false));
+    const sessionLive = @json((bool) ($countdownLive ?? false));
 
     const eventStart = eventStartStr ? new Date(eventStartStr).getTime() : null;
     const eventEnd   = eventEndStr ? new Date(eventEndStr).getTime() : null;
@@ -2350,18 +2369,13 @@
         const now = new Date().getTime();
 
         // ❗ Event Ended (CHECK FIRST)
-        if (eventEnd && now >= eventEnd) {
-           // document.getElementById("countdown-units").innerHTML = "<strong>✅ Course Ended</strong>";
-            document.getElementById("countdown-units").innerHTML = "📅";
-            var durationEl = document.getElementById("event_duration_time");
-            if (durationEl) {
-                durationEl.innerHTML = "Expired";
-            }
+        if (sessionEnded || (eventEnd && now >= eventEnd)) {
+            document.getElementById("countdown-units").innerHTML = "<strong>Expired</strong>";
             return;
         }
 
         // 🔴 Live Event
-        if (eventStart && now >= eventStart && (!eventEnd || now < eventEnd)) {
+        if (sessionLive || (eventStart && now >= eventStart && (!eventEnd || now < eventEnd))) {
             document.getElementById("countdown-units").innerHTML = "<strong>🔴 Live Now</strong>";
             return;
         }
@@ -2398,7 +2412,7 @@
         var startKey = zonedDateKey(eventStart, adminTimeZone);
         var diffDays = Math.round((Date.parse(startKey + 'T00:00:00Z') - Date.parse(todayKey + 'T00:00:00Z')) / (1000 * 60 * 60 * 24));
 
-        if (now > eventEnd) {
+        if (sessionEnded || now > eventEnd) {
             countdownEl.innerText = "Expired";
         } 
         else if (now >= eventStart && now <= eventEnd) {
