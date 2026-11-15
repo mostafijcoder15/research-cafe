@@ -1498,7 +1498,7 @@
                                     <div class="countdown-badge">
                                         <div class="cd-units" id="countdown-units">
                                             @if($countdownEnded)
-                                                <strong>Expired</strong>
+                                                <span class="gen-badge red">Expired</span>
                                             @elseif($countdownLive)
                                                 <strong>🔴 Live Now</strong>
                                             @else
@@ -2188,7 +2188,7 @@
 
         // ❗ Event Ended (CHECK FIRST)
         if (sessionEnded || (eventEnd && now >= eventEnd)) {
-            document.getElementById("countdown-units").innerHTML = "<strong>Expired</strong>";
+            document.getElementById("countdown-units").innerHTML = '<span class="gen-badge red">Expired</span>';
             return;
         }
 
