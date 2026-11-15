@@ -2444,6 +2444,7 @@
                 </div>
                 
                 <!-- Featured Event -->
+                @if($upcomingEvents->count() > 0)
                 <div class="row upcoming-section event">
                     <div class="col-md-10 pe-0">
                         <div class="sec-label">Research Skill Development — Events</div>
@@ -2458,6 +2459,7 @@
                         </div>
                     @endif
                 </div>
+                @endif
                 @if($latestEvent && !empty($latestEvent))
                     <div class="featured-section mb-4">
                         @php

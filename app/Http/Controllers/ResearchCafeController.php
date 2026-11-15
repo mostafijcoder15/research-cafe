@@ -127,7 +127,8 @@ class ResearchCafeController extends Controller
 
         $latestWorkshopSession = (clone $workshopSessionQuery) 
             ->where('featured_status', 1)
-            ->where('end_date', '>=', now()) // check full date & time
+            // End 12:15:00 stays visible through 12:15:59 and hides at 12:16:00.
+            ->where('end_date', '>=', now()->startOfMinute())
             ->orderBy('start_date', 'desc')
             ->first();
 
@@ -160,7 +161,8 @@ class ResearchCafeController extends Controller
         $latestEvent = (clone $baseQuery)
             ->where('create_type', Event::TYPE_EVENT)
             ->where('featured_status', 1)
-            ->where('end_date', '>=', now()) // check full date & time
+            // End 12:15:00 stays visible through 12:15:59 and hides at 12:16:00.
+            ->where('end_date', '>=', now()->startOfMinute())
             ->orderBy('start_date', 'desc')
             ->first();
 
@@ -184,7 +186,8 @@ class ResearchCafeController extends Controller
         $latestCourse = (clone $baseQuery)
             ->where('create_type', Event::TYPE_COURSE)
             ->where('featured_status', 1)
-            ->where('end_date', '>=', now())
+            // End 12:15:00 stays visible through 12:15:59 and hides at 12:16:00.
+            ->where('end_date', '>=', now()->startOfMinute())
             ->orderBy('start_date', 'desc')
             ->first();
 
@@ -208,7 +211,8 @@ class ResearchCafeController extends Controller
         $latestWorkshop = (clone $baseQuery)
             ->where('create_type', Event::TYPE_WORKSHOP)
             ->where('featured_status', 1)
-            ->where('end_date', '>=', now())
+            // End 12:15:00 stays visible through 12:15:59 and hides at 12:16:00.
+            ->where('end_date', '>=', now()->startOfMinute())
             ->orderBy('start_date', 'desc')
             ->first();
 
@@ -1541,13 +1545,16 @@ class ResearchCafeController extends Controller
             return view('research_cafe.cafe_host.host_dashboard', $data);
         }
 
+        // End 12:15 stays current through 12:15 and is archived at 12:16.
+        $archiveBefore = now()->startOfMinute();
+
         $counts = Event::query()
             ->where('host_member_id', $hostUserId)
             ->where('status', 1)
             ->selectRaw("
                 SUM(CASE
                     WHEN action_type = 'publish'
-                    AND end_date > NOW()
+                    AND end_date >= ?
                     THEN 1 ELSE 0
                     END
                 ) as allCount,
@@ -1556,7 +1563,7 @@ class ResearchCafeController extends Controller
                     CASE
                         WHEN create_type = 'event'
                         AND action_type = 'publish'
-                        AND end_date > NOW()
+                        AND end_date >= ?
                         THEN 1 ELSE 0
                     END
                 ) as eventCount,
@@ -1565,7 +1572,7 @@ class ResearchCafeController extends Controller
                     CASE
                         WHEN create_type = 'workshop'
                         AND action_type = 'publish'
-                        AND end_date > NOW()
+                        AND end_date >= ?
                         THEN 1 ELSE 0
                     END
                 ) as workshopCount,
@@ -1574,7 +1581,7 @@ class ResearchCafeController extends Controller
                     CASE
                         WHEN create_type = 'course'
                         AND action_type = 'publish'
-                        AND end_date > NOW()
+                        AND end_date >= ?
                         THEN 1 ELSE 0
                     END
                 ) as courseCount,
@@ -1592,12 +1599,19 @@ class ResearchCafeController extends Controller
 
                 SUM(
                     CASE
-                        WHEN action_type = 'publish'
-                        AND end_date < NOW()
+                        WHEN action_type IN ('publish', 'updated', 'pending')
+                        AND end_date IS NOT NULL
+                        AND end_date < ?
                         THEN 1 ELSE 0
                     END
                 ) as archiveCount
-            ")
+            ", [
+                $archiveBefore,
+                $archiveBefore,
+                $archiveBefore,
+                $archiveBefore,
+                $archiveBefore,
+            ])
             ->first();
 
         // Total Sessions = all host content (any workflow status)

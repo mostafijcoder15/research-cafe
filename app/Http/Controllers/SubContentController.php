@@ -202,8 +202,9 @@ class SubContentController extends Controller
             })
 
             ->when($req->filter_status === 'archive', function ($q) {
-                $q->where('action_type', 'publish')
-                ->where('end_date', '<', now());
+                $q->whereIn('action_type', ['publish', 'updated', 'pending'])
+                ->whereNotNull('end_date')
+                ->where('end_date', '<', now()->startOfMinute());
             })
 
             ->when($req->filter_status === 'draft', function ($q) {
@@ -223,7 +224,7 @@ class SubContentController extends Controller
             ->when(!in_array($req->filter_status, ['draft', 'archive', 'approval_awaiting'], true)
                 && !in_array($req->status_value, ['draft'], true), function ($q) {
                 $q->where('action_type', 'publish')
-                 ->where('end_date', '>', now());
+                 ->where('end_date', '>=', now()->startOfMinute());
             })
 
             ->orderByRaw("
