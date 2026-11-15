@@ -66,7 +66,7 @@
                                         $now = \Carbon\Carbon::now('UTC');
                                         $startDateTime = \Carbon\Carbon::parse($event->start_date, 'UTC');
                                         $endDateTime = \Carbon\Carbon::parse($event->end_date, 'UTC');
-                                        $isEnded = $now->greaterThan($endDateTime);
+                                        $isEnded = event_session_has_ended($event);
                                     @endphp
 
                                     @if($isEnded)

@@ -289,8 +289,14 @@ class ResearchCafeAdminController extends Controller
         // ---------------------------
         $events = Event::where('status', 1)
             //->where('created_by', $adminUser->id)
-            ->where('create_type', 'event')
-            ->get(['id','start_date','end_date','time_zone']);
+            ->where('create_type', Event::TYPE_EVENT)
+            ->get(['id','start_date','end_date','time_zone','action_type']);
+
+        // Published events whose session end has not passed.
+        $activeEventCount = $events->filter(function ($event) use ($nowUtc) {
+            return $event->action_type === Event::ACTION_PUBLISH
+                && ! event_session_has_ended($event, $nowUtc);
+        })->count();
 
         // Filter live events
         $liveEventIds = $events->filter(function ($event) use ($nowUtc) {
@@ -311,7 +317,7 @@ class ResearchCafeAdminController extends Controller
         $data = [
             'allEventCount'            => $counts->allEventCount,
             'thisWeekEventCount'       => $counts->thisWeekEventCount,
-            'activeEventCount'         => $counts->activeEventCount,
+            'activeEventCount'         => $activeEventCount,
             'draftEventCount'          => $counts->draftEventCount,
             'paidEventCount'           => $counts->paidEventCount,
             'freeEventCount'           => $counts->freeEventCount,
@@ -1054,7 +1060,13 @@ class ResearchCafeAdminController extends Controller
         $events = Event::where('status', 1)
             //->where('created_by', $adminUser->id)
             ->where('create_type', Event::TYPE_COURSE)
-            ->get(['id','start_date','end_date','time_zone']);
+            ->get(['id','start_date','end_date','time_zone','action_type']);
+
+        // Published courses whose session end has not passed.
+        $activeEventCount = $events->filter(function ($event) use ($nowUtc) {
+            return $event->action_type === Event::ACTION_PUBLISH
+                && ! event_session_has_ended($event, $nowUtc);
+        })->count();
 
         // Filter live events
         $liveEventIds = $events->filter(function ($event) use ($nowUtc) {
@@ -1075,7 +1087,7 @@ class ResearchCafeAdminController extends Controller
         $data = [
             'allEventCount'            => $counts->allEventCount,
             'thisWeekEventCount'       => $counts->thisWeekEventCount,
-            'activeEventCount'         => $counts->activeEventCount,
+            'activeEventCount'         => $activeEventCount,
             'draftEventCount'          => $counts->draftEventCount,
             'paidEventCount'           => $counts->paidEventCount,
             'freeEventCount'           => $counts->freeEventCount,

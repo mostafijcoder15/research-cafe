@@ -112,7 +112,17 @@ class SubContentController extends Controller
             })
 
             ->when($req->filter_status === 'publish', function ($q) {
-                $q->where('action_type', Event::ACTION_PUBLISH);
+                $activeIds = Event::query()
+                    ->where('status', 1)
+                    ->where('create_type', Event::TYPE_EVENT)
+                    ->where('action_type', Event::ACTION_PUBLISH)
+                    ->get(['id', 'start_date', 'end_date', 'time_zone'])
+                    ->reject(function ($event) {
+                        return event_session_has_ended($event);
+                    })
+                    ->pluck('id');
+
+                $q->whereIn('id', $activeIds);
             })
 
             ->when($req->filter_status === 'draft', function ($q) {
@@ -399,7 +409,17 @@ class SubContentController extends Controller
             })
 
             ->when($req->filter_status === 'publish', function ($q) {
-                $q->where('action_type', Event::ACTION_PUBLISH);
+                $activeIds = Event::query()
+                    ->where('status', 1)
+                    ->where('create_type', Event::TYPE_COURSE)
+                    ->where('action_type', Event::ACTION_PUBLISH)
+                    ->get(['id', 'start_date', 'end_date', 'time_zone'])
+                    ->reject(function ($event) {
+                        return event_session_has_ended($event);
+                    })
+                    ->pluck('id');
+
+                $q->whereIn('id', $activeIds);
             })
 
             ->when($req->filter_status === 'draft', function ($q) {
