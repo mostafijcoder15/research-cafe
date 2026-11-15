@@ -1476,16 +1476,20 @@
                             $registrationClosed = is_event_registration_closed($workshopDetails);
 
                             $tz = event_timezone($workshopDetails->time_zone);
-                            $now = \Carbon\Carbon::now($tz); 
+                            $now = \Carbon\Carbon::now($tz);
 
-                            $startDateTime =  \Carbon\Carbon::parse($workshopDetails->start_date, 'UTC')
-                                    ->setTimezone($tz)
-                                    ->format('Y-m-d H:i:s');
-                                
-                            
-                            $endDateTime = \Carbon\Carbon::parse($workshopDetails->end_date, 'UTC')
-                                    ->setTimezone($tz)
-                                    ->format('Y-m-d H:i:s'); 
+                            // Countdown follows the logged-in admin timezone, not the host event timezone.
+                            $adminTz = local_tz($adminUser ?? auth('admin')->user());
+                            $countdownStart = event_session_start($workshopDetails);
+                            $countdownEnd = event_session_end($workshopDetails);
+
+                            $startDateTime = $countdownStart
+                                ? $countdownStart->copy()->setTimezone($adminTz)->format('Y-m-d\TH:i:sP')
+                                : '';
+
+                            $endDateTime = $countdownEnd
+                                ? $countdownEnd->copy()->setTimezone($adminTz)->format('Y-m-d\TH:i:sP')
+                                : ''; 
 
                             $startDate = \Carbon\Carbon::parse($workshopDetails->start_date, $tz);
 
@@ -2299,8 +2303,8 @@
                                 <div class="stat-num stat-num--warning"><span id="countdown"></span></div>
                                 <div class="stat-lbl">Days to Workshop</div>
                                 <div class="stat-sub"> 
-                                    {{ $startDate->format('d M Y')}},
-                                    {{ $startDate->format('g:i A')}}
+                                    {{ $startAdminLocal ? $startAdminLocal->format('d M Y') : $startDate->format('d M Y') }},
+                                    {{ $startAdminLocal ? $startAdminLocal->format('g:i A') : $startDate->format('g:i A') }}
                                 </div>
                             </div>
                         </div>
@@ -2396,11 +2400,24 @@
 <script src="{{ asset('/web/typeahead/typeahead.bundle.min.js')}}"></script>
 <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
  <script>
-    const eventStartStr = "{{ $startDateTime }}";
-    const eventEndStr   = "{{ $endDateTime }}";
+    const eventStartStr = @json($startDateTime);
+    const eventEndStr   = @json($endDateTime);
+    const adminTimeZone = @json($adminTz);
 
     const eventStart = eventStartStr ? new Date(eventStartStr).getTime() : null;
     const eventEnd   = eventEndStr ? new Date(eventEndStr).getTime() : null;
+
+    function zonedDateKey(ms, timeZone) {
+        const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: timeZone,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).formatToParts(new Date(ms));
+        const map = {};
+        parts.forEach(function (part) { map[part.type] = part.value; });
+        return map.year + '-' + map.month + '-' + map.day;
+    }
 
     function updateCountdown() {
         const now = new Date().getTime();
@@ -2408,7 +2425,10 @@
         // ❗ Event Ended (CHECK FIRST)
         if (eventEnd && now >= eventEnd) {
             document.getElementById("countdown-units").innerHTML = "📅";
-            document.getElementById("event_duration_time").innerHTML = "Expired"; 
+            var durationEl = document.getElementById("event_duration_time");
+            if (durationEl) {
+                durationEl.innerHTML = "Expired";
+            }
             return;
         }
 
@@ -2439,28 +2459,21 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    const eventStartAuto = eventStartStr ? new Date(eventStartStr.replace(' ', 'T')) : null;
-    const eventEndAuto   = eventEndStr ? new Date(eventEndStr.replace(' ', 'T')) : null; 
-  
-    
-
     function autoDayCountdown() {
         var now = new Date().getTime();
         var countdownEl = document.getElementById('countdown');
+        if (!countdownEl || !eventStart || !eventEnd) {
+            return;
+        }
 
-        // Normalize today (remove time)
-        var today = new Date();
-        today.setHours(0,0,0,0);
+        var todayKey = zonedDateKey(now, adminTimeZone);
+        var startKey = zonedDateKey(eventStart, adminTimeZone);
+        var diffDays = Math.round((Date.parse(startKey + 'T00:00:00Z') - Date.parse(todayKey + 'T00:00:00Z')) / (1000 * 60 * 60 * 24));
 
-        var startDay = new Date(eventStartAuto);
-        startDay.setHours(0,0,0,0);
-
-        var diffDays = Math.ceil((startDay - today) / (1000 * 60 * 60 * 24));
-
-        if (now > eventEndAuto) {
+        if (now > eventEnd) {
             countdownEl.innerText = "Expired";
         } 
-        else if (now >= eventStart && now <= eventEndAuto) {
+        else if (now >= eventStart && now <= eventEnd) {
             countdownEl.innerText = "Live";
         } 
         else if (diffDays > 1) {
