@@ -22,8 +22,7 @@
                             $adminTz = local_tz($adminUser ?? auth('admin')->user());
                             $startAdminLocal = $startDateTime ? $startDateTime->copy()->setTimezone($adminTz) : null;
                             $endAdminLocal = $endDateTime ? $endDateTime->copy()->setTimezone($adminTz) : null;
-                            $isEnded = $endDateTime
-                                && \Carbon\Carbon::now('UTC')->greaterThan($endDateTime->copy()->utc());
+                            $isEnded = event_session_has_ended($event);
                         @endphp
                         <tr>
                             <td><span class="sl-num">{{ $page_sl->sl($key)}}</span></td>

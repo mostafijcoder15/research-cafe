@@ -514,6 +514,21 @@ if (!function_exists('event_session_end')) {
     }
 }
 
+if (!function_exists('event_session_has_ended')) {
+    function event_session_has_ended($event, $nowUtc = null): bool
+    {
+        $end = event_session_end($event);
+
+        if (!$end) {
+            return false;
+        }
+
+        $nowUtc = $nowUtc ?: \Carbon\Carbon::now('UTC');
+
+        return $nowUtc->greaterThanOrEqualTo($end->copy()->utc());
+    }
+}
+
 if (!function_exists('booked_registration_note')) {
     /**
      * Cancellation note window for a booked member, based on session start/end date+time.
