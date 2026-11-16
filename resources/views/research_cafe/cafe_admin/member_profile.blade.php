@@ -277,6 +277,9 @@
 .profile-hero .hstat:hover .hstat-label {
 	color: #5a5780;
 }
+.profile-hero .hstat.hstat-link {
+	cursor: pointer;
+}
 .profile-hero .hstat-accent {
 	color: var(--accent);
 }
@@ -1038,7 +1041,11 @@
                                 <div class="hstat-num hstat-accent">{{ $totalEventBooking }}</div>
                                 <div class="hstat-label">Events Booked</div>
                                 </div>
-                                <div class="col hstat">
+                                <div class="col hstat hstat-link open_modal_page"
+                                    role="button"
+                                    data-url="{{ route('admin.modal-get', ['name' => 'member_workshop_bookings', 'id' => $registeredMember->id]) }}"
+                                    data-eye_brow="Workshops Booked"
+                                    data-title="{{ trim($registeredMember->first_name.' '.$registeredMember->last_name) }}">
                                 <div class="hstat-num hstat-accent">{{ $totalWorkshopBooking }}</div>
                                 <div class="hstat-label">Workshops Booked</div>
                                 </div>
