@@ -2471,7 +2471,7 @@ course-page
                                             @endif
                                             @php
                                             $memberTz = $memberTz ?? local_tz($cafeUser ?? null);
-                                            $regCancelBeforeBokking = $startDateTime?->copy()->subHours($isFree ? 24 : 48);
+                                            $regCancelBeforeBokking = $startDateTime?->copy()->subHours($isFree ? 10 : 48);
                                             if ($isFree && $regCancelBeforeBokking) {
                                                 $regCancelBeforeBokking = $regCancelBeforeBokking->setTimezone($memberTz);
                                             }
@@ -2490,10 +2490,15 @@ course-page
                                                 @php
                                                     $memberTz = $memberTz ?? local_tz($cafeUser ?? null);
                                                     $freeCancelBefore = $startDateTime
-                                                        ? $startDateTime->copy()->subHours(24)->setTimezone($memberTz)
+                                                        ? $startDateTime->copy()->subHours(10)->setTimezone($memberTz)
                                                         : null;
+                                                    $nowMember = \Carbon\Carbon::now($memberTz);
                                                     $freeCancelOpen = $freeCancelBefore
-                                                        && \Carbon\Carbon::now($memberTz)->lt($freeCancelBefore);
+                                                        && $nowMember->lt($freeCancelBefore);
+                                                    $beforeSessionStartTo10Hours = $freeCancelBefore
+                                                        && $startMemberLocal
+                                                        && $nowMember->greaterThanOrEqualTo($freeCancelBefore)
+                                                        && $nowMember->lessThan($startMemberLocal);
                                                     $freeReservationWithdrawn = ($reserved->attendance_status ?? '') === 'withdrawn'
                                                         || ($reserved->status ?? '') === 'cancelled';
                                                     $freeCancelledLabel = '';
@@ -2520,6 +2525,8 @@ course-page
                                                             <i class="fi fi-rr-cross-circle"></i>
                                                             Cancel Your Reservation
                                                         </button>
+                                                    @elseif($beforeSessionStartTo10Hours)
+                                                        <div class="reg-note">This session can no longer be cancelled as it is less than 10 hours away</div> 
                                                     @elseif($registrationNote === 'session_in_progress')
                                                         <div class="reg-note">This session is currently in progress.</div>
                                                     @endif
@@ -2527,9 +2534,9 @@ course-page
                                             @elseif($registrationNote === 'before_48_hours')
                                                 <div class="reg-note">To cancel your booking, please email support@researchadmission.com and include your booking reference number in the email.</div>
                                             @elseif($registrationNote === 'from_48h_to_6h')
-                                                <div class="reg-note">You can cancel your booking. Please note that a 15% administration fee will be deducted from your refund.</div>
+                                                <div class="reg-note">You can cancel your booking. Please note that a 10% administration fee will be deducted from your refund.</div>
                                             @elseif($registrationNote === 'from_6h_to_2h')
-                                                <div class="reg-note">If you cancel your booking, a 15% administration fee will be deducted from your refund.</div>
+                                                <div class="reg-note">If you cancel your booking, a 20% administration fee will be deducted from your refund.</div>
                                             @elseif($registrationNote === 'from_2h_to_session_start')
                                                 <div class="reg-note">If you cancel your booking, or don't show up, you won't be eligible for a refund.</div>
                                             @elseif($registrationNote === 'session_in_progress')

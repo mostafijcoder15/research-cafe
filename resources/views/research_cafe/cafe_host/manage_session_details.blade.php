@@ -496,6 +496,8 @@
                                     && $endMemberLocal
                                     && $now->gte($startMemberLocal)
                                     && $now->lte($endMemberLocal);
+                                // Ended, and not yet saved as completed or cancelled.
+                                $isSessionEnded = !$isCancelled && !$isCompleted && $isEnded;
 
                                 if ($isCancelled) {
                                     $selectedStatus = 'cancelled';
@@ -505,15 +507,18 @@
                                     $selectedStatus = 'upcoming';
                                 } elseif ($isOngoing) {
                                     $selectedStatus = 'ongoing';
+                                } elseif ($isSessionEnded) {
+                                    // After the session ends, pre-select Completed. Host still saves it,
+                                    // or can switch to Cancelled before saving.
+                                    $selectedStatus = 'completed';
                                 } else {
-                                    // Ended but not marked completed yet
                                     $selectedStatus = '';
                                 }
 
-                                // Already saved completed/cancelled: keep Save disabled until user picks a different status.
-                                // Upcoming/ongoing/ended: disabled until user selects Completed or Cancelled.
+                                // Already saved completed/cancelled: keep Save disabled until the host picks a different status.
+                                // After the session ends with no saved status: Completed is pre-selected and Save is enabled.
                                 $savedSessionStatus = $isCompleted ? 'completed' : ($isCancelled ? 'cancelled' : '');
-                                $canSaveStatus = false;
+                                $canSaveStatus = $isSessionEnded;
                             @endphp
                             <div class="sec-label">Update Session Status </div>
                             <div class="row">
@@ -766,7 +771,8 @@ function lockHostWithdrawnRow(tr, label) {
 }
 
 // ── STATUS SELECTOR ──
-// upcoming/ongoing = date-based (auto); completed/cancelled = saved via button
+// upcoming/ongoing = date-based (auto). After the session ends, Completed is
+// pre-selected until the host saves Completed or Cancelled.
 let currentStatus = @json($selectedStatus ?? 'upcoming');
 const sessionId = {{ (int) $sessionDetails->id }};
 const SESSION_FEE = {{ (float) ($earnings['fee_per_member'] ?? 0) }};
