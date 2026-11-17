@@ -1997,10 +1997,11 @@ class AjaxController extends Controller
                 return response(['msg' => 'This event is full.'], 422);
             }
 
-            $refType = in_array($event->create_type, ['event', 'workshop', 'course'], true)
-                ? $event->create_type
-                : 'event';
-            $bookingRef = bookingRefNumber($refType, (int) ($member->current_level ?? 0), 'free');
+            $refType = normalize_event_session_type($event->session_type ?? null)
+                ?: (in_array($event->create_type, ['event', 'workshop', 'course'], true)
+                    ? $event->create_type
+                    : 'event');
+            $bookingRef = bookingRefNumber($refType, $event->content_serial, 'free');
 
             SeatReservationMembership::create([
                 'event_id' => $event->id,

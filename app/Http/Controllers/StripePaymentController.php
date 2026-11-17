@@ -58,7 +58,8 @@ class StripePaymentController extends Controller
         $amount = null;
         $currency = null;
         $charge = null;
-        $bookingRef = bookingRefNumber($event->create_type, $user->current_level, $event->admission_type);
+        $refType = normalize_event_session_type($event->session_type ?? null) ?: $event->create_type;
+        $bookingRef = bookingRefNumber($refType, $event->content_serial, $event->admission_type);
         $eventRef = $event->generate_code;
 
         if($request->admission_type === 'paid'){

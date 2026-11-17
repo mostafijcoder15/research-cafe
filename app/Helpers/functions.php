@@ -942,7 +942,7 @@ if(!function_exists('tmp_aws_media')){
     return $membershipNumber;
 }
 
-function membershipNumber($selectedLevel, $isProfessional =NULL){ 
+function membershipNumber($selectedLevel, $isAcademic = NULL, $isProfessional = NULL){ 
    
     $year = \Carbon\Carbon::now()->format('Y');
     $yearPrefix = substr($year, 2, 2); // Last two digits of the year  
@@ -1019,7 +1019,7 @@ if (!function_exists('getCurrencySymbol')) {
     }
 }
 
-function bookingRefNumber($eventType, $selectedLevel, $isFree)
+function bookingRefNumber($eventType, $sessionNumber, $isFree)
 {
     // Year => 26
     $yearPrefix = now()->format('y');
@@ -1028,7 +1028,10 @@ function bookingRefNumber($eventType, $selectedLevel, $isFree)
     $monthPrefix = now()->format('m');
 
     // Level => 05
-    $formattedLevel = str_pad($selectedLevel, 2, '0', STR_PAD_LEFT);
+    // $formattedLevel = str_pad($selectedLevel, 2, '0', STR_PAD_LEFT);
+
+    // Session number => 05
+    $formattedSession = str_pad((string) (int) $sessionNumber, 2, '0', STR_PAD_LEFT);
 
     // Event Prefix
     if ($eventType === 'event') {
@@ -1037,10 +1040,16 @@ function bookingRefNumber($eventType, $selectedLevel, $isFree)
         $eventPrefix = 'W';
     } elseif ($eventType === 'course') {
         $eventPrefix = 'C';
+    } elseif ($eventType === 'espresso') {
+        $eventPrefix = 'ES';
+    } elseif ($eventType === 'double_shot') {
+        $eventPrefix = 'DS';
+    } elseif ($eventType === 'cafe_talk') {
+        $eventPrefix = 'CT';
     } 
 
-    // Free Suffix
-    $freePrefix = $isFree === 'free' ? 'A' : '';
+    // A => free, B => paid
+    $feePrefix = $isFree === 'free' ? 'A' : 'B';
 
     // Total Booking Count
     $totalBooking = DB::table('seat_reservation_memberships')
@@ -1052,8 +1061,8 @@ function bookingRefNumber($eventType, $selectedLevel, $isFree)
     // Sequence => 01
     $formattedSequence = str_pad($newSequence, 2, '0', STR_PAD_LEFT);
 
-    // Final Format => 2603-W05-01A
-    return "{$yearPrefix}{$monthPrefix}-{$eventPrefix}{$formattedLevel}-{$formattedSequence}{$freePrefix}";
+    // Final Format => 26 03 - W - 05 - 01A
+    return "{$yearPrefix} {$monthPrefix} - {$eventPrefix} - {$formattedSession} - {$formattedSequence}{$feePrefix}";
 }
 
 
