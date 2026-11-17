@@ -939,21 +939,36 @@ class SubContentController extends Controller
                 // Status dropdown
                 ->when($statusValue === 'upcoming', function ($q) {
                     $q->where('action_type', 'publish')
+                        ->where(function ($status) {
+                            $status->whereNull('session_status')->orWhereNotIn('session_status', [2, 3]);
+                        })
                         ->where('start_date', '>', now())
                         ->where('end_date', '>', now());
                 })
                 ->when($statusValue === 'ongoing', function ($q) {
                     $q->where('action_type', 'publish')
+                        ->where(function ($status) {
+                            $status->whereNull('session_status')->orWhereNotIn('session_status', [2, 3]);
+                        })
                         ->where('start_date', '<=', now())
                         ->where('end_date', '>=', now());
                 })
                 ->when($statusValue === 'completed', function ($q) {
                     $q->where('action_type', 'publish')
-                        ->where('end_date', '<', now());
+                        ->where(function ($status) {
+                            $status->where('session_status', 2)
+                                ->orWhere(function ($ended) {
+                                    $ended->where('end_date', '<', now())
+                                        ->where(function ($open) {
+                                            $open->whereNull('session_status')
+                                                ->orWhere('session_status', '!=', 3);
+                                        });
+                                });
+                        });
                 })
                 ->when($statusValue === 'cancelled', function ($q) {
                     $q->where('action_type', 'publish')
-                        ->where('end_date', '<', now());
+                        ->where('session_status', 3);
                 })
                 ->when($isDraftStatus, function ($q) {
                     $q->where('action_type', 'draft');

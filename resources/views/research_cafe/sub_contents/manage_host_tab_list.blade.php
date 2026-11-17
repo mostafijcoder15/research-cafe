@@ -183,21 +183,42 @@
                             </div>
                         </div>
                         @php
-                            $isUpcoming = !$isEnded && $startDateTime && $startDateTime->greaterThan($now);
-                            $isCompleted = $event->action_type === 'publish';
+                            // session_status: 1 = Active; 2 = Completed; 3 = Cancelled
+                            $storedStatus = (int) ($event->session_status ?? 1);
+                            $isStatusCompleted = $storedStatus === 2;
+                            $isStatusCancelled = $storedStatus === 3;
                             $isApprovalAwaiting = in_array($event->action_type, ['pending', 'updated'], true);
                             $isDraft = $event->action_type === 'draft';
+                            // Ongoing, Completed, and Cancelled only apply after the session is published.
+                            $isPublished = $event->action_type === 'publish';
+                            $isUpcoming = $isPublished
+                                && !$isStatusCompleted && !$isStatusCancelled
+                                && $startDateTime
+                                && $now->lt($startDateTime);
+                            $isOngoing = $isPublished
+                                && !$isStatusCompleted && !$isStatusCancelled
+                                && $startDateTime
+                                && $endDateTime
+                                && $now->gte($startDateTime)
+                                && $now->lte($endDateTime);
+                            // Same as manage session details: saved Completed, or the session has ended
+                            // and was not saved as Cancelled. Only for a published session.
+                            $showCompleted = $isPublished && ($isStatusCompleted || ($isEnded && !$isStatusCancelled));
                         @endphp
-                        @if($isUpcoming && !$isApprovalAwaiting && !$isDraft)
-                            <span class="status-badge upcoming">Upcoming</span>
-                        @elseif($isCompleted)
-                            <span class="status-badge completed">Completed</span>
+                        @if($isDraft)
+                            <span class="status-badge draft">Draft</span>
                         @elseif($isApprovalAwaiting)
                             <span class="status-badge approval">
                                 {{ $event->action_type === 'updated' ? 'Updated — Awaiting Approval' : 'Awaiting Approval' }}
                             </span>
-                        @elseif($isDraft)
-                            <span class="status-badge draft">Draft</span>
+                        @elseif($isPublished && $isStatusCancelled)
+                            <span class="status-badge cancelled">Cancelled</span>
+                        @elseif($showCompleted)
+                            <span class="status-badge completed">Completed</span>
+                        @elseif($isUpcoming)
+                            <span class="status-badge upcoming">Upcoming</span>
+                        @elseif($isOngoing)
+                            <span class="status-badge ongoing">Ongoing</span>
                         @endif
                         <div class="card-actions"> 
                             @if($event->create_type === 'workshop')

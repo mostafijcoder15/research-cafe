@@ -1599,8 +1599,7 @@ class ResearchCafeController extends Controller
 
                 SUM(
                     CASE
-                        WHEN action_type IN ('publish', 'updated', 'pending')
-                        AND end_date IS NOT NULL
+                        WHEN action_type = 'publish'
                         AND end_date < ?
                         THEN 1 ELSE 0
                     END

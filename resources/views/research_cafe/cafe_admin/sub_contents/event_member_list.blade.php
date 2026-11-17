@@ -108,7 +108,9 @@
                                     @elseif($eventMember->attendance_status == 'pending')
                                         <div class="gen-badge orange">Pending</div>
                                     @elseif($eventMember->attendance_status == 'withdrawn')
-                                        <div class="gen-badge dark_blue">Withdrawn</div>  
+                                        <div class="gen-badge dark_blue">Withdrawn</div>
+                                    @elseif($eventMember->attendance_status == 'refund')
+                                        <div class="gen-badge dark_blue">Refund</div>
                                     @endif
                                 </td>
                                 <td>

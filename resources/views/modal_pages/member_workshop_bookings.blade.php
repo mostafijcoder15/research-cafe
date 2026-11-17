@@ -59,6 +59,7 @@
 .ws-book .att-absent { background: rgba(220, 38, 38, 0.12); color: #b91c1c; }
 .ws-book .att-pending { background: rgba(107, 104, 154, 0.14); color: #4e4b6e; }
 .ws-book .att-withdrawn { background: rgba(220, 38, 38, 0.12); color: #b91c1c; }
+.ws-book .att-refund { background: rgba(14, 116, 144, 0.12); color: #0e7490; }
 </style>
 <div class="body-inner">
     <div class="ws-book">
@@ -105,7 +106,7 @@
                     }
                 }
 
-                $attStatus = in_array($booking->attendance_status, ['attended', 'absent', 'pending', 'withdrawn'], true)
+                $attStatus = in_array($booking->attendance_status, ['attended', 'absent', 'pending', 'withdrawn', 'refund'], true)
                     ? $booking->attendance_status
                     : 'pending';
                 $attLabels = [
@@ -113,6 +114,7 @@
                     'absent' => 'Absent',
                     'pending' => 'Pending',
                     'withdrawn' => 'Withdrawn',
+                    'refund' => 'Refund',
                 ];
             @endphp
             <div class="ws-item">

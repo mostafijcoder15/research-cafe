@@ -293,6 +293,32 @@
         background: rgba(91, 91, 214, 0.10);
         color: #5b5bd6;
     }
+    .table-card td .gen-badge.att-refund {
+        background: rgba(14, 116, 144, 0.12);
+        color: #0e7490;
+    }
+    .refund-reason-overlay[hidden] { display: none !important; }
+    .refund-reason-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(22, 28, 45, 0.45);
+        padding: 1rem;
+    }
+    .refund-reason-dialog {
+        width: min(28rem, 100%);
+        background: #fff;
+        border-radius: 12px;
+        padding: 1.25rem;
+    }
+    .refund-reason-dialog h2 { margin: 0 0 .75rem; font-size: 1.05rem; }
+    .refund-reason-dialog textarea { width: 100%; min-height: 6rem; margin-top: .35rem; }
+    .refund-reason-error { min-height: 1.1rem; margin-top: .35rem; color: #d4472a; font-size: .85rem; }
+    .refund-reason-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .75rem; }
+    #membersTableContainer .refund-reason-note[hidden] { display: none !important; }
     .table-card td .save-row-btn.saved {
         background: var(--success-soft);
         color: var(--success);
@@ -487,19 +513,23 @@
                                 $storedStatus = (int) $sessionDetails->session_status;
                                 $isCancelled = $storedStatus === 3;
                                 $isCompleted = $storedStatus === 2;
+                                // Upcoming, Ongoing, Completed, and Cancelled apply only after publish.
+                                $isPublished = $sessionDetails->action_type === 'publish';
 
-                                $isUpcoming = !$isCancelled && !$isCompleted
+                                $isUpcoming = $isPublished && !$isCancelled && !$isCompleted
                                     && $startMemberLocal
                                     && $now->lt($startMemberLocal);
-                                $isOngoing  = !$isCancelled && !$isCompleted
+                                $isOngoing  = $isPublished && !$isCancelled && !$isCompleted
                                     && $startMemberLocal
                                     && $endMemberLocal
                                     && $now->gte($startMemberLocal)
                                     && $now->lte($endMemberLocal);
                                 // Ended, and not yet saved as completed or cancelled.
-                                $isSessionEnded = !$isCancelled && !$isCompleted && $isEnded;
+                                $isSessionEnded = $isPublished && !$isCancelled && !$isCompleted && $isEnded;
 
-                                if ($isCancelled) {
+                                if (!$isPublished) {
+                                    $selectedStatus = '';
+                                } elseif ($isCancelled) {
                                     $selectedStatus = 'cancelled';
                                 } elseif ($isCompleted) {
                                     $selectedStatus = 'completed';
@@ -540,18 +570,18 @@
                                                 <div class="light-text mt-0">Session is currently in progress</div>
                                             </div>
                                         </div>
-                                        <div class="status-option {{ $selectedStatus === 'completed' ? 'selected-completed' : '' }}"
+                                        <div class="status-option {{ $selectedStatus === 'completed' ? 'selected-completed' : '' }} {{ $isPublished ? '' : 'status-auto' }}"
                                              data-val="completed"
-                                             onclick="selectStatus(this)">
+                                             @if($isPublished) onclick="selectStatus(this)" @endif>
                                             <div class="status-radio"></div>
                                             <div class="status-info">
                                                 <div class="bold-line-sm">Completed</div>
                                                 <div class="light-text mt-0">Session ended successfully</div>
                                             </div>
                                         </div>
-                                        <div class="status-option {{ $selectedStatus === 'cancelled' ? 'selected-cancelled' : '' }}"
+                                        <div class="status-option {{ $selectedStatus === 'cancelled' ? 'selected-cancelled' : '' }} {{ $isPublished ? '' : 'status-auto' }}"
                                              data-val="cancelled"
-                                             onclick="selectStatus(this)">
+                                             @if($isPublished) onclick="selectStatus(this)" @endif>
                                             <div class="status-radio"></div>
                                             <div class="status-info">
                                                 <div class="bold-line-sm">Cancelled</div>
@@ -681,6 +711,18 @@
     </div>
 </div>
 
+<div class="refund-reason-overlay" id="refundReasonModal" hidden>
+    <div class="refund-reason-dialog" role="dialog" aria-modal="true" aria-labelledby="refundReasonTitle">
+        <h2 id="refundReasonTitle">Refund reason</h2>
+        <label for="refundReasonInput">Reason</label>
+        <textarea id="refundReasonInput" class="form-control" maxlength="1000"></textarea>
+        <div class="refund-reason-error" id="refundReasonError" role="alert"></div>
+        <div class="refund-reason-actions">
+            <button type="button" class="btn-rc-light-sm" id="refundReasonCancel">Cancel</button>
+            <button type="button" class="btn gen_btn" id="refundReasonSave">Save</button>
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('js')
@@ -691,7 +733,56 @@ const attMap = {
     absent    : { cls: 'att-absent',    label: 'Absent'    },
     pending   : { cls: 'att-pending',   label: 'Pending'   },
     withdrawn : { cls: 'att-withdrawn', label: 'Withdrawn' },
+    refund    : { cls: 'att-refund',    label: 'Refund'    },
 };
+
+let refundReasonTarget = null;
+
+function openRefundReasonModal(opt) {
+    refundReasonTarget = opt;
+    const tr = opt.closest('tr');
+    const input = document.getElementById('refundReasonInput');
+    const error = document.getElementById('refundReasonError');
+    if (input) input.value = tr ? (tr.dataset.refundReason || '') : '';
+    if (error) error.textContent = '';
+    const modal = document.getElementById('refundReasonModal');
+    if (modal) modal.hidden = false;
+    document.querySelectorAll('#membersTableContainer .att-drop.open').forEach(function (el) {
+        el.classList.remove('open');
+    });
+    if (input) input.focus();
+}
+
+function closeRefundReasonModal() {
+    const modal = document.getElementById('refundReasonModal');
+    if (modal) modal.hidden = true;
+    refundReasonTarget = null;
+}
+
+function confirmRefundReason() {
+    const input = document.getElementById('refundReasonInput');
+    const error = document.getElementById('refundReasonError');
+    const reason = input ? input.value.trim() : '';
+    if (!reason) {
+        if (error) error.textContent = 'Please enter a reason.';
+        return;
+    }
+    const opt = refundReasonTarget;
+    const tr = opt ? opt.closest('tr') : null;
+    if (tr) tr.dataset.refundReason = reason;
+    if (opt) setAttStatus(opt, 'refund');
+    const note = tr ? tr.querySelector('.refund-reason-note') : null;
+    if (note) {
+        note.textContent = reason;
+        note.hidden = false;
+    }
+    closeRefundReasonModal();
+}
+
+function refundReasonForSave(tr, status) {
+    if (status !== 'refund') return null;
+    return tr ? (tr.dataset.refundReason || '').trim() : '';
+}
 
 function toggleAttMenu(btn) {
     const drop = btn.closest('.att-drop');
@@ -709,7 +800,7 @@ function setAttStatus(item, val) {
     if (!toggle || !attMap[val]) return;
 
     // Remove all old status classes
-    toggle.classList.remove('att-attended', 'att-absent', 'att-pending', 'att-withdrawn');
+    toggle.classList.remove('att-attended', 'att-absent', 'att-pending', 'att-withdrawn', 'att-refund');
 
     // Apply new class
     toggle.classList.add(attMap[val].cls);
@@ -732,6 +823,8 @@ function setAttStatus(item, val) {
     if (tr && tr.dataset.withdrawn !== '1') {
         tr.classList.toggle('row-withdrawn', val === 'withdrawn');
     }
+    const reasonNote = tr ? tr.querySelector('.refund-reason-note') : null;
+    if (reasonNote && val !== 'refund') reasonNote.hidden = true;
 
     if (drop) drop.classList.remove('open');
     updateAttendedCount();
@@ -884,15 +977,27 @@ function resetBulkSaveButton(btn) {
 
 function saveAllAttendance(btnEl) {
     const items = [];
+    let missingRefundReason = false;
     document.querySelectorAll('#membersBody tr[data-id]').forEach(tr => {
-        if (tr.dataset.withdrawn === '1') return;
+        if (tr.dataset.withdrawn === '1' || tr.dataset.refund === '1') return;
         const toggle = tr.querySelector('.att-sel');
         if (!toggle) return;
+        const attendanceStatus = toggle.dataset.val || 'pending';
+        const refundReason = refundReasonForSave(tr, attendanceStatus);
+        if (attendanceStatus === 'refund' && !refundReason) {
+            missingRefundReason = true;
+        }
         items.push({
             id: tr.dataset.id,
-            attendance_status: toggle.dataset.val || 'pending',
+            attendance_status: attendanceStatus,
+            refund_reason: refundReason,
         });
     });
+
+    if (missingRefundReason) {
+        showToast('Enter a refund reason before saving.', 'error');
+        return;
+    }
 
     if (!items.length) {
         showToast('No members to save.', 'error');
@@ -944,6 +1049,12 @@ function saveRow(btn) {
         return;
     }
 
+    const refundReason = refundReasonForSave(tr, attendanceStatus);
+    if (attendanceStatus === 'refund' && !refundReason) {
+        showToast('Enter a refund reason before saving.', 'error');
+        return;
+    }
+
     btn.textContent = '…';
     btn.disabled = true;
 
@@ -951,6 +1062,7 @@ function saveRow(btn) {
         _token: "{{ csrf_token() }}",
         id: id,
         attendance_status: attendanceStatus,
+        refund_reason: refundReason,
     }).done(function (res) {
         const savedStatus = res.attendance_status || attendanceStatus;
         if (savedStatus === 'withdrawn') {
@@ -1075,6 +1187,12 @@ $(function(){
         e.preventDefault();
         const href = $(this).attr('href');
         if (href) fetch_sub_content('#membersTableContainer', href);
+    });
+
+    $('#refundReasonCancel').on('click', closeRefundReasonModal);
+    $('#refundReasonSave').on('click', confirmRefundReason);
+    $('#refundReasonModal').on('click', function (e) {
+        if (e.target === this) closeRefundReasonModal();
     });
 
     $(document).off('click.sessionAttClose').on('click.sessionAttClose', function (e) {

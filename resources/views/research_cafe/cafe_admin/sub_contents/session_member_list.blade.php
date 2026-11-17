@@ -118,6 +118,21 @@
     #membersTableContainer .withdrawn-time[hidden] {
         display: none !important;
     }
+    #membersTableContainer tr.row-withdrawn .att-sel.att-refund {
+        background: #f3f4f6 !important;
+        color: #6b7280 !important;
+    }
+    #membersTableContainer .refund-reason-note {
+        display: block;
+        margin: 4px auto 0;
+        max-width: 11rem;
+        font-size: 11px;
+        line-height: 1.3;
+        color: #8b8b9a;
+    }
+    #membersTableContainer .refund-reason-note[hidden] {
+        display: none !important;
+    }
 </style>
 
 @php
@@ -186,7 +201,7 @@
 
                             $flagIso = strtolower(cn($member, 'presentLocation.iso_3166_2', ''));
                             $sl = $sessionMembers->firstItem() ? ($sessionMembers->firstItem() + $key) : ($key + 1);
-                            $attStatus = in_array($reservation->attendance_status, ['attended', 'absent', 'pending', 'withdrawn'], true)
+                            $attStatus = in_array($reservation->attendance_status, ['attended', 'absent', 'pending', 'withdrawn', 'refund'], true)
                                 ? $reservation->attendance_status
                                 : 'pending';
                             $attLabels = [
@@ -194,7 +209,9 @@
                                 'absent' => 'Absent',
                                 'pending' => 'Pending',
                                 'withdrawn' => 'Withdrawn',
+                                'refund' => 'Refund',
                             ];
+                            $refundReason = $attStatus === 'refund' ? trim((string) ($reservation->refund_reason ?? '')) : '';
                             $wasWithdrawn = ($reservation->attendance_status ?? '') === 'withdrawn'
                                 || ($reservation->status ?? '') === 'cancelled'
                                 || !empty($reservation->cancelled_at);
@@ -210,7 +227,7 @@
                                 }
                             }
                         @endphp
-                        <tr class="{{ $showWithdrawnLook ? 'row-withdrawn' : '' }}" data-was-withdrawn="{{ $wasWithdrawn ? '1' : '0' }}" data-payment="{{ $paymentKey }}" data-type="{{ $typeLabel }}" data-id="{{ $reservation->id }}">
+                        <tr class="{{ ($showWithdrawnLook || $attStatus === 'refund') ? 'row-withdrawn' : '' }}" data-was-withdrawn="{{ $wasWithdrawn ? '1' : '0' }}" data-payment="{{ $paymentKey }}" data-type="{{ $typeLabel }}" data-id="{{ $reservation->id }}" data-refund-reason="{{ $refundReason }}">
                             <td><span class="sl-num">{{ str_pad($sl, 2, '0', STR_PAD_LEFT) }}</span></td>
                             <td>
                                 <div class="d-flex gap-3">
@@ -298,8 +315,10 @@
                                         <li><button type="button" class="att-status-opt" data-status="absent">Absent</button></li>
                                         <li><button type="button" class="att-status-opt" data-status="pending">Pending</button></li>
                                         <li><button type="button" class="att-status-opt" data-status="withdrawn">Withdrawn</button></li>
+                                        <li><button type="button" class="att-status-opt" data-status="refund">Refund</button></li>
                                     </ul>
                                 </div>
+                                <span class="refund-reason-note" @if($refundReason === '') hidden @endif>{{ $refundReason }}</span>
                             </td>
                             <td class="text-center">
                                 <span class="light-text tooltips" data-bs-toggle="tooltip" data-bs-placement="top" title="Registration time">

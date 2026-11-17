@@ -1263,7 +1263,8 @@ class AjaxController extends Controller
                 })
                 ->firstOrFail();
 
-            if (($reservation->attendance_status ?? '') !== 'withdrawn') {
+            $currentAttendance = $reservation->attendance_status ?? '';
+            if (!in_array($currentAttendance, ['withdrawn', 'refund'], true)) {
                 $reservation->attendance_status = $req->attendance_status;
                 $reservation->save();
             }
@@ -1307,12 +1308,18 @@ class AjaxController extends Controller
             $saved = 0;
             $withdrawnIds = [];
             foreach ($req->items as $item) {
+                if (($item['attendance_status'] ?? '') === 'refund') {
+                    continue;
+                }
                 $updated = SeatReservationMembership::where('id', $item['id'])
                     ->where('event_id', $event->id)
                     ->where(function ($q) {
-                        $q->whereNull('attendance_status')->orWhere('attendance_status', '!=', 'withdrawn');
+                        $q->whereNull('attendance_status')
+                            ->orWhereNotIn('attendance_status', ['withdrawn', 'refund']);
                     })
-                    ->update(['attendance_status' => $item['attendance_status']]);
+                    ->update([
+                        'attendance_status' => $item['attendance_status'],
+                    ]);
 
                 if ($updated) {
                     $saved++;

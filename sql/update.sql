@@ -704,6 +704,9 @@ ALTER TABLE `research_cafes`
   KEY `community_posts_community_id_is_pinned_created_at_index` (`community_id`, `is_pinned`, `created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+ALTER TABLE `seat_reservation_memberships`
+  ADD COLUMN `refund_reason` TEXT NULL AFTER `attendance_status`;
+
 ALTER TABLE `community_group_members`
   ADD COLUMN `is_blocked` TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER `status`,
   ADD COLUMN `blocked_at` DATETIME NULL DEFAULT NULL AFTER `is_blocked`,
@@ -720,3 +723,6 @@ CREATE TABLE IF NOT EXISTS `community_member_removal_logs` (
   KEY `community_member_removal_logs_member_id_index` (`member_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+
+ALTER TABLE `seat_reservation_memberships`
+  ADD COLUMN `refund_reason` TEXT NULL AFTER `attendance_status`;

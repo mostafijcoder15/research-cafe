@@ -1500,6 +1500,9 @@ class ResearchCafeAdminController extends Controller
 
         $user = Auth::guard('admin')->user();  
 
+        // Same instant the archive list uses (app timezone), not MySQL NOW().
+        $archiveBefore = now()->toDateTimeString();
+
         $counts = Event::query() 
             ->where('status', 1)
             ->whereIn('create_type', ['event', 'course', 'workshop'])
@@ -1552,11 +1555,11 @@ class ResearchCafeAdminController extends Controller
                 SUM(
                     CASE
                         WHEN action_type = 'publish'
-                        AND end_date < NOW()
+                        AND end_date < ?
                         THEN 1 ELSE 0
                     END
                 ) as archiveCount
-            ")
+            ", [$archiveBefore])
             ->first();
 
         // Total Sessions = all host content (any workflow status)

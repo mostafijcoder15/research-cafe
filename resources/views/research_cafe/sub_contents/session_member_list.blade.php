@@ -176,7 +176,7 @@
 
                             $flagIso = strtolower(cn($member, 'presentLocation.iso_3166_2', ''));
                             $sl = $sessionMembers->firstItem() ? ($sessionMembers->firstItem() + $key) : ($key + 1);
-                            $attStatus = in_array($reservation->attendance_status, ['attended', 'absent', 'pending', 'withdrawn'], true)
+                            $attStatus = in_array($reservation->attendance_status, ['attended', 'absent', 'pending', 'withdrawn', 'refund'], true)
                                 ? $reservation->attendance_status
                                 : 'pending';
                             $attLabels = [
@@ -184,7 +184,9 @@
                                 'absent' => 'Absent',
                                 'pending' => 'Pending',
                                 'withdrawn' => 'Withdrawn',
+                                'refund' => 'Refund',
                             ];
+                            $refundReason = $attStatus === 'refund' ? trim((string) ($reservation->refund_reason ?? '')) : '';
                             $isWithdrawn = ($reservation->attendance_status ?? '') === 'withdrawn'
                                 || ($reservation->status ?? '') === 'cancelled';
                             $withdrawnAtLabel = '';
@@ -198,7 +200,7 @@
                                 }
                             }
                         @endphp
-                        <tr class="{{ $isWithdrawn ? 'row-withdrawn' : '' }}" data-withdrawn="{{ $isWithdrawn ? '1' : '0' }}" data-payment="{{ $paymentKey }}" data-type="{{ $typeLabel }}" data-id="{{ $reservation->id }}">
+                        <tr class="{{ ($isWithdrawn || $attStatus === 'refund') ? 'row-withdrawn' : '' }}" data-withdrawn="{{ $isWithdrawn ? '1' : '0' }}" data-refund="{{ $attStatus === 'refund' ? '1' : '0' }}" data-payment="{{ $paymentKey }}" data-type="{{ $typeLabel }}" data-id="{{ $reservation->id }}" data-refund-reason="{{ $refundReason }}">
                             <td><span class="sl-num">{{ str_pad($sl, 2, '0', STR_PAD_LEFT) }}</span></td>
                             <td>
                                 <div class="d-flex gap-3">
@@ -257,7 +259,12 @@
                                 @endif
                             </td>
                             <td class="text-center">
-                                @if($isWithdrawn)
+                                @if($attStatus === 'refund')
+                                    <span class="gen-badge att-sel att-withdrawn is-locked" data-val="refund">Refund</span>
+                                    @if($refundReason !== '')
+                                        <span class="refund-reason-note light-text">{{ $refundReason }}</span>
+                                    @endif
+                                @elseif($isWithdrawn)
                                     <span class="gen-badge att-sel att-withdrawn is-locked" data-val="withdrawn">Withdrawn</span>
                                 @else
                                     <div class="att-drop">
@@ -285,7 +292,7 @@
                                 @endif
                             </td>
                             <td class="text-center">
-                                @unless($isWithdrawn)
+                                @unless($isWithdrawn || $attStatus === 'refund')
                                     <button class="btn-rc-light-sm save-row-btn" onclick="saveRow(this)" data-id="{{ $reservation->id }}">Save</button>
                                 @endunless
                             </td>

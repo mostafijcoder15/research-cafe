@@ -2668,8 +2668,9 @@ class AjaxController extends Controller
                 'event_id' => 'required|integer|exists:events,id',
                 'items' => 'required|array|min:1',
                 'items.*.id' => 'required|integer|exists:seat_reservation_memberships,id',
-                'items.*.attendance_status' => 'required|in:attended,absent,pending,withdrawn',
+                'items.*.attendance_status' => 'required|in:attended,absent,pending,withdrawn,refund',
                 'items.*.host_fee' => 'nullable|numeric|min:0',
+                'items.*.refund_reason' => 'nullable|string|max:1000',
             ]);
 
             if ($validator->fails()) {
@@ -2680,9 +2681,33 @@ class AjaxController extends Controller
 
             $event = Event::where('id', $req->event_id)->firstOrFail();
 
+            $refundIds = collect($req->items)
+                ->filter(fn ($item) => ($item['attendance_status'] ?? '') === 'refund')
+                ->pluck('id')
+                ->map(fn ($id) => (int) $id)
+                ->all();
+            if ($refundIds) {
+                $freeRefund = SeatReservationMembership::where('event_id', $event->id)
+                    ->whereIn('id', $refundIds)
+                    ->where('payment_status', 'free')
+                    ->exists();
+                if ($freeRefund) {
+                    return response(['msg' => 'This registration is free, so it cannot be refunded.'], 422);
+                }
+            }
+
+            foreach ($req->items as $item) {
+                if (($item['attendance_status'] ?? '') === 'refund' && trim((string) ($item['refund_reason'] ?? '')) === '') {
+                    return response(['msg' => 'A reason is required before saving a refund.'], 422);
+                }
+            }
+
             $saved = 0;
             foreach ($req->items as $item) {
                 $data = ['attendance_status' => $item['attendance_status']];
+                $data['refund_reason'] = $item['attendance_status'] === 'refund'
+                    ? trim((string) ($item['refund_reason'] ?? ''))
+                    : null;
                 if (array_key_exists('host_fee', $item)) {
                     $data['host_fee'] = $item['host_fee'] === '' || $item['host_fee'] === null
                         ? null
@@ -2720,8 +2745,9 @@ class AjaxController extends Controller
 
             $validator = \Validator::make($req->all(), [
                 'id' => 'required|integer|exists:seat_reservation_memberships,id',
-                'attendance_status' => 'required|in:attended,absent,pending,withdrawn',
+                'attendance_status' => 'required|in:attended,absent,pending,withdrawn,refund',
                 'host_fee' => 'nullable|numeric|min:0',
+                'refund_reason' => 'nullable|string|max:1000',
             ]);
 
             if ($validator->fails()) {
@@ -2731,7 +2757,18 @@ class AjaxController extends Controller
             $user = Auth::guard('admin')->user();
             $reservation = SeatReservationMembership::where('id', $req->id)->firstOrFail();
 
+            if ($req->attendance_status === 'refund' && ($reservation->payment_status ?? '') === 'free') {
+                return response(['msg' => 'This registration is free, so it cannot be refunded.'], 422);
+            }
+
+            if ($req->attendance_status === 'refund' && trim((string) $req->refund_reason) === '') {
+                return response(['msg' => 'A reason is required before saving a refund.'], 422);
+            }
+
             $reservation->attendance_status = $req->attendance_status;
+            $reservation->refund_reason = $req->attendance_status === 'refund'
+                ? trim((string) $req->refund_reason)
+                : null;
             if ($req->attendance_status === 'pending') {
                 $reservation->status = 'active';
                 $reservation->cancelled_at = null;

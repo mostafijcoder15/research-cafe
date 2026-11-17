@@ -1138,6 +1138,14 @@
 
             current_filter_status = $(this).attr("data-status");
 
+            // Archive count is the full ended set. A leftover status filter or search would shrink the list below that count.
+            if (current_filter_status === 'archive') {
+                current_status_value = '';
+                current_search_value = '';
+                $('#statusFilter').val('');
+                $('#globalSearch').val('');
+            }
+
             loadData();
         });
 

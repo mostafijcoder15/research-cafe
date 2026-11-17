@@ -163,6 +163,7 @@ class SubContentController extends Controller
             $userIds = array_unique(array_merge($hostUserIds, $adminHostIds));
 
             $hostEvents = Event::query()
+            ->where('status', 1)
             ->withCount('event_reg_members')
             ->withSum('event_reg_members', 'host_fee')
 
@@ -175,17 +176,35 @@ class SubContentController extends Controller
             })
 
             ->when($req->status_value === 'upcoming', function ($q) {
-                $q->where('start_date', '>', now())
+                $q->where('action_type', 'publish')
+                ->where(function ($status) {
+                    $status->whereNull('session_status')->orWhereNotIn('session_status', [2, 3]);
+                })
+                ->where('start_date', '>', now())
                 ->where('end_date', '>=', now());
             })
 
             ->when($req->status_value === 'ongoing', function ($q) {
-                $q->where('start_date', '<=', now())
+                $q->where('action_type', 'publish')
+                ->where(function ($status) {
+                    $status->whereNull('session_status')->orWhereNotIn('session_status', [2, 3]);
+                })
+                ->where('start_date', '<=', now())
                 ->where('end_date', '>=', now());
             })
 
             ->when($req->status_value === 'completed', function ($q) {
-                $q->where('end_date', '<', now());
+                $q->where('action_type', 'publish')
+                ->where(function ($status) {
+                    $status->where('session_status', 2)
+                    ->orWhere(function ($ended) {
+                        $ended->where('end_date', '<', now())
+                        ->where(function ($open) {
+                            $open->whereNull('session_status')
+                            ->orWhere('session_status', '!=', 3);
+                        });
+                    });
+                });
             })
 
             ->when($req->status_value === 'draft', function ($q) {
@@ -194,7 +213,7 @@ class SubContentController extends Controller
 
             ->when($req->status_value === 'cancelled', function ($q) {
                 $q->where('action_type', 'publish')
-                ->where('end_date', '<', now());
+                ->where('session_status', 3);
             })
 
             ->when(in_array($req->filter_status, ['event','course','workshop']), function ($q) use ($req) {
@@ -202,8 +221,7 @@ class SubContentController extends Controller
             })
 
             ->when($req->filter_status === 'archive', function ($q) {
-                $q->whereIn('action_type', ['publish', 'updated', 'pending'])
-                ->whereNotNull('end_date')
+                $q->where('action_type', 'publish')
                 ->where('end_date', '<', now()->startOfMinute());
             })
 
@@ -220,9 +238,10 @@ class SubContentController extends Controller
                 $q->whereIn('action_type', ['pending', 'updated']);
             })
 
-            // Active tabs (All / Events / Courses / Workshops): published & not ended
+            // Active tabs (All / Events / Courses / Workshops): published & not ended.
+            // Completed / Cancelled filters must still include sessions that have ended.
             ->when(!in_array($req->filter_status, ['draft', 'archive', 'approval_awaiting'], true)
-                && !in_array($req->status_value, ['draft'], true), function ($q) {
+                && !in_array($req->status_value, ['draft', 'completed', 'cancelled'], true), function ($q) {
                 $q->where('action_type', 'publish')
                  ->where('end_date', '>=', now()->startOfMinute());
             })
