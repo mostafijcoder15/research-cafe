@@ -2475,9 +2475,14 @@ course-page
                                             if ($isFree && $regCancelBeforeBokking) {
                                                 $regCancelBeforeBokking = $regCancelBeforeBokking->setTimezone($memberTz);
                                             }
+                                            // Hide the cancel note once the session is within 10 hours of start.
+                                            $tenHoursBeforeStart = $startDateTime?->copy()->subHours(10)->utc();
+                                            $showRegCancelNote = $regCancelBeforeBokking
+                                                && $tenHoursBeforeStart
+                                                && \Carbon\Carbon::now('UTC')->lt($tenHoursBeforeStart);
                                             @endphp
 
-                                            @if(!$registrationClosed && !$detailsBlockedFromFree && $regCancelBeforeBokking)
+                                            @if(!$registrationClosed && !$detailsBlockedFromFree && $showRegCancelNote)
                                                 @if($isFree)
                                                     <div class="reg-note">You can cancel your reservation anytime <span class="reg-note-em">before</span> {{ $regCancelBeforeBokking->format('d M Y, h:i A') }}.</div>
                                                 @else
