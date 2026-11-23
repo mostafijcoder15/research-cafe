@@ -227,6 +227,8 @@
                                         <span class="gen-badge orange">In Review - Updated</span>
                                     @elseif($event->action_type =='publish')
                                         <span class="gen-badge green">Published</span>
+                                    @elseif($event->action_type == 'draft')
+                                        <span class="gen-badge orange">Draft</span>
                                     @else
                                         <span class="gen-badge orange">Pending</span>
                                     @endif

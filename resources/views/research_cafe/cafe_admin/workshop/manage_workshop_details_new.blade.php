@@ -114,6 +114,34 @@
     background: var(--success-soft);
     color: var(--success);
 }
+.hero .hero-content .info-box .info-line .status-inline-select {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    border: 1.5px solid #a8ddd5;
+    border-radius: 20px;
+    padding: 3px 28px 3px 10px;
+    background: var(--success-soft);
+    color: var(--success);
+    outline: none;
+    cursor: pointer;
+    line-height: 1.4;
+}
+.espresso .hero .hero-content .info-box .info-line .status-inline-select {
+    background: #d1e8ff;
+    color: #0377e9;
+    border-color: #9ecaf5;
+}
+.double-shot .hero .hero-content .info-box .info-line .status-inline-select {
+    background: #fff1cf;
+    color: #8d6400;
+    border-color: #e6d3a0;
+}
+.cafe-talk .hero .hero-content .info-box .info-line .status-inline-select {
+    background: #e0e4e4;
+    color: #006a6a;
+    border-color: #b7d4d4;
+}
 .espresso .hero .hero-content .info-box .info-line .fi {
     color: #0377e9;
 }
@@ -1586,6 +1614,27 @@
                                             <i class="fi fi-rr-calendar"></i>
                                             Created {{ date('d M Y', strtotime($workshopDetails->created_at)) }}
                                         </div>
+                                        <div class="info-line ms-3">
+                                            <i class="fi fi-rr-flag"></i>
+                                            <select id="workshop_action_status"
+                                                class="status-inline-select"
+                                                data-current="{{ $workshopDetails->action_type }}"
+                                                aria-label="Change workshop status">
+                                                @if(!in_array($workshopDetails->action_type, ['draft', 'pending'], true))
+                                                    <option value="{{ $workshopDetails->action_type }}" selected>
+                                                        @if($workshopDetails->action_type == 'publish')
+                                                            Published
+                                                        @elseif($workshopDetails->action_type == 'updated')
+                                                            In Review - Updated
+                                                        @else
+                                                            {{ ucfirst($workshopDetails->action_type ?: 'Status') }}
+                                                        @endif
+                                                    </option>
+                                                @endif
+                                                <option value="draft" @selected($workshopDetails->action_type === 'draft')>Draft</option>
+                                                <option value="pending" @selected($workshopDetails->action_type === 'pending')>Pending</option>
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -1601,8 +1650,12 @@
                                         <span class="gen-badge red ms-1">Expired</span>
                                     @elseif($workshopDetails->host_status == 1 && $workshopDetails->action_type == 'pending')
                                         <span class="gen-badge dark-blue ms-1">In Review</span>
+                                    @elseif($workshopDetails->action_type == 'updated')
+                                        <span class="gen-badge orange ms-1">In Review - Updated</span>
                                     @elseif($isPublished)
                                         <span class="gen-badge green ms-1">Published</span>
+                                    @elseif($workshopDetails->action_type == 'draft')
+                                        <span class="gen-badge orange ms-1">Draft</span>
                                     @else
                                         <span class="gen-badge orange ms-1">Pending</span>
                                     @endif
@@ -2214,6 +2267,8 @@
                                                 <span class="gen-badge orange">In Review - Updated</span>
                                             @elseif($workshopDetails->action_type == 'publish')
                                                 <span class="gen-badge green">Published</span>
+                                            @elseif($workshopDetails->action_type == 'draft')
+                                                <span class="gen-badge orange">Draft</span>
                                             @else
                                                 <span class="gen-badge orange">Pending</span>
                                             @endif
@@ -2622,6 +2677,53 @@
                         pop_up_msg(err_msg(err), 'error');
                     });
                 }
+            });
+        });
+
+        $('#workshop_action_status').on('change', function(){
+            var $select = $(this);
+            var status = $select.val();
+            var current = $select.attr('data-current') || '';
+
+            if (status !== 'draft' && status !== 'pending') {
+                return;
+            }
+
+            if (status === current) {
+                return;
+            }
+
+            var label = status === 'draft' ? 'Draft' : 'Pending';
+            var note = status === 'draft'
+                ? 'The workshop will be saved as a draft and hidden until it is published again.'
+                : 'The workshop will be marked as pending and held for review.';
+
+            swal({
+                title: 'Change status to ' + label + '?',
+                text: note,
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonClass: 'btn-danger',
+                cancelButtonClass: 'btn-info',
+                confirmButtonText: 'Yes, change it',
+                cancelButtonText: 'No, cancel',
+            }, function(isConfirm){
+                if (!isConfirm) {
+                    $select.val(current);
+                    return;
+                }
+
+                $.post("{{ route('admin.ajax-post', ['name' => 'update_content_action_status']) }}", {
+                    _token: "{{ csrf_token() }}",
+                    id: "{{ $workshopDetails->id }}",
+                    action_type: status,
+                }).done(function(res){
+                    pop_up_msg(res.msg);
+                    window.location.reload();
+                }).fail(function(err){
+                    $select.val(current);
+                    pop_up_msg(err_msg(err), 'error');
+                });
             });
         });
 

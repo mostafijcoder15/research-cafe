@@ -105,6 +105,19 @@
     background: var(--accent-soft);
     color: var(--accent-c);
 }
+.hero .hero-content .info-box .info-line .status-inline-select {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    border: 1.5px solid #e6b0aa;
+    border-radius: 20px;
+    padding: 3px 28px 3px 10px;
+    background: #fdecea;
+    color: #c0392b;
+    outline: none;
+    cursor: pointer;
+    line-height: 1.4;
+}
 .hero .hero-content h1 {
     font-size: 1.25rem !important;
     font-weight: 700;
@@ -1447,6 +1460,27 @@
                                             <i class="fi fi-rr-calendar"></i>
                                             Created {{ date('d M Y', strtotime($courseDetails->created_at)) }}
                                         </div>
+                                        <div class="info-line ms-3">
+                                            <i class="fi fi-rr-flag"></i>
+                                            <select id="course_action_status"
+                                                class="status-inline-select"
+                                                data-current="{{ $courseDetails->action_type }}"
+                                                aria-label="Change course status">
+                                                @if(!in_array($courseDetails->action_type, ['draft', 'pending'], true))
+                                                    <option value="{{ $courseDetails->action_type }}" selected>
+                                                        @if($courseDetails->action_type == 'publish')
+                                                            Published
+                                                        @elseif($courseDetails->action_type == 'updated')
+                                                            In Review - Updated
+                                                        @else
+                                                            {{ ucfirst($courseDetails->action_type ?: 'Status') }}
+                                                        @endif
+                                                    </option>
+                                                @endif
+                                                <option value="draft" @selected($courseDetails->action_type === 'draft')>Draft</option>
+                                                <option value="pending" @selected($courseDetails->action_type === 'pending')>Pending</option>
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -1462,8 +1496,12 @@
                                         <span class="gen-badge red ms-1">Expired</span>
                                     @elseif($courseDetails->host_status == 1 && $courseDetails->action_type == 'pending')
                                         <span class="gen-badge dark-blue ms-1">In Review</span>
+                                    @elseif($courseDetails->action_type == 'updated')
+                                        <span class="gen-badge orange ms-1">In Review - Updated</span>
                                     @elseif($isPublished)
                                         <span class="gen-badge green ms-1">Published</span>
+                                    @elseif($courseDetails->action_type == 'draft')
+                                        <span class="gen-badge orange ms-1">Draft</span>
                                     @else
                                         <span class="gen-badge orange ms-1">Pending</span>
                                     @endif
@@ -2097,6 +2135,8 @@
                                                 <span class="gen-badge orange">In Review - Updated</span>
                                             @elseif($courseDetails->action_type == 'publish')
                                                 <span class="gen-badge green">Published</span>
+                                            @elseif($courseDetails->action_type == 'draft')
+                                                <span class="gen-badge orange">Draft</span>
                                             @else
                                                 <span class="gen-badge orange">Pending</span>
                                             @endif
@@ -2550,6 +2590,53 @@
                         pop_up_msg(err_msg(err), 'error');
                     });
                 }
+            });
+        });
+
+        $('#course_action_status').on('change', function(){
+            var $select = $(this);
+            var status = $select.val();
+            var current = $select.attr('data-current') || '';
+
+            if (status !== 'draft' && status !== 'pending') {
+                return;
+            }
+
+            if (status === current) {
+                return;
+            }
+
+            var label = status === 'draft' ? 'Draft' : 'Pending';
+            var note = status === 'draft'
+                ? 'The course will be saved as a draft and hidden until it is published again.'
+                : 'The course will be marked as pending and held for review.';
+
+            swal({
+                title: 'Change status to ' + label + '?',
+                text: note,
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonClass: 'btn-danger',
+                cancelButtonClass: 'btn-info',
+                confirmButtonText: 'Yes, change it',
+                cancelButtonText: 'No, cancel',
+            }, function(isConfirm){
+                if (!isConfirm) {
+                    $select.val(current);
+                    return;
+                }
+
+                $.post("{{ route('admin.ajax-post', ['name' => 'update_content_action_status']) }}", {
+                    _token: "{{ csrf_token() }}",
+                    id: "{{ $courseDetails->id }}",
+                    action_type: status,
+                }).done(function(res){
+                    pop_up_msg(res.msg);
+                    window.location.reload();
+                }).fail(function(err){
+                    $select.val(current);
+                    pop_up_msg(err_msg(err), 'error');
+                });
             });
         });
 

@@ -105,6 +105,19 @@
     background: var(--primary-soft);
     color: var(--primary);
 }
+.hero .hero-content .info-box .info-line .status-inline-select {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    border: 1.5px solid var(--primary);
+    border-radius: 20px;
+    padding: 3px 28px 3px 10px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    outline: none;
+    cursor: pointer;
+    line-height: 1.4;
+}
 .hero .hero-content h1 {
     font-size: 1.25rem !important;
     font-weight: 700;
@@ -1390,6 +1403,27 @@
                                                 Published {{ \Carbon\Carbon::parse($eventDetails->published_at)->format('d M Y')}}
                                             </div>
                                         @endif
+                                        <div class="info-line ms-3">
+                                            <i class="fi fi-rr-flag"></i>
+                                            <select id="event_action_status"
+                                                class="status-inline-select"
+                                                data-current="{{ $eventDetails->action_type }}"
+                                                aria-label="Change event status">
+                                                @if(!in_array($eventDetails->action_type, ['draft', 'pending'], true))
+                                                    <option value="{{ $eventDetails->action_type }}" selected>
+                                                        @if($eventDetails->action_type == 'publish')
+                                                            Published
+                                                        @elseif($eventDetails->action_type == 'updated')
+                                                            In Review - Updated
+                                                        @else
+                                                            {{ ucfirst($eventDetails->action_type ?: 'Status') }}
+                                                        @endif
+                                                    </option>
+                                                @endif
+                                                <option value="draft" @selected($eventDetails->action_type === 'draft')>Draft</option>
+                                                <option value="pending" @selected($eventDetails->action_type === 'pending')>Pending</option>
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -1410,6 +1444,8 @@
                                             <span class="gen-badge orange ms-1">In Review - Updated</span>
                                         @elseif($eventDetails->action_type == 'publish')
                                             <span class="gen-badge green ms-1">Published</span>
+                                        @elseif($eventDetails->action_type == 'draft')
+                                            <span class="gen-badge orange ms-1">Draft</span>
                                         @else
                                             <span class="gen-badge orange ms-1">Pending</span>
                                         @endif
@@ -1902,10 +1938,14 @@
                                             <span class="gen-badge {{ $classType }}">
                                                 Published
                                             </span>
+                                        @elseif(!$isPublished && !$isEventEnded && $eventDetails->host_status == 1 && $eventDetails->action_type == 'pending')
+                                            <span class="gen-badge dark-blue">In Review</span>
+                                        @elseif(!$isPublished && !$isEventEnded && $eventDetails->action_type == 'updated')
+                                            <span class="gen-badge orange">In Review - Updated</span>
+                                        @elseif(!$isPublished && !$isEventEnded && $eventDetails->action_type == 'draft')
+                                            <span class="gen-badge orange">Draft</span>
                                         @elseif(!$isPublished && !$isEventEnded)
-                                            <span class="gen-badge {{ $classType }}">
-                                                Pendign
-                                            </span>
+                                            <span class="gen-badge orange">Pending</span>
                                         @endif
                                     </div>
                                 </div>
@@ -2429,6 +2469,53 @@
                         pop_up_msg(err_msg(err), 'error');
                     });
                 }
+            });
+        });
+
+        $('#event_action_status').on('change', function(){
+            var $select = $(this);
+            var status = $select.val();
+            var current = $select.attr('data-current') || '';
+
+            if (status !== 'draft' && status !== 'pending') {
+                return;
+            }
+
+            if (status === current) {
+                return;
+            }
+
+            var label = status === 'draft' ? 'Draft' : 'Pending';
+            var note = status === 'draft'
+                ? 'The event will be saved as a draft and hidden until it is published again.'
+                : 'The event will be marked as pending and held for review.';
+
+            swal({
+                title: 'Change status to ' + label + '?',
+                text: note,
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonClass: 'btn-danger',
+                cancelButtonClass: 'btn-info',
+                confirmButtonText: 'Yes, change it',
+                cancelButtonText: 'No, cancel',
+            }, function(isConfirm){
+                if (!isConfirm) {
+                    $select.val(current);
+                    return;
+                }
+
+                $.post("{{ route('admin.ajax-post', ['name' => 'update_content_action_status']) }}", {
+                    _token: "{{ csrf_token() }}",
+                    id: "{{ $eventDetails->id }}",
+                    action_type: status,
+                }).done(function(res){
+                    pop_up_msg(res.msg);
+                    window.location.reload();
+                }).fail(function(err){
+                    $select.val(current);
+                    pop_up_msg(err_msg(err), 'error');
+                });
             });
         });
 

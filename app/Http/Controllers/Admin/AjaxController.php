@@ -999,6 +999,38 @@ class AjaxController extends Controller
                 ['msg'=>'Published successfully.']
             );
 
+        }elseif($name=="update_content_action_status"){
+
+            $validator = \Validator::make($req->all(), [
+                'id' => 'required|integer|exists:events,id',
+                'action_type' => 'required|in:draft,pending',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $user = Auth::guard('admin')->user();
+            $event = Event::where('id', $req->id)
+                ->whereIn('create_type', ['event', 'workshop', 'course'])
+                ->firstOrFail();
+
+            $event->action_type = $req->action_type;
+            $event->updated_by = $user->id;
+            $event->save();
+
+            $label = $req->action_type === 'draft' ? 'Draft' : 'Pending';
+            $typeLabel = match ($event->create_type) {
+                'workshop' => 'Workshop',
+                'course' => 'Course',
+                default => 'Event',
+            };
+
+            return response([
+                'msg' => "{$typeLabel} status changed to {$label}.",
+                'action_type' => $req->action_type,
+            ]);
+
         }elseif($name=="create_membership_event"){
             $validator=\Validator::make($req->all(), [
                 'member_id' =>'required',
