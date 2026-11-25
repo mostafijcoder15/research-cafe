@@ -1084,6 +1084,69 @@ class SubContentController extends Controller
                 'waivedCount' => $waivedCount,
                 'hostFeeTotal' => $hostFeeTotal,
             ];
+        }elseif($name=="payouts_approval_table"){
+
+            // 1st audit: paid sessions that have a host member
+            $statusFilter = $req->input('status_value', 'all');
+            $typeFilter = $req->input('type_value', 'all');
+            $sortValue = $req->input('sort_value', 'end_date_desc');
+
+            $payoutSessions = Event::query()
+                ->with(['hostMember.host_member'])
+                ->withCount('event_reg_members')
+                ->withSum('event_reg_members', 'host_fee')
+                ->where('status', 1)
+                ->where('action_type', Event::ACTION_PUBLISH)
+                ->whereIn('create_type', ['event', 'course', 'workshop'])
+                ->where('admission_type', Event::ADMISSION_PAID)
+                ->whereNotNull('host_member_id')
+
+                ->when(in_array($typeFilter, ['event', 'course', 'workshop'], true), function ($q) use ($typeFilter) {
+                    $q->where('create_type', $typeFilter);
+                })
+
+                ->when($statusFilter === 'upcoming', function ($q) {
+                    $q->where('start_date', '>', now())
+                        ->where('end_date', '>', now());
+                })
+                ->when($statusFilter === 'pending', function ($q) {
+                    $q->where('start_date', '<=', now())
+                        ->where('end_date', '>=', now());
+                })
+                ->when($statusFilter === 'completed', function ($q) {
+                    $q->where('end_date', '<', now());
+                })
+
+                ->when($sortValue === 'start_date_asc', function ($q) {
+                    $q->orderBy('start_date', 'asc')->orderBy('id', 'asc');
+                }, function ($q) {
+                    $q->orderByDesc('end_date')->orderByDesc('id');
+                })
+                ->get();
+
+            $hostShareByUser = HostManagement::whereIn(
+                'user_id',
+                $payoutSessions->pluck('host_member_id')->filter()->unique()->values()
+            )->get(['user_id', 'host_share', 'research_share', 'host_code'])->keyBy('user_id');
+
+            $payoutSessions->each(function ($event) use ($hostShareByUser) {
+                $gross = (float) ($event->event_reg_members_sum_host_fee ?? 0);
+                $hostMgmt = $hostShareByUser->get($event->host_member_id);
+                $hostSharePercent = ($hostMgmt && $hostMgmt->host_share !== null && $hostMgmt->host_share !== '')
+                    ? (float) $hostMgmt->host_share
+                    : 0.0;
+                $researchSharePercent = ($hostMgmt && $hostMgmt->research_share !== null && $hostMgmt->research_share !== '')
+                    ? (float) $hostMgmt->research_share
+                    : 0.0;
+
+                $event->payout_gross = $gross;
+                $event->payout_host_credit = $gross * ($hostSharePercent / 100);
+                $event->payout_fee = $gross * ($researchSharePercent / 100);
+                $event->payout_host_code = $hostMgmt->host_code ?? null;
+            });
+
+            $data['payoutSessions'] = $payoutSessions;
+            $data['payoutTotalCredit'] = $payoutSessions->sum('payout_host_credit');
         }
 
 		else $name='default';

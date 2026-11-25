@@ -157,7 +157,7 @@
 
                         <li class="list-inline-item mb-0 position-relative">
                             <a href="{{ url('admin/host-verification') }}"
-                            class="{{ request()->is(['admin/host-verification', 'admin/host-tracker', 'admin/manage-session-details/*']) ? 'current' : '' }}">
+                            class="{{ request()->is(['admin/host-verification', 'admin/host-tracker', 'admin/payouts', 'admin/manage-session-details/*']) ? 'current' : '' }}">
                                 <i class="fi fi-rr-member-list"></i>
                                 Host 
                                 @if($hostCount > 0)
@@ -349,9 +349,10 @@
                     <li class="{{ request()->is(['admin/create-workshop', 'admin/manage-workshop/details/*']) ? 'active' : '' }}"><a href="{{ url('/admin/manage-workshop') }}" class="sub-menu-item">Manage Workshop</a></li>
                     <li class="{{ request()->is(['admin/create-course', 'admin/manage-course/details/*']) ? 'active' : '' }}"><a href="{{ url('/admin/manage-course') }}" class="sub-menu-item">Manage Course</a></li>
                     {{-- <li><a href="{{ url('/admin/manage-service') }}" class="sub-menu-item">Manage Services</a></li> --}}
-                @elseif (Request::is(['admin/host-verification', 'admin/host-tracker', 'admin/manage-session-details/*']))
+                @elseif (Request::is(['admin/host-verification', 'admin/host-tracker', 'admin/payouts', 'admin/manage-session-details/*']))
                     <li><a href="{{ url('/admin/dashboard') }}" class="sub-menu-item">Back to Dashboard</a></li>
                     <li><a href="{{ url('/admin/host-tracker') }}" class="sub-menu-item">Host Tracker</a></li>
+                    <li class="{{ request()->is('admin/payouts') ? 'active' : '' }}"><a href="{{ url('/admin/payouts') }}" class="sub-menu-item">Host Payouts</a></li>
                 @elseif (Request::is([
                     'admin/manage-community',
                     'admin/my-community',

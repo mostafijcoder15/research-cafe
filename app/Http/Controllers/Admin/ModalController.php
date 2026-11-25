@@ -45,6 +45,42 @@ class ModalController extends Controller{
 
         }elseif($name=="payout_approval_details"){
 
+            $event = Event::with(['hostMember.host_member'])
+                ->withCount('event_reg_members')
+                ->withSum('event_reg_members', 'host_fee')
+                ->where('status', 1)
+                ->where('action_type', Event::ACTION_PUBLISH)
+                ->whereIn('create_type', ['event', 'course', 'workshop'])
+                ->where('admission_type', Event::ADMISSION_PAID)
+                ->whereNotNull('host_member_id')
+                ->findOrFail($req->id);
+
+            $attendedCount = SeatReservationMembership::where('event_id', $event->id)
+                ->where('attendance_status', 'attended')
+                ->count();
+
+            $hostManagement = HostManagement::where('user_id', $event->host_member_id)->first();
+            $gross = (float) ($event->event_reg_members_sum_host_fee ?? 0);
+            $hostSharePercent = ($hostManagement && $hostManagement->host_share !== null && $hostManagement->host_share !== '')
+                ? (float) $hostManagement->host_share
+                : 0.0;
+            $researchSharePercent = ($hostManagement && $hostManagement->research_share !== null && $hostManagement->research_share !== '')
+                ? (float) $hostManagement->research_share
+                : 0.0;
+
+            $data['event'] = $event;
+            $data['host'] = $event->hostMember;
+            $data['hostManagement'] = $hostManagement;
+            $data['attendedCount'] = $attendedCount;
+            $data['earnings'] = [
+                'currency' => $event->admission_currency ?: '£',
+                'gross' => $gross,
+                'commission' => $gross * ($researchSharePercent / 100),
+                'host_share' => $hostSharePercent,
+                'commission_percent' => $researchSharePercent,
+                'host_share_percent' => $hostSharePercent,
+            ];
+
         }elseif($name=="host_management"){
             $data['host_user'] = HostManagement::with('user')->find($req->id);
 

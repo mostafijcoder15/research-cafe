@@ -1,4 +1,43 @@
 @extends('modal_pages.base')
+@php
+    $sessionType = normalize_event_session_type($event->session_type ?? null);
+    $sessionTypeMeta = [
+        \App\Models\Event::SESSION_TYPE_ESPRESSO => [
+            'label' => 'Espresso Session',
+            'class' => 'espresso',
+        ],
+        \App\Models\Event::SESSION_TYPE_DOUBLE_SHOT => [
+            'label' => 'Double Shot',
+            'class' => 'double-shot',
+        ],
+        \App\Models\Event::SESSION_TYPE_CAFE_TALK => [
+            'label' => 'Café Talk',
+            'class' => 'cafe-talk',
+        ],
+    ];
+
+    if ($sessionType && isset($sessionTypeMeta[$sessionType])) {
+        $typeLabel = $sessionTypeMeta[$sessionType]['label'];
+        $typeClass = $sessionTypeMeta[$sessionType]['class'];
+    } else {
+        $typeLabel = [
+            'event' => 'Event',
+            'course' => 'Course',
+            'workshop' => 'Workshop',
+        ][$event->create_type] ?? ucfirst((string) $event->create_type);
+        $typeClass = $event->create_type ?: 'event';
+    }
+
+    $endDate = $event->end_date ? \Carbon\Carbon::parse($event->end_date) : null;
+    $isCompleted = $endDate ? $endDate->lt(now()) : false;
+    $registeredCount = (int) ($event->event_reg_members_count ?? 0);
+    $currency = $earnings['currency'] ?? '£';
+    $gross = (float) ($earnings['gross'] ?? 0);
+    $commission = (float) ($earnings['commission'] ?? 0);
+    $hostShare = (float) ($earnings['host_share'] ?? 0);
+    $commissionPercent = (float) ($earnings['commission_percent'] ?? 0);
+    $hostSharePercent = (float) ($earnings['host_share_percent'] ?? 0);
+@endphp
 <style>
 .stat-list .stat-row {
     display: flex;
@@ -37,6 +76,18 @@
     background: var(--accent-soft);
     color: var(--accent-c);
 }
+.gen-badge.espresso {
+    background: #d1e8ff;
+    color: #0377e9;
+}
+.gen-badge.double-shot {
+    background: #fff1cf;
+    color: #8d6400;
+}
+.gen-badge.cafe-talk {
+    background: #e0e4e4;
+    color: #006a6a;
+}
 .amount-box{
     background: var(--surface-alt);
     border: 1px solid var(--border);
@@ -71,19 +122,19 @@
             <div class="stat-list">
                 <div class="stat-row">
                     <span class="stat-label">Session</span>
-                    <span class="stat-val">Publishing in High-Impact Journals</span>
+                    <span class="stat-val">{{ $event->title }}</span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Session Type</span>
-                    <span class="stat-val"><span class="gen-badge course">Course</span></span>
+                    <span class="stat-val"><span class="gen-badge {{ $typeClass }}">{{ $typeLabel }}</span></span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label">Completed On</span>
-                    <span class="stat-val">18 Mar 2026</span>
+                    <span class="stat-label">{{ $isCompleted ? 'Completed On' : 'Ends On' }}</span>
+                    <span class="stat-val">{{ $endDate ? $endDate->format('d M Y') : '—' }}</span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Registered / Attended</span>
-                    <span class="stat-val">18 registered · 17 attended</span>
+                    <span class="stat-val">{{ $registeredCount }} registered · {{ (int) ($attendedCount ?? 0) }} attended</span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Approval Status</span>
@@ -119,22 +170,22 @@
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Invoice Number</span>
-                    <span class="stat-val">#54125</span>
+                    <span class="stat-val">—</span>
                 </div>
             </div>
             <div class="amount-box">
                 <div class="stat-list">
                     <div class="stat-row">
                         <span class="stat-label">Gross session revenue</span>
-                        <span class="stat-val">£1,260.00</span>
+                        <span class="stat-val">{{ $currency }} {{ number_format($gross, 2) }}</span>
                     </div>
                     <div class="stat-row">
-                        <span class="stat-label">Platform fee (30%)</span>
-                        <span class="stat-val">− £378.00</span>
+                        <span class="stat-label">Platform fee ({{ number_format($commissionPercent, 0) }}%)</span>
+                        <span class="stat-val">− {{ $currency }} {{ number_format($commission, 2) }}</span>
                     </div>
                     <div class="stat-row">
-                        <span class="stat-label">Wallet credit (70%)</span>
-                        <span class="stat-val">£882.00</span>
+                        <span class="stat-label">Wallet credit ({{ number_format($hostSharePercent, 0) }}%)</span>
+                        <span class="stat-val">{{ $currency }} {{ number_format($hostShare, 2) }}</span>
                     </div>
                 </div>
             </div>
@@ -143,15 +194,14 @@
 </div>
 <div class="modal-footer-rc">
     <div class="modal-footer-actions">
-        <button type="button" class="btn-rc-light">Cancel</button>
+        <button type="button" class="btn-rc-light" data-bs-dismiss="modal">Cancel</button>
     </div>
     <button class="btn-modal-rc">Save</button>
 </div>
 @endsection
 
 <script>
-    $(document).ready(function () { 
-
+    $(document).ready(function () {
         $(".pay_date").flatpickr({
             dateFormat: 'd-m-Y',
             allowInput: false

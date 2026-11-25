@@ -77,6 +77,18 @@
         background: var(--accent-soft);
         color: var(--accent-c);
     }
+    .data-card .table-card .gen-badge.espresso {
+        background: #d1e8ff;
+        color: #0377e9;
+    }
+    .data-card .table-card .gen-badge.double-shot {
+        background: #fff1cf;
+        color: #8d6400;
+    }
+    .data-card .table-card .gen-badge.cafe-talk {
+        background: #e0e4e4;
+        color: #006a6a;
+    }
     /* checkbox */
     .data-card .table-card .pq-check {
         width: 16px;
@@ -209,20 +221,19 @@
                 <div class="sec-label">Outstanding Approvals — Pending Wallet Credit</div>
                 <div class="card-header-right">
                     <div class="table-toolbar">
-                        <select class="t-filter-sel" onchange="filterPayouts(this.value)">
+                        <select class="t-filter-sel payout-status-filter" id="payoutStatusFilter">
                             <option value="all">All Statuses</option>
-                            <option value="overdue">Overdue</option>
-                            <option value="due-today">Due Today</option>
-                            <option value="scheduled">Scheduled</option>
-                            <option value="processing">Processing</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                            <option value="upcoming">Upcoming</option>
                         </select>
-                        <select class="t-filter-sel">
+                        <select class="t-filter-sel payout-type-filter" id="payoutTypeFilter">
                             <option value="all">All Types</option>
                             <option value="event">Events</option>
                             <option value="course">Courses</option>
                             <option value="workshop">Workshops</option>
                         </select>
-                        <button class="btn-rc-trans-sm" onclick="showToast('Sorting by priority…')"><i class="fi fi-rr-sort"></i> Sort</button>
+                        <button type="button" class="btn-rc-trans-sm" id="payoutSortBtn"><i class="fi fi-rr-sort"></i> Sort</button>
                     </div>
                 </div>
             </div>
@@ -232,342 +243,16 @@
                 <button class="btn-rc-light-sm">
                     <i class="fi fi-rr-file-invoice-dollar"></i> Credit Invoice
                 </button>
-                <button class="btn-rc-light-sm">
+                {{-- <button class="btn-rc-light-sm">
                     <i class="fi fi-rr-pause"></i> Hold All
-                </button>
+                </button> --}}
                 <button class="btn-rc-light-sm">
                     <i class="fi fi-rr-download"></i> Export
                 </button>
                 <button class="bulk-clear" onclick="clearSelection()">Clear selection <i class="fi fi-rr-cross"></i></button>
             </div>
 
-            <div class="table-card">
-                <div class="table-responsive">
-                    <table class="table mb-0" id="payoutsTable">
-                        <thead>
-                            <tr>
-                                <th class="text-center"></th>
-                                <th style="width: 22%;">Host</th>
-                                <th style="width: 22%;">Session</th>
-                                <th class="text-center">Registered</th>
-                                <th class="text-end">Credit</th>
-                                <th class="text-center">Status</th>
-                                <th class="text-center">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr data-status="overdue" id="pq-1">
-                                <td class="text-center">
-                                    <div class="pq-check" onclick="toggleSelect('pq-1',this)" id="chk-1">✓</div>
-                                </td>
-                                <td>
-                                    <div class="d-flex gap-3">
-                                        <div class="avatar">
-                                            <span style="color: #272727">TA</span>
-                                        </div>
-                                        <div class="d-flex flex-column gap-1">
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Dr. Tanvir Ahmed</a>
-                                            <span class="light-text mt-0">
-                                                #HOST-0041
-                                                <span class="mx-1">&bull;</span>
-                                                2502-1008-02
-                                            </span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    3rd Research Café Session
-                                    <div class="d-flex mt-1">
-                                        <span class="gen-badge event me-2">Event</span>
-                                        <div class="light-text">Completed 10 Mar 2026</div>
-                                    </div>
-                                </td>
-                                <td class="text-center">
-                                    13
-                                </td>
-                                <td class="text-end">
-                                    <div class="light-text mt-0 mb-1">Gross: £252</div>
-                                    <div class="amount-gen-bold mb-1">£176.40</div>
-                                    <div>Fee: £75.60</div>
-                                </td>
-                                <td class="text-center">
-                                    <div class="gen-badge red">Overdue</div>
-                                    <span class="text-danger d-block mt-1">17 days late</span>
-                                </td>
-                                <td class="text-center">
-                                    <div class="d-inline-flex gap-1">
-                                        <button class="btn-rc-light-sm mt-1 me-2">Create Invoice</button>
-                                        <a href="javascript:void()" class="act-btn" title="Pause">
-                                            <i class="fi fi-rr-pause"></i>
-                                        </a>
-                                        <a href="javascript:void()" class="act-btn open_modal_page" title="View" data-url="{{ route('admin.modal-get',['name'=>'payout_approval_details'])}}" data-eye_brow="Host ID: #HOST-0029" data-title="Approval Detail — Prof. James Osei">
-                                            <i class="fi fi-rr-eye"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr data-status="overdue" id="pq-2">
-                                <td class="text-center">
-                                    <div class="pq-check" onclick="toggleSelect('pq-2',this)" id="chk-2">✓</div>
-                                </td>
-                                <td>
-                                    <div class="d-flex gap-3">
-                                        <div class="avatar">
-                                            <span style="color: #272727">LM</span>
-                                        </div>
-                                        <div class="d-flex flex-column gap-1">
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Dr. Layla Mostafa</a>
-                                            <span class="light-text mt-0">
-                                                #HOST-0038
-                                                <span class="mx-1">&bull;</span>
-                                                2502-1008-02
-                                            </span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    Qualitative Research Methods — Cohort 3
-                                    <div class="d-flex mt-1">
-                                        <span class="gen-badge course me-2">Course</span>
-                                        <div class="light-text">Completed 5 Mar 2026</div>
-                                    </div>
-                                </td>
-                                <td class="text-center">
-                                    5
-                                </td>
-                                <td class="text-end">
-                                    <div class="light-text mt-0 mb-1">Gross: £1,540</div>
-                                    <div class="amount-gen-bold mb-1">£1,078.00</div>
-                                    <div>Fee: £462.00</div>
-                                </td>
-                                <td class="text-center">
-                                    <div class="gen-badge red">Overdue</div>
-                                    <span class="text-danger d-block mt-1">22 days late</span>
-                                </td>
-                                <td class="text-center">
-                                    <div class="d-inline-flex gap-1">
-                                        <button class="btn-rc-light-sm mt-1 me-2">Create Invoice</button>
-                                        <a href="javascript:void()" class="act-btn" title="Pause">
-                                            <i class="fi fi-rr-pause"></i>
-                                        </a>
-                                        <a href="javascript:void()" class="act-btn open_modal_page" title="View" data-url="{{ route('admin.modal-get',['name'=>'payout_approval_details'])}}" data-eye_brow="Host ID: #HOST-0029" data-title="Approval Detail — Prof. James Osei">
-                                            <i class="fi fi-rr-eye"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr data-status="due-today" id="pq-3">
-                                <td class="text-center">
-                                    <div class="pq-check" onclick="toggleSelect('pq-3',this)" id="chk-3">✓</div>
-                                </td>
-                                <td>
-                                    <div class="d-flex gap-3">
-                                        <div class="avatar">
-                                            <span style="color: #272727">NA</span>
-                                        </div>
-                                        <div class="d-flex flex-column gap-1">
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Nour Al-Hassan</a>
-                                            <span class="light-text mt-0">
-                                                #HOST-0055
-                                                <span class="mx-1">&bull;</span>
-                                                2502-1008-02
-                                            </span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    Academic CV & Cover Letter Workshop
-                                    <div class="d-flex mt-1">
-                                        <span class="gen-badge workshop me-2">Workshop</span>
-                                        <div class="light-text">Completed 20 Mar 2026</div>
-                                    </div>
-                                </td>
-                                <td class="text-center">
-                                    9
-                                </td>
-                                <td class="text-end">
-                                    <div class="light-text mt-0 mb-1">Gross: £330</div>
-                                    <div class="amount-gen-bold mb-1">£231.00</div>
-                                    <div>Fee: £99.00</div>
-                                </td>
-                                <td class="text-center">
-                                    <div class="gen-badge orange">Due Today</div>
-                                </td>
-                                <td class="text-center">
-                                    <div class="d-inline-flex gap-1">
-                                        <button class="btn-rc-light-sm mt-1 me-2">Create Invoice</button>
-                                        <a href="javascript:void()" class="act-btn" title="Pause">
-                                            <i class="fi fi-rr-pause"></i>
-                                        </a>
-                                        <a href="javascript:void()" class="act-btn open_modal_page" title="View" data-url="{{ route('admin.modal-get',['name'=>'payout_approval_details'])}}" data-eye_brow="Host ID: #HOST-0029" data-title="Approval Detail — Prof. James Osei">
-                                            <i class="fi fi-rr-eye"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr data-status="due-today" id="pq-4">
-                                <td class="text-center">
-                                    <div class="pq-check" onclick="toggleSelect('pq-4',this)" id="chk-4">✓</div>
-                                </td>
-                                <td>
-                                    <div class="d-flex gap-3">
-                                        <div class="avatar">
-                                            <span style="color: #272727">JO</span>
-                                        </div>
-                                        <div class="d-flex flex-column gap-1">
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Prof. James Osei</a>
-                                            <span class="light-text mt-0">
-                                                #HOST-0029
-                                                <span class="mx-1">&bull;</span>
-                                                2502-1008-02
-                                            </span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    Publishing in High-Impact Journals
-                                    <div class="d-flex mt-1">
-                                        <span class="gen-badge course me-2">Course</span>
-                                        <div class="light-text">Completed 18 Mar 2026</div>
-                                    </div>
-                                </td>
-                                <td class="text-center">
-                                    20
-                                </td>
-                                <td class="text-end">
-                                    <div class="light-text mt-0 mb-1">Gross: £1,260</div>
-                                    <div class="amount-gen-bold mb-1">£882.00</div>
-                                    <div>Fee: £378.00</div>
-                                </td>
-                                <td class="text-center">
-                                    <div class="gen-badge orange">Due Today</div>
-                                </td>
-                                <td class="text-center">
-                                    <div class="d-inline-flex gap-1">
-                                        <button class="btn-rc-light-sm mt-1 me-2">Create Invoice</button>
-                                        <a href="javascript:void()" class="act-btn" title="Pause">
-                                            <i class="fi fi-rr-pause"></i>
-                                        </a>
-                                        <a href="javascript:void()" class="act-btn open_modal_page" title="View" data-url="{{ route('admin.modal-get',['name'=>'payout_approval_details'])}}" data-eye_brow="Host ID: #HOST-0029" data-title="Approval Detail — Prof. James Osei">
-                                            <i class="fi fi-rr-eye"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr data-status="processing" id="pq-5">
-                                <td class="text-center">
-                                    <div class="pq-check" onclick="toggleSelect('pq-5',this)" id="chk-5">✓</div>
-                                </td>
-                                <td>
-                                    <div class="d-flex gap-3">
-                                        <div class="avatar">
-                                            <span style="color: #272727">TA</span>
-                                        </div>
-                                        <div class="d-flex flex-column gap-1">
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Dr. Tanvir Ahmed</a>
-                                            <span class="light-text mt-0">
-                                                #HOST-0041
-                                                <span class="mx-1">&bull;</span>
-                                                2502-1008-02
-                                            </span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    Intro to Academic Writing — Mar cohort
-                                    <div class="d-flex mt-1">
-                                        <span class="gen-badge course me-2">Course</span>
-                                        <div class="light-text">Completed 22 Mar 2026</div>
-                                    </div>
-                                </td>
-                                <td class="text-center">
-                                    12
-                                </td>
-                                <td class="text-end">
-                                    <div class="light-text mt-0 mb-1">Gross: £300</div>
-                                    <div class="amount-gen-bold mb-1">£210.00</div>
-                                    <div>Fee: £90.00</div>
-                                </td>
-                                <td class="text-center">
-                                    <div class="gen-badge dark-blue">Processing</div>
-                                </td>
-                                <td class="text-center">
-                                    <div class="d-inline-flex gap-1">
-                                        <button class="btn-rc-light-sm mt-1 me-2">Create Invoice</button>
-                                        <a href="javascript:void()" class="act-btn" title="Pause">
-                                            <i class="fi fi-rr-pause"></i>
-                                        </a>
-                                        <a href="javascript:void()" class="act-btn open_modal_page" title="View" data-url="{{ route('admin.modal-get',['name'=>'payout_approval_details'])}}" data-eye_brow="Host ID: #HOST-0029" data-title="Approval Detail — Prof. James Osei">
-                                            <i class="fi fi-rr-eye"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr data-status="scheduled" id="pq-6">
-                                <td class="text-center">
-                                    <div class="pq-check" onclick="toggleSelect('pq-6',this)" id="chk-6">✓</div>
-                                </td>
-                                <td>
-                                    <div class="d-flex gap-3">
-                                        <div class="avatar">
-                                            <span style="color: #272727">SR</span>
-                                        </div>
-                                        <div class="d-flex flex-column gap-1">
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Sofia Reyes</a>
-                                            <span class="light-text mt-0">
-                                                #HOST-0071
-                                                <span class="mx-1">&bull;</span>
-                                                2502-1008-02
-                                            </span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    Grant Writing Essentials Bootcamp
-                                    <div class="d-flex mt-1">
-                                        <span class="gen-badge workshop me-2">Workshop</span>
-                                        <div class="light-text">Completed 8 May 2026</div>
-                                    </div>
-                                </td>
-                                <td class="text-center">
-                                    3
-                                </td>
-                                <td class="text-end">
-                                    <div class="light-text mt-0 mb-1">Gross: £560</div>
-                                    <div class="amount-gen-bold mb-1">£392.00</div>
-                                    <div>Fee: £168.00</div>
-                                </td>
-                                <td class="text-center">
-                                    <div class="gen-badge green">Scheduled</div>
-                                </td>
-                                <td class="text-center">
-                                    <div class="d-inline-flex gap-1">
-                                        <button class="btn-rc-light-sm mt-1 me-2">Create Invoice</button>
-                                        <a href="javascript:void()" class="act-btn" title="Pause">
-                                            <i class="fi fi-rr-pause"></i>
-                                        </a>
-                                        <a href="javascript:void()" class="act-btn open_modal_page" title="View" data-url="{{ route('admin.modal-get',['name'=>'payout_approval_details'])}}" data-eye_brow="Host ID: #HOST-0029" data-title="Approval Detail — Prof. James Osei">
-                                            <i class="fi fi-rr-eye"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <div class="pagination-bar">
-                        <span class="pagination-info">
-                            <span>Showing 6 of 6 pending approvals · Total to credit: <span class="bold_text">£8,420</span></span>
-                        </span>
-
-                        <div class="pagination-controls">
-                            <button type="button" class="btn-rc-light">
-                                <i class="fi fi-rr-wallet me-2"></i>
-                                Credit All Visible Wallets
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div id="payoutsApprovalTable"></div>
         </div>
     </div>
 </div>
@@ -575,13 +260,39 @@
 
 @push('js')
 <script>
-// ── TABLE FILTER ──
-function filterPayouts(status) {
-    const rows = document.querySelectorAll('#payoutsTable tbody tr');
-    rows.forEach(row => {
-        row.style.display = (status === 'all' || row.dataset.status === status) ? '' : 'none';
+$(function () {
+    let currentStatusValue = 'all';
+    let currentTypeValue = 'all';
+    let currentSortValue = 'end_date_desc';
+
+    function loadPayouts() {
+        const obj = {
+            status_value: currentStatusValue,
+            type_value: currentTypeValue,
+            sort_value: currentSortValue,
+        };
+        const url = "{{ route('admin.sub-content', ['name' => 'payouts_approval_table']) }}?" + $.param(obj);
+        clearSelection();
+        fetch_sub_content('#payoutsApprovalTable', url);
+    }
+
+    loadPayouts();
+
+    $('#payoutStatusFilter').on('change', function () {
+        currentStatusValue = $(this).val() || 'all';
+        loadPayouts();
     });
-}
+
+    $('#payoutTypeFilter').on('change', function () {
+        currentTypeValue = $(this).val() || 'all';
+        loadPayouts();
+    });
+
+    $('#payoutSortBtn').on('click', function () {
+        currentSortValue = currentSortValue === 'end_date_desc' ? 'start_date_asc' : 'end_date_desc';
+        loadPayouts();
+    });
+});
 
 // ══ SELECTION ══
 const selected = new Set();
