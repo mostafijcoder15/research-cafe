@@ -178,7 +178,7 @@
                 <div class="summary-card">
                     <div class="summary-icon"><i class="fi fi-rr-clock d-flex"></i></div>
                     <div>
-                        <div class="summary-count">£8,420</div>
+                        <div class="summary-count">£0</div>
                         <div class="summary-title">Pending Approval</div>
                         <div class="summary-meta">Not yet in wallets</div>
                     </div>
@@ -188,7 +188,7 @@
                 <div class="summary-card">
                     <div class="summary-icon"><i class="fi fi-rr-triangle-warning d-flex"></i></div>
                     <div>
-                        <div class="summary-count">£1,240</div>
+                        <div class="summary-count">£0</div>
                         <div class="summary-title">Overdue Approvals</div>
                         <div class="summary-meta">2 hosts affected</div>
                     </div>
@@ -198,7 +198,7 @@
                 <div class="summary-card">
                     <div class="summary-icon"><i class="fi fi-rr-wallet d-flex"></i></div>
                     <div>
-                        <div class="summary-count">£24,830</div>
+                        <div class="summary-count">£0</div>
                         <div class="summary-title">Total in Wallets</div>
                         <div class="summary-meta summary-meta-up">Across 18 hosts</div>
                     </div>
@@ -208,7 +208,7 @@
                 <div class="summary-card">
                     <div class="summary-icon"><i class="fi fi-rr-check d-flex"></i></div>
                     <div>
-                        <div class="summary-count">£14,380</div>
+                        <div class="summary-count">£0</div>
                         <div class="summary-title">Credited (Mar)</div>
                         <div class="summary-meta summary-meta-up">23 approvals</div>
                     </div>
