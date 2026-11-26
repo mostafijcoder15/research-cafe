@@ -162,12 +162,12 @@
                 </span>
             </span>
 
-            <div class="pagination-controls">
+            <!-- <div class="pagination-controls">
                 <button type="button" class="btn-rc-light">
                     <i class="fi fi-rr-wallet me-2"></i>
                     Credit All Visible Wallets
                 </button>
-            </div>
+            </div> -->
         </div>
     </div>
 </div>

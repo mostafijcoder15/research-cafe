@@ -276,7 +276,8 @@ class ResearchCafeController extends Controller
             ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
             ->where('start_date', '>', now())
-            ->where('end_date', '>=', now());
+            // End 12:15:00 stays visible through 12:15:59 and hides at 12:16:00 (applicant portal).
+            ->where('end_date', '>=', now()->startOfMinute());
 
         if ($request->filled('search_text')) {
             $search = trim($request->search_text);
@@ -378,7 +379,8 @@ class ResearchCafeController extends Controller
             ->whereIn('action_type', \App\Models\Event::liveActionTypes())
             ->where('status', 1)
             ->where('start_date', '>', now())
-            ->where('end_date', '>=', now());
+            // End 12:15:00 stays visible through 12:15:59 and hides at 12:16:00 (applicant portal).
+            ->where('end_date', '>=', now()->startOfMinute());
 
         if ($request->filled('search_text')) {
             $search = trim($request->search_text);
@@ -487,7 +489,8 @@ class ResearchCafeController extends Controller
                     ]);
             })
             ->where('start_date', '>', now())
-            ->where('end_date', '>=', now());
+            // End 12:15:00 stays visible through 12:15:59 and hides at 12:16:00 (applicant portal).
+            ->where('end_date', '>=', now()->startOfMinute());
 
         if ($request->filled('search_text')) {
             $search = trim($request->search_text);
@@ -593,7 +596,8 @@ class ResearchCafeController extends Controller
                 Event::SESSION_TYPE_CAFE_TALK,
             ])
             ->where('start_date', '>', now())
-            ->where('end_date', '>=', now());
+            // End 12:15:00 stays visible through 12:15:59 and hides at 12:16:00 (applicant portal).
+            ->where('end_date', '>=', now()->startOfMinute());
 
         if ($request->filled('search_text')) {
             $search = trim($request->search_text);
