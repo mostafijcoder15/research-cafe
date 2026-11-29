@@ -3,7 +3,7 @@
         <head>
             <meta charset="utf-8" />
             <div class="alert" style="margin-bottom: 0px; color: #3c3d5b; padding: 0px !important;">  
-            <title>Research Admission </title>
+            <title>Research Admission</title>
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <meta name="description" content="Information & Guidance on the PhD Process, Connect with Supervisor and Many" />
             <meta name="keywords" content="" />

@@ -39,6 +39,132 @@
         background: #e6f5f5;
         color: darkcyan;
     }
+
+    .msg-card {
+        overflow: hidden;
+        margin-top: 1rem;
+    }
+    .msg-card .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 1rem 0 1rem 0;
+        border-bottom: 1.5px solid var(--border);
+    }
+    .msg-card .header .title {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+    .msg-card .messages {
+        padding: 1rem 0 0;
+    }
+    .msg-card .messages .msg {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+    .msg-card .messages .msg.right {
+        flex-direction: row-reverse;
+    }
+    .msg-card .messages .msg .avatar {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e8e8ee;
+    }
+    .msg-card .messages .msg.left .avatar {
+        background: var(--surface-alt);
+    }
+    .msg-card .messages .msg.right .avatar {
+        background: var(--primary-soft);
+    }
+    .msg-card .messages .msg .body {
+        max-width: 775px;
+    }
+    .msg-card .messages .msg.right .body {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+    .msg-card .messages .msg .body .meta {
+        margin-bottom: 5px;
+        font-size: 12.5px;
+        color: #75747e;
+        font-weight: 300;
+        gap: 10px;
+        display: flex;
+    }
+    .msg-card .messages .msg .body .meta strong {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--navy);
+        top: -1px;
+        position: relative;
+    }
+    .msg-card .messages .msg:not(.right) .meta strong {
+        margin-left: 0;
+    }
+    .msg-card .messages .msg .body .bubble {
+        padding: 1rem;
+        border-radius: var(--radius);
+    }
+    .msg-card .messages .msg.left .bubble {
+        background: var(--surface-alt);
+        border-top-left-radius: 0;
+    }
+    .msg-card .messages .msg.right .bubble {
+        background: var(--primary-soft);
+        border-top-right-radius: 0;
+    }
+    .msg-card .composer {
+        border-top: 1.5px solid var(--border);
+        padding: 0;
+    }
+    .msg-card .composer .row {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 12px;
+        margin: 1rem 0;
+    }
+    .msg-card .composer .row input {
+        flex: 1;
+        font: inherit;
+        font-size: 14px;
+        padding: 12px 16px;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        outline: none;
+    }
+    .msg-card .composer .row input:focus {
+        border-color: #afaad6;
+    }
+    .msg-card .composer .row button {
+        width: 5rem;
+        flex-shrink: 0;
+    }
+    .msg-card .composer .notice {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 14px;
+        padding: 14px 18px;
+        background: var(--surface-alt);
+        border-radius: var(--radius-sm);
+        font-size: 13px;
+        color: var(--text-muted);
+        font-weight: 400;
+    }
+    .msg-card .composer .notice svg {
+        flex: none;
+    }
 </style>
 
 @if($allBookingList->count() > 0)
@@ -289,6 +415,44 @@
                         @if(!$isFree && !empty($amount))
                             <button class="btn-rc-light mt-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$booking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }}" data-eye_brow="Booking Confirmation">Confirmation</button>
                         @endif
+                    </div>
+                </div>
+            </div>
+            <div class="msg-card">
+                <div class="header">
+                    <div>
+                        <span class="title">Questions for your tutor</span>
+                        <span class="light-text d-block">Ask anything about this session. Your tutor will reply here, and you can keep the conversation going for 10 days after the session ends.</span>
+                    </div>
+                    <span class="gen-badge green">Open</span>
+                </div>
+                <div class="messages">
+                    <div class="msg left">
+                        <div class="avatar">DS</div>
+                        <div class="body">
+                            <div class="meta"><strong>Demo Student Account</strong> 30 Sept, 14:00</div>
+                            <div class="bubble">Thanks for the session! Could you point me to a couple of readings on structuring a literature review?</div>
+                        </div>
+                    </div>
+                    <div class="msg right">
+                        <div class="avatar">DA</div>
+                        <div class="body">
+                            <div class="meta">1 Oct, 14:00 <strong>Dr. A. Rahman</strong></div>
+                            <div class="bubble">Happy to — start with Ridley's "The Literature Review" for structure.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="composer">
+                    <div class="row">
+                        <input type="text" placeholder="Type your question..." autocomplete="off">
+                        <button type="button" class="btn gen_btn">Send</button>
+                    </div>
+                    <div class="notice">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="11" width="16" height="10" rx="2"/>
+                            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                        </svg>
+                        This conversation locked 10 days after the session and can no longer receive new messages.
                     </div>
                 </div>
             </div>
