@@ -43,6 +43,7 @@
     .msg-card {
         overflow: hidden;
         margin-top: 1rem;
+        display: none;
     }
     .msg-card .header {
         display: flex;
@@ -164,6 +165,15 @@
     }
     .msg-card .composer .notice svg {
         flex: none;
+    }
+    .toggle-msg {
+        cursor: pointer;
+        font-size: 13px;
+    }
+    .toggle-msg i {
+        top: 2px;
+        position: relative;
+        margin-left: 4px;
     }
 </style>
 
@@ -415,6 +425,9 @@
                         @if(!$isFree && !empty($amount))
                             <button class="btn-rc-light mt-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$booking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }}" data-eye_brow="Booking Confirmation">Confirmation</button>
                         @endif
+                        <div class="toggle-msg">
+                            Conversations <i class="fi fi-rr-angle-down"></i>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -466,6 +479,13 @@
 
 
 <script>
+
+    $('.toggle-msg').on('click', function () {
+        $('.msg-card').slideToggle(300);
+
+        $(this).find('i').toggleClass('fi-rr-angle-down fi-rr-angle-up');
+    });
+
     //Copy Link
     function copyMeetingLink(button) {
 
