@@ -44,14 +44,24 @@
         overflow: hidden;
         margin-top: 1rem;
         display: none;
+        padding: 1rem;
+        background: #faf2f9;
+        border-radius: var(--radius);
     }
     .msg-card .header {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
         gap: 16px;
-        padding: 1rem 0 1rem 0;
+        padding: 0 0 1rem 0;
         border-bottom: 1.5px solid var(--border);
+    }
+    .msg-card .header .icon {
+        width: 58px;
+        height: 44px;
+        border-radius: 8px;
+        background: #fff;
+        font-size: 18px;
     }
     .msg-card .header .title {
         font-size: 13.5px;
@@ -82,7 +92,7 @@
         border: 1px solid #e8e8ee;
     }
     .msg-card .messages .msg.left .avatar {
-        background: var(--surface-alt);
+        background: #ebeaee;
     }
     .msg-card .messages .msg.right .avatar {
         background: var(--primary-soft);
@@ -100,8 +110,6 @@
         font-size: 12.5px;
         color: #75747e;
         font-weight: 300;
-        gap: 10px;
-        display: flex;
     }
     .msg-card .messages .msg .body .meta strong {
         font-size: 13.5px;
@@ -109,6 +117,16 @@
         color: var(--navy);
         top: -1px;
         position: relative;
+        display: block;
+    }
+    .msg-card .messages .msg.right .body .meta {
+        /* gap: 8px;
+        display: flex; */
+        text-align: right;
+    }
+    .msg-card .messages .msg.right .body .meta strong {
+        display: inline-block;
+        margin-right: 4px;
     }
     .msg-card .messages .msg:not(.right) .meta strong {
         margin-left: 0;
@@ -118,7 +136,7 @@
         border-radius: var(--radius);
     }
     .msg-card .messages .msg.left .bubble {
-        background: var(--surface-alt);
+        background: #ebeaee;
         border-top-left-radius: 0;
     }
     .msg-card .messages .msg.right .bubble {
@@ -157,7 +175,7 @@
         gap: 12px;
         margin-top: 14px;
         padding: 14px 18px;
-        background: var(--surface-alt);
+        background: #edeaf5;
         border-radius: var(--radius-sm);
         font-size: 13px;
         color: var(--text-muted);
@@ -433,9 +451,14 @@
             </div>
             <div class="msg-card">
                 <div class="header">
-                    <div>
-                        <span class="title">Questions for your tutor</span>
-                        <span class="light-text d-block">Ask anything about this session. Your tutor will reply here, and you can keep the conversation going for 10 days after the session ends.</span>
+                    <div class="d-flex gap-3 icon-with-text">
+                        <div class="d-flex align-items-center justify-content-center icon">
+                            <i class="fi fi-rr-messages-question"></i>
+                        </div>
+                        <div>
+                            <span class="title">Questions for your tutor</span>
+                            <span class="light-text d-block">Ask anything about this session. Your tutor will reply here, and you can keep the conversation going for 10 days after the session ends.</span>
+                        </div>
                     </div>
                     <span class="gen-badge green">Open</span>
                 </div>
@@ -449,8 +472,14 @@
                     </div>
                     <div class="msg right">
                         <div class="avatar">DA</div>
+                        <div class="avatar">
+                            <img src="{{ asset('web/images/01.jpg') }}" alt="User">
+                        </div>
                         <div class="body">
-                            <div class="meta">1 Oct, 14:00 <strong>Dr. A. Rahman</strong></div>
+                            <div class="meta">
+                                <strong>Dr. A. Rahman</strong> 1 Oct, 14:00
+                                <span class="d-block">Consultant, Aston University, United Kingdom</span>
+                            </div>
                             <div class="bubble">Happy to — start with Ridley's "The Literature Review" for structure.</div>
                         </div>
                     </div>
