@@ -1,6 +1,7 @@
 @extends('research_cafe.layouts.master')
 @push('title') My Booking @endpush
 @push('css')
+<link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
 <style>
 /* ─────────────────────────────────────────
    TYPE LEGEND
@@ -166,10 +167,10 @@
 	display: flex;
 	align-items: center;
 	gap: .85rem;
-	background: var(--success-soft);
+	/* background: var(--success-soft);
 	border: 1px solid var(--green-bdr);
 	border-radius: var(--radius-sm);
-	padding: .65rem 1rem;
+	padding: .65rem 1rem; */
 }
 .link-reveal i {
 	font-size: 17px;
@@ -203,8 +204,8 @@
     justify-content: flex-end;
 }
 .link-reveal.locked{
-    background: var(--surface-alt);
-    border: 1px dashed var(--border);
+    /* background: var(--surface-alt);
+    border: 1px dashed var(--border); */
 }
 .link-reveal.locked .fi-rr-lock {
     color: var(--text-muted);
@@ -1181,6 +1182,7 @@
 
 @push('js')
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
 <script>
 
     // Booking Calender

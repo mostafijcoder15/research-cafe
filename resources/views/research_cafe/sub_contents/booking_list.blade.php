@@ -1,3 +1,4 @@
+<link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
 <style>
     .link-reveal.address{
         border-top: 1px solid var(--border);
@@ -22,7 +23,7 @@
         letter-spacing: normal;      
     }
     .btns{
-        height: 4.75rem;
+        min-height: 3.75rem;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
@@ -44,8 +45,6 @@
         overflow: hidden;
         margin-top: 1rem;
         display: none;
-        padding: 1rem;
-        background: #faf2f9;
         border-radius: var(--radius);
     }
     .msg-card .header {
@@ -53,8 +52,9 @@
         justify-content: space-between;
         align-items: flex-start;
         gap: 16px;
-        padding: 0 0 1rem 0;
+        padding: 1rem;
         border-bottom: 1.5px solid var(--border);
+        background: #faf2f9;
     }
     .msg-card .header .icon {
         width: 58px;
@@ -69,12 +69,17 @@
         color: var(--text-muted);
     }
     .msg-card .messages {
-        padding: 1rem 0 0;
+        padding: 1rem;
+        background: #f0f0f09c;
+        max-height: 16rem;
     }
     .msg-card .messages .msg {
         display: flex;
         gap: 12px;
         margin-bottom: 22px;
+    }
+    .msg-card .messages .msg:last-child {
+        margin-bottom: 0;
     }
     .msg-card .messages .msg.right {
         flex-direction: row-reverse;
@@ -91,8 +96,12 @@
         justify-content: center;
         border: 1px solid #e8e8ee;
     }
+    .msg-card .messages .msg .avatar img {
+        width: 100%;
+        border-radius: 8px;
+    }
     .msg-card .messages .msg.left .avatar {
-        background: #ebeaee;
+        background: #ececf8c9;
     }
     .msg-card .messages .msg.right .avatar {
         background: var(--primary-soft);
@@ -136,7 +145,7 @@
         border-radius: var(--radius);
     }
     .msg-card .messages .msg.left .bubble {
-        background: #ebeaee;
+        background: #ececf8c9;
         border-top-left-radius: 0;
     }
     .msg-card .messages .msg.right .bubble {
@@ -145,29 +154,13 @@
     }
     .msg-card .composer {
         border-top: 1.5px solid var(--border);
-        padding: 0;
+        padding: 1rem;
+        background: #f0f0f09c;
     }
-    .msg-card .composer .row {
-        display: flex;
-        flex-wrap: nowrap;
-        gap: 12px;
-        margin: 1rem 0;
-    }
-    .msg-card .composer .row input {
-        flex: 1;
-        font: inherit;
-        font-size: 14px;
-        padding: 12px 16px;
-        border: 1.5px solid var(--border);
-        border-radius: var(--radius-sm);
-        outline: none;
-    }
-    .msg-card .composer .row input:focus {
-        border-color: #afaad6;
-    }
-    .msg-card .composer .row button {
-        width: 5rem;
-        flex-shrink: 0;
+    .msg-card .composer .gen_btn {
+        margin-left: auto;
+        margin-top: 1rem;
+        display: block;
     }
     .msg-card .composer .notice {
         display: flex;
@@ -192,6 +185,131 @@
         top: 2px;
         position: relative;
         margin-left: 4px;
+    }
+
+    /* ═══════════════════════════════════════
+    FORM FIELDS
+    ═══════════════════════════════════════ */
+    textarea {
+        resize: vertical;
+        min-height: 80px;
+        line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════
+    RICH TEXT EDITOR
+    ═══════════════════════════════════════ */
+    /* Fonts */
+    .ql-font-sans { font-family: sans-serif; }
+    .ql-font-serif { font-family: serif; }
+    .ql-font-monospace { font-family: monospace; }
+    .ql-font-arial { font-family: Arial, sans-serif; }
+    .ql-font-roboto { font-family: 'Roboto', sans-serif; }
+    .ql-font-times { font-family: 'Times New Roman', serif; }
+    .ql-font-courier { font-family: 'Courier New', monospace; }
+    .ql-font-georgia { font-family: Georgia, serif; }
+    .ql-font-verdana { font-family: Verdana, sans-serif; }
+    .ql-font-tahoma { font-family: Tahoma, sans-serif; }
+
+    /* FONT LABELS */
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="sans-serif"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="sans-serif"]::before {
+        content: "sans-serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="serif"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="serif"]::before {
+        content: "serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="monospace"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="monospace"]::before {
+        content: "monospace";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="arial"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="arial"]::before {
+        content: "Arial, sans-serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="roboto"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="roboto"]::before {
+        content: "'Roboto', sans-serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="times"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="times"]::before {
+        content: "'Times New Roman', serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="courier"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="courier"]::before {
+        content: "'Courier New', monospace";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="georgia"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="georgia"]::before {
+        content: "Georgia, serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="verdana"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="verdana"]::before {
+        content: "Verdana, sans-serif";
+    }
+
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="tahoma"]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="tahoma"]::before {
+        content: "Tahoma, sans-serif";
+    }
+
+    /* SIZE LABELS */
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="10px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="10px"]::before {
+        content: "10";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="12px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="12px"]::before {
+        content: "12";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="14px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="14px"]::before {
+        content: "14";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="16px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="16px"]::before {
+        content: "16";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="18px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="18px"]::before {
+        content: "18";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="24px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="24px"]::before {
+        content: "24";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="32px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="32px"]::before {
+        content: "32";
+    }
+
+    .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="48px"]::before,
+    .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="48px"]::before {
+        content: "48";
+    }
+
+    /* Bold fix */
+    .ql-editor strong,
+    .ql-editor b {
+        font-weight: 700 !important;
+    }
+    .ql-editor.ql-blank:focus::before {
+        content: none !important;
     }
 </style>
 
@@ -443,8 +561,8 @@
                         @if(!$isFree && !empty($amount))
                             <button class="btn-rc-light mt-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$booking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }}" data-eye_brow="Booking Confirmation">Confirmation</button>
                         @endif
-                        <div class="toggle-msg">
-                            Conversations <i class="fi fi-rr-angle-down"></i>
+                        <div class="toggle-msg mt-2">
+                            Contact Your Consultant <i class="fi fi-rr-angle-down"></i>
                         </div>
                     </div>
                 </div>
@@ -456,23 +574,23 @@
                             <i class="fi fi-rr-messages-question"></i>
                         </div>
                         <div>
-                            <span class="title">Questions for your tutor</span>
-                            <span class="light-text d-block">Ask anything about this session. Your tutor will reply here, and you can keep the conversation going for 10 days after the session ends.</span>
+                            <span class="title">Questions for your consultant</span>
+                            <span class="light-text d-block">Ask anything about this session. Your consultant will reply here, and you can keep the conversation going for 10 days after the session ends.</span>
                         </div>
                     </div>
                     <span class="gen-badge green">Open</span>
                 </div>
-                <div class="messages">
+                <div class="messages scroll_bar">
                     <div class="msg left">
                         <div class="avatar">DS</div>
                         <div class="body">
-                            <div class="meta"><strong>Demo Student Account</strong> 30 Sept, 14:00</div>
+                            <div class="meta"><strong>Demo Student Account <span class="gen-badge ms-1">You</span></strong> 30 Sept, 14:00</div>
                             <div class="bubble">Thanks for the session! Could you point me to a couple of readings on structuring a literature review?</div>
                         </div>
                     </div>
                     <div class="msg right">
-                        <div class="avatar">DA</div>
                         <div class="avatar">
+                            {{-- DA --}}
                             <img src="{{ asset('web/images/01.jpg') }}" alt="User">
                         </div>
                         <div class="body">
@@ -485,10 +603,13 @@
                     </div>
                 </div>
                 <div class="composer">
-                    <div class="row">
-                        <input type="text" placeholder="Type your question..." autocomplete="off">
-                        <button type="button" class="btn gen_btn">Send</button>
-                    </div>
+                    <textarea
+                        class="form-control description"
+                        name="description"
+                        hidden
+                    ></textarea>
+                    <div class="editor" style="height:100px;"></div>
+                    <button type="button" class="btn gen_btn">Send</button>
                     <div class="notice">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="4" y="11" width="16" height="10" rx="2"/>
@@ -506,8 +627,56 @@
 </div>
 @endif
 
-
 <script>
+
+    function initQuillEditors() {
+
+        var Font = Quill.import('formats/font');
+        Font.whitelist = [
+            'sans','serif','monospace','arial','roboto',
+            'times','courier','georgia','verdana','tahoma'
+        ];
+        Quill.register(Font, true);
+
+        var SizeStyle = Quill.import('attributors/style/size');
+        SizeStyle.whitelist = [
+            '10px','12px','14px','16px','18px','24px','32px','48px'
+        ];
+        Quill.register(SizeStyle, true);
+
+        var toolbarOptions = [
+            [{ header: [1, 2, false] }],
+            [{ font: Font.whitelist }],
+            [{ size: SizeStyle.whitelist }],
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ list: 'ordered' }, { list: 'bullet' }],
+            ['link'],
+            ['clean']
+        ];
+
+        $('.editor').each(function () {
+
+            if ($(this).data('quill')) return;
+
+            var editor = this;
+            var textarea = $(this).prev('.description')[0];
+
+            var quill = new Quill(editor, {
+                theme: 'snow',
+                placeholder: 'Type your question...',
+                modules: { toolbar: toolbarOptions }
+            });
+
+            $(this).data('quill', quill);
+
+            quill.on('text-change', function () {
+                textarea.value = quill.root.innerHTML;
+            });
+
+        });
+    }
+
+    initQuillEditors();
 
     $('.toggle-msg').on('click', function () {
         $('.msg-card').slideToggle(300);
