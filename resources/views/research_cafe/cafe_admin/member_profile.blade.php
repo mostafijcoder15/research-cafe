@@ -390,7 +390,6 @@
 	letter-spacing: 1px;
 	text-transform: uppercase;
 	color: var(--text-muted);
-	padding: 12px 0 4px;
 }
 /* ── PURPOSE LIST ── */
 .rc-card .rc-card-body .purpose-list {
@@ -885,6 +884,172 @@
     .social a:hover{
         opacity: .5;
     }
+
+    .rcw-act {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+    }
+    .rcw-act-col {
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+        height: 100%;
+    }
+    .rcw-act-cell:first-child {
+        border-top: 0;
+    }
+    .rcw-act-final {
+        background: #f4f4f5;
+    }
+    .rcw-act-hd {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .rcw-chk-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .rcw-chk-list li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #4e4b6e;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .rcw-chk-list li:last-child {
+        border-bottom: 0;
+    }
+    .rcw-chk-list li span:last-child {
+        margin-left: auto;
+        font-size: 13px;
+        color: #625f78;
+    }
+    .rcw-chk-list li .fi {
+        color: #1e7a6a;
+        top: 2px;
+        position: relative;
+    }
+    .rcw-money {
+        position: relative;
+    }
+    .rcw-money span {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 14px;
+        color: #625f78;
+    }
+    .rcw-money input {
+        padding-left: 22px;
+        width: 100%;
+    }
+    .rcw-toggles {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .rcw-checkline {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 13px;
+        color: #4e4b6e;
+        font-weight: 500;
+        line-height: 1.3;
+        margin: 0;
+    }
+    .rcw-checkline input {
+        width: 14px;
+        height: 14px;
+        margin: 1px 0 0;
+        accent-color: #50519e;
+        flex: none;
+    }
+    .rcw-recap {
+        border-top: 1px solid #e4e1ee;
+        padding-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 13px;
+    }
+    .rcw-recap div {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+    }
+    .rcw-recap span {
+        color: #4e4b6e;
+    }
+    .rcw-recap b {
+        font-weight: 600;
+        color: var(--navy);
+    }
+    .activate-btn {
+        padding: .5rem .75rem;
+    }
+    .activate-btn .fi {
+        margin-right: 6px;
+        top: 2px;
+        position: relative;
+    }
+    .activate-btn:disabled {
+        background: #e4e2ec;
+        color: #6b6880;
+        cursor: not-allowed;
+    }
+    .rcw-audit {
+        font-size: 12.5px;
+        color: #7d7b92;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .rcw-audit .fi {
+        top: 2px;
+        position: relative;
+    }
+    .rcw-confirm {
+        background: #efedfe;
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        display: none;
+    }
+    .rcw-confirm .inner {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .rcw-confirm p {
+        margin: 0;
+        font-size: 14px;
+        flex: 1;
+        min-width: 240px;
+    }
+    .rcw-confirm b {
+        font-weight: 600;
+    }
+    .rcw-confirm .gen_btn {
+        padding: .5rem .75rem;
+    }
+    .rcw-confirm .gen_btn .fi {
+        margin-right: 6px;
+        top: 2px;
+        position: relative;
+    }
+
 
 </style>
 @endpush
@@ -1535,6 +1700,150 @@
                     </div>
                 @endif
                 <!-- ── ROW 3 ── -->
+                <div class="row g-3 mb-3">
+                    <!-- Wallet -->
+                    <div class="col-12">
+                        <div class="rc-card h-100">
+                            <div class="card-header-rc">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-wallet"></i>
+                                </div>
+                                <span class="card-title-rc">Research Café Wallet</span>
+                                <span class="gen-badge">Not activated</span>
+                                <div class="card-header-right">
+                                    <span class="light-text">Wallet ID is assigned on activation</span>
+                                </div>
+                            </div>
+                            <div class="rc-card-body">
+                                <div class="rcw-confirm mt-3">
+                                    <div class="inner">
+                                        <p>
+                                            Activate this member's wallet with <b>no opening credit</b>, <b>an alert below £5.00</b> and
+                                            <b>no per-transaction limit</b>? The member will be emailed.
+                                        </p>
+                                        <button type="button" class="btn-rc btn-rc-cancel">Back</button>
+                                        <button type="button" class="btn gen_btn confirm-btn">
+                                            <i class="fi fi-rr-power"></i> 
+                                            Confirm activation
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="rcw-act mt-3">
+                                    <div class="row g-0">
+                                        <div class="col-lg-3 rcw-act-cell">
+                                            <div class="rcw-act-col">
+                                                <div class="rcw-act-hd">
+                                                    <span class="inner-heading">Eligibility</span>
+                                                    <span class="gen-badge green ms-auto">Eligible</span>
+                                                </div>
+                                                <ul class="rcw-chk-list">
+                                                    <li>
+                                                        <i class="fi fi-rr-badge-check"></i>
+                                                        <span>Email verified</span>
+                                                        <span>12 Oct 2026</span>
+                                                    </li>
+                                                    <li>
+                                                        <i class="fi fi-rr-badge-check"></i>
+                                                        <span>Membership type</span>
+                                                        <span>PhD student</span>
+                                                    </li>
+                                                    <li>
+                                                        <i class="fi fi-rr-badge-check"></i>
+                                                        <span>Research Café status</span>
+                                                        <span>Ambassador</span>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-5 rcw-act-cell">
+                                            <div class="rcw-act-col">
+                                                <span class="inner-heading">Wallet settings</span>
+                                                <div class="row g-2">
+                                                    <div class="col-sm-6 form-group">
+                                                        <label class="form-label" for="rcw-open">Opening credit</label>
+                                                        <div class="rcw-money">
+                                                            <span>£</span
+                                                            ><input
+                                                                id="rcw-open"
+                                                                class="form-control rcw-inp"
+                                                                type="number"
+                                                                min="0"
+                                                                step="0.5"
+                                                                placeholder="0.00"
+                                                                value=""
+                                                                data-input="opening"
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6 form-label">
+                                                        <label class="form-label" for="rcw-ctype">Credit reason</label>
+                                                        <select id="rcw-ctype" class="form-control">
+                                                            <option selected="">Welcome credit</option>
+                                                            <option>Complimentary credit</option>
+                                                            <option>Goodwill adjustment</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-sm-6 form-group">
+                                                        <label class="form-label" for="rcw-alert">Low-balance alert</label>
+                                                        <select id="rcw-alert" class="form-control">
+                                                            <option selected="">Below £5.00</option>
+                                                            <option>Below £10.00</option>
+                                                            <option>Below £20.00</option>
+                                                            <option>Off</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-sm-6 form-group">
+                                                        <label class="form-label" for="rcw-limit">Per-transaction limit</label>
+                                                        <select id="rcw-limit" class="form-control">
+                                                            <option selected="">No limit</option>
+                                                            <option>£50.00</option>
+                                                            <option>£100.00</option>
+                                                            <option>£250.00</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 rcw-act-cell rcw-act-final">
+                                            <div class="rcw-act-col">
+                                                <span class="inner-heading">Activation</span>
+                                                <div class="rcw-toggles">
+                                                    <label class="rcw-checkline"
+                                                        ><input type="checkbox" data-input="notify" checked="" /><span
+                                                            >Email member on activation</span
+                                                        ></label
+                                                    >
+                                                    <label class="rcw-checkline"
+                                                        ><input type="checkbox" data-input="topups" checked="" /><span
+                                                            >Allow member card top-ups</span
+                                                        ></label
+                                                    >
+                                                </div>
+                                                <div class="rcw-recap">
+                                                    <div><span>Starting balance</span><b data-recap="">£0.00</b></div>
+                                                    <div><span>Activated by</span><b>Admin</b></div>
+                                                </div>
+                                                <button type="button" class="btn gen_btn activate-btn">
+                                                    <i class="fi fi-rr-power"></i> 
+                                                    Activate Wallet
+                                                </button>
+                                                <span class="rcw-audit"><i class="fi fi-rr-receipt"></i> Logged to the member's audit trail</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-3 mb-3 row-after-activation" style="display: none;">
+                    <!-- Your activated wallet content -->
+                </div>
+                <!-- ── ROW 3 ── -->
                 <div class="row g-3 mb-3 d-none">
                     <!-- Recent Activity -->
                     <div class="col-6">
@@ -1673,6 +1982,52 @@
 
 @push('js')
 <script>
+
+    $(document).ready(function () {
+
+        // Activate button click
+        $('.activate-btn').on('click', function () {
+
+            let $card = $(this).closest('.rc-card');
+
+            $card.find('.rcw-confirm').slideDown(200);
+            $(this).prop('disabled', true);
+
+        });
+
+        // Cancel button click
+        $('.btn-rc-cancel').on('click', function () {
+
+            let $card = $(this).closest('.rc-card');
+
+            $card.find('.rcw-confirm').slideUp(200);
+            $card.find('.activate-btn').prop('disabled', false);
+
+        });
+
+        $('.confirm-btn').on('click', function () {
+
+            let $currentRow = $(this).closest('.row.g-3.mb-3');
+
+            $currentRow.fadeOut(300, function () {
+                $currentRow.next('.row-after-activation').fadeIn(300);
+            });
+
+        });
+
+    });
+
+    // Update starting balance on input
+    $('.rcw-inp').on('input', function () {
+
+        let amount = parseFloat($(this).val()) || 0;
+
+        let formattedAmount = '£' + amount.toFixed(2);
+
+        $(this).closest('.rc-card').find('[data-recap]').text(formattedAmount);
+
+    });
+
     document.addEventListener('DOMContentLoaded', function () {
 
         const profilePhoto = document.getElementById('profilePhoto');
