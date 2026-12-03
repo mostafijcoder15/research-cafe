@@ -1050,6 +1050,223 @@
         position: relative;
     }
 
+    .row-after-activation .card-header-right .gen_btn{
+        padding: .5rem .75rem;
+    }
+    .rcw-bal {
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        height: 100%;
+        background-color: #50519e;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.2px);
+        background-size: 14px 14px;
+    }
+    .rcw-bal .inner-heading {
+        color: #c2c1cd !important;
+    }
+    .rcw-bal-amt {
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+    }
+    .rcw-bal-sub {
+        font-size: 13px;
+        color: #cfcce9;
+    }
+    .rcw-bal-foot {
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: #e4e2f5;
+    }
+    .rcw-bal-foot .fi {
+        top: 2px;
+        position: relative;
+    }
+    .rcw-stat {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        height: 100%;
+    }
+    .rcw-stat b {
+        font-size: 18px;
+        font-weight: 700;
+    }
+    .rcw-last {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        height: 100%;
+    }
+    .rcw-last-row {
+        display: flex;
+        align-items: center;
+    }
+    .rcw-last-row--mt {
+        margin-top: 4px;
+    }
+    .rcw-last-title {
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+    .rcw-last-sub {
+        font-size: 13px;
+        color: #625f78;
+    }
+    .rcw-last-amt {
+        font-size: 20px;
+        font-weight: 700;
+    }
+    .rcw-empty {
+        font-size: 14px;
+        color: #625f78;
+        font-style: italic;
+    }
+    .rcw-empty--full {
+        grid-column: 1/-1;
+    }
+
+    .data-card{
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+    }
+    .controls-row {
+        display: flex;
+        align-items: center;
+        /* justify-content: space-between; */
+        gap: 1rem;
+        margin-bottom: 1.4rem;
+        flex-wrap: wrap;
+        margin: 16px 20px;
+    }
+    .controls-row .tabs {
+        display: flex;
+        gap: .2rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 4px;
+    }
+    .controls-row .tabs .tab {
+        padding: .48rem 1.05rem;
+        border-radius: var(--radius-sm);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-muted);
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        font-family: var(--font);
+        transition: all .18s;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: .4rem;
+    }
+    .controls-row .tabs .tab.active {
+        background: #50519e;
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(91, 91, 214, 0.3);
+    }
+    .controls-row .tabs .tab .count {
+        font-size: 11px;
+        font-weight: 700;
+        background: rgba(255, 255, 255, .25);
+        border-radius: 20px;
+        padding: 1px 6px;
+    }
+    .controls-row .tabs .tab:not(.active) .count {
+        background: var(--primary-soft);
+        color: var(--primary);
+    }
+    .controls-row .filter-row {
+        display: flex;
+        gap: .6rem;
+        align-items: center;
+        margin-left: auto;
+    }
+    .data-card .card-header-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: #1e1b3a;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .rcw-add {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        display: none;
+    }
+    .rcw-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .rcw-field--tight {
+        gap: 6px;
+    }
+    .rcw-quick {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+    }
+    .rcw-q {
+        height: 36px;
+        min-width: 48px;
+        padding: 0 10px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        border: 1px solid #d9d6e6;
+        background: #fff;
+        color: #1e1b3a;
+    }
+    .rcw-q.active {
+        background: var(--primary-soft);
+        color: var(--primary);
+        border-color: rgba(91, 91, 214, 0.2);
+    }
+    .rcw-add-foot {
+        align-items: center;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+        margin-top: 16px;
+    }
+    .rcw-add-foot .new-balance {
+        font-size: 13px;
+        color: #4e4b6e;
+    }
+    .rcw-add-foot strong {
+        font-weight: 600;
+        color: var(--navy);
+    }
+    .rcw-add-foot .gen_btn {
+        padding: .5rem .75rem;
+    }
+
+
+
 
 </style>
 @endpush
@@ -1841,7 +2058,220 @@
                     </div>
                 </div>
                 <div class="row g-3 mb-3 row-after-activation" style="display: none;">
-                    <!-- Your activated wallet content -->
+                    <div class="col-12">
+                        <div class="rc-card h-100">
+                            <div class="card-header-rc">
+                                <div class="card-icon">
+                                    <i class="fi fi-rr-wallet"></i>
+                                </div>
+                                <span class="card-title-rc">Research Café Wallet</span>
+                                <span class="gen-bdg-bold">Wallet ID RCW-0418</span>
+                                <span class="gen-badge green js-badge-active">Active</span>
+                                <span class="gen-badge red js-badge-frozen" style="display:none;">Frozen</span>
+                                <div class="card-header-right">
+                                    <span class="light-text">Activated 03 Dec 2026 by Admin</span>
+                                    <button type="button" class="btn-rc btn-rc-cancel js-freeze-btn">Freeze</button>
+                                    <button type="button" class="btn-rc btn-rc-cancel js-unfreeze-btn" style="display:none;">Unfreeze</button>
+                                    <button type="button" class="btn gen_btn ms-1 credit-btn">Add Credit</button>
+                                </div>
+                            </div>
+                            <div class="rc-card-body">
+                                <div class="rcw-add mt-3">
+                                    <div class="row g-3 align-items-end">
+                                        <div class="col-md-4">
+                                            <div class="rcw-field">
+                                                <span class="form-label">Amount</span>
+                                                <div class="rcw-quick">
+                                                    <button type="button" class="rcw-q" data-amount="10">£10</button>
+                                                    <button type="button" class="rcw-q active" data-amount="20">£20</button>
+                                                    <button type="button" class="rcw-q" data-amount="50">£50</button>
+                                                    <button type="button" class="rcw-q" data-amount="100">£100</button>
+                                                    <label class="visually-hidden" for="rcw-amt">Custom amount</label>
+                                                    <input id="rcw-amt" class="form-control rcw-inp rcw-amt-input" type="number" min="1" step="0.5" value="20" data-input="amount">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="rcw-field">
+                                                <label class="form-label" for="rcw-type">Credit type</label>
+                                                <select id="rcw-type" class="form-control rcw-inp" data-input="method">
+                                                    <option selected="">Manual top-up</option>
+                                                    <option>Complimentary credit</option>
+                                                    <option>Goodwill adjustment</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="rcw-field">
+                                                <label class="form-label" for="rcw-note">Note to member (optional)</label>
+                                                <input id="rcw-note" class="form-control rcw-inp" type="text" placeholder="e.g. Launch week credit" value="" data-input="note">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="rcw-add-foot">
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <span class="new-balance">New balance after credit: <strong class="js-new-balance">£20.00</strong> · Member is notified by email</span>
+                                                <span class="rcw-spacer"></span>
+                                            </div>
+                                            <div class="col-md-4 text-end">
+                                                <button type="button" class="btn-rc btn-rc-cancel">Cancel</button>
+                                                <button type="button" class="btn gen_btn ms-1">Confirm Credit <span class="js-btn-amount">£20.00</span></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mt-1">
+                                    <div class="col-lg-4">
+                                        <div class="rcw-bal">
+                                            <span class="inner-heading">Available balance</span>
+                                            <span class="rcw-bal-amt">£0.00</span>
+                                            <span class="rcw-bal-sub">Nothing on hold</span>
+                                            <div class="rcw-bal-foot"><i class="fi fi-rr-bell"></i> Low-balance alert below £5.00</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="row g-2 h-100">
+                                            <div class="col-6">
+                                                <div class="rcw-stat"><span class="inner-heading">Total credited</span><b>£0.00</b></div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="rcw-stat"><span class="inner-heading">Total spent</span><b>£0.00</b></div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="rcw-stat"><span class="inner-heading">Refunded</span><b>£0.00</b></div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="rcw-stat"><span class="inner-heading">Transactions</span><b>0</b></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="rcw-last">
+                                            <div class="rcw-last-row">
+                                                <span class="inner-heading">Last used</span><span class="rcw-spacer"></span><span class="rcw-meta"></span>
+                                            </div>
+                                            <span class="rcw-empty">No spending yet. Payments for courses, workshops and events will appear here.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="data-card mt-3">
+                                    <div class="controls-row">
+                                        <div class="card-header-title">
+                                            <i class="fi fi-rr-receipt d-flex"></i>
+                                            Transaction History
+                                        </div>
+                                        <div class="tabs">
+                                            <button class="tab tab_section_filter active" data-status="all">All <span class="cnt">1</span></button>
+                                            <button class="tab tab_section_filter" data-status="upcoming">Credits <span class="cnt">0</span></button>
+                                            <button class="tab tab_section_filter" data-status="past">Debits <span class="cnt">0</span></button>
+                                            <button class="tab tab_section_filter" data-status="past">Refunds <span class="cnt">0</span></button>
+                                            <button class="tab tab_section_filter" data-status="past">Holds <span class="cnt">0</span></button>
+                                        </div>
+                                        <div class="filter-row toolbar">
+                                            <select class="filter-select filter-type">
+                                                <option value="all_types">Last 90 days</option>
+                                                <option value="course">Last 30 days</option>
+                                                <option value="workshop">Since activation</option>
+                                            </select>
+                                            <div class="search-wrap">
+                                                <i class="fi fi-rr-search"></i>
+                                                <input class="search-input search_section" type="text" placeholder="Search reference or item…">
+                                            </div>
+                                            <a class="act-link" href="#">Export CSV →</a>
+                                        </div>
+                                    </div>
+                                    <div class="table-card">
+                                        <div class="table-responsive">
+                                            <table class="table mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width: auto;">Date</th>
+                                                        <th>Reference</th>
+                                                        <th>Description</th>
+                                                        <th class="text-center">Type</th>
+                                                        <th class="text-end">Amount</th>
+                                                        <th class="text-end">Balance</th>
+                                                        <th class="text-center">Status</th>
+                                                        <th class="text-center"></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <div class="bold_text">03 Dec 2026</div>
+                                                            <span class="light-text">10:58</span>
+                                                        </td>
+                                                        <td>SYS-0418</td>
+                                                        <td>
+                                                            <div class="bold_text">Wallet activated</div>
+                                                            <span class="light-text">By Admin</span>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <span class="gen-badge">System</span>
+                                                        </td>
+                                                        <td class="text-end">
+                                                            —
+                                                        </td>
+                                                        <td class="text-end">
+                                                            £0.00
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <span class="gen-badge green">Completed</span>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <div class="d-inline-flex gap-1">
+                                                                <a href="javascript:void()" class="act-btn" title="Receipt">
+                                                                    <i class="fi fi-rr-receipt"></i>
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <div class="bold_text">03 Dec 2026</div>
+                                                            <span class="light-text">10:58</span>
+                                                        </td>
+                                                        <td>SYS-0418</td>
+                                                        <td>
+                                                            <div class="bold_text">Wallet activated</div>
+                                                            <span class="light-text">By Admin</span>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <span class="gen-badge">System</span>
+                                                        </td>
+                                                        <td class="text-end">
+                                                            —
+                                                        </td>
+                                                        <td class="text-end">
+                                                            £0.00
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <span class="gen-badge green">Completed</span>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <div class="d-inline-flex gap-1">
+                                                                <a href="javascript:void()" class="act-btn" title="Receipt">
+                                                                    <i class="fi fi-rr-receipt"></i>
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            <div class="pagination-bar">
+                                                <span class="pagination-info">Showing <strong>1–2</strong> of <strong>2</strong> members</span>
+                                                <div class="pagination-controls">
+                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <!-- ── ROW 3 ── -->
                 <div class="row g-3 mb-3 d-none">
@@ -1983,7 +2413,89 @@
 @push('js')
 <script>
 
+    $(document).on('click', '.js-freeze-btn', function () {
+        const $card = $(this).closest('.rc-card');
+
+        $(this).hide();
+        $card.find('.js-unfreeze-btn').show();
+
+        $card.find('.credit-btn').hide();
+        $card.find('.rcw-add').slideUp(200); // close the credit panel if it's open
+
+        $card.find('.js-badge-active').hide();
+        $card.find('.js-badge-frozen').show();
+    });
+
+    $(document).on('click', '.js-unfreeze-btn', function () {
+        const $card = $(this).closest('.rc-card');
+
+        $(this).hide();
+        $card.find('.js-freeze-btn').show();
+
+        $card.find('.credit-btn').show();
+
+        $card.find('.js-badge-frozen').hide();
+        $card.find('.js-badge-active').show();
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const wrap     = document.querySelector('.rcw-add');
+        const buttons  = wrap.querySelectorAll('.rcw-q');
+        const input    = wrap.querySelector('.rcw-amt-input');
+        const balance  = wrap.querySelector('.js-new-balance');
+        const btnLabel = wrap.querySelector('.js-btn-amount');
+
+        function format(value) {
+            const n = parseFloat(value);
+            return '£' + (isNaN(n) ? 0 : n).toFixed(2);
+        }
+
+        function render(value) {
+            const text = format(value);
+            balance.textContent  = text;
+            btnLabel.textContent = text;
+
+            // highlight the quick button that matches the current amount (if any)
+            buttons.forEach(b => {
+                b.classList.toggle('active', parseFloat(b.dataset.amount) === parseFloat(value));
+            });
+        }
+
+        // quick buttons
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function () {
+                input.value = this.dataset.amount;
+                render(input.value);
+            });
+        });
+
+        // custom input
+        input.addEventListener('input', function () {
+            render(this.value);
+        });
+
+        // initial state
+        render(input.value);
+    });
+
     $(document).ready(function () {
+
+        // Add credit button click
+        $('.credit-btn').on('click', function () {
+            const $card = $(this).closest('.rc-card');
+            const $panel = $card.find('.rcw-add');
+
+            $panel.stop(true, true).slideToggle(200);
+            $(this).toggleClass('is-open');
+        });
+
+        // Cancel button closes the panel too
+        $(document).on('click', '.rcw-add .btn-rc-cancel', function () {
+            const $card = $(this).closest('.rc-card');
+
+            $(this).closest('.rcw-add').slideUp(200);
+            $card.find('.credit-btn').removeClass('is-open');
+        });
 
         // Activate button click
         $('.activate-btn').on('click', function () {
