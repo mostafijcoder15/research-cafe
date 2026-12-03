@@ -7,8 +7,9 @@
                     <th style="width: 22%;">Host</th>
                     <th style="width: 22%;">Session</th>
                     <th class="text-center">Registered</th>
-                    <th class="text-end">Credit</th>
+                    <th class="text-end">Amount</th>
                     <th class="text-center">Status</th>
+                    <th class="text-center">Invoice</th>
                     <th class="text-center">Actions</th>
                 </tr>
             </thead>
@@ -72,6 +73,13 @@
 
                         $rowId = 'pq-' . $event->id;
                         $chkId = 'chk-' . $event->id;
+                        $payoutInvoice = ($payoutInvoices ?? collect())->get($event->id);
+                        // Only events.payout_invoice_status decides the button / message.
+                        $approvalStatus = $event->payout_invoice_status ?: \App\Models\Event::PAYOUT_STATUS_PENDING;
+                        if (! in_array($approvalStatus, \App\Models\Event::payoutStatuses(), true)) {
+                            $approvalStatus = \App\Models\Event::PAYOUT_STATUS_PENDING;
+                        }
+                        $invoiceNo = $payoutInvoice->invoice_no ?? '';
                     @endphp
                     <tr data-status="{{ $payoutStatus }}" id="{{ $rowId }}">
                         <td class="text-center">
@@ -127,14 +135,40 @@
                             <div>Fee: {{ $currency }} {{ number_format((float) $event->payout_fee, 2) }}</div>
                         </td>
                         <td class="text-center">
-                            <div class="gen-badge {{ $payoutStatusClass }}">{{ $payoutStatusLabel }}</div>
+                            <select class="form-control payout-approval-status" data-event-id="{{ $event->id }}">
+                                <option value="pending" @selected($approvalStatus === 'pending')>Pending</option>
+                                <option value="hold" @selected($approvalStatus === 'hold')>Hold</option>
+                                <option value="approved" @selected($approvalStatus === 'approved')>Approved</option>
+                            </select>
+                        </td>
+                        <td class="text-center payout-invoice-cell">
+                            <div class="payout-invoice-action"
+                                 data-event-id="{{ $event->id }}"
+                                 data-host-id="{{ $event->host_member_id }}"
+                                 data-event-title="{{ $event->title }}"
+                                 data-host-name="{{ $hostName }}"
+                                 data-amount="{{ number_format((float) $event->payout_host_credit, 2, '.', '') }}"
+                                 data-currency="{{ $currency }}"
+                                 data-status="{{ $approvalStatus }}"
+                                 data-invoice-no="{{ $invoiceNo }}"
+                                 data-invoice-url="{{ route('admin-cafe-invoices', ['event_id' => $event->id]) }}">
+                                @if($invoiceNo && $approvalStatus === 'approved')
+                                    <a href="{{ route('admin-cafe-invoices', ['event_id' => $event->id]) }}"
+                                       class="payout-invoice-link"
+                                       title="Open invoice {{ $invoiceNo }}">
+                                        <i class="fi fi-rr-file-invoice"></i>
+                                    </a>
+                                @elseif($approvalStatus === 'approved')
+                                    <button type="button" class="btn-rc-light-sm mt-1 me-2 create-payout-invoice">
+                                        Create Invoice
+                                    </button>
+                                @else
+                                    <span class="light-text">—</span>
+                                @endif
+                            </div>
                         </td>
                         <td class="text-center">
-                            <div class="d-inline-flex gap-1">
-                                <a href="{{ route('admin-cafe-invoices', ['event_id' => $event->id]) }}"
-                                   class="btn-rc-light-sm mt-1 me-2">
-                                    Create Invoice
-                                </a>
+                            <div class="d-inline-flex gap-1 align-items-center justify-content-center">
                                 <a href="javascript:void()"
                                    class="act-btn open_modal_page"
                                    title="View"
@@ -148,7 +182,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="text-center py-4">No paid host sessions found.</td>
+                        <td colspan="8" class="text-center py-4">No paid host sessions found.</td>
                     </tr>
                 @endforelse
             </tbody>

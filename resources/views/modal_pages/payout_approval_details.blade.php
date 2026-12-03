@@ -33,10 +33,48 @@
     $registeredCount = (int) ($event->event_reg_members_count ?? 0);
     $currency = $earnings['currency'] ?? '£';
     $gross = (float) ($earnings['gross'] ?? 0);
-    $commission = (float) ($earnings['commission'] ?? 0);
+    $platform_fee = (float) ($earnings['platform_fee'] ?? 0);
+    $wallet_credit = (float) ($earnings['wallet_credit'] ?? 0);
     $hostShare = (float) ($earnings['host_share'] ?? 0);
     $commissionPercent = (float) ($earnings['commission_percent'] ?? 0);
     $hostSharePercent = (float) ($earnings['host_share_percent'] ?? 0);
+
+    // Approval status comes from events.payout_invoice_status
+    $approvalStatus = $approvalStatus ?? ($event->payout_invoice_status ?: \App\Models\Event::PAYOUT_STATUS_PENDING);
+    if (! in_array($approvalStatus, \App\Models\Event::payoutStatuses(), true)) {
+        $approvalStatus = \App\Models\Event::PAYOUT_STATUS_PENDING;
+    }
+
+    $approvalMeta = [
+        'pending' => ['label' => 'Pending', 'class' => 'orange', 'icon' => 'fi-rr-time'],
+        'hold' => ['label' => 'Hold', 'class' => 'red', 'icon' => 'fi-rr-pause-circle'],
+        'approved' => ['label' => 'Approved', 'class' => 'green', 'icon' => 'fi-rr-check-circle'],
+    ];
+    $approvalBadge = $approvalMeta[$approvalStatus];
+
+    $invoiceNo = $payoutInvoice->invoice_no ?? null;
+    $invoiceDate = $payoutInvoice->invoice_date ?? null;
+    $paymentDate = $payoutInvoice->payment_date ?? null;
+
+    // Invoice status is owned by the payout_invoices table.
+    $invoiceApprovalStatus = strtolower(trim((string) ($payoutInvoice->approval_status ?? \App\Models\PayoutInvoice::APPROVAL_PENDING)));
+    if (! in_array($invoiceApprovalStatus, \App\Models\PayoutInvoice::approvalStatuses(), true)) {
+        $invoiceApprovalStatus = \App\Models\PayoutInvoice::APPROVAL_PENDING;
+    }
+
+    $invoiceStatusMeta = [
+        \App\Models\PayoutInvoice::APPROVAL_PENDING => [
+            'label' => 'Pending',
+            'class' => 'orange',
+            'icon' => 'fi-rr-time',
+        ],
+        \App\Models\PayoutInvoice::APPROVAL_PAID => [
+            'label' => 'Paid',
+            'class' => 'green',
+            'icon' => 'fi-rr-check-circle',
+        ],
+    ];
+    $invoiceStatusBadge = $invoiceStatusMeta[$invoiceApprovalStatus];
 @endphp
 <style>
 .stat-list .stat-row {
@@ -95,6 +133,77 @@
     padding: 10px 14px;
     margin-top: .5rem;
 }
+.approval-badge {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+    gap: 6px;
+}
+.approval-badge .fi {
+    margin-right: 0;
+    font-size: 13px;
+}
+.gen-badge.orange {
+    background: rgba(217,119,6,.12);
+    color: #b8690a;
+}
+.gen-badge.red {
+    background: rgba(212,71,42,.10);
+    color: #c03f24;
+}
+.gen-badge.green {
+    background: rgba(42,158,138,.12);
+    color: #1e7a6a;
+}
+/* flatpickr calendar skin */
+.flatpickr-calendar.pay-date-calendar {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 16px 38px rgba(24, 20, 60, .18);
+    overflow: hidden;
+}
+.flatpickr-calendar.pay-date-calendar .flatpickr-months {
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+}
+.flatpickr-calendar.pay-date-calendar .flatpickr-month,
+.flatpickr-calendar.pay-date-calendar .flatpickr-current-month {
+    background: transparent;
+    color: var(--navy);
+    fill: var(--navy);
+}
+.flatpickr-calendar.pay-date-calendar .flatpickr-current-month {
+    font-size: 13px;
+    font-weight: 700;
+    padding-top: 8px;
+}
+.flatpickr-calendar.pay-date-calendar .flatpickr-weekday {
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 11px;
+}
+.flatpickr-calendar.pay-date-calendar .flatpickr-day {
+    color: var(--navy);
+    font-weight: 600;
+    border-radius: 9px;
+    border-color: transparent;
+}
+.flatpickr-calendar.pay-date-calendar .flatpickr-day:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary-soft);
+}
+.flatpickr-calendar.pay-date-calendar .flatpickr-day.today {
+    border-color: var(--primary);
+}
+.flatpickr-calendar.pay-date-calendar .flatpickr-day.selected,
+.flatpickr-calendar.pay-date-calendar .flatpickr-day.selected:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
 .amount-box .stat-list .stat-row {
     padding: 4px 0;
     border-bottom: none;
@@ -139,12 +248,10 @@
                 <div class="stat-row">
                     <span class="stat-label">Approval Status</span>
                     <span class="stat-val">
-                        <select name="" class="form-control" id="">
-                            <option value="">Choose one</option>
-                            <option value="">Pending</option>
-                            <option value="">Hold</option>
-                            <option value="">Approved</option>
-                        </select>
+                        <span class="gen-badge {{ $approvalBadge['class'] }} approval-badge">
+                            <i class="fi {{ $approvalBadge['icon'] }}"></i>
+                            {{ $approvalBadge['label'] }}
+                        </span>
                     </span>
                 </div>
                 <div class="stat-row">
@@ -154,23 +261,35 @@
                 <div class="stat-row">
                     <span class="stat-label">Invoice status</span>
                     <span class="stat-val">
-                        <select name="" class="form-control" id="">
-                            <option value="">Choose one</option>
-                            <option value="">Pending</option>
-                            <option value="">Paid</option>
-                            <option value="">Cancelled</option>
-                        </select>
+                        @if($invoiceNo)
+                            <span class="gen-badge {{ $invoiceStatusBadge['class'] }} approval-badge">
+                                <i class="fi {{ $invoiceStatusBadge['icon'] }}"></i>
+                                {{ $invoiceStatusBadge['label'] }}
+                            </span>
+                        @else
+                            —
+                        @endif
                     </span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Payment Date</span>
                     <span class="stat-val">
-                        <input type="text" class="form-control pay_date" name="pay_date" placeholder="Choose date" value="" autocomplete="off" readonly="readonly">
+                        @if($invoiceDate)
+                            <span class="light-text"> {{ $invoiceDate->format('d M Y') }} </span>
+                        @else
+                            —
+                        @endif
                     </span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Invoice Number</span>
-                    <span class="stat-val">—</span>
+                    <span class="stat-val">
+                        @if($invoiceNo)
+                            {{ $invoiceNo }}
+                        @else
+                            —
+                        @endif
+                    </span>
                 </div>
             </div>
             <div class="amount-box">
@@ -181,30 +300,59 @@
                     </div>
                     <div class="stat-row">
                         <span class="stat-label">Platform fee ({{ number_format($commissionPercent, 0) }}%)</span>
-                        <span class="stat-val">− {{ $currency }} {{ number_format($commission, 2) }}</span>
+                        <span class="stat-val">− {{ $currency }} {{ number_format($platform_fee, 2) }}</span>
                     </div>
                     <div class="stat-row">
                         <span class="stat-label">Wallet credit ({{ number_format($hostSharePercent, 0) }}%)</span>
-                        <span class="stat-val">{{ $currency }} {{ number_format($hostShare, 2) }}</span>
+                        <span class="stat-val">{{ $currency }} {{ number_format($wallet_credit, 2) }}</span>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<div class="modal-footer-rc">
+{{-- <div class="modal-footer-rc">
     <div class="modal-footer-actions">
         <button type="button" class="btn-rc-light" data-bs-dismiss="modal">Cancel</button>
     </div>
-    <button class="btn-modal-rc">Save</button>
-</div>
+    <button class="btn-modal-rc" id="savePaymentDate" @if(!$invoiceNo) disabled @endif>Save</button>
+</div> --}}
 @endsection
 
 <script>
     $(document).ready(function () {
         $(".pay_date").flatpickr({
-            dateFormat: 'd-m-Y',
-            allowInput: false
+            dateFormat: 'Y-m-d',
+            altInput: true,
+            altFormat: 'd M Y',
+            altInputClass: 'form-control flatpickr-input pay_date_alt',
+            allowInput: false,
+            disableMobile: true,
+            monthSelectorType: 'static',
+            onReady: function (selectedDates, dateStr, instance) {
+                if (instance.calendarContainer) {
+                    instance.calendarContainer.classList.add('pay-date-calendar');
+                }
+            }
+        });
+
+        $('#savePaymentDate').on('click', function () {
+            const btn = $(this);
+            const paymentDate = $('.pay_date').val() || '';
+
+            btn.prop('disabled', true);
+
+            $.post("{{ route('admin.ajax-post', ['name' => 'update_payout_invoice_payment_date']) }}", {
+                _token: "{{ csrf_token() }}",
+                event_id: {{ $event->id }},
+                payment_date: paymentDate
+            }).done(function (res) {
+                pop_up_msg(res.msg);
+                btn.prop('disabled', false);
+            }).fail(function (err) {
+                pop_up_msg(err_msg(err), 'error');
+                btn.prop('disabled', false);
+            });
         });
     });
 </script>

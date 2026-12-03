@@ -12,6 +12,7 @@ use App\Models\Community;
 use App\Models\CommunityPost;
 use App\Models\HostManagement;
 use App\Models\CampusSuggestion;
+use App\Models\PayoutInvoice;
 use App\Country;
 use Carbon\Carbon;
 use Auth;
@@ -1095,6 +1096,7 @@ class SubContentController extends Controller
                 ->with(['hostMember.host_member'])
                 ->withCount('event_reg_members')
                 ->withSum('event_reg_members', 'host_fee')
+                ->withSum('event_reg_members', 'total_amount')
                 ->where('status', 1)
                 ->where('action_type', Event::ACTION_PUBLISH)
                 ->whereIn('create_type', ['event', 'course', 'workshop'])
@@ -1124,29 +1126,27 @@ class SubContentController extends Controller
                 })
                 ->get();
 
-            $hostShareByUser = HostManagement::whereIn(
+            $hostCodesByUser = HostManagement::whereIn(
                 'user_id',
                 $payoutSessions->pluck('host_member_id')->filter()->unique()->values()
-            )->get(['user_id', 'host_share', 'research_share', 'host_code'])->keyBy('user_id');
+            )->pluck('host_code', 'user_id');
 
-            $payoutSessions->each(function ($event) use ($hostShareByUser) {
-                $gross = (float) ($event->event_reg_members_sum_host_fee ?? 0);
-                $hostMgmt = $hostShareByUser->get($event->host_member_id);
-                $hostSharePercent = ($hostMgmt && $hostMgmt->host_share !== null && $hostMgmt->host_share !== '')
-                    ? (float) $hostMgmt->host_share
-                    : 0.0;
-                $researchSharePercent = ($hostMgmt && $hostMgmt->research_share !== null && $hostMgmt->research_share !== '')
-                    ? (float) $hostMgmt->research_share
-                    : 0.0;
+            $payoutSessions->each(function ($event) use ($hostCodesByUser) {
+                // Gross = sum(total_amount); host credit = sum(host_fee); fee = the platform share.
+                $gross = (float) ($event->event_reg_members_sum_total_amount ?? 0);
+                $hostCredit = (float) ($event->event_reg_members_sum_host_fee ?? 0);
 
                 $event->payout_gross = $gross;
-                $event->payout_host_credit = $gross * ($hostSharePercent / 100);
-                $event->payout_fee = $gross * ($researchSharePercent / 100);
-                $event->payout_host_code = $hostMgmt->host_code ?? null;
+                $event->payout_host_credit = $hostCredit;
+                $event->payout_fee = $gross - $hostCredit;
+                $event->payout_host_code = $hostCodesByUser->get($event->host_member_id);
             });
 
             $data['payoutSessions'] = $payoutSessions;
             $data['payoutTotalCredit'] = $payoutSessions->sum('payout_host_credit');
+            $data['payoutInvoices'] = PayoutInvoice::whereIn('event_id', $payoutSessions->pluck('id'))
+                ->get()
+                ->keyBy('event_id');
         }
 
 		else $name='default';

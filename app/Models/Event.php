@@ -28,6 +28,16 @@ class Event extends Model
     const SESSION_TYPE_DOUBLE_SHOT = 'double_shot';
     const SESSION_TYPE_CAFE_TALK = 'cafe_talk';
 
+    /** Payout / invoice statuses stored on `events.payout_invoice_status` */
+    const PAYOUT_STATUS_PENDING  = 'pending';
+    const PAYOUT_STATUS_HOLD     = 'hold';
+    const PAYOUT_STATUS_APPROVED = 'approved';
+
+    public static function payoutStatuses(): array
+    {
+        return [self::PAYOUT_STATUS_PENDING, self::PAYOUT_STATUS_HOLD, self::PAYOUT_STATUS_APPROVED];
+    }
+
     /** Publicly visible workflow statuses (other members) */
     public static function liveActionTypes(): array
     {
@@ -70,7 +80,7 @@ class Event extends Model
         'summary',
         'description',
 
-        'session_format', 
+        'session_format',
         'audience_country',
         'venue_session_link',
         'venue_name',
@@ -114,6 +124,7 @@ class Event extends Model
         'updated_by',
         'session_status', // 1 = Active; 2 = Completed; 3 = Cancelled
         'earnings_accepted', // 0 = hidden from host; 1 = visible to host
+        'payout_invoice_status', // pending | hold | approved
     ];
 
     protected $casts = [
@@ -160,7 +171,7 @@ class Event extends Model
     public function audiences()
     {
         return $this->hasMany(EventAudience::class);
-    }  
+    }
 
     public function hostMember()
     {
@@ -194,7 +205,7 @@ class Event extends Model
     public function added_by(){
        return $this->belongsTo(Admin::class, 'created_by');
     }
- 
-    
+
+
 
 }
