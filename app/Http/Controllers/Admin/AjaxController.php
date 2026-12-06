@@ -48,6 +48,7 @@ use App\Models\CommunityPostComment;
 use App\Models\CommunityPostLike;
 use App\Models\HostManagement;
 use App\Models\CampusSuggestion;
+use App\Models\PayoutInvoice;
 use App\Country;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
@@ -1299,7 +1300,7 @@ class AjaxController extends Controller
                     'msg' => 'Invalid host access status.'
                 ], 422);
             }
-            
+
             $isActive = ($status === 1);
             $host_dashboard_access = $isActive ? 2 : 0;
 
@@ -2876,6 +2877,210 @@ class AjaxController extends Controller
                     ? 'Earnings are now visible to the host.'
                     : 'Earnings are now hidden from the host.',
                 'earnings_accepted' => (bool) $accepted,
+            ]);
+
+        }elseif($name=="update_payout_approval_status"){
+
+            $validator = \Validator::make($req->all(), [
+                'event_id' => 'required|integer|exists:events,id',
+                'approval_status' => 'required|in:pending,hold,approved',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $event = Event::where('id', $req->event_id)
+                ->where('status', 1)
+                ->where('action_type', Event::ACTION_PUBLISH)
+                ->whereIn('create_type', ['event', 'course', 'workshop'])
+                ->where('admission_type', Event::ADMISSION_PAID)
+                ->whereNotNull('host_member_id')
+                ->first();
+
+            if (! $event) {
+                return response(['msg' => 'This session is not available for payout approval.'], 404);
+            }
+
+            // Only the event row is updated here - no payout_invoices record is created.
+            $event->payout_invoice_status = $req->approval_status;
+            $event->updated_by = optional(Auth::guard('admin')->user())->id;
+            $event->save();
+
+            $invoice = PayoutInvoice::where('event_id', $event->id)->first();
+
+            $messages = [
+                'pending' => 'Status saved as Pending.',
+                'hold' => 'Status saved as Hold.',
+                'approved' => 'Status saved as Approved. You can create the invoice now.',
+            ];
+
+            return response([
+                'msg' => $messages[$event->payout_invoice_status],
+                'approval_status' => $event->payout_invoice_status,
+                'payout_invoice_status' => $event->payout_invoice_status,
+                'invoice_no' => $invoice->invoice_no ?? null,
+            ]);
+
+        }elseif($name=="update_payout_invoice_payment_date"){
+
+            $validator = \Validator::make($req->all(), [
+                'event_id' => 'required|integer|exists:events,id',
+                'payment_date' => 'nullable|date',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $invoice = PayoutInvoice::where('event_id', $req->event_id)->first();
+
+            if (! $invoice || ! $invoice->invoice_no) {
+                return response(['msg' => 'Create the invoice before saving the payment date.'], 422);
+            }
+
+            $paymentDate = trim((string) $req->payment_date);
+            $invoice->payment_date = $paymentDate !== '' ? $paymentDate : null;
+            $invoice->save();
+
+            return response([
+                'msg' => $invoice->payment_date
+                    ? 'Payment date saved as '.$invoice->payment_date->format('d M Y').'.'
+                    : 'Payment date cleared.',
+                'payment_date' => $invoice->payment_date ? $invoice->payment_date->format('d-m-Y') : null,
+            ]);
+
+        }elseif($name=="update_payout_invoice_approval_status"){
+
+            $validator = \Validator::make($req->all(), [
+                'invoice_id' => 'required|integer|exists:payout_invoices,id',
+                'approval_status' => 'required|in:pending,paid',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            // Only saved invoices can be marked paid; the invoice number is the guard.
+            $invoice = PayoutInvoice::where('id', $req->invoice_id)
+                ->whereNotNull('invoice_no')
+                ->first();
+
+            if (! $invoice) {
+                return response(['msg' => 'This invoice is not available for status update.'], 404);
+            }
+
+            $invoice->approval_status = $req->approval_status;
+            $invoice->save();
+
+            return response([
+                'msg' => $invoice->approval_status === PayoutInvoice::APPROVAL_PAID
+                    ? 'Invoice '.$invoice->invoice_no.' marked as Paid.'
+                    : 'Invoice '.$invoice->invoice_no.' saved as Pending.',
+                'approval_status' => $invoice->approval_status,
+            ]);
+
+        }elseif($name=="delete_payout_invoice"){
+
+            $admin = Auth::guard('admin')->user();
+            if (! $admin) {
+                return response(['msg' => 'Unauthorized.'], 401);
+            }
+
+            $validator = \Validator::make($req->all(), [
+                'invoice_id' => 'required|integer|exists:payout_invoices,id',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $invoice = PayoutInvoice::where('id', $req->invoice_id)->first();
+
+            if (! $invoice || ! $invoice->invoice_no) {
+                return response(['msg' => 'This invoice was not found.'], 404);
+            }
+
+            $invoiceNo = $invoice->invoice_no;
+            $invoice->delete();
+
+            return response([
+                'msg' => 'Invoice '.$invoiceNo.' deleted successfully.',
+                'invoice_id' => (int) $req->invoice_id,
+            ]);
+
+        }elseif($name=="create_payout_invoice"){
+
+            $validator = \Validator::make($req->all(), [
+                'event_id' => 'required|integer|exists:events,id',
+            ]);
+
+            if ($validator->fails()) {
+                return response(['msg' => $validator->errors()->first()], 422);
+            }
+
+            $event = Event::query()
+                ->withSum('event_reg_members', 'host_fee')
+                ->where('id', $req->event_id)
+                ->where('status', 1)
+                ->where('action_type', Event::ACTION_PUBLISH)
+                ->whereIn('create_type', ['event', 'course', 'workshop'])
+                ->where('admission_type', Event::ADMISSION_PAID)
+                ->whereNotNull('host_member_id')
+                ->first();
+
+            if (! $event) {
+                return response(['msg' => 'This session is not available for an invoice.'], 404);
+            }
+
+            $invoice = PayoutInvoice::where('event_id', $event->id)->first();
+
+            // Invoice can only be created when the event payout status is approved.
+            if ($event->payout_invoice_status !== PayoutInvoice::APPROVAL_APPROVED) {
+                return response(['msg' => 'Approve this payout before creating an invoice.'], 422);
+            }
+
+            if ($invoice && $invoice->invoice_no) {
+                return response(['msg' => 'An invoice already exists for this session.'], 422);
+            }
+
+            // The payout_invoices record is created here (only on invoice creation).
+            // Invoice date and amount are derived from the approved session so the
+            // one-click action always uses the same values shown in the payouts table.
+            $hostCredit = (float) ($event->event_reg_members_sum_host_fee ?? 0);
+            $hostManagement = HostManagement::where('user_id', $event->host_member_id)->first();
+            $hostShare = $hostManagement && $hostManagement->host_share !== null
+                ? (float) $hostManagement->host_share
+                : 0.0;
+            $amount = $hostCredit;
+
+            $invoice = $invoice ?: new PayoutInvoice();
+            $invoice->event_id = $event->id;
+
+            // Invoice number is auto generated (e.g. INV-2026-0001)
+            $invoiceNo = PayoutInvoice::generateInvoiceNo();
+
+            $invoice->host_id = $event->host_member_id;
+            $invoice->invoice_no = $invoiceNo;
+            $invoice->invoice_date = now()->toDateString();
+            $invoice->amount = $amount;
+            $invoice->currency = $event->admission_currency ?: '£';
+            $invoice->approval_status = PayoutInvoice::APPROVAL_PENDING;
+            $invoice->save();
+
+            // Keep the event row in sync (events.payout_invoice_status)
+            $event->payout_invoice_status = PayoutInvoice::APPROVAL_APPROVED;
+            $event->updated_by = optional(Auth::guard('admin')->user())->id;
+            $event->save();
+
+            return response([
+                'msg' => 'Invoice '.$invoice->invoice_no.' saved.',
+                'invoice_no' => $invoice->invoice_no,
+                'invoice_date' => optional($invoice->invoice_date)->format('d M Y'),
+                'amount' => number_format((float) $invoice->amount, 2, '.', ''),
+                'currency' => $invoice->currency,
+                'approval_status' => $invoice->approval_status,
+                'payout_invoice_status' => $event->payout_invoice_status,
             ]);
 
         }

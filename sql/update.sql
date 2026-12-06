@@ -376,7 +376,7 @@ CREATE TABLE `events` (
 	PRIMARY KEY (`id`) USING BTREE
 )
 COLLATE='utf32_general_ci'
-ENGINE=InnoDB 
+ENGINE=InnoDB
 ;
 
 
@@ -403,10 +403,10 @@ CREATE TABLE `event_audience_countries` (
 	CONSTRAINT `event_audience_countries_ibfk_1` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE
 )
 COLLATE='utf32_general_ci'
-ENGINE=InnoDB 
+ENGINE=InnoDB
 ;
 
- 
+
 
 CREATE TABLE `event_languages` (
 	`id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -490,7 +490,7 @@ CREATE TABLE `event_speakers` (
 )
 COLLATE='utf32_general_ci'
 ENGINE=InnoDB
-; 
+;
 
 
 ALTER TABLE `events`
@@ -523,7 +523,7 @@ CREATE TABLE `companies` (
 	PRIMARY KEY (`id`) USING BTREE
 )
 COLLATE='utf32_general_ci'
-ENGINE=InnoDB 
+ENGINE=InnoDB
 ;
 
 
@@ -578,13 +578,13 @@ CREATE TABLE `community_group_members` (
 	PRIMARY KEY (`id`) USING BTREE
 )
 COLLATE='utf32_general_ci'
-ENGINE=InnoDB 
+ENGINE=InnoDB
 ;
 
 ALTER TABLE `events`
 	ADD COLUMN `session_status` TINYINT(3) NULL DEFAULT '1' AFTER `host_status`; // 1 = Active; 2 = Completed; 3 = Cancelled
 
- 
+
 ALTER TABLE events
 ADD COLUMN earnings_accepted TINYINT(1) NOT NULL DEFAULT 0
 AFTER session_status;
@@ -726,3 +726,8 @@ CREATE TABLE IF NOT EXISTS `community_member_removal_logs` (
 
 ALTER TABLE `seat_reservation_memberships`
   ADD COLUMN `refund_reason` TEXT NULL AFTER `attendance_status`;
+
+
+  ALTER TABLE `events`
+  ADD COLUMN `payout_invoice_status` VARCHAR(20) NOT NULL DEFAULT 'pending',
+  ADD INDEX `events_payout_invoice_status_index` (`payout_invoice_status`);

@@ -13,6 +13,23 @@
         align-items: flex-start;
         gap: 14px;
     }
+    .invoice-filter-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .4px;
+        text-transform: uppercase;
+        color: var(--primary);
+        background: var(--primary-soft);
+        border-radius: 999px;
+        padding: 3px 10px;
+        text-decoration: none;
+    }
+    .invoice-filter-chip:hover {
+        color: var(--primary-light);
+    }
     .summary-icon {
         width: 40px;
         height: 40px;
@@ -708,7 +725,7 @@
             padding:0 !important;
         }
     }
-    
+
 
 </style>
 @endpush
@@ -719,14 +736,31 @@
         <div class="sec-label">
             Summary
         </div>
+        @php
+            $savedInvoices = $payoutInvoices ?? collect();
+            $savedInvoiceCount = $savedInvoices->count();
+            $savedInvoiceTotal = (float) $savedInvoices->sum('amount');
+
+            // Tab counts and summary totals are derived from the loaded invoices.
+            $paidInvoices = $savedInvoices->filter(function ($invoice) {
+                return strtolower(trim((string) $invoice->approval_status)) === \App\Models\PayoutInvoice::APPROVAL_PAID;
+            });
+            $pendingInvoices = $savedInvoices->reject(function ($invoice) {
+                return strtolower(trim((string) $invoice->approval_status)) === \App\Models\PayoutInvoice::APPROVAL_PAID;
+            });
+            $paidInvoiceCount = $paidInvoices->count();
+            $pendingInvoiceCount = $pendingInvoices->count();
+            $paidInvoiceTotal = (float) $paidInvoices->sum('amount');
+            $pendingInvoiceTotal = (float) $pendingInvoices->sum('amount');
+        @endphp
         <div class="row mb-4">
             <div class="col-lg-3 col-md-6">
                 <div class="summary-card">
                     <div class="summary-icon"><i class="fi fi-rr-file-invoice-dollar d-flex"></i></div>
                     <div>
-                        <div class="summary-count">42</div>
+                        <div class="summary-count" id="summaryTotalCount">{{ $savedInvoiceCount }}</div>
                         <div class="summary-title">Total Invoices</div>
-                        <div class="summary-meta">This financial year</div>
+                        <div class="summary-meta">Saved host payout invoices</div>
                     </div>
                 </div>
             </div>
@@ -734,9 +768,9 @@
                 <div class="summary-card">
                     <div class="summary-icon"><i class="fi fi-rr-check d-flex"></i></div>
                     <div>
-                        <div class="summary-count">£34,820</div>
+                        <div class="summary-count" id="summaryPaidAmount">£{{ number_format($paidInvoiceTotal, 2) }}</div>
                         <div class="summary-title">Total Collected</div>
-                        <div class="summary-meta">39 invoices paid</div>
+                        <div class="summary-meta"><span id="summaryPaidMeta">{{ $paidInvoiceCount }} {{ \Illuminate\Support\Str::plural('invoice', $paidInvoiceCount) }} paid</span></div>
                     </div>
                 </div>
             </div>
@@ -744,9 +778,9 @@
                 <div class="summary-card">
                     <div class="summary-icon"><i class="fi fi-rr-clock d-flex"></i></div>
                     <div>
-                        <div class="summary-count">£3,240</div>
+                        <div class="summary-count" id="summaryPendingAmount">£{{ number_format($pendingInvoiceTotal, 2) }}</div>
                         <div class="summary-title">Awaiting Payment</div>
-                        <div class="summary-meta summary-meta-up">Avg. 8 days old</div>
+                        <div class="summary-meta summary-meta-up"><span id="summaryPendingMeta">{{ $pendingInvoiceCount }} {{ \Illuminate\Support\Str::plural('invoice', $pendingInvoiceCount) }} pending</span></div>
                     </div>
                 </div>
             </div>
@@ -754,9 +788,9 @@
                 <div class="summary-card">
                     <div class="summary-icon"><i class="fi fi-rr-triangle-warning d-flex"></i></div>
                     <div>
-                        <div class="summary-count">£1,890</div>
+                        <div class="summary-count">£0.00</div>
                         <div class="summary-title">Overdue</div>
-                        <div class="summary-meta summary-meta-up">3 invoices past due</div>
+                        <div class="summary-meta">0 invoices past due</div>
                     </div>
                 </div>
             </div>
@@ -766,12 +800,10 @@
             <div class="col-md-8">
                 <div class="controls-bar">
                     <div class="tab-group" id="tabGroup">
-                        <button class="tab-btn inv-tab active" onclick="filterTab('all',this)">All <span class="count">47</span></button>
-                        <button class="tab-btn inv-tab" onclick="filterTab('paid',this)">Paid <span class="count">39</span></button>
-                        <button class="tab-btn inv-tab" onclick="filterTab('pending',this)">Pending <span class="count">5</span></button>
-                        <button class="tab-btn inv-tab" onclick="filterTab('overdue',this)">Overdue <span class="count">3</span></button>
-                        <button class="tab-btn inv-tab" onclick="filterTab('draft',this)">Draft <span class="count">2</span></button>
-                        <button class="tab-btn inv-tab" onclick="filterTab('void',this)">Void <span class="count">1</span></button>
+                        <button class="tab-btn inv-tab active" data-status="all" onclick="filterTab('all',this)">All <span class="count">{{ $savedInvoiceCount }}</span></button>
+                        <button class="tab-btn inv-tab" data-status="paid" onclick="filterTab('paid',this)">Paid <span class="count">{{ $paidInvoiceCount }}</span></button>
+                        <button class="tab-btn inv-tab" data-status="pending" onclick="filterTab('pending',this)">Pending <span class="count">{{ $pendingInvoiceCount }}</span></button>
+                         
                     </div>
                     <div class="search-wrap">
                         <i class="fi fi-rr-search"></i>
@@ -780,7 +812,14 @@
                 </div>
                 <div class="data-card">
                     <div class="card-header card-header-events">
-                        <div class="sec-label">All Invoices</div>
+                        <div class="sec-label">
+                            All Invoices
+                            @if(!empty($filterEventId))
+                                <a href="{{ route('admin-cafe-invoices') }}" class="invoice-filter-chip ms-2">
+                                    <i class="fi fi-rr-filter"></i> Event #{{ (int) $filterEventId }} — show all
+                                </a>
+                            @endif
+                        </div>
                         <div class="card-header-right">
                             <div class="table-toolbar">
                                 <select class="t-filter-sel" onchange="filterType(this.value)">
@@ -816,7 +855,7 @@
                         </button>
                         <button class="bulk-clear" onclick="clearBulk()">Clear selection <i class="fi fi-rr-cross"></i></button>
                     </div>
-        
+
                     <div class="table-card">
                         <div class="table-responsive">
                             <table class="table mb-0" id="invoiceListTable">
@@ -832,389 +871,88 @@
                                     </tr>
                                 </thead>
                                 <tbody id="invoiceList">
-                                    <tr class="inv-row" data-status="overdue" data-id="INV-2026-031" onclick="previewInvoice('INV-2026-031',this)">
-                                        <td class="text-center">
-                                            <div class="pq-check" onclick="event.stopPropagation();toggleCheck('INV-2026-031',this)" id="chk-INV-2026-031">✓</div>
-                                        </td>
-                                        <td class="text-center">
-                                            INV-2026-031
-                                        </td>
-                                        <td>
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Dr. Layla Mostafa → Research Café</a>
-                                            <div class="light-text mt-0">QRM Cohort 3 · Gross £1,540 − 30% fee · Net payout</div>
-                                        </td>
-                                        <td class="text-center">
-                                            5 Mar 2026
-                                        </td>
-                                        <td class="text-end">
-                                            <div class="amount-gen-bold">£1,078.00</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="gen-badge red">Overdue</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="Print">
-                                                    <i class="fi fi-rr-print"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Process">
-                                                    <i class="fi fi-rr-money-bill-wave"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Void">
-                                                    <i class="fi fi-rr-ban"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="inv-row" data-status="overdue" data-id="INV-2026-024" onclick="previewInvoice('INV-2026-024',this)">
-                                        <td class="text-center">
-                                            <div class="pq-check" onclick="event.stopPropagation();toggleCheck('INV-2026-024',this)" id="chk-INV-2026-024">✓</div>
-                                        </td>
-                                        <td class="text-center">
-                                            INV-2026-024
-                                        </td>
-                                        <td>
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Prof. James Osei → Research Café</a>
-                                            <div class="light-text mt-0">Publishing in High-Impact Journals · Gross £1,260 − 30% fee</div>
-                                        </td>
-                                        <td class="text-center">
-                                            18 Mar 2026
-                                        </td>
-                                        <td class="text-end">
-                                            <div class="amount-gen-bold">£882.00</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="gen-badge red">Overdue</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="Print">
-                                                    <i class="fi fi-rr-print"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Process">
-                                                    <i class="fi fi-rr-money-bill-wave"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Void">
-                                                    <i class="fi fi-rr-ban"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="inv-row" data-status="overdue" data-id="INV-2026-019" onclick="previewInvoice('INV-2026-019',this)">
-                                        <td class="text-center">
-                                            <div class="pq-check" onclick="event.stopPropagation();toggleCheck('INV-2026-019',this)" id="chk-INV-2026-019">✓</div>
-                                        </td>
-                                        <td class="text-center">
-                                            INV-2026-024
-                                        </td>
-                                        <td>
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Nadia Rahman → Research Café</a>
-                                            <div class="light-text mt-0">Academic Writing Fundamentals — Member session fee</div>
-                                        </td>
-                                        <td class="text-center">
-                                            15 Feb 2026
-                                        </td>
-                                        <td class="text-end">
-                                            <div class="amount-gen-bold">£45.00</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="gen-badge red">Overdue</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="Print">
-                                                    <i class="fi fi-rr-print"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Process">
-                                                    <i class="fi fi-rr-money-bill-wave"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Void">
-                                                    <i class="fi fi-rr-ban"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="inv-row" data-status="pending" data-id="INV-2026-038" onclick="previewInvoice('INV-2026-038',this)">
-                                        <td class="text-center">
-                                            <div class="pq-check" onclick="event.stopPropagation();toggleCheck('INV-2026-038',this)" id="chk-INV-2026-038">✓</div>
-                                        </td>
-                                        <td class="text-center">
-                                            INV-2026-019
-                                        </td>
-                                        <td>
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Dr. Tanvir Ahmed → Research Café</a>
-                                            <div class="light-text mt-0">3rd Research Café Session · Gross £252 − 30% fee · Net payout</div>
-                                        </td>
-                                        <td class="text-center">
-                                            10 Mar 2026
-                                        </td>
-                                        <td class="text-end">
-                                            <div class="amount-gen-bold">£176.40</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="gen-badge orange">Pending</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="Print">
-                                                    <i class="fi fi-rr-print"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Process">
-                                                    <i class="fi fi-rr-money-bill-wave"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Void">
-                                                    <i class="fi fi-rr-ban"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="inv-row" data-status="pending" data-id="INV-2026-041" onclick="previewInvoice('INV-2026-041',this)">
-                                        <td class="text-center">
-                                            <div class="pq-check" onclick="event.stopPropagation();toggleCheck('INV-2026-041',this)" id="chk-INV-2026-041">✓</div>
-                                        </td>
-                                        <td class="text-center">
-                                            INV-2026-038
-                                        </td>
-                                        <td>
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Nour Al-Hassan → Research Café</a>
-                                            <div class="light-text mt-0">Academic CV Workshop · Gross £330 − 30% fee · Net payout</div>
-                                        </td>
-                                        <td class="text-center">
-                                            20 Mar 2026
-                                        </td>
-                                        <td class="text-end">
-                                            <div class="amount-gen-bold">£231.00</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="gen-badge orange">Pending</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="Print">
-                                                    <i class="fi fi-rr-print"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Process">
-                                                    <i class="fi fi-rr-money-bill-wave"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Void">
-                                                    <i class="fi fi-rr-ban"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="inv-row" data-status="pending" data-id="INV-2026-043" onclick="previewInvoice('INV-2026-043',this)">
-                                        <td class="text-center">
-                                            <div class="pq-check" onclick="event.stopPropagation();toggleCheck('INV-2026-043',this)" id="chk-INV-2026-043">✓</div>
-                                        </td>
-                                        <td class="text-center">
-                                            INV-2026-041
-                                        </td>
-                                        <td>
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Sofia Reyes → Research Café</a>
-                                            <div class="light-text mt-0">Grant Writing Bootcamp · Gross £560 − 30% fee · Net payout</div>
-                                        </td>
-                                        <td class="text-center">
-                                            22 Mar 2026
-                                        </td>
-                                        <td class="text-end">
-                                            <div class="amount-gen-bold">£392.00</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="gen-badge orange">Pending</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="Print">
-                                                    <i class="fi fi-rr-print"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Process">
-                                                    <i class="fi fi-rr-money-bill-wave"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Void">
-                                                    <i class="fi fi-rr-ban"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="inv-row" data-status="paid" data-id="INV-2026-036" onclick="previewInvoice('INV-2026-036',this)">
-                                        <td class="text-center">
-                                            <div class="pq-check" onclick="event.stopPropagation();toggleCheck('INV-2026-036',this)" id="chk-INV-2026-036">✓</div>
-                                        </td>
-                                        <td class="text-center">
-                                            INV-2026-043
-                                        </td>
-                                        <td>
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Dr. Tanvir Ahmed → Research Café</a>
-                                            <div class="light-text mt-0">Academic Writing Fundamentals · Gross £540 − 30% fee</div>
-                                        </td>
-                                        <td class="text-center">
-                                            15 Feb 2026
-                                        </td>
-                                        <td class="text-end">
-                                            <div class="amount-gen-bold">£378.00</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="gen-badge green">Paid</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="Print">
-                                                    <i class="fi fi-rr-print"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Process">
-                                                    <i class="fi fi-rr-money-bill-wave"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Void">
-                                                    <i class="fi fi-rr-ban"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="inv-row" data-status="paid" data-id="INV-2026-027" onclick="previewInvoice('INV-2026-027',this)">
-                                        <td class="text-center">
-                                            <div class="pq-check" onclick="event.stopPropagation();toggleCheck('INV-2026-027',this)" id="chk-INV-2026-027">✓</div>
-                                        </td>
-                                        <td class="text-center">
-                                            INV-2026-036
-                                        </td>
-                                        <td>
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Dr. Amina Sow → Research Café</a>
-                                            <div class="light-text mt-0">Data Visualisation Workshop · Gross £440 − 30% fee</div>
-                                        </td>
-                                        <td class="text-center">
-                                            22 Mar 2026
-                                        </td>
-                                        <td class="text-end">
-                                            <div class="amount-gen-bold">£308.00</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="gen-badge green">Paid</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="Print">
-                                                    <i class="fi fi-rr-print"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Process">
-                                                    <i class="fi fi-rr-money-bill-wave"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Void">
-                                                    <i class="fi fi-rr-ban"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="inv-row" data-status="paid" data-id="INV-2026-021" onclick="previewInvoice('INV-2026-021',this)">
-                                        <td class="text-center">
-                                            <div class="pq-check" onclick="event.stopPropagation();toggleCheck('INV-2026-021',this)" id="chk-INV-2026-021">✓</div>
-                                        </td>
-                                        <td class="text-center">
-                                            INV-2026-027
-                                        </td>
-                                        <td>
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Dr. Layla Mostafa → Research Café</a>
-                                            <div class="light-text mt-0">QRM Cohort 2 · Gross £1,400 − 30% fee</div>
-                                        </td>
-                                        <td class="text-center">
-                                            5 Mar 2026
-                                        </td>
-                                        <td class="text-end">
-                                            <div class="amount-gen-bold">£980.00</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="gen-badge green">Paid</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="Print">
-                                                    <i class="fi fi-rr-print"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Process">
-                                                    <i class="fi fi-rr-money-bill-wave"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Void">
-                                                    <i class="fi fi-rr-ban"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="inv-row" data-status="draft" data-id="INV-2026-046" onclick="previewInvoice('INV-2026-046',this)">
-                                        <td class="text-center">
-                                            <div class="pq-check" onclick="event.stopPropagation();toggleCheck('INV-2026-046',this)" id="chk-INV-2026-046">✓</div>
-                                        </td>
-                                        <td class="text-center">
-                                            INV-2026-021
-                                        </td>
-                                        <td>
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Sofia Reyes → Research Café</a>
-                                            <div class="light-text mt-0">Draft — Upcoming membership invoice</div>
-                                        </td>
-                                        <td class="text-center">
-                                            Draft
-                                        </td>
-                                        <td class="text-end">
-                                            <div class="amount-gen-bold">£120.00</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="gen-badge">Draft</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="Print">
-                                                    <i class="fi fi-rr-print"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Process">
-                                                    <i class="fi fi-rr-money-bill-wave"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Void">
-                                                    <i class="fi fi-rr-ban"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="inv-row void" data-status="void" data-id="INV-2026-012" onclick="previewInvoice('INV-2026-012',this)">
-                                        <td class="text-center">
-                                            <div class="pq-check" onclick="event.stopPropagation();" id="chk-INV-2026-012">✓</div>
-                                        </td>
-                                        <td class="text-center">
-                                            INV-2026-046
-                                        </td>
-                                        <td>
-                                            <a href="javascript:void()" class="theme-bold hov_clr">Omar Faruk → Research Café</a>
-                                            <div class="light-text mt-0">1st Research Café Session — Voided (duplicate)</div>
-                                        </td>
-                                        <td class="text-center">
-                                            10 Jan 2026
-                                        </td>
-                                        <td class="text-end">
-                                            <div class="amount-gen-bold">£21.00</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="gen-badge red">Void</div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
-                                                <a href="javascript:void()" class="act-btn" title="Print">
-                                                    <i class="fi fi-rr-print"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Process">
-                                                    <i class="fi fi-rr-money-bill-wave"></i>
-                                                </a>
-                                                <a href="javascript:void()" class="act-btn" title="Void">
-                                                    <i class="fi fi-rr-ban"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
+                                    @forelse($savedInvoices as $invoice)
+                                        @php
+                                            $invoiceHost = $invoice->host;
+                                            $invoiceApprovalStatus = strtolower(trim((string) ($invoice->approval_status ?? \App\Models\PayoutInvoice::APPROVAL_PENDING)));
+                                            if (! in_array($invoiceApprovalStatus, \App\Models\PayoutInvoice::approvalStatuses(), true)) {
+                                                $invoiceApprovalStatus = \App\Models\PayoutInvoice::APPROVAL_PENDING;
+                                            }
+                                            $invoiceStatusLabels = [
+                                                \App\Models\PayoutInvoice::APPROVAL_PENDING => 'Pending',
+                                                \App\Models\PayoutInvoice::APPROVAL_PAID => 'Paid',
+                                            ];
+                                            $invoiceHostName = $invoiceHost
+                                                ? trim(($invoiceHost->first_name ?? '') . ' ' . ($invoiceHost->last_name ?? ''))
+                                                : 'Host #' . $invoice->host_id;
+                                            $invoiceTitle = $invoice->event->title ?? 'Session';
+                                            $invoiceRefNo = $invoice->event->generate_code ?? '';
+                                            $invoiceCurrency = $invoice->currency ?: '£';
+                                            $invoiceDateLabel = $invoice->invoice_date ? $invoice->invoice_date->format('d M Y') : '—';
+                                        @endphp
+                                        <tr class="inv-row"
+                                            data-status="{{ $invoiceApprovalStatus }}"
+                                            data-id="{{ $invoice->invoice_no }}"
+                                            data-host="{{ $invoiceHostName }}"
+                                            data-session="{{ $invoiceTitle }}"
+                                            data-amount="{{ number_format((float) $invoice->amount, 2, '.', '') }}"
+                                            data-currency="{{ $invoiceCurrency }}"
+                                            data-date="{{ $invoiceDateLabel }}"
+                                            data-event-id="{{ $invoice->event_id }}"
+                                            data-host-id="{{ $invoice->host_id }}"
+                                            onclick="previewInvoice(@json($invoice->invoice_no), this)">
+                                            <td class="text-center">
+                                                <div class="pq-check" onclick="event.stopPropagation();toggleCheck(@json($invoice->invoice_no), this)" id="chk-{{ $invoice->id }}">✓</div>
+                                            </td>
+                                            <td class="text-center">
+                                                {{ $invoice->invoice_no }}
+                                            </td>
+                                            <td>
+                                                <a href="javascript:void()" class="theme-bold hov_clr">{{ $invoiceHostName }} → {{ $invoiceRefNo }}</a>
+                                                <div class="light-text mt-0">{{ $invoiceTitle }}</div>
+                                            </td>
+                                            <td class="text-center">
+                                                {{ $invoiceDateLabel }}
+                                            </td>
+                                            <td class="text-end">
+                                                <div class="amount-gen-bold">{{ $invoiceCurrency }}{{ number_format((float) $invoice->amount, 2) }}</div>
+                                            </td>
+                                            <td class="text-center">
+                                                {{-- <div class="gen-badge orange">Pending</div> --}}
+                                                <select class="form-control invoice-approval-status" onclick="event.stopPropagation()"
+                                                    data-invoice-id="{{ $invoice->id }}"
+                                                    data-event-id="{{ $invoice->event_id }}">
+                                                    @foreach($invoiceStatusLabels as $statusValue => $statusLabel)
+                                                        <option value="{{ $statusValue }}" @selected($invoiceApprovalStatus === $statusValue)>{{ $statusLabel }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="d-inline-flex gap-1">
+
+                                                    <a href="javascript:void()" class="act-btn danger" title="Delete"
+                                                        data-invoice-id="{{ $invoice->id }}"
+                                                        data-invoice-no="{{ $invoice->invoice_no }}"
+                                                        onclick="event.stopPropagation(); deleteInvoice(this);">
+                                                        <i class="fi fi-rr-trash"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="7" class="text-center py-4">No invoices yet. Approve a payout, then create an invoice.</td>
+                                        </tr>
+                                    @endforelse
                                 </tbody>
                             </table>
                             <div class="pagination-bar">
                                 <span class="pagination-info">
-                                    <span>Showing <strong>11</strong> of <strong>47</strong> invoices</span>
+                                    <span>Showing <strong>{{ $savedInvoiceCount }}</strong> of <strong>{{ $savedInvoiceCount }}</strong> invoices</span>
                                 </span>
-        
+
                                 <div class="pagination-controls">
-                                    
+
                                 </div>
                             </div>
                         </div>
@@ -1420,6 +1158,13 @@ function previewInvoice(id, rowEl) {
     // Update main action button based on status
     const mainBtn = document.getElementById('prevMainBtn');
     if (!data) {
+        if (rowEl && rowEl.dataset.amount) {
+            doc.innerHTML = buildSavedInvoicePreview(rowEl);
+            mainBtn.className = 'btn-edit';
+            mainBtn.innerHTML = '<i class="fi fi-rr-check fs-10"></i> Saved';
+            mainBtn.onclick = function () { showToast('This invoice is already saved.', 'success'); };
+            return;
+        }
         doc.innerHTML = buildGenericPreview(id);
         return;
     }
@@ -1535,6 +1280,54 @@ function buildPreviewHTML(d) {
         </div>`;
 }
 
+function escapeInvoiceText(value) {
+    return String(value ?? '').replace(/[&<>"']/g, function (char) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char];
+    });
+}
+
+function buildSavedInvoicePreview(row) {
+    const host = escapeInvoiceText(row.dataset.host || 'Host');
+    const session = escapeInvoiceText(row.dataset.session || 'Session');
+    const ref = escapeInvoiceText(row.dataset.id || '');
+    const date = escapeInvoiceText(row.dataset.date || '—');
+    const currency = escapeInvoiceText(row.dataset.currency || '£');
+    const amount = Number(row.dataset.amount || 0).toFixed(2);
+    const eventId = escapeInvoiceText(row.dataset.eventId || '');
+    const hostId = escapeInvoiceText(row.dataset.hostId || '');
+    const status = escapeInvoiceText(row.dataset.status || 'pending');
+    const initials = host.split(' ').map(function (word) { return word[0] || ''; }).slice(0, 2).join('');
+
+    return `
+        <div class="inv-doc-header">
+            <div class="inv-doc-logo">
+                <div class="inv-doc-logo-mark logo-mark-gold fs-12">${escapeInvoiceText(initials)}</div>
+                <div>
+                    <div class="inv-doc-brand">${host}</div>
+                    <div class="inv-doc-brand-sub">Host #${hostId} · Session Host</div>
+                </div>
+            </div>
+            <div class="inv-doc-meta">
+                <div class="inv-doc-title">Invoice</div>
+                <div class="inv-doc-ref">${ref}</div>
+                <div class="inv-doc-status-wrap"><span class="status-pill ${status}">${status}</span></div>
+            </div>
+        </div>
+        <div class="inv-doc-dates">
+            <div class="inv-date-chip"><div class="inv-date-chip-label">Invoice Date</div><div class="inv-date-chip-val">${date}</div></div>
+            <div class="inv-date-chip"><div class="inv-date-chip-label">Event ID</div><div class="inv-date-chip-val">${eventId}</div></div>
+            <div class="inv-date-chip"><div class="inv-date-chip-label">Session</div><div class="inv-date-chip-val fs-11">${session}</div></div>
+        </div>
+        <div class="flex-end">
+            <div class="inv-totals">
+                <div class="inv-total-final">
+                    <span class="lbl">Amount</span>
+                    <span class="val txt-success">${currency}${amount}</span>
+                </div>
+            </div>
+        </div>`;
+}
+
 function buildGenericPreview(id) {
     return `<div class="preview-fallback">
         <div class="preview-fallback-icon"><i class="fi fi-rr-file-invoice"></i></div>
@@ -1554,19 +1347,117 @@ function openPrintOverlay(id) {
 function closePrintOverlay() { document.getElementById('printOverlay').classList.remove('open'); }
 
 // ═══ FILTER / SEARCH ═══
-function filterTab(status, btn) {
-    document.querySelectorAll('.inv-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.inv-row').forEach(r => {
-        r.style.display = (status === 'all' || r.dataset.status === status) ? '' : 'none';
-    });
+function invoiceRows() {
+    return Array.from(document.querySelectorAll('#invoiceList .inv-row'));
 }
 
-function searchInvoices(q) {
-    q = q.toLowerCase();
-    document.querySelectorAll('.inv-row').forEach(r => {
-        r.style.display = (!q || r.textContent.toLowerCase().includes(q)) ? '' : 'none';
+function refreshInvoiceStats() {
+    const rows = invoiceRows();
+    const counts = { all: rows.length, paid: 0, pending: 0 };
+    const amounts = { paid: 0, pending: 0 };
+
+    rows.forEach(function (row) {
+        const isPaid = row.dataset.status === 'paid';
+        const key = isPaid ? 'paid' : 'pending';
+        counts[key]++;
+        amounts[key] += parseFloat(row.dataset.amount || '0') || 0;
     });
+
+    document.querySelectorAll('.inv-tab[data-status]').forEach(function (tab) {
+        const count = tab.querySelector('.count');
+        if (count) count.textContent = counts[tab.dataset.status] || 0;
+    });
+
+    const totalCount = document.getElementById('summaryTotalCount');
+    if (totalCount) totalCount.textContent = counts.all;
+
+    const paidAmount = document.getElementById('summaryPaidAmount');
+    if (paidAmount) paidAmount.textContent = '£' + amounts.paid.toFixed(2);
+
+    const paidMeta = document.getElementById('summaryPaidMeta');
+    if (paidMeta) paidMeta.textContent = counts.paid + (counts.paid === 1 ? ' invoice paid' : ' invoices paid');
+
+    const pendingAmount = document.getElementById('summaryPendingAmount');
+    if (pendingAmount) pendingAmount.textContent = '£' + amounts.pending.toFixed(2);
+
+    const pendingMeta = document.getElementById('summaryPendingMeta');
+    if (pendingMeta) pendingMeta.textContent = counts.pending + (counts.pending === 1 ? ' invoice pending' : ' invoices pending');
+}
+
+function currentInvoiceSearch() {
+    const input = document.getElementById('listSearch');
+    return input ? input.value.trim() : '';
+}
+
+// Single source of truth for row visibility: active tab + search query.
+function applyInvoiceFilters() {
+    const rawQuery = currentInvoiceSearch();
+    const query = rawQuery.toLowerCase();
+    const activeTab = document.querySelector('.inv-tab.active');
+    const status = activeTab ? (activeTab.dataset.status || 'all') : 'all';
+    const rows = invoiceRows();
+    let visible = 0;
+
+    rows.forEach(function (row) {
+        const matchesTab = status === 'all' || row.dataset.status === status;
+        // Search the invoice fields only - select option text must not match.
+        const haystack = [
+            row.dataset.host || '',
+            row.dataset.session || '',
+            row.dataset.id || '',
+            row.dataset.date || '',
+            row.dataset.amount || '',
+            row.dataset.status || '',
+        ].join(' ').toLowerCase();
+        const matchesQuery = !query || haystack.indexOf(query) !== -1;
+        const show = matchesTab && matchesQuery;
+
+        row.style.display = show ? '' : 'none';
+        if (show) visible++;
+    });
+
+    const info = document.querySelector('.pagination-info');
+    if (info) {
+        info.innerHTML = 'Showing <strong>' + visible + '</strong> of <strong>' + rows.length + '</strong> invoices';
+    }
+
+    const list = document.getElementById('invoiceList');
+    let emptyRow = document.getElementById('invoiceTabEmpty');
+
+    if (list && rows.length && visible === 0) {
+        if (!emptyRow) {
+            emptyRow = document.createElement('tr');
+            emptyRow.id = 'invoiceTabEmpty';
+            emptyRow.innerHTML = '<td colspan="7" class="text-center py-4"></td>';
+            list.appendChild(emptyRow);
+        }
+        emptyRow.firstElementChild.textContent = query
+            ? 'No invoices match "' + rawQuery + '".'
+            : 'No ' + (status === 'all' ? '' : status + ' ') + 'invoices found.';
+        emptyRow.style.display = '';
+    } else if (emptyRow) {
+        emptyRow.remove();
+    }
+
+    return visible;
+}
+
+function filterTab(status, btn) {
+    status = status || 'all';
+    const target = btn || document.querySelector('.inv-tab[data-status="' + status + '"]');
+
+    document.querySelectorAll('.inv-tab').forEach(b => b.classList.remove('active'));
+    if (target) target.classList.add('active');
+    applyInvoiceFilters();
+}
+
+function applyActiveInvoiceTab() {
+    const active = document.querySelector('.inv-tab.active');
+    filterTab(active ? (active.dataset.status || 'all') : 'all', active);
+}
+
+function searchInvoices() {
+    applyInvoiceFilters();
 }
 
 function filterType(type) { showToast('Filtering by ' + (type||'all') + '…'); }
@@ -1587,6 +1478,103 @@ function clearBulk() {
     bulkSelected.clear();
     document.getElementById('bulkBar').classList.add('hidden');
 }
+
+// ═══ APPROVAL STATUS ═══
+$(document).on('focus', '.invoice-approval-status', function () {
+    $(this).data('previous', $(this).val());
+});
+
+$(document).on('change', '.invoice-approval-status', function () {
+    const select = $(this);
+    const row = select.closest('tr');
+    const previous = select.data('previous') || 'pending';
+    const status = select.val();
+
+    select.prop('disabled', true);
+
+    $.post("{{ route('admin.ajax-post', ['name' => 'update_payout_invoice_approval_status']) }}", {
+        _token: "{{ csrf_token() }}",
+        invoice_id: select.data('invoice-id'),
+        approval_status: status
+    }).done(function (res) {
+        const savedStatus = res.approval_status || status;
+        row.attr('data-status', savedStatus);
+        select.data('previous', savedStatus).val(savedStatus).prop('disabled', false);
+        if (row.hasClass('active-preview')) {
+            $('#invoiceDoc .inv-doc-status-wrap').html('<span class="status-pill ' + savedStatus + '">' + savedStatus + '</span>');
+        }
+        refreshInvoiceStats();
+        applyActiveInvoiceTab();
+        pop_up_msg(res.msg);
+    }).fail(function (err) {
+        select.val(previous).prop('disabled', false);
+        pop_up_msg(err_msg(err), 'error');
+    });
+});
+
+// ═══ DELETE INVOICE ═══
+function deleteInvoice(el) {
+    const invoiceId = el.dataset.invoiceId;
+    const invoiceNo = el.dataset.invoiceNo || 'this invoice';
+    if (!invoiceId) return;
+
+    swal({
+        title: "Are you sure?",
+        text: "Invoice " + invoiceNo + " will be permanently deleted!",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonClass: "btn-danger",
+        cancelButtonClass: "btn-info",
+        confirmButtonText: "Yes, delete!",
+        cancelButtonText: "No, cancel!",
+    }, function (isConfirm) {
+        if (!isConfirm) return;
+
+        $.post("{{ route('admin.ajax-post', ['name' => 'delete_payout_invoice']) }}", {
+            _token: "{{ csrf_token() }}",
+            invoice_id: invoiceId
+        }).done(function (res) {
+            const row = el.closest('tr');
+            const wasPreviewed = row && row.classList.contains('active-preview');
+
+            if (row) row.remove();
+
+            if (wasPreviewed) {
+                currentInvId = null;
+                document.getElementById('previewTitle').textContent = 'Invoice Preview';
+                document.getElementById('prevMainBtn').className = 'btn-edit primary';
+                document.getElementById('prevMainBtn').innerHTML = '<i class="fi fi-rr-paper-plane fs-10"></i> Send';
+                document.getElementById('prevMainBtn').onclick = function () { showToast('Sending invoice…', 'success'); };
+                document.getElementById('invoiceDoc').classList.add('hidden');
+                document.getElementById('previewEmpty').classList.remove('hidden');
+            }
+
+            const list = document.getElementById('invoiceList');
+            if (list && !list.querySelector('.inv-row')) {
+                list.innerHTML = '<tr><td colspan="7" class="text-center py-4">No invoices yet. Approve a payout, then create an invoice.</td></tr>';
+            }
+
+            const tabEmpty = document.getElementById('invoiceTabEmpty');
+            if (tabEmpty) tabEmpty.remove();
+
+            refreshInvoiceStats();
+
+            if (list && list.querySelector('.inv-row')) {
+                applyActiveInvoiceTab();
+            } else {
+                const info = document.querySelector('.pagination-info');
+                if (info) info.innerHTML = 'Showing <strong>0</strong> of <strong>0</strong> invoices';
+            }
+
+            pop_up_msg(res.msg);
+        }).fail(function (err) {
+            pop_up_msg(err_msg(err), 'error');
+        });
+    });
+}
+
+// Initialise tab counts and summary from the rendered rows.
+refreshInvoiceStats();
 
 </script>
 @endpush

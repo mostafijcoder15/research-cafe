@@ -162,6 +162,24 @@
     .data-card .bulk-bar .bulk-clear:hover {
         color: #f57629;
     }
+    /* Invoice column */
+    .data-card .table-card .payout-invoice-link {
+        width: 30px;
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        background: var(--primary-soft);
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 14px;
+        transition: color .15s ease, background-color .15s ease;
+    }
+    .data-card .table-card .payout-invoice-link:hover {
+        color: var(--primary-light);
+        background: rgba(91, 91, 214, .16);
+    }
 
 
 </style>
@@ -331,5 +349,79 @@ function clearSelection() {
     selected.clear();
     updateBulkBar();
 }
+
+function escapePayoutText(value) {
+    return String(value ?? '').replace(/[&<>"']/g, function (char) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char];
+    });
+}
+
+function payoutInvoiceContentHtml(status, invoiceNo, invoiceUrl) {
+    if (invoiceNo && status === 'approved') {
+        if (!invoiceUrl) {
+            return '<span class="payout-invoice-link" title="' + escapePayoutText(invoiceNo) + '"><i class="fi fi-rr-file-invoice"></i></span>';
+        }
+        return '<a href="' + escapePayoutText(invoiceUrl) + '" class="payout-invoice-link" title="Open invoice ' + escapePayoutText(invoiceNo) + '">'
+            + '<i class="fi fi-rr-file-invoice"></i></a>';
+    }
+    if (status === 'approved') {
+        return '<button type="button" class="btn-rc-light-sm mt-1 me-2 create-payout-invoice">Create Invoice</button>';
+    }
+    return '<span class="light-text">—</span>';
+}
+
+$(document).on('focus', '.payout-approval-status', function () {
+    $(this).data('previous', $(this).val());
+});
+
+$(document).on('change', '.payout-approval-status', function () {
+    const select = $(this);
+    const row = select.closest('tr');
+    const action = row.find('.payout-invoice-action');
+    const previous = select.data('previous') || 'pending';
+    const status = select.val();
+
+    $.post("{{ route('admin.ajax-post', ['name' => 'update_payout_approval_status']) }}", {
+        _token: "{{ csrf_token() }}",
+        event_id: select.data('event-id'),
+        approval_status: status
+    }).done(function (res) {
+        const invoiceNo = res.invoice_no || action.data('invoice-no') || '';
+        action.data('status', res.approval_status);
+        action.attr('data-status', res.approval_status);
+        action.data('invoice-no', invoiceNo);
+        action.html(payoutInvoiceContentHtml(res.approval_status, invoiceNo, action.data('invoice-url')));
+        select.data('previous', res.approval_status);
+        pop_up_msg(res.msg);
+    }).fail(function (err) {
+        select.val(previous);
+        pop_up_msg(err_msg(err), 'error');
+    });
+});
+
+$(document).on('click', '.create-payout-invoice', function () {
+    const button = $(this);
+    const action = button.closest('.payout-invoice-action');
+    const eventId = action.data('event-id');
+
+    // Create the invoice directly from the approved session. The server derives
+    // the invoice date and amount from the same payout data shown in the table.
+    button.prop('disabled', true).text('Creating...');
+
+    $.post("{{ route('admin.ajax-post', ['name' => 'create_payout_invoice']) }}", {
+        _token: "{{ csrf_token() }}",
+        event_id: eventId
+    }).done(function (res) {
+        action.data('invoice-no', res.invoice_no);
+        action.attr('data-invoice-no', res.invoice_no);
+        const payoutStatus = res.payout_invoice_status || 'approved';
+        action.data('status', payoutStatus);
+        action.html(payoutInvoiceContentHtml(payoutStatus, res.invoice_no, action.data('invoice-url')));
+        pop_up_msg(res.msg);
+    }).fail(function (err) {
+        button.prop('disabled', false).text('Create Invoice');
+        pop_up_msg(err_msg(err), 'error');
+    });
+});
 </script>
 @endpush

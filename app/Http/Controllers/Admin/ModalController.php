@@ -3,13 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller; 
+use App\Http\Controllers\Controller;
 use App\Country;
-use App\Models\ReferUser; 
-use App\Models\ResearchCafe; 
-use App\Models\Event; 
+use App\Models\ReferUser;
+use App\Models\ResearchCafe;
+use App\Models\Event;
 use App\Models\HostManagement;
-use App\Models\SeatReservationMembership; 
+use App\Models\PayoutInvoice;
+use App\Models\SeatReservationMembership;
 use App\Models\CampusSuggestion;
 use App\Models\CommunityPost;
 use Hash;
@@ -32,11 +33,11 @@ class ModalController extends Controller{
         ];
 
         if($name=="community_approval"){
-            
+
         }elseif($name=="manage_user"){
-            
+
         }elseif($name=="event_create"){
-            
+
         }elseif($name=="cafe_booking_confirmation"){
 
         }elseif($name=="cafe_booking_entry_pass"){
@@ -48,6 +49,7 @@ class ModalController extends Controller{
             $event = Event::with(['hostMember.host_member'])
                 ->withCount('event_reg_members')
                 ->withSum('event_reg_members', 'host_fee')
+                ->withSum('event_reg_members', 'total_amount')
                 ->where('status', 1)
                 ->where('action_type', Event::ACTION_PUBLISH)
                 ->whereIn('create_type', ['event', 'course', 'workshop'])
@@ -60,7 +62,8 @@ class ModalController extends Controller{
                 ->count();
 
             $hostManagement = HostManagement::where('user_id', $event->host_member_id)->first();
-            $gross = (float) ($event->event_reg_members_sum_host_fee ?? 0);
+            $gross = (float) ($event->event_reg_members_sum_total_amount ?? 0);
+            $hostCredit = (float) ($event->event_reg_members_sum_host_fee ?? 0);
             $hostSharePercent = ($hostManagement && $hostManagement->host_share !== null && $hostManagement->host_share !== '')
                 ? (float) $hostManagement->host_share
                 : 0.0;
@@ -68,14 +71,24 @@ class ModalController extends Controller{
                 ? (float) $hostManagement->research_share
                 : 0.0;
 
+            $payoutInvoice = PayoutInvoice::where('event_id', $event->id)->first();
+
+            $approvalStatus = $event->payout_invoice_status ?: Event::PAYOUT_STATUS_PENDING;
+            if (! in_array($approvalStatus, Event::payoutStatuses(), true)) {
+                $approvalStatus = Event::PAYOUT_STATUS_PENDING;
+            }
+
             $data['event'] = $event;
             $data['host'] = $event->hostMember;
             $data['hostManagement'] = $hostManagement;
             $data['attendedCount'] = $attendedCount;
+            $data['approvalStatus'] = $approvalStatus;
+            $data['payoutInvoice'] = $payoutInvoice;
             $data['earnings'] = [
                 'currency' => $event->admission_currency ?: '£',
                 'gross' => $gross,
-                'commission' => $gross * ($researchSharePercent / 100),
+                'platform_fee' => $hostCredit,
+                'wallet_credit' => $gross - $hostCredit,
                 'host_share' => $hostSharePercent,
                 'commission_percent' => $researchSharePercent,
                 'host_share_percent' => $hostSharePercent,
@@ -108,7 +121,7 @@ class ModalController extends Controller{
 
         }elseif($name=="community_evant_details"){
 
-            $data['community_events'] = Event::find($req->id); 
+            $data['community_events'] = Event::find($req->id);
 
         }elseif($name=="member_workshop_bookings"){
             $memberId = (int) $req->id;
@@ -135,8 +148,8 @@ class ModalController extends Controller{
         //$user=Auth::user();*
         $carbon=new \Carbon\Carbon;
 
-        if($name=='host_member_approved2'){ 
-            
+        if($name=='host_member_approved2'){
+
         }
 
         return response(['msg'=>'No name argument found.'], 403);

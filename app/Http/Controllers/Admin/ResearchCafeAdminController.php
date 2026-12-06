@@ -24,6 +24,7 @@ use App\Models\CommunityAudience;
 use App\Models\CommunityPost;
 use App\Models\HostManagement;
 use App\Models\CampusSuggestion;
+use App\Models\PayoutInvoice;
 use Auth;
 use DB;
 use Carbon\Carbon;
@@ -1719,9 +1720,23 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.payouts');
     }
 
-    public function researchInvoices()
+    public function researchInvoices(Request $request)
     {
-        return view('research_cafe.cafe_admin.invoices');
+        $eventId = (int) $request->query('event_id', 0);
+
+        $payoutInvoices = PayoutInvoice::with(['event', 'host'])
+            ->whereNotNull('invoice_no')
+            ->when($eventId > 0, function ($query) use ($eventId) {
+                $query->where('event_id', $eventId);
+            })
+            ->orderByDesc('invoice_date')
+            ->orderByDesc('id')
+            ->get();
+
+        return view('research_cafe.cafe_admin.invoices', [
+            'payoutInvoices' => $payoutInvoices,
+            'filterEventId' => $eventId,
+        ]);
     }
 
 
