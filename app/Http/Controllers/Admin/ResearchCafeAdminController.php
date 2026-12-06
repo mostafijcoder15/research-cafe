@@ -1739,6 +1739,11 @@ class ResearchCafeAdminController extends Controller
         ]);
     }
 
+    public function researchInvoiceDetails(Request $request)
+    {
+        return view('research_cafe.cafe_admin.invoice_details');
+    }
+
 
     // public function cafeAdminLogout(Request $request)
     // {

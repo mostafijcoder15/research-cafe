@@ -797,7 +797,7 @@
         </div>
 
         <div class="row">
-            <div class="col-md-8">
+            <div class="col-md-12">
                 <div class="controls-bar">
                     <div class="tab-group" id="tabGroup">
                         <button class="tab-btn inv-tab active" data-status="all" onclick="filterTab('all',this)">All <span class="count">{{ $savedInvoiceCount }}</span></button>
@@ -929,7 +929,9 @@
                                             </td>
                                             <td class="text-center">
                                                 <div class="d-inline-flex gap-1">
-
+                                                    <a href="{{ url('admin/invoice-details') }}" class="act-btn" title="View Profile">
+                                                        <i class="fi fi-rr-eye"></i>
+                                                    </a>
                                                     <a href="javascript:void()" class="act-btn danger" title="Delete"
                                                         data-invoice-id="{{ $invoice->id }}"
                                                         data-invoice-no="{{ $invoice->invoice_no }}"
@@ -960,7 +962,7 @@
                 </div>
             </div>
             <!-- RIGHT: Preview Panel -->
-            <div class="col-lg-4 preview-panel" id="previewPanel">
+            <div class="col-lg-4 preview-panel d-none" id="previewPanel">
                 <div class="rc-card">
                     <div class="card-header-rc">
                         <div class="card-icon">
