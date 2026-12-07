@@ -23,7 +23,7 @@
         letter-spacing: normal;      
     }
     .btns{
-        min-height: 3.75rem;
+        /* min-height: 3.75rem; */
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
@@ -115,10 +115,11 @@
         align-items: flex-end;
     }
     .msg-card .messages .msg .body .meta {
-        margin-bottom: 5px;
+        margin-bottom: 8px;
         font-size: 12.5px;
         color: #75747e;
         font-weight: 300;
+        line-height: 1.25;
     }
     .msg-card .messages .msg .body .meta strong {
         font-size: 13.5px;
@@ -185,6 +186,17 @@
         top: 2px;
         position: relative;
         margin-left: 4px;
+    }
+
+    .link-row{
+        margin-top: 8px;
+    }
+    .link-row .col.card-info, .link-row .col-auto.text-end{
+        border-top: 1px dotted var(--border);
+        padding-top: 6px;
+    }
+    .link-row .big-date .date-box{
+        visibility: hidden;
     }
 
     /* ═══════════════════════════════════════
@@ -496,6 +508,39 @@
                         </div>
                         @endif
                     </div>
+                </div>
+                <div class="col-auto text-end">
+                    <div class="text-end mb-2">
+                        @if(!$isFree)
+                            <div class="amount-green-bold">
+                                <i class="fi fi-rr-check me-1"></i> 
+                                {{ getCurrencySymbol($booking->currency) }} {{$formattedAmount}}
+                            </div>
+                        @else
+                            <div class="amount-gold-bold">
+                                <i class="fi fi-rr-check me-1"></i> 
+                                Free
+                            </div> 
+                        @endif
+                        <div class="light-text mt-0">Admission fee</div>
+                    </div>
+                    <div class="btns">
+                        {{-- <button class="btn-rc btn-rc-primary d-block mb-2"><i class="fi fi-rr-video-camera me-2"></i>Join Now</button> --}}
+                        @if($isInPerson && !$eventEnded)
+                            <button class="btn-rc-light d-block open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass','id'=>$booking->event_id])}}" data-eye_brow="Booking Entry Pass" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }}"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
+                        @endif
+                        {{-- <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-diploma me-2"></i>Certificate</button> --}}
+                        @if(!$isFree && !empty($amount))
+                            <button class="btn-rc-light mt-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$booking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }}" data-eye_brow="Booking Confirmation">Confirmation</button>
+                        @endif
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3 align-items-start link-row">
+                <div class="col-auto big-date mt-0">
+                    <div class="date-box date-box-event"></div>
+                </div> 
+                <div class="col card-info mt-0">
                     @if($isOnline)
                         @if($eventEnded)
                             <div class="link-reveal locked">
@@ -537,33 +582,9 @@
                         </div>
                     @endif 
                 </div>
-                <div class="col-auto text-end">
-                    <div class="text-end mb-2">
-                        @if(!$isFree)
-                            <div class="amount-green-bold">
-                                <i class="fi fi-rr-check me-1"></i> 
-                                {{ getCurrencySymbol($booking->currency) }} {{$formattedAmount}}
-                            </div>
-                        @else
-                            <div class="amount-gold-bold">
-                                <i class="fi fi-rr-check me-1"></i> 
-                                Free
-                            </div> 
-                        @endif
-                        <div class="light-text mt-0">Admission fee</div>
-                    </div>
-                    <div class="btns">
-                        {{-- <button class="btn-rc btn-rc-primary d-block mb-2"><i class="fi fi-rr-video-camera me-2"></i>Join Now</button> --}}
-                        @if($isInPerson && !$eventEnded)
-                            <button class="btn-rc-light d-block open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass','id'=>$booking->event_id])}}" data-eye_brow="Booking Entry Pass" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }}"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
-                        @endif
-                        {{-- <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-diploma me-2"></i>Certificate</button> --}}
-                        @if(!$isFree && !empty($amount))
-                            <button class="btn-rc-light mt-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$booking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }}" data-eye_brow="Booking Confirmation">Confirmation</button>
-                        @endif
-                        <div class="toggle-msg mt-2">
-                            Contact Your Consultant <i class="fi fi-rr-angle-down"></i>
-                        </div>
+                <div class="col-auto text-end mt-0">
+                    <div class="toggle-msg">
+                        Contact Your Consultant <i class="fi fi-rr-angle-down"></i>
                     </div>
                 </div>
             </div>
@@ -584,7 +605,7 @@
                     <div class="msg left">
                         <div class="avatar">DS</div>
                         <div class="body">
-                            <div class="meta"><strong>Demo Student Account <span class="gen-badge ms-1">You</span></strong> 30 Sept, 14:00</div>
+                            <div class="meta"><strong>Demo Student Account <span class="gen-badge ms-1">You</span></strong> 30 Sept 2026, 11:00 AM</div>
                             <div class="bubble">Thanks for the session! Could you point me to a couple of readings on structuring a literature review?</div>
                         </div>
                     </div>
@@ -595,7 +616,7 @@
                         </div>
                         <div class="body">
                             <div class="meta">
-                                <strong>Dr. A. Rahman</strong> 1 Oct, 14:00
+                                <strong>Dr. A. Rahman</strong> 1 Oct 2026, 06:00 PM
                                 <span class="d-block">Consultant, Aston University, United Kingdom</span>
                             </div>
                             <div class="bubble">Happy to — start with Ridley's "The Literature Review" for structure.</div>

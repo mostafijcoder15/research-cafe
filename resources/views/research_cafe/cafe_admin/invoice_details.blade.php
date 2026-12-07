@@ -106,29 +106,6 @@
         margin-top: 2px;
      }
 
-    /* Dates */
-    .inv-dates { display: flex; gap: 10px; margin-bottom: 24px; }
-    .date-chip {
-        flex: 1;
-        background: #f6f5fb;
-        border-radius: 8px;
-        padding: 10px 14px;
-    }
-    .date-chip-label {
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        color: var(--text-muted);
-        margin-bottom: 6px;
-    }
-    .date-chip-val { 
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--text);
-     }
-    .date-chip-val.danger { color: #d4472a; }
-
     /* Items table */
     .items-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
     .items-table th {
@@ -239,7 +216,6 @@
     /* ── Responsive ── */
     @media (max-width: 640px) {
         .invoice-page { padding: 24px 18px; }
-        .inv-header, .inv-dates { flex-direction: column; }
         .inv-meta { text-align: left; }
         .inv-parties, .inv-footer { grid-template-columns: 1fr; }
         .inv-totals { width: 100%; }
@@ -327,36 +303,21 @@
                     <div class="party-label">Issued By (Host)</div>
                     <div class="party-name">Dr. Layla Mostafa</div>
                     <div class="party-detail">
-                        #HOST-0038<br>
-                        l.mostafa@researchu.ac.uk<br>
-                        Research University, London, UK
+                        #HOST-0038 <br>
+                        l.mostafa@researchu.ac.uk <br>
+                        Research University, London, UK <br>
+                        Issue Date: 5 Mar 2026 <br>
+                        Due Date: <span class=" text-danger">19 Mar 2026</span>
                     </div>
                 </div>
                 <div class="party-block">
                     <div class="party-label primary">Billed To (Platform)</div>
-                    <div class="party-name">Research Café Ltd</div>
+                    <div class="party-name">Research Admission</div>
                     <div class="party-detail">
-                        Company No. 12345678<br>
-                        finance@researchcafe.io<br>
-                        42 Knowledge Row, London EC1A 1BB<br>
-                        VAT: GB 123 456 789
+                        CAS Academy Ltd. <br>
+                        91 Gell Street, Sheffield S3 7QT <br>
+                        United Kingdom.
                     </div>
-                </div>
-            </div>
-
-            <!-- Dates -->
-            <div class="inv-dates">
-                <div class="date-chip">
-                    <div class="date-chip-label">Issue Date</div>
-                    <div class="date-chip-val">5 Mar 2026</div>
-                </div>
-                <div class="date-chip">
-                    <div class="date-chip-label">Due Date</div>
-                    <div class="date-chip-val text-danger">19 Mar 2026</div>
-                </div>
-                <div class="date-chip">
-                    <div class="date-chip-label">Session</div>
-                    <div class="date-chip-val">Qualitative Research Methods — Cohort 3</div>
                 </div>
             </div>
 
@@ -382,12 +343,12 @@
                     </tr>
                     <tr>
                         <td>
-                            <div class="item-name text-danger">Platform fee deduction (30%)</div>
-                            <div class="item-desc">Agreed commission retained by Research Café Ltd</div>
+                            <div class="item-name">Session hosting services</div>
+                            <div class="item-desc">Qualitative Research Methods — Cohort 3 · 20 attendees</div>
                         </td>
                         <td class="center">1</td>
-                        <td class="right text-danger">−30%</td>
-                        <td class="right"><span class="mono text-danger">− £462.00</span></td>
+                        <td class="right">£1,540.00</td>
+                        <td class="right"><span class="mono">£1,540.00</span></td>
                     </tr>
                 </tbody>
             </table>
@@ -410,13 +371,13 @@
 
             <!-- Footer -->
             <div class="inv-footer">
-                <div>
+                {{-- <div>
                     <div class="footer-label">Notes</div>
                     <div class="footer-text">
                         This invoice is overdue. Please process the net payout of £1,078.00 to the host's
                         registered bank account immediately. Reference this invoice number on all transfers.
                     </div>
-                </div>
+                </div> --}}
                 <div>
                     <div class="footer-label">Pay To (Host Bank Details)</div>
                     <div class="footer-text">
