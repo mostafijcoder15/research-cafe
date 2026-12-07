@@ -300,7 +300,7 @@
         border: 1px solid #e5e4f2;
         border-radius: .375rem;
         /* width: stretch; */
-        width: 10rem;
+        width: 13rem;
         font-weight: 600;
         cursor: pointer;
     }
@@ -559,8 +559,8 @@
 
     /* Wallet balance banner inside payment section */
     .wallet-pay-banner {
-        background: linear-gradient(135deg, #f8f6ff 0%, #eeeafc 100%);
-        border: 1.5px solid rgba(91, 91, 214, .22);
+        background: #ddd2db;
+        border: 1.5px solid rgb(208 206 208);
         border-radius: var(--radius-sm);
         padding: 16px 18px;
         margin-bottom: 16px;
@@ -604,18 +604,11 @@
         letter-spacing: -0.5px;
         line-height: 1;
     }
-    .wpb-amount sup {
-        font-size: 13px;
-        color: var(--text-muted);
-        vertical-align: super;
-        font-weight: 400;
-        letter-spacing: 0;
-    }
     .wpb-id {
-        font-family: var(--mono);
         font-size: 10px;
         color: var(--primary);
         margin-top: 3px;
+        font-weight: 400;
     }
     .wpb-status {
         text-align: right;
@@ -687,6 +680,19 @@
         background: rgba(91, 91, 214, .04);
         font-weight: 700;
     }
+    .wdb-row:nth-child(3) {
+        background: #fff;
+    }
+    .wdb-row:nth-child(3) .wdb-lbl {
+        font-weight: 600;
+        color: var(--navy);
+    }
+    .wdb-row.shortfall{
+        background: var(--accent-soft);
+    }
+    .wdb-row.shortfall .wdb-val{
+        color: var(--accent);
+    }
     .wdb-lbl {
         color: #5a5780;
         font-weight: 500;
@@ -702,7 +708,6 @@
     }
     .wdb-val.total {
         color: var(--navy);
-        font-weight: 800;
         font-size: 14px;
     }
     .wdb-val.after {
@@ -711,16 +716,14 @@
     /* Wallet sufficient / insufficient states */
     .wallet-state-ok {
         background: var(--success-soft);
-        border: 1.5px solid rgba(46, 158, 97, .22);
         border-radius: var(--radius-sm);
         padding: 11px 14px;
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--success);
         display: flex;
         align-items: center;
         gap: 8px;
-        margin-bottom: 12px;
     }
     .wallet-state-warn {
         background: var(--warning-soft);
@@ -737,16 +740,14 @@
     }
     .wallet-state-err {
         background: var(--accent-soft);
-        border: 1.5px solid rgba(192, 57, 43, .2);
         border-radius: var(--radius-sm);
         padding: 11px 14px;
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--accent);
         display: flex;
         align-items: center;
         gap: 8px;
-        margin-bottom: 12px;
     }
     /* Wallet PIN entry */
     .wallet-pin-section {
@@ -1319,11 +1320,11 @@ course-page
                                                     Bank Transfer
                                                     <i class="fi fi-rr-dot-circle"></i>
                                                 </div> --}}
-                                                {{-- <div class="pay_option wallet-opt" data-target="#wallet_form">
+                                                <div class="pay_option wallet-opt" data-target="#wallet_form">
                                                     <span class="wallet-opt-badge">Instant</span>
-                                                    RC Wallet
+                                                    Research Café Wallet
                                                     <i class="fi fi-rr-dot-circle"></i>
-                                                </div> --}}
+                                                </div>
                                             </div>
                                             <div id="card_form" class="payment_details" style="display:none">
                                                 <div class="row">
@@ -1347,26 +1348,26 @@ course-page
                                             </div>
                                             <div id="bank_form" class="payment_details" style="display:none">
                                                 Bank Transfer
-                                            </div>
+                                            </div> --}}
                                             <div id="wallet_form" class="payment_details" style="display:none">
                                                 <div class="wallet-pay-banner">
                                                     <div class="wpb-left">
                                                         <div class="wpb-icon"><i class="fi fi-rr-wallet"></i></div>
                                                         <div>
-                                                            <div class="wpb-label">RC Wallet Balance</div>
-                                                            <div class="wpb-amount"><sup>£</sup><span id="walletBalDisplay">1,248</span><span style="font-size:14px;color:var(--text-muted)">.40</span></div>
+                                                            <div class="wpb-label">Research Café Wallet Balance</div>
+                                                            <div class="wpb-amount">£<span id="walletBalDisplay">1,248.40</span></div>
                                                             <div class="wpb-id">RCW-7A2F-9841</div>
                                                         </div>
                                                     </div>
                                                     <div class="wpb-status">
                                                         <div class="wpb-verified">
                                                             <span class="wpb-verified-dot"></span>
-                                                            Verified
+                                                            Active
                                                         </div>
-                                                        <a class="wpb-topup" onclick="openTopup()">
+                                                        {{-- <a class="wpb-topup" onclick="openTopup()">
                                                             <i class="fi fi-rr-add" style="font-size:11px;"></i>
                                                             Top up
-                                                        </a>
+                                                        </a> --}}
                                                     </div>
                                                 </div>
                                                 <div class="wallet-deduct-box">
@@ -1379,23 +1380,27 @@ course-page
                                                         <span class="wdb-val green">Free</span>
                                                     </div>
                                                     <div class="wdb-row">
-                                                        <span class="wdb-lbl" style="font-weight:700;color:var(--navy);">Total Charge</span>
+                                                        <span class="wdb-lbl">Total Charge</span>
                                                         <span class="wdb-val total">£<span id="wdb-total">50.00</span></span>
                                                     </div>
                                                     <div class="wdb-row" style="border-bottom:none;">
                                                         <span class="wdb-lbl">Balance after payment</span>
                                                         <span class="wdb-val after">£<span id="wdb-after">1,198.40</span></span>
                                                     </div>
+                                                    <div class="wdb-row shortfall" style="border-bottom:none;">
+                                                        <span class="wdb-lbl">Shortfall</span>
+                                                        <span class="wdb-val after">-£<span id="wdb-after">35.50</span></span>
+                                                    </div>
                                                 </div>
                                                 <div class="wallet-state-ok" id="walletStateOk">
-                                                    <i class="fi fi-rr-shield-check" style="font-size:14px;flex-shrink:0;"></i>
+                                                    <i class="fi fi-rr-shield-check"></i>
                                                     Your wallet has sufficient funds for this booking.
                                                 </div>
-                                                <div class="wallet-state-err" id="walletStateErr" style="display:none;">
-                                                    <i class="fi fi-rr-exclamation" style="font-size:14px;flex-shrink:0;"></i>
-                                                    Insufficient funds. Please top up or choose another payment method.
+                                                <div class="wallet-state-err" id="walletStateErr">
+                                                    <i class="fi fi-rr-exclamation"></i>
+                                                    Not enough funds to cover this booking. Your wallet is £35.00 short of the total. Please pay by card to complete this booking.
                                                 </div>
-                                                <div class="wallet-pin-section" id="walletPinSection">
+                                                {{-- <div class="wallet-pin-section" id="walletPinSection">
                                                     <div class="wallet-pin-label">
                                                         <i class="fi fi-rr-lock" style="font-size:11px;"></i>
                                                         Enter Wallet PIN
@@ -1411,8 +1416,8 @@ course-page
                                                         <i class="fi fi-rr-info" style="font-size:10px;"></i>
                                                         4-digit PIN set during wallet activation.&nbsp;<a onclick="showToastMsg('A PIN reset link has been sent to your email.','warn')">Forgot PIN?</a>
                                                     </div>
-                                                </div>
-                                            </div> --}}
+                                                </div> --}}
+                                            </div>
                                         </div>
                                     </div>
                                 @endif
