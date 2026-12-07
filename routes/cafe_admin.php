@@ -207,12 +207,13 @@ Route::middleware(['admin.auth'])->group(function () {
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchPayouts'])
                 ->name('admin-cafe-payouts');
 
-        Route::get('invoices',
+        Route::get('invoices/{id}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchInvoices'])
                 ->name('admin-cafe-invoices');
 
-        Route::get('invoice-details',
+        Route::get('invoice-details/{id}',
                 [App\Http\Controllers\Admin\ResearchCafeAdminController::class,'researchInvoiceDetails'])
+                ->whereNumber('id')
                 ->name('admin-cafe-invoice-details');
 
         Route::get('sub-content/{name}', [

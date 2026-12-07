@@ -2920,6 +2920,7 @@ class AjaxController extends Controller
                 'approval_status' => $event->payout_invoice_status,
                 'payout_invoice_status' => $event->payout_invoice_status,
                 'invoice_no' => $invoice->invoice_no ?? null,
+                'invoice_id' => $invoice->id ?? null,
             ]);
 
         }elseif($name=="update_payout_invoice_payment_date"){
@@ -3076,6 +3077,7 @@ class AjaxController extends Controller
             return response([
                 'msg' => 'Invoice '.$invoice->invoice_no.' saved.',
                 'invoice_no' => $invoice->invoice_no,
+                'invoice_id' => (int) $invoice->id,
                 'invoice_date' => optional($invoice->invoice_date)->format('d M Y'),
                 'amount' => number_format((float) $invoice->amount, 2, '.', ''),
                 'currency' => $invoice->currency,

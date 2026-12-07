@@ -80,6 +80,9 @@
                             $approvalStatus = \App\Models\Event::PAYOUT_STATUS_PENDING;
                         }
                         $invoiceNo = $payoutInvoice->invoice_no ?? '';
+                        // Invoice document lives at /admin/invoice-details/{payout_invoices.id}
+                        $eventId = $event->id ?? null;
+                        $invoicesUrl = $eventId ? route('admin-cafe-invoices', $eventId) : '';
                     @endphp
                     <tr data-status="{{ $payoutStatus }}" id="{{ $rowId }}">
                         <td class="text-center">
@@ -151,11 +154,12 @@
                                  data-currency="{{ $currency }}"
                                  data-status="{{ $approvalStatus }}"
                                  data-invoice-no="{{ $invoiceNo }}"
-                                 data-invoice-url="{{ route('admin-cafe-invoices', ['event_id' => $event->id]) }}">
-                                @if($invoiceNo && $approvalStatus === 'approved')
-                                    <a href="{{ route('admin-cafe-invoices', ['event_id' => $event->id]) }}"
+                                 data-invoice-id="{{ $eventId }}"
+                                 data-invoice-url="{{ $invoicesUrl }}">
+                                @if($eventId && $approvalStatus === 'approved')
+                                    <a href="{{ $invoicesUrl }}"
                                        class="payout-invoice-link"
-                                       title="Open invoice {{ $invoiceNo }}">
+                                       title="View Invoice">
                                         <i class="fi fi-rr-file-invoice"></i>
                                     </a>
                                 @elseif($approvalStatus === 'approved')

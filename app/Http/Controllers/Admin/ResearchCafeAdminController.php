@@ -39,19 +39,19 @@ class ResearchCafeAdminController extends Controller
 
     public function researchCafeDashboardAdmin(){
 
-        $adminUser = Auth::guard('admin')->user(); 
+        $adminUser = Auth::guard('admin')->user();
 
-        
+
         $totalMembers = ResearchCafe::where('status', 1)->count();
 
         // Host Memberes
-        $totalConsultants = HostManagement::count(); 
+        $totalConsultants = HostManagement::count();
 
         $totalConsultantsThisMonth = HostManagement::whereBetween('created_at', [
                 now()->startOfMonth(),
                 now()->endOfMonth(),
             ])
-            ->count(); 
+            ->count();
 
         $totalMembersThisMonth = ResearchCafe::where('status', 1)
             ->whereBetween('created_at', [
@@ -59,7 +59,7 @@ class ResearchCafeAdminController extends Controller
                 now()->endOfMonth(),
             ])->count();
 
-        
+
 
         $totalEvents = Event::where('create_type', Event::TYPE_EVENT)->count();
         $totalCourses = Event::where('create_type', Event::TYPE_COURSE)->count();
@@ -80,12 +80,12 @@ class ResearchCafeAdminController extends Controller
                 now()->startOfDay(),
                 now()->addDays(14)->endOfDay(),
             ])
-            ->orderBy('start_date', 'asc') 
+            ->orderBy('start_date', 'asc')
             ->get();
 
         $approvalWaitingSessions = Event::where('host_status', 1)
             ->whereIn('action_type', ['pending', 'updated'])
-            ->orderBy('start_date', 'asc') 
+            ->orderBy('start_date', 'asc')
             ->get();
 
         $upcomingEvents = Event::withCount('event_reg_members')
@@ -107,14 +107,14 @@ class ResearchCafeAdminController extends Controller
             ])->orderByDesc('created_at')
             ->get();
 
-        
+
 
         $recentMembers = ResearchCafe::where('status', 1)
-            //->where('member_type', 0)  
-            ->latest('created_at')      
+            //->where('member_type', 0)
+            ->latest('created_at')
             ->limit(10)
-            ->get(); 
-        
+            ->get();
+
         $levelCounts = ResearchCafe::where('status', 1)
             //->where('member_type', 0)
             ->whereNotNull('current_level')
@@ -124,7 +124,7 @@ class ResearchCafeAdminController extends Controller
             ->mapWithKeys(fn ($total, $level) => [(int) $level => (int) $total])
             ->toArray();
 
-         
+
 
         $topCountries = ResearchCafe::where('status', 1)
             //->where('member_type', 0)
@@ -158,8 +158,8 @@ class ResearchCafeAdminController extends Controller
         $consultantStats = [
             'total'      => (clone $consultantQuery)->count(),
             'last30Days' => (clone $consultantQuery)->where('created_at', '>=', now()->subDays(30))->count(),
-        ]; 
-         
+        ];
+
 
          return view('research_cafe.cafe_admin.admin_dashboard', compact(
             'adminUser',
@@ -176,7 +176,7 @@ class ResearchCafeAdminController extends Controller
             'totalConsultantsThisMonth',
             'approvalWaitingSessions',
             'communities',
-            'recentMembers', 
+            'recentMembers',
             'topCountries',
             'memberStats',
             'upcomingEvents',
@@ -242,7 +242,7 @@ class ResearchCafeAdminController extends Controller
         $data['totalEventBooking'] = (int) ($bookingStats->event_bookings ?? 0);
         $data['totalWorkshopBooking'] = (int) ($bookingStats->workshop_bookings ?? 0);
         $data['totalCourseBooking'] = (int) ($bookingStats->course_bookings ?? 0);
-        
+
         return view('research_cafe.cafe_admin.member_profile', $data);
     }
 
@@ -581,7 +581,7 @@ class ResearchCafeAdminController extends Controller
             ])
             ->first();
 
-        $courseCounts = Event::query() 
+        $courseCounts = Event::query()
             ->where('status', 1)
             ->where('action_type', 'publish')
             ->where('create_type', Event::TYPE_COURSE)
@@ -1327,13 +1327,13 @@ class ResearchCafeAdminController extends Controller
     }
 
 
-    public function researchCommunityGroup($id){  
-        
+    public function researchCommunityGroup($id){
+
         $community = Community::with(['advisor', 'advisors.advisor', 'secretary', 'ambassador'])
             ->withCount([
                 'events as all_events_count' => function ($query) {
                     $query->where('status', 1);
-                }, 
+                },
                 'events as active_events_count' => function ($query) {
                     $query->where('action_type', 'publish');
                     $query->where('status', 1);
@@ -1412,12 +1412,12 @@ class ResearchCafeAdminController extends Controller
             ->findOrFail($id);
 
         $community_type = $community->community_type;
-        
+
         if($community_type == 'country'){
             $type = 'Country';
         }else{
             $type = 'Campus';
-        } 
+        }
 
         $upcommingEvents = Event::where('community_id', $id)
             ->where('status', 1)
@@ -1425,7 +1425,7 @@ class ResearchCafeAdminController extends Controller
             ->where('create_type', 'community_event')
             ->whereDate('start_date', '>=', Carbon::today())
             ->orderBy('start_date', 'asc')
-            ->get(); 
+            ->get();
 
         $community->feed_count = (int) ($community->feed_posts_count ?? 0)
             + (int) ($community->feed_events_count ?? 0);
@@ -1452,11 +1452,11 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.community_group', $data);
     }
 
-    public function researchHostVerification(){ 
+    public function researchHostVerification(){
 
-        $baseQuery = HostManagement::query(); 
+        $baseQuery = HostManagement::query();
 
-        $totalCount = (clone $baseQuery)->count(); 
+        $totalCount = (clone $baseQuery)->count();
 
         $pendingCount = (clone $baseQuery)
             ->where('status', 0) // pending
@@ -1497,14 +1497,14 @@ class ResearchCafeAdminController extends Controller
         ]);
     }
 
-    public function researchHostTracker(){ 
+    public function researchHostTracker(){
 
-        $user = Auth::guard('admin')->user();  
+        $user = Auth::guard('admin')->user();
 
         // Same instant the archive list uses (app timezone), not MySQL NOW().
         $archiveBefore = now()->toDateTimeString();
 
-        $counts = Event::query() 
+        $counts = Event::query()
             ->where('status', 1)
             ->whereIn('create_type', ['event', 'course', 'workshop'])
             ->selectRaw("
@@ -1627,9 +1627,9 @@ class ResearchCafeAdminController extends Controller
             ? round(($totalEarnings / $totalGross) * 100, 2)
             : 0.0;
 
-        
-        $data = [  
-             
+
+        $data = [
+
             'totalSession' => $totalSession,
 
             'allCount' => $counts->allCount ?? 0,
@@ -1671,7 +1671,7 @@ class ResearchCafeAdminController extends Controller
         $paidCount = SeatReservationMembership::where('event_id', $sessionDetails->id)
             ->where('payment_status', 'paid')
             ->count();
-        
+
         $waivedCount = SeatReservationMembership::where('event_id', $sessionDetails->id)
             ->where('payment_status', 'waived')
             ->count();
@@ -1720,9 +1720,9 @@ class ResearchCafeAdminController extends Controller
         return view('research_cafe.cafe_admin.payouts');
     }
 
-    public function researchInvoices(Request $request)
+    public function researchInvoices($eventId)
     {
-        $eventId = (int) $request->query('event_id', 0);
+        $eventId = (int) $eventId;
 
         $payoutInvoices = PayoutInvoice::with(['event', 'host'])
             ->whereNotNull('invoice_no')
@@ -1739,9 +1739,87 @@ class ResearchCafeAdminController extends Controller
         ]);
     }
 
-    public function researchInvoiceDetails(Request $request)
+    /**
+     * Host invoice document for one payout_invoices row.
+     *
+     * Money follows the same source the payouts approval table and the
+     * create_payout_invoice ajax use: gross = sum(total_amount), the stored
+     * invoice amount is the host credit (net payout) and the platform keeps
+     * the difference as commission.
+     */
+    public function researchInvoiceDetails($id)
     {
-        return view('research_cafe.cafe_admin.invoice_details');
+        $invoice = PayoutInvoice::with(['event', 'host.host_member', 'host.instituteCountry'])
+            ->whereNotNull('invoice_no')
+            ->findOrFail($id);
+
+        $event = $invoice->event;
+        $host = $invoice->host ?: ($event->hostMember ?? null);
+        $hostManagement = $host->host_member ?? HostManagement::where('user_id', $invoice->host_id)->first();
+
+        $reservations = SeatReservationMembership::where('event_id', $invoice->event_id);
+        $registrations = (clone $reservations)->count();
+        $attended = (clone $reservations)->where('attendance_status', 'attended')->count();
+        $grossRecorded = (float) (clone $reservations)->sum('total_amount');
+        $hostCredit = (float) (clone $reservations)->sum('host_fee');
+
+        // The invoiced amount is authoritative; fall back to the live host credit
+        // for rows created before amount was captured.
+        $netPayout = (float) ($invoice->amount ?? 0);
+        if ($netPayout <= 0) {
+            $netPayout = $hostCredit;
+        }
+
+        // Never let a later refund push the gross below the amount already invoiced.
+        $gross = max($grossRecorded, $netPayout);
+        $platformFee = round(max(0.0, $gross - $netPayout), 2);
+        $platformFeePercent = $gross > 0
+            ? round(($platformFee / $gross) * 100, 2)
+            : (float) ($hostManagement->research_share ?? 0);
+
+        $approvalStatus = strtolower(trim((string) ($invoice->approval_status ?? PayoutInvoice::APPROVAL_PENDING)));
+        if (! in_array($approvalStatus, PayoutInvoice::approvalStatuses(), true)) {
+            $approvalStatus = PayoutInvoice::APPROVAL_PENDING;
+        }
+
+        // Session label follows the payouts table: session type first, else create_type.
+        $rawSessionType = $event?->session_type;
+        $rawCreateType = $event?->create_type;
+        if (in_array(\Illuminate\Support\Str::lower((string) $rawSessionType), ['', 'none', 'null'], true)) {
+            $rawSessionType = null; // legacy rows stored the literal 'none'
+        }
+        $sessionType = normalize_event_session_type($rawSessionType);
+        $createTypeLabels = [
+            Event::TYPE_EVENT => 'Event',
+            Event::TYPE_WORKSHOP => 'Workshop',
+            Event::TYPE_COURSE => 'Course',
+            'community_event' => 'Community Event',
+        ];
+        $sessionTypeLabel = $sessionType
+            ? event_session_type_label($sessionType)
+            : ($createTypeLabels[$rawCreateType] ?? trim(str_replace('_', ' ', (string) $rawCreateType)));
+
+        $data = [
+            'invoice' => $invoice,
+            'invoiceEvent' => $event,
+            'invoiceHost' => $host,
+            'hostManagement' => $hostManagement,
+            'approvalStatus' => $approvalStatus,
+            'totals' => [
+                'currency' => $invoice->currency ?: ($event->admission_currency ?? '£'),
+                'registrations' => $registrations,
+                'attended' => $attended,
+                'create_type' => $rawCreateType ?: null,
+                'session_type' => $sessionType ?: $rawSessionType,
+                'session_type_label' => $sessionTypeLabel,
+                'gross' => $gross,
+                'platform_fee' => $platformFee,
+                'platform_fee_percent' => $platformFeePercent,
+                'net' => $netPayout,
+            ],
+        ];
+
+        return view('research_cafe.cafe_admin.invoice_details', $data);
     }
 
 
