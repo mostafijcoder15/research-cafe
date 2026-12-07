@@ -70,7 +70,7 @@
     }
     .msg-card .messages {
         padding: 1rem;
-        background: #f0f0f09c;
+        background: #f7f5f59c;
         max-height: 16rem;
     }
     .msg-card .messages .msg {
@@ -158,7 +158,8 @@
         padding: 1rem;
         background: #f0f0f09c;
     }
-    .msg-card .composer .gen_btn {
+    .msg-card .composer .btn-box {
+        width: fit-content;
         margin-left: auto;
         margin-top: 1rem;
         display: block;
@@ -322,6 +323,21 @@
     }
     .ql-editor.ql-blank:focus::before {
         content: none !important;
+    }
+
+    .ql-toolbar.ql-snow {
+        background: #fff;
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+    }
+    .ql-snow * {
+        background: #fff;
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+    }
+    .ql-container.ql-snow {
+        border: none;
     }
 </style>
 
@@ -583,9 +599,12 @@
                     @endif 
                 </div>
                 <div class="col-auto text-end mt-0">
-                    <div class="toggle-msg">
-                        Contact Your Consultant <i class="fi fi-rr-angle-down"></i>
-                    </div>
+                    @if($eventEnded)
+                        <div class="toggle-msg">
+                            {{-- Contact Your Consultant  --}}
+                            <i class="fi fi-rr-angle-down"></i>
+                        </div>
+                    @endif
                 </div>
             </div>
             <div class="msg-card">
@@ -630,7 +649,10 @@
                         hidden
                     ></textarea>
                     <div class="editor" style="height:100px;"></div>
-                    <button type="button" class="btn gen_btn">Send</button>
+                    <div class="btn-box">
+                        <button type="button" class="btn gen_btn_cl">Clear</button>
+                        <button type="button" class="btn gen_btn">Send Response</button>
+                    </div>
                     <div class="notice">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="4" y="11" width="16" height="10" rx="2"/>
