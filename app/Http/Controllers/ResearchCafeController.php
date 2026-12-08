@@ -1202,6 +1202,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.my_booking', $data);
     }
 
+    public function researchCafeWallet(){
+        return view('research_cafe.cafe_wallet');
+    }
+
     public function researchCreateWorkshop(){
         return view('research_cafe.create_workshop');
     }

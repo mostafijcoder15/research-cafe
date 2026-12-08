@@ -181,12 +181,17 @@
     }
     .toggle-msg {
         cursor: pointer;
-        font-size: 13px;
+        border: none;
+        background: transparent;
     }
     .toggle-msg i {
         top: 2px;
         position: relative;
-        margin-left: 4px;
+        margin-right: 4px;
+    }
+    .toggle-msg:hover {
+        background: transparent;
+        color: #f57629;
     }
 
     .link-row{
@@ -561,9 +566,9 @@
                         @if($eventEnded)
                             <div class="link-reveal locked">
                                 <div class="label">
-                                    <i class="fi fi-rr-clock-three"></i>
+                                    <i class="fi fi-rr-link-alt"></i>
                                     {{-- {{ $create_type[$booking->create_type] ?? '' }} Ended --}}
-                                    Link expired
+                                    Session ended, link expired.
                                 </div>
                             </div> 
                         @elseif($showMeetingLink && $booking->venue_session_link)
@@ -600,9 +605,9 @@
                 </div>
                 <div class="col-auto text-end mt-0">
                     @if($eventEnded)
-                        <div class="toggle-msg">
-                            {{-- Contact Your Consultant  --}}
-                            <i class="fi fi-rr-angle-down"></i>
+                        <div class="toggle-msg btn-rc-light-sm">
+                            <i class="fi fi-rr-messages-question"></i>
+                            Contact your Consultant
                         </div>
                     @endif
                 </div>

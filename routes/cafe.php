@@ -194,6 +194,10 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyBooking'])
                 ->name('cafe-my-booking');
 
+        Route::get('cafe-wallet',
+                [App\Http\Controllers\ResearchCafeController::class,'researchCafeWallet'])
+                ->name('cafe-cafe-wallet');
+
         Route::get('header-resource-modal',
                         [App\Http\Controllers\ResearchCafeController::class,'header_resource_modal'])
                         ->name('header-resource-modal');

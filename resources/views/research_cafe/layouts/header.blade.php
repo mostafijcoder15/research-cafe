@@ -241,7 +241,7 @@
         <div class="tagline">
             <div class="container">
                 <div class="row">
-                    <div class="col-6">
+                    <div class="col-5">
                         <ul class="list-inline mb-0">
                             <li class="list-inline-item mb-0">
                                 Hello,
@@ -249,7 +249,7 @@
                             </li>
                         </ul>
                     </div><!--end col-->
-                    <div class="col-6 text-end">
+                    <div class="col-7 text-end">
                         <ul class="list-inline mb-0">
                             {{-- <li class="list-inline-item mb-0">
                                 <a href="{{ url('cafe/profile') }}">
@@ -305,6 +305,13 @@
                                     </a>
                                 </li>
                             @endif
+                            <li class="list-inline-item mb-0">
+                                <a href="{{ url('/cafe-wallet') }}"
+                                class="{{ Request::is('cafe-wallet') ? 'current' : '' }}">
+                                    <i class="fi fi-rr-wallet"></i>
+                                    My Wallet
+                                </a>
+                            </li>
                             <li class="list-inline-item mb-0">
                                 <a href="javascript:void()" class="my_profile_toggle">
                                     <i class="fi fi-rr-user"></i>
