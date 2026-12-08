@@ -193,6 +193,10 @@
         background: transparent;
         color: #f57629;
     }
+    .composer .btn-rc-light{
+        padding: .25rem .75rem;
+        margin-top: 16px;
+    }
 
     .link-row{
         margin-top: 8px;
@@ -604,6 +608,10 @@
                     @endif 
                 </div>
                 <div class="col-auto text-end mt-0">
+                    <div class="toggle-msg btn-rc-light-sm">
+                            <i class="fi fi-rr-messages-question"></i>
+                            Contact your Consultant
+                        </div>
                     @if($eventEnded)
                         <div class="toggle-msg btn-rc-light-sm">
                             <i class="fi fi-rr-messages-question"></i>
@@ -654,9 +662,16 @@
                         hidden
                     ></textarea>
                     <div class="editor" style="height:100px;"></div>
-                    <div class="btn-box">
-                        <button type="button" class="btn gen_btn_cl">Clear</button>
-                        <button type="button" class="btn gen_btn">Send Response</button>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button type="button" class="btn btn-rc-light">Close</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="btn-box">
+                                <button type="button" class="btn gen_btn_cl">Clear</button>
+                                <button type="button" class="btn gen_btn">Send Response</button>
+                            </div>
+                        </div>
                     </div>
                     <div class="notice">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
