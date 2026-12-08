@@ -356,6 +356,17 @@ function escapePayoutText(value) {
     });
 }
 
+// Invoice document lives at /admin/invoice-details/{payout_invoices.id}
+const PAYOUT_INVOICE_DETAILS_BASE = @json(url('admin/invoice-details'));
+
+function payoutInvoiceDetailsUrl(invoiceId) {
+    const id = parseInt(invoiceId, 10);
+    if (!id) {
+        return '';
+    }
+    return PAYOUT_INVOICE_DETAILS_BASE + '/' + id;
+}
+
 function payoutInvoiceContentHtml(status, invoiceNo, invoiceUrl) {
     if (invoiceNo && status === 'approved') {
         if (!invoiceUrl) {
@@ -387,10 +398,11 @@ $(document).on('change', '.payout-approval-status', function () {
         approval_status: status
     }).done(function (res) {
         const invoiceNo = res.invoice_no || action.data('invoice-no') || '';
+        const invoiceId = res.invoice_id || action.data('invoice-id') || '';
         action.data('status', res.approval_status);
         action.attr('data-status', res.approval_status);
         action.data('invoice-no', invoiceNo);
-        action.html(payoutInvoiceContentHtml(res.approval_status, invoiceNo, action.data('invoice-url')));
+        action.html(payoutInvoiceContentHtml(res.approval_status, invoiceNo, payoutInvoiceDetailsUrl(invoiceId)));
         select.data('previous', res.approval_status);
         pop_up_msg(res.msg);
     }).fail(function (err) {
@@ -414,9 +426,15 @@ $(document).on('click', '.create-payout-invoice', function () {
     }).done(function (res) {
         action.data('invoice-no', res.invoice_no);
         action.attr('data-invoice-no', res.invoice_no);
+        const newInvoiceId = res.invoice_id || '';
+        action.data('invoice-id', newInvoiceId);
+        action.attr('data-invoice-id', newInvoiceId);
+        const newInvoiceUrl = payoutInvoiceDetailsUrl(newInvoiceId);
+        action.data('invoice-url', newInvoiceUrl);
+        action.attr('data-invoice-url', newInvoiceUrl);
         const payoutStatus = res.payout_invoice_status || 'approved';
         action.data('status', payoutStatus);
-        action.html(payoutInvoiceContentHtml(payoutStatus, res.invoice_no, action.data('invoice-url')));
+        action.html(payoutInvoiceContentHtml(payoutStatus, res.invoice_no, newInvoiceUrl));
         pop_up_msg(res.msg);
     }).fail(function (err) {
         button.prop('disabled', false).text('Create Invoice');

@@ -30,6 +30,17 @@
     .invoice-filter-chip:hover {
         color: var(--primary-light);
     }
+    /* Ref (invoice no) links to the printable invoice details page */
+    a.invoice-ref-link {
+        font-weight: 700;
+        color: var(--primary);
+        text-decoration: none;
+        letter-spacing: .3px;
+    }
+    a.invoice-ref-link:hover {
+        color: var(--primary-light);
+        text-decoration: underline;
+    }
     .summary-icon {
         width: 40px;
         height: 40px;
@@ -803,7 +814,7 @@
                         <button class="tab-btn inv-tab active" data-status="all" onclick="filterTab('all',this)">All <span class="count">{{ $savedInvoiceCount }}</span></button>
                         <button class="tab-btn inv-tab" data-status="paid" onclick="filterTab('paid',this)">Paid <span class="count">{{ $paidInvoiceCount }}</span></button>
                         <button class="tab-btn inv-tab" data-status="pending" onclick="filterTab('pending',this)">Pending <span class="count">{{ $pendingInvoiceCount }}</span></button>
-                         
+
                     </div>
                     <div class="search-wrap">
                         <i class="fi fi-rr-search"></i>
@@ -814,11 +825,11 @@
                     <div class="card-header card-header-events">
                         <div class="sec-label">
                             All Invoices
-                            @if(!empty($filterEventId))
+                            {{-- @if(!empty($filterEventId))
                                 <a href="{{ route('admin-cafe-invoices') }}" class="invoice-filter-chip ms-2">
                                     <i class="fi fi-rr-filter"></i> Event #{{ (int) $filterEventId }} — show all
                                 </a>
-                            @endif
+                            @endif --}}
                         </div>
                         <div class="card-header-right">
                             <div class="table-toolbar">
@@ -905,7 +916,12 @@
                                                 <div class="pq-check" onclick="event.stopPropagation();toggleCheck(@json($invoice->invoice_no), this)" id="chk-{{ $invoice->id }}">✓</div>
                                             </td>
                                             <td class="text-center">
-                                                {{ $invoice->invoice_no }}
+                                                <a href="{{ route('admin-cafe-invoice-details', $invoice->id) }}"
+                                                   class="invoice-ref-link"
+                                                   title="Open invoice {{ $invoice->invoice_no }}"
+                                                   onclick="event.stopPropagation()">
+                                                    {{ $invoice->invoice_no }}
+                                                </a>
                                             </td>
                                             <td>
                                                 <a href="javascript:void()" class="theme-bold hov_clr">{{ $invoiceHostName }} → {{ $invoiceRefNo }}</a>
@@ -929,7 +945,9 @@
                                             </td>
                                             <td class="text-center">
                                                 <div class="d-inline-flex gap-1">
-                                                    <a href="{{ url('admin/invoice-details') }}" class="act-btn" title="View Profile">
+                                                    <a href="{{ route('admin-cafe-invoice-details', $invoice->id) }}" class="act-btn"
+                                                        title="Invoice Details"
+                                                        onclick="event.stopPropagation()">
                                                         <i class="fi fi-rr-eye"></i>
                                                     </a>
                                                     <a href="javascript:void()" class="act-btn danger" title="Delete"

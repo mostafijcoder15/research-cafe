@@ -1,5 +1,5 @@
 @extends('research_cafe.cafe_admin.layouts.master')
-@push('title') Invoice Details @endpush
+@push('title') Invoice {{ $invoice->invoice_no ?? 'Details' }} @endpush
 @push('css')
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -94,12 +94,12 @@
         margin-bottom: 6px;
     }
     .party-label.primary { color: var(--primary); }
-    .party-name { 
+    .party-name {
         font-size: 13.5px;
         font-weight: 700;
         color: var(--text);
      }
-    .party-detail { 
+    .party-detail {
         font-size: 12px;
         color: var(--text-muted);
         line-height: 1.7;
@@ -129,21 +129,41 @@
     .items-table tbody tr:last-child td { border-bottom: none; }
     .items-table .center { text-align: center; }
     .items-table .right  { text-align: right; }
-    .item-name { 
+    .item-name {
         font-weight: 700;
         color: #585757;
         font-size: .85rem;
      }
-    .item-desc { 
+    .item-desc {
         font-size: 12.5px;
         color: #8886aa;
      }
-    .mono { 
+    .mono {
         font-size: 12.5px;
         font-weight: 700;
         color: #585757;
      }
     .text-danger { color: #c0392b !important; }
+    .text-success { color: #1e7a6a !important; }
+
+    /* Session chip next to the page title */
+    .invoice-session-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .4px;
+        text-transform: uppercase;
+        color: var(--primary);
+        background: var(--primary-soft);
+        border-radius: 999px;
+        padding: 3px 10px;
+        margin-left: 6px;
+        text-decoration: none;
+        vertical-align: middle;
+    }
+    .invoice-session-link:hover { color: var(--primary-light); }
 
     /* Totals */
     .inv-totals { margin-left: auto; width: 280px; margin-bottom: 28px; }
@@ -154,10 +174,10 @@
         padding: 6px 0;
         border-bottom: 1px solid #e6e4f0;
     }
-    .total-row .lbl { 
+    .total-row .lbl {
         color: var(--text-muted);
      }
-    .total-row .val { 
+    .total-row .val {
         font-size: 12.5px;
         font-weight: 700;
         color: #585757;
@@ -170,12 +190,12 @@
         margin-top: 6px;
         border-top: 2px solid #1e1b3a;
     }
-    .total-final .lbl { 
+    .total-final .lbl {
         font-size: 13.5px;
         font-weight: 700;
         color: var(--text);
      }
-    .total-final .val { 
+    .total-final .val {
         color: #08a766;
         font-size: 13.5px;
         font-weight: 700;
@@ -197,11 +217,11 @@
         color: var(--text-muted);
         margin-bottom: 6px;
     }
-    .footer-text { 
+    .footer-text {
         font-size: 12px;
         color: var(--text-muted);
      }
-    .footer-text strong { 
+    .footer-text strong {
         color: #585757;
         font-weight: 700;
      }
@@ -251,6 +271,9 @@
         .sec-label {
             display: none !important;
         }
+        .invoice-session-link {
+            display: none !important;
+        }
         .invoice-page {
             max-width: none;
             margin: 0;
@@ -263,15 +286,61 @@
 @endpush
 
 @section('content')
+@php
+    $currency = $totals['currency'] ?: '£';
+    $money = fn ($value) => $currency.number_format((float) $value, 2);
+
+    $sessionTitle = $invoiceEvent->title ?? ('Session #'.$invoice->event_id);
+    $sessionRef = $invoiceEvent->generate_code ?? '';
+
+    $hostName = $invoiceHost
+        ? trim(($invoiceHost->first_name ?? '').' '.($invoiceHost->last_name ?? ''))
+        : ('Host #'.$invoice->host_id);
+    $hostInitials = collect(preg_split('/\s+/', $hostName, -1, PREG_SPLIT_NO_EMPTY))
+        ->take(2)
+        ->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))
+        ->implode('');
+    $hostCode = $hostManagement->host_code ?? null;
+    $hostEmail = $invoiceHost->email ?? '';
+    $hostOrg = collect([$invoiceHost?->university, $invoiceHost?->instituteCountry?->name])
+        ->filter()
+        ->implode(', ');
+
+    $issueDate = $invoice->invoice_date ? $invoice->invoice_date->format('d M Y') : '—';
+    $paymentDate = $invoice->payment_date ? $invoice->payment_date->format('d M Y') : null;
+    $isPaid = $approvalStatus === \App\Models\PayoutInvoice::APPROVAL_PAID;
+
+    $attendees = (int) ($totals['registrations'] ?? 0);
+    $attendedCount = (int) ($totals['attended'] ?? 0);
+    // Label comes from the controller; this fallback reuses the same helpers the
+    // payouts table uses so the wording cannot drift.
+    $sessionTypeLabel = trim((string) ($totals['session_type_label'] ?? ''));
+    if ($sessionTypeLabel === '') {
+        $sessionType = normalize_event_session_type($totals['session_type'] ?? null);
+        $sessionTypeLabel = $sessionType
+            ? event_session_type_label($sessionType)
+            : ucwords(str_replace('_', ' ', (string) ($totals['create_type'] ?? '')));
+    }
+    $gross = (float) $totals['gross'];
+    $platformFee = (float) $totals['platform_fee'];
+    $netPayout = (float) $totals['net'];
+    $platformFeePercent = rtrim(rtrim(number_format((float) $totals['platform_fee_percent'], 2, '.', ''), '0'), '.');
+    $eventId = $invoice->event_id;
+@endphp
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
         <div class="sec-label">
             <div class="row">
                 <div class="col-md-8">
-                    Invoice Details
+                    Invoice Details — {{ $invoice->invoice_no }}
+                    @if($invoiceEvent)
+                        <a href="{{ route('admin-cafe-manage-session-details', $invoiceEvent->id) }}" class="invoice-session-link">
+                            <i class="fi fi-rr-calendar"></i> {{ $sessionRef ?: ('Session #'.$invoiceEvent->id) }}
+                        </a>
+                    @endif
                 </div>
                 <div class="col-md-4 text-end pe-0">
-                    <a href="javascript:history.back()" class="btn btn-rc-light">← Back to invoices</a>
+                    <a href="{{ route('admin-cafe-invoices', $eventId) }}" class="btn btn-rc-light">← Back to invoices</a>
                     <a href="javascript:void()" type="button" class="btn btn-rc-light ms-2" onclick="window.print()">Print / Download PDF</a>
                 </div>
             </div>
@@ -283,17 +352,19 @@
             <!-- Header -->
             <div class="inv-header">
                 <div class="inv-logo">
-                    <div class="inv-logo-mark">LM</div>
+                    <div class="inv-logo-mark">{{ $hostInitials ?: 'RC' }}</div>
                     <div>
-                        <div class="inv-brand">Dr. Layla Mostafa</div>
-                        <div class="inv-brand-sub">#HOST-0038 · Session Host</div>
+                        <div class="inv-brand">{{ $hostName }}</div>
+                        <div class="inv-brand-sub">{{ $hostCode ? $hostCode.' · ' : '' }}Session Host</div>
                     </div>
                 </div>
                 <div class="inv-meta">
                     <div class="inv-title">Invoice</div>
-                    <div class="inv-ref">INV-2026-031</div>
-                    <span class="status-pill overdue">overdue</span>
-                    <!-- For paid invoices: <div class="paid-note">Paid on 12 Mar 2026</div> -->
+                    <div class="inv-ref">{{ $invoice->invoice_no }}</div>
+                    <span class="status-pill {{ $approvalStatus }}">{{ $approvalStatus }}</span>
+                    @if($isPaid && $paymentDate)
+                        <div class="paid-note">Paid on {{ $paymentDate }}</div>
+                    @endif
                 </div>
             </div>
 
@@ -301,13 +372,17 @@
             <div class="inv-parties">
                 <div class="party-block">
                     <div class="party-label">Issued By (Host)</div>
-                    <div class="party-name">Dr. Layla Mostafa</div>
+                    <div class="party-name">{{ $hostName }}</div>
                     <div class="party-detail">
-                        #HOST-0038 <br>
-                        l.mostafa@researchu.ac.uk <br>
-                        Research University, London, UK <br>
-                        Issue Date: 5 Mar 2026 <br>
-                        Due Date: <span class=" text-danger">19 Mar 2026</span>
+                        @if($hostCode){{ $hostCode }} <br>@endif
+                        @if($hostEmail){{ $hostEmail }} <br>@endif
+                        @if($hostOrg){{ $hostOrg }} <br>@endif
+                        Issue Date: {{ $issueDate }} <br>
+                        @if($isPaid)
+                            Payment Date: <span class="text-success">{{ $paymentDate ?: '—' }}</span>
+                        @else
+                            Payment Status: <span class="text-danger">Awaiting payout</span>
+                        @endif
                     </div>
                 </div>
                 <div class="party-block">
@@ -332,24 +407,37 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    {{-- <tr>
                         <td>
                             <div class="item-name">Session hosting services</div>
-                            <div class="item-desc">Qualitative Research Methods — Cohort 3 · 20 attendees</div>
+                            <div class="item-desc">
+                                {{ $sessionTitle }}
+                                @if($sessionRef) · {{ $sessionRef }} @endif
+                                · {{ $attendees }} {{ \Illuminate\Support\Str::plural('attendee', $attendees) }}
+                            </div>
                         </td>
                         <td class="center">1</td>
-                        <td class="right">£1,540.00</td>
-                        <td class="right"><span class="mono">£1,540.00</span></td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="item-name">Session hosting services</div>
-                            <div class="item-desc">Qualitative Research Methods — Cohort 3 · 20 attendees</div>
-                        </td>
-                        <td class="center">1</td>
-                        <td class="right">£1,540.00</td>
-                        <td class="right"><span class="mono">£1,540.00</span></td>
-                    </tr>
+                        <td class="right">{{ $money($gross) }}</td>
+                        <td class="right"><span class="mono">{{ $money($gross) }}</span></td>
+                    </tr> --}}
+                    @if($platformFee > 0)
+                        <tr>
+                            <td>
+                                <div class="item-name">{{ $sessionTitle }}</div>
+                                <div class="item-desc">
+                                    {{ collect([
+                                        $sessionTypeLabel,
+                                        $sessionRef,
+                                        $attendees.' '.\Illuminate\Support\Str::plural('registration', $attendees),
+                                        $attendedCount.' attended',
+                                    ])->filter()->implode(' · ') }}
+                                </div>
+                            </td>
+                            <td class="center">1</td>
+                            <td class="right"> {{ $money($netPayout) }}</td>
+                            <td class="right"><span class="mono"> {{ $money($netPayout) }}</span></td>
+                        </tr>
+                    @endif
                 </tbody>
             </table>
 
@@ -357,34 +445,29 @@
             <div class="inv-totals">
                 <div class="total-row">
                     <span class="lbl">Gross session revenue</span>
-                    <span class="val">£1,540.00</span>
+                    <span class="val">{{ $money($netPayout) }}</span>
                 </div>
-                <div class="total-row">
-                    <span class="lbl">Platform fee (30%)</span>
-                    <span class="val">− £462.00</span>
-                </div>
+                {{-- <div class="total-row">
+                    <span class="lbl">Platform fee ({{ $platformFeePercent }}%)</span>
+                    <span class="val">− {{ $money($platformFee) }}</span>
+                </div> --}}
                 <div class="total-final">
                     <span class="lbl">Net Payout Due</span>
-                    <span class="val">£1,078.00</span>
+                    <span class="val">{{ $money($netPayout) }}</span>
                 </div>
             </div>
 
             <!-- Footer -->
             <div class="inv-footer">
-                {{-- <div>
-                    <div class="footer-label">Notes</div>
-                    <div class="footer-text">
-                        This invoice is overdue. Please process the net payout of £1,078.00 to the host's
-                        registered bank account immediately. Reference this invoice number on all transfers.
-                    </div>
-                </div> --}}
                 <div>
                     <div class="footer-label">Pay To (Host Bank Details)</div>
                     <div class="footer-text">
-                        <strong>HSBC Business</strong><br>
-                        Sort Code: <strong>40-12-34</strong><br>
-                        Account: <strong>98076521</strong><br>
-                        Reference: <strong>INV-2026-031</strong>
+                        @if($invoiceHost?->phone)
+                            Contact for payout confirmation: <strong>{{ $invoiceHost->phone }}</strong><br>
+                        @endif
+                        Payout bank details are not stored on the host profile yet — confirm the
+                        receiving account with {{ $hostName }} before transferring.<br>
+                        Reference: <strong>{{ $invoice->invoice_no }}</strong>
                     </div>
                 </div>
             </div>
