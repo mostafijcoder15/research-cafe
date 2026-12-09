@@ -2,6 +2,16 @@
 @push('title') Research Café Wallet @endpush
 @push('css')
 <style>
+    .sec-label {
+        font-size: 18px;
+        font-weight: 500;
+        text-transform: none;
+        font-family: "Host Grotesk", sans-serif;
+        letter-spacing: .35px;
+    }
+    .sec-label:before {
+        display: none;
+    }
     .gen-bdg-bold.green{
         background: rgba(42, 158, 138, 0.10);
         border-color: rgba(42, 158, 138, 0.25);
@@ -192,9 +202,9 @@
         flex: none;
     }
     .rc-ico-lg {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
         flex: none;
     }
     .rc-k-Payment {
@@ -238,10 +248,10 @@
     .rc-amt-col small {
         display: block;
         font-size: 12px;
-        color: #625f78;
+        color: #8886aa;
     }
     .rc-pos {
-        color: #1d6b43;
+        color: #03b459;
     }
     .rc-empty {
         padding: 28px 16px;
@@ -249,38 +259,45 @@
         font-size: 14px;
     }
     .rc-foot {
-        padding: 10px 16px;
-        font-size: 13px;
-        color: #625f78;
+        padding: 14px 18px;
+        font-size: 12px;
+        color: var(--text-muted);
         background: #f8f7fc;
+        font-weight: 400;
     }
 
     /* ===== detail ===== */
-    .rc-detail {
-        padding: 16px;
+    .rc-lbl {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 8px;
     }
     .rc-d-amt {
-        font-size: 28px;
-        font-weight: 800;
+        font-size: 22px;
+        font-weight: 700;
         line-height: 1.1;
     }
     .rc-d-title {
-        font-size: 15px;
+        font-size: 16px !important;
         font-weight: 700;
+        color: #161c2d;
         line-height: 1.3;
         margin: 0;
     }
     .rc-dl {
         margin: 0;
-        border-top: 1px solid #e4e1ee;
+        border-top: 1px solid var(--border);
     }
     .rc-dl div {
         padding: 8px 0;
-        border-bottom: 1px solid #efedf5;
-        font-size: 13px;
+        border-bottom: 1px solid var(--border);
+        font-size: 12px;
     }
     .rc-dl dt {
-        color: #625f78;
+        color: var(--text-muted);
         font-weight: 400;
     }
     .rc-dl dd {
@@ -290,18 +307,20 @@
     }
     .rc-note {
         font-size: 12px;
-        color: #625f78;
         line-height: 1.45;
         margin: 0;
     }
     .rc-help {
         padding: 14px 16px;
         font-size: 13px;
-        color: #47445c;
+        color: #4e4b6e;
     }
     .rc-help ul {
         padding-left: 18px;
         margin: 0;
+    }
+    .rc-help ul li {
+        margin-bottom: 12px;
     }
 
     /* ===== responsive ===== */
@@ -342,7 +361,7 @@
                 <div class="col-md-5 text-end pe-0">
                     <span class="gen-bdg-bold">RCW-7A2F-9841</span>
                     <span class="gen-bdg-bold green ms-2">Active</span>
-                    <a href="javascript:void()" type="button" class="btn btn-rc-light ms-2">Download Statement</a>
+                    <a href="javascript:void()" type="button" class="btn gen_btn ms-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'wallet_top_up'])}}" data-eye_brow="Current balance £38.50" data-title="Top up wallet">Top up</a>
                 </div>
             </div>
         </div>
@@ -456,7 +475,7 @@
                                         Completed
                                     </span>
                                 </span>
-                                <span class="rc-amt-col text-end"><b>−£20.00</b><small>Bal. £38.50</small></span>
+                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£20.00</b><small>Bal. £38.50</small></span>
                             </button>
 
                             <button
@@ -490,7 +509,7 @@
                                         On Hold
                                     </span>
                                 </span>
-                                <span class="rc-amt-col text-end"><b>−£10.00</b><small>Bal. £58.50</small></span>
+                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£10.00</b><small>Bal. £58.50</small></span>
                             </button>
                         </div>
 
@@ -532,7 +551,7 @@
                                         Completed
                                     </span>
                                 </span>
-                                <span class="rc-amt-col text-end"><b class="rc-pos">+£25.00</b><small>Bal. £68.50</small></span>
+                                <span class="rc-amt-col text-end"><b class="amount-gen-bold rc-pos">+£25.00</b><small>Bal. £68.50</small></span>
                             </button>
 
                             <button
@@ -566,7 +585,7 @@
                                         Completed
                                     </span>
                                 </span>
-                                <span class="rc-amt-col text-end"><b>−£5.00</b><small>Bal. £43.50</small></span>
+                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£5.00</b><small>Bal. £43.50</small></span>
                             </button>
 
                             <button
@@ -600,7 +619,7 @@
                                         Completed
                                     </span>
                                 </span>
-                                <span class="rc-amt-col text-end"><b>−£10.00</b><small>Bal. £48.50</small></span>
+                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£10.00</b><small>Bal. £48.50</small></span>
                             </button>
                         </div>
 
@@ -644,7 +663,7 @@
                                         Completed
                                     </span>
                                 </span>
-                                <span class="rc-amt-col text-end"><b>−£12.00</b><small>Bal. £58.50</small></span>
+                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£12.00</b><small>Bal. £58.50</small></span>
                             </button>
 
                             <button
@@ -678,7 +697,7 @@
                                         Completed
                                     </span>
                                 </span>
-                                <span class="rc-amt-col text-end"><b class="rc-pos">+£50.00</b><small>Bal. £70.50</small></span>
+                                <span class="rc-amt-col text-end"><b class="amount-gen-bold rc-pos">+£50.00</b><small>Bal. £70.50</small></span>
                             </button>
 
                             <button
@@ -712,7 +731,7 @@
                                         Completed
                                     </span>
                                 </span>
-                                <span class="rc-amt-col text-end"><b class="rc-pos">+£7.50</b><small>Bal. £20.50</small></span>
+                                <span class="rc-amt-col text-end"><b class="amount-gen-bold rc-pos">+£7.50</b><small>Bal. £20.50</small></span>
                             </button>
 
                             <button
@@ -746,7 +765,7 @@
                                         Completed
                                     </span>
                                 </span>
-                                <span class="rc-amt-col text-end"><b>−£35.00</b><small>Bal. £13.00</small></span>
+                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£35.00</b><small>Bal. £13.00</small></span>
                             </button>
 
                             <button
@@ -780,7 +799,7 @@
                                         Completed
                                     </span>
                                 </span>
-                                <span class="rc-amt-col text-end"><b>−£14.50</b><small>Bal. £48.00</small></span>
+                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£14.50</b><small>Bal. £48.00</small></span>
                             </button>
 
                             <button
@@ -814,7 +833,7 @@
                                         Completed
                                     </span>
                                 </span>
-                                <span class="rc-amt-col text-end"><b>−£7.50</b><small>Bal. £62.50</small></span>
+                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£7.50</b><small>Bal. £62.50</small></span>
                             </button>
 
                             <button
@@ -848,7 +867,7 @@
                                         Completed
                                     </span>
                                 </span>
-                                <span class="rc-amt-col text-end"><b class="rc-pos">+£50.00</b><small>Bal. £70.00</small></span>
+                                <span class="rc-amt-col text-end"><b class="amount-gen-bold rc-pos">+£50.00</b><small>Bal. £70.00</small></span>
                             </button>
 
                             <button
@@ -884,7 +903,7 @@
                                         Completed
                                     </span>
                                 </span>
-                                <span class="rc-amt-col text-end"><b class="rc-pos">+£20.00</b><small>Bal. £20.00</small></span>
+                                <span class="rc-amt-col text-end"><b class="amount-gen-bold rc-pos">+£20.00</b><small>Bal. £20.00</small></span>
                             </button>
                         </div>
                     </div>
@@ -903,7 +922,7 @@
                                 ><i class="fi fi-rr-arrow-up-right" id="d-icon"></i
                             ></span>
                             <div class="d-flex flex-column">
-                                <span class="rc-lbl" id="d-label">Payment</span>
+                                <span class="rc-lbl mb-0" id="d-label">Payment</span>
                                 <span class="rc-d-amt" id="d-amt">−£20.00</span>
                             </div>
                         </div>
@@ -943,14 +962,13 @@
                             </div>
                         </dl>
                         <div class="d-flex flex-wrap gap-2">
-                            <button type="button" class="btn rc-btn rc-btn-sm d-inline-flex align-items-center gap-2">
+                            <button type="button" class="btn btn-rc-light-sm rc-btn-sm d-inline-flex align-items-center gap-2 ms-0">
                                 <i class="fi fi-rr-receipt"></i> Download receipt
                             </button>
-                            <button type="button" class="btn rc-btn rc-btn-sm d-none" id="d-view">View booking</button>
+                            <button type="button" class="btn btn-rc-light-sm rc-btn-sm d-none ms-0" id="d-view">View booking</button>
                         </div>
                         <p class="rc-note">
-                            Something not right with this transaction? <a href="#">Report a problem</a> and quote
-                            <span id="d-report">TXN-2356</span>.
+                            Something not right with this transaction? Report to <a href="mailto:support@researchadmission.com">support@researchadmission.com</a> and quote <span id="d-report">TXT 2356</span>.
                         </p>
                     </div>
                 </div>
@@ -962,7 +980,7 @@
                         <li>Refunds for cancelled sessions return to your wallet instantly.</li>
                         <li>Wallet credit doesn't expire while your membership is active.</li>
                     </ul>
-                    <a href="#" class="fw-bold">Contact Research Café support</a>
+                    <a href="https://researchadmission.com/contact-us" target="__blank">Contact Research Café support</a>
                 </div>
             </aside>
         </div>

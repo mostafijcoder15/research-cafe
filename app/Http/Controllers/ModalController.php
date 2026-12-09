@@ -137,6 +137,8 @@ class ModalController extends Controller{
 
         }elseif($name=="my_community_event_details"){
 
+        }elseif($name=="wallet_top_up"){
+            
         }else $name='default';
 
         return view("modal_pages.{$name}", $data);
