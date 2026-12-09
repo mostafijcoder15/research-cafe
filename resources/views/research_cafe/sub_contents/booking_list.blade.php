@@ -664,7 +664,7 @@
                     <div class="editor" style="height:100px;"></div>
                     <div class="row">
                         <div class="col-md-6">
-                            <button type="button" class="btn btn-rc-light">Close</button>
+                            <button type="button" class="btn btn-rc-light close-msg">Close</button>
                         </div>
                         <div class="col-md-6">
                             <div class="btn-box">
@@ -745,6 +745,10 @@
         $('.msg-card').slideToggle(300);
 
         $(this).find('i').toggleClass('fi-rr-angle-down fi-rr-angle-up');
+    });
+
+    $('.close-msg').on('click', function () {
+        $('.msg-card').slideUp(300);
     });
 
     //Copy Link
