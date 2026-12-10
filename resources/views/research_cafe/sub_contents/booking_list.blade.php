@@ -551,9 +551,9 @@
                     </div>
                     <div class="btns">
                         {{-- <button class="btn-rc btn-rc-primary d-block mb-2"><i class="fi fi-rr-video-camera me-2"></i>Join Now</button> --}}
-                        {{-- @if($isInPerson && !$eventEnded) --}}
+                        @if($isInPerson && !$eventEnded)
                             <button class="btn-rc-light d-block open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_entry_pass','id'=>$booking->event_id])}}" data-eye_brow="Booking Entry Pass" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }}"><i class="fi fi-rr-ticket me-2"></i>Entry Pass</button>
-                        {{-- @endif --}}
+                        @endif
                         {{-- <button class="btn-rc-light d-block mb-2" onclick="openPass(1)"><i class="fi fi-rr-diploma me-2"></i>Certificate</button> --}}
                         @if(!$isFree && !empty($amount))
                             <button class="btn-rc-light mt-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'cafe_booking_confirmation','id'=>$booking->event_id])}}" data-eye_brow="Booking Confirmation" data-title="{{ strtoupper($create_type[$booking->create_type] ?? '') }}" data-eye_brow="Booking Confirmation">Confirmation</button>
@@ -608,16 +608,12 @@
                     @endif 
                 </div>
                 <div class="col-auto text-end mt-0">
-                    <div class="toggle-msg btn-rc-light-sm">
-                            <i class="fi fi-rr-messages-question"></i>
-                            Contact your Consultant
-                        </div>
-                    @if($eventEnded)
+                    {{-- @if($eventEnded)
                         <div class="toggle-msg btn-rc-light-sm">
                             <i class="fi fi-rr-messages-question"></i>
                             Contact your Consultant
                         </div>
-                    @endif
+                    @endif --}}
                 </div>
             </div>
             <div class="msg-card">

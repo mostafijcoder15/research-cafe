@@ -305,13 +305,13 @@
                                     </a>
                                 </li>
                             @endif
-                            <li class="list-inline-item mb-0">
+                            {{-- <li class="list-inline-item mb-0">
                                 <a href="{{ url('/cafe-wallet') }}"
                                 class="{{ Request::is('cafe-wallet') ? 'current' : '' }}">
                                     <i class="fi fi-rr-wallet"></i>
                                     My Wallet
                                 </a>
-                            </li>
+                            </li> --}}
                             <li class="list-inline-item mb-0">
                                 <a href="javascript:void()" class="my_profile_toggle">
                                     <i class="fi fi-rr-user"></i>

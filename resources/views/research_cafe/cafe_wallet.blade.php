@@ -347,6 +347,92 @@
         }
     }
 
+    .top-card{
+        display: none;
+    }
+    .topup-content .card-header-title{
+        font-size: 13px;
+        font-weight: 700;
+        color: #1e1b3a;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+    /* Amount options */
+    .amount-options {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+    .amount-options button {
+        height: 44px;
+        border: 1px solid #dedee6;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--navy);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .amount-options button.active {
+        background: #e5e4f2;
+        border-color: #50519e;
+        color: #50519e;
+    }
+    /* Other amount */
+    .other-amount {
+        height: 43px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 12px;
+        border: 1px solid #dedee6;
+        border-radius: 10px;
+        color: #85858e;
+    }
+    .other-amount input {
+        width: 100%;
+        border: 0;
+        outline: none;
+        font-size: 13px;
+        background: transparent;
+    }
+    .amount-info {
+        display: block;
+        margin-top: 8px;
+        font-size: 11px;
+        color: #888b98;
+    }
+    /* Card details */
+    .card-details {
+        margin-top: 18px;
+    }
+    /* Balance summary */
+    .balance-summary {
+        margin-top: 22px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+    }
+    .summary-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 400;
+        padding: 9px 14px;
+    }
+    .new-balance {
+        border-top: 1px solid #dedbed;
+        background: var(--surface-alt);
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+    .new-balance strong {
+        color: #03b459;
+    }
+
 
 </style>
 @endpush
@@ -361,7 +447,7 @@
                 <div class="col-md-5 text-end pe-0">
                     <span class="gen-bdg-bold">RCW-7A2F-9841</span>
                     <span class="gen-bdg-bold green ms-2">Active</span>
-                    <a href="javascript:void()" type="button" class="btn gen_btn ms-2 open_modal_page" data-url="{{ route('modal-get',['name'=>'wallet_top_up'])}}" data-eye_brow="Current balance £38.50" data-title="Top up wallet">Top up</a>
+                    <a href="javascript:void()" type="button" class="btn gen_btn ms-2 toggle-top">Top up</a>
                 </div>
             </div>
         </div>
@@ -915,6 +1001,67 @@
 
             <!-- side -->
             <aside class="col-lg-4 rc-side" aria-label="Transaction details">
+                <div class="rc-card mb-3 top-card">
+                    <div class="topup-content">
+                        <div class="card-header-title">
+                            <i class="fi fi-rr-arrow-alt-to-top d-flex"></i>
+                            Wallet Top up
+                        </div>
+                        <!-- Amount Selection -->
+                        <div class="mb-3">
+                            <label class="form-label">AMOUNT</label>
+                            <div class="amount-options">
+                                <button type="button">£10</button>
+                                <button type="button">£25</button>
+                                <button type="button">£50</button>
+                                <button type="button" class="active">£100</button>
+                            </div>
+                            <div class="other-amount">
+                                <span>£</span>
+                                <input type="number" placeholder="Other amount">
+                            </div>
+                            <small class="amount-info">Between £5.00 and £500.00.</small>
+                        </div>
+                        <!-- Card Details -->
+                        <div class="card-details">
+                            <div class="mb-3">
+                                <label class="form-label">CARD NUMBER</label>
+                                <input type="text" class="form-control"
+                                    placeholder="1234 5678 9012 3456">
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <label class="form-label">EXPIRY</label>
+                                    <input type="text" class="form-control"
+                                        placeholder="MM / YY">
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label">CVC</label>
+                                    <input type="text" class="form-control"
+                                        placeholder="123">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Balance Summary -->
+                        <div class="balance-summary">
+                            <div class="summary-item">
+                                <span>Top-up</span>
+                                <strong class="amount-gen-bold">£100.00</strong>
+                            </div>
+                            <div class="summary-item new-balance">
+                                <span>New balance</span>
+                                <strong class="amount-gen-bold">£138.50</strong>
+                            </div>
+                        </div>
+                        <div class="line my-3">
+                            <i class="fi fi-rr-lock"></i>
+                            Secure card payment
+                        </div>
+                        <button type="button" class="btn gen_btn_cl close-top">Cancel</button>
+                        <button type="submit" class="btn gen_btn">Top up</button>
+                    </div>
+                </div>
+
                 <div class="rc-card mb-3">
                     <div class="rc-detail d-flex flex-column gap-3">
                         <div class="d-flex align-items-center gap-3">
@@ -991,6 +1138,17 @@
 
 @push('js')
 <script>
+
+    $('.toggle-top').on('click', function () {
+        $('.top-card').slideToggle(300);
+
+        $(this).find('i').toggleClass('fi-rr-angle-down fi-rr-angle-up');
+    });
+
+    $('.close-top').on('click', function () {
+        $('.top-card').slideUp(300);
+    });
+
     var rows = document.querySelectorAll(".rc-tx");
     var kind = "all",
         month = "all",
