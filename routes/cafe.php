@@ -170,6 +170,10 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'researchHostEarnings'])
                 ->name('cafe-host-earnings');
 
+        Route::get('host-invoice-details',
+                [App\Http\Controllers\ResearchCafeController::class,'researchHostInvoiceDetails'])
+                ->name('cafe-host-invoice-details');
+
         Route::get('consultant-agreement',
                 [App\Http\Controllers\ResearchCafeController::class,'researchConsultantAgreement'])
                 ->name('cafe-consultant-agreement');

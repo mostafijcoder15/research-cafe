@@ -1740,6 +1740,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.host_earnings');
     }
 
+    public function researchHostInvoiceDetails(){
+        return view('research_cafe.host_invoice_details');
+    }
+
     public function researchConsultantAgreement(){
         $user = Auth::guard('researchcafe')->user();
 

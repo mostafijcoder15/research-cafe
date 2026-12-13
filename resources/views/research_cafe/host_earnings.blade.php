@@ -1352,7 +1352,7 @@
                                                 </td>
                                                 <td class="text-center">
                                                     <div class="d-inline-flex gap-1">
-                                                        <a href="javascript:void()" class="act-btn" title="Invoice">
+                                                        <a href="{{ url('host-invoice-details') }}" class="act-btn" title="Invoice Details">
                                                             <i class="fi fi-rr-file-invoice-dollar"></i>
                                                         </a>
                                                     </div>
