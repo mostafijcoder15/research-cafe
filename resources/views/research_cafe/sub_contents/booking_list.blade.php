@@ -181,12 +181,21 @@
     }
     .toggle-msg {
         cursor: pointer;
-        font-size: 13px;
+        border: none;
+        background: transparent;
     }
     .toggle-msg i {
         top: 2px;
         position: relative;
-        margin-left: 4px;
+        margin-right: 4px;
+    }
+    .toggle-msg:hover {
+        background: transparent;
+        color: #f57629;
+    }
+    .composer .btn-rc-light{
+        padding: .25rem .75rem;
+        margin-top: 16px;
     }
 
     .link-row{
@@ -561,9 +570,9 @@
                         @if($eventEnded)
                             <div class="link-reveal locked">
                                 <div class="label">
-                                    <i class="fi fi-rr-clock-three"></i>
+                                    <i class="fi fi-rr-link-alt"></i>
                                     {{-- {{ $create_type[$booking->create_type] ?? '' }} Ended --}}
-                                    Link expired
+                                    Session ended, link expired.
                                 </div>
                             </div> 
                         @elseif($showMeetingLink && $booking->venue_session_link)
@@ -599,12 +608,12 @@
                     @endif 
                 </div>
                 <div class="col-auto text-end mt-0">
-                    @if($eventEnded)
-                        <div class="toggle-msg">
-                            {{-- Contact Your Consultant  --}}
-                            <i class="fi fi-rr-angle-down"></i>
+                    {{-- @if($eventEnded)
+                        <div class="toggle-msg btn-rc-light-sm">
+                            <i class="fi fi-rr-messages-question"></i>
+                            Contact your Consultant
                         </div>
-                    @endif
+                    @endif --}}
                 </div>
             </div>
             <div class="msg-card">
@@ -649,9 +658,16 @@
                         hidden
                     ></textarea>
                     <div class="editor" style="height:100px;"></div>
-                    <div class="btn-box">
-                        <button type="button" class="btn gen_btn_cl">Clear</button>
-                        <button type="button" class="btn gen_btn">Send Response</button>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button type="button" class="btn btn-rc-light close-msg">Close</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="btn-box">
+                                <button type="button" class="btn gen_btn_cl">Clear</button>
+                                <button type="button" class="btn gen_btn">Send Response</button>
+                            </div>
+                        </div>
                     </div>
                     <div class="notice">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -725,6 +741,10 @@
         $('.msg-card').slideToggle(300);
 
         $(this).find('i').toggleClass('fi-rr-angle-down fi-rr-angle-up');
+    });
+
+    $('.close-msg').on('click', function () {
+        $('.msg-card').slideUp(300);
     });
 
     //Copy Link

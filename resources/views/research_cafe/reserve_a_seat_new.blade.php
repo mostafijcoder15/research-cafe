@@ -1320,11 +1320,11 @@ course-page
                                                     Bank Transfer
                                                     <i class="fi fi-rr-dot-circle"></i>
                                                 </div> --}}
-                                                <div class="pay_option wallet-opt" data-target="#wallet_form">
+                                                {{-- <div class="pay_option wallet-opt" data-target="#wallet_form">
                                                     <span class="wallet-opt-badge">Instant</span>
                                                     Research Café Wallet
                                                     <i class="fi fi-rr-dot-circle"></i>
-                                                </div>
+                                                </div> --}}
                                             </div>
                                             <div id="card_form" class="payment_details" style="display:none">
                                                 <div class="row">
