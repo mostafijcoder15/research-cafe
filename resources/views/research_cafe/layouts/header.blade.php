@@ -1189,6 +1189,11 @@
                                 @endif
                             @endif --}}
                         @endif
+                        @if((int) optional($authCafeUser)->has_cafe_wallet_access === 1)
+                            <li class="{{ request()->is('wallet') ? 'active' : '' }}">
+                                <a href="{{ route('cafe.wallet') }}" class="sub-menu-item">Café Wallet</a>
+                            </li>
+                        @endif
                 </ul><!--end navigation menu-->
             </div><!--end navigation-->
         </div><!--end container-->

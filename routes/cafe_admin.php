@@ -10,6 +10,25 @@ Route::post('/admin-signin',
 )->name('cafe-admin-signin');
 
 Route::middleware(['admin.auth'])->group(function () {
+        Route::get('members/{memberId}/wallet', [App\Http\Controllers\Admin\CafeWalletController::class, 'show'])
+                ->whereNumber('memberId')->name('admin.wallet.show');
+        Route::post('members/{memberId}/wallet', [App\Http\Controllers\Admin\CafeWalletController::class, 'activate'])
+                ->whereNumber('memberId')->name('admin.wallet.activate');
+        Route::post('wallets/{walletId}/credit', [App\Http\Controllers\Admin\CafeWalletController::class, 'credit'])
+                ->whereNumber('walletId')->name('admin.wallet.credit');
+        Route::post('wallets/{walletId}/debit', [App\Http\Controllers\Admin\CafeWalletController::class, 'debit'])
+                ->whereNumber('walletId')->name('admin.wallet.debit');
+        Route::post('wallets/{walletId}/refund', [App\Http\Controllers\Admin\CafeWalletController::class, 'refund'])
+                ->whereNumber('walletId')->name('admin.wallet.refund');
+        Route::post('wallets/{walletId}/holds', [App\Http\Controllers\Admin\CafeWalletController::class, 'hold'])
+                ->whereNumber('walletId')->name('admin.wallet.hold');
+        Route::post('wallets/{walletId}/holds/{holdId}/settle', [App\Http\Controllers\Admin\CafeWalletController::class, 'settleHold'])
+                ->whereNumber('walletId')->whereNumber('holdId')->name('admin.wallet.hold-settle');
+        Route::patch('wallets/{walletId}/status', [App\Http\Controllers\Admin\CafeWalletController::class, 'status'])
+                ->whereNumber('walletId')->name('admin.wallet.status');
+        Route::patch('wallets/{walletId}/settings', [App\Http\Controllers\Admin\CafeWalletController::class, 'settings'])
+                ->whereNumber('walletId')->name('admin.wallet.settings');
+
         // Both Ajax
         Route::get('ajax/{name}', [App\Http\Controllers\Admin\AjaxController::class,'ajax_get'])
         ->name('admin.ajax-get');

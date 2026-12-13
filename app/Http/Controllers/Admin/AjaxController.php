@@ -1268,6 +1268,29 @@ class AjaxController extends Controller
                     ? 'Secretary access enabled.'
                     : 'Secretary access disabled.',
             ]);
+        }elseif($name=="cafe_wallet_access_settings"){
+
+            $member = ResearchCafe::find($req->id);
+
+            if (!$member) {
+                return response()->json([
+                    'msg' => 'Member not found!'
+                ], 404);
+            }
+
+            $status = (string) $req->input('status');
+            if (!in_array($status, ['0', '1'], true)) {
+                return response(['msg' => 'Invalid permission value.'], 422);
+            }
+
+            $member->has_cafe_wallet_access = (int) $status;
+            $member->save();
+
+            return response()->json([
+                'msg' => $status === '1'
+                    ? 'Café Wallet access enabled.'
+                    : 'Café Wallet access disabled.',
+            ]);
         }elseif($name=="host_dashboard_settings"){
 
             $host = ResearchCafe::find($req->id);

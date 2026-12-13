@@ -47,6 +47,7 @@ class ResearchCafe extends Authenticatable
         'has_community_ambassador_access',
         'has_community_advisor_access',
         'has_community_secretary_access',
+        'has_cafe_wallet_access',
         'host_approved_at',
         // 'is_research_cafe_consultant',
         // 'is_research_cafe_peer',
@@ -98,6 +99,11 @@ class ResearchCafe extends Authenticatable
 
     public function host_member(){
         return $this->hasOne(HostManagement::class, 'user_id');
+    }
+
+    public function cafeWallet()
+    {
+        return $this->hasOne(CafeWallet::class, 'member_id');
     }
 
     public function hasCommunityAmbassadorAccess(): bool

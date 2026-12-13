@@ -13,6 +13,9 @@ Route::post('basic-ajax/{name}', [App\Http\Controllers\BasicController::class,'a
 ->name('basic.ajax-post');
 
 Route::middleware(['cafe.auth'])->group(function () {
+        Route::get('/wallet', [App\Http\Controllers\ResearchCafeController::class, 'cafeWallet'])
+                ->name('cafe.wallet');
+
         Route::get('/',
                 [App\Http\Controllers\ResearchCafeController::class,'cafeHome'])
                 ->name('cafe-home');

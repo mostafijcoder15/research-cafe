@@ -731,3 +731,105 @@ ALTER TABLE `seat_reservation_memberships`
   ALTER TABLE `events`
   ADD COLUMN `payout_invoice_status` VARCHAR(20) NOT NULL DEFAULT 'pending',
   ADD INDEX `events_payout_invoice_status_index` (`payout_invoice_status`);
+
+
+ALTER TABLE `research_cafes`
+ADD COLUMN `has_cafe_wallet_access` TINYINT UNSIGNED NOT NULL DEFAULT 0
+COMMENT '1 = Yes Café Wallet access; 0 = No'
+AFTER `has_community_secretary_access`;
+
+
+CREATE TABLE `cafe_wallets` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `member_id` BIGINT UNSIGNED NOT NULL,
+  `wallet_number` VARCHAR(32) NOT NULL,
+  `status` VARCHAR(16) NOT NULL DEFAULT 'active',
+  `currency` CHAR(3) NOT NULL DEFAULT 'GBP',
+  `balance` DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+  `held_balance` DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+  `low_balance_threshold` DECIMAL(14,2) NULL,
+  `transaction_limit` DECIMAL(14,2) NULL,
+  `allow_card_topups` TINYINT(1) NOT NULL DEFAULT 1,
+  `email_on_activation` TINYINT(1) NOT NULL DEFAULT 1,
+  `activated_at` TIMESTAMP NULL DEFAULT NULL,
+  `activated_by_admin_id` BIGINT UNSIGNED NULL,
+  `status_changed_at` TIMESTAMP NULL DEFAULT NULL,
+  `status_changed_by_admin_id` BIGINT UNSIGNED NULL,
+  `status_reason` TEXT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NULL DEFAULT NULL,
+
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cafe_wallets_member_id_unique` (`member_id`),
+  UNIQUE KEY `cafe_wallets_wallet_number_unique` (`wallet_number`),
+  KEY `cafe_wallets_status_index` (`status`),
+  KEY `cafe_wallets_activated_by_admin_id_index` (`activated_by_admin_id`),
+  KEY `cafe_wallets_status_changed_by_admin_id_index` (`status_changed_by_admin_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE `cafe_wallet_transactions` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `wallet_id` BIGINT UNSIGNED NOT NULL,
+  `transaction_ref` VARCHAR(64) NOT NULL,
+  `type` VARCHAR(32) NOT NULL,
+  `status` VARCHAR(16) NOT NULL DEFAULT 'completed',
+  `amount` DECIMAL(14,2) NOT NULL,
+  `currency` CHAR(3) NOT NULL DEFAULT 'GBP',
+  `balance_before` DECIMAL(14,2) NOT NULL,
+  `balance_after` DECIMAL(14,2) NOT NULL,
+  `held_balance_before` DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+  `held_balance_after` DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+  `description` VARCHAR(255) NOT NULL,
+  `note` TEXT NULL,
+  `source_type` VARCHAR(50) NULL,
+  `source_id` BIGINT UNSIGNED NULL,
+  `external_reference` VARCHAR(100) NULL,
+  `related_transaction_id` BIGINT UNSIGNED NULL,
+  `idempotency_key` VARCHAR(100) NULL,
+  `admin_id` BIGINT UNSIGNED NULL,
+  `metadata` JSON NULL,
+  `processed_at` TIMESTAMP NULL DEFAULT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NULL DEFAULT NULL,
+
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cafe_wallet_transactions_transaction_ref_unique` (`transaction_ref`),
+  UNIQUE KEY `cafe_wallet_transactions_idempotency_key_unique` (`idempotency_key`),
+  KEY `cafe_wallet_transactions_wallet_created_idx` (`wallet_id`, `created_at`),
+  KEY `cafe_wallet_transactions_wallet_type_status_idx` (`wallet_id`, `type`, `status`),
+  KEY `cafe_wallet_transactions_source_id_index` (`source_id`),
+  KEY `cafe_wallet_transactions_external_reference_index` (`external_reference`),
+  KEY `cafe_wallet_transactions_admin_id_index` (`admin_id`),
+
+  CONSTRAINT `cafe_wallet_transactions_wallet_fk`
+    FOREIGN KEY (`wallet_id`) REFERENCES `cafe_wallets` (`id`) ON DELETE RESTRICT,
+  CONSTRAINT `cafe_wallet_transactions_related_fk`
+    FOREIGN KEY (`related_transaction_id`) REFERENCES `cafe_wallet_transactions` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE `cafe_wallet_audit_logs` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `wallet_id` BIGINT UNSIGNED NOT NULL,
+  `admin_id` BIGINT UNSIGNED NULL,
+  `action` VARCHAR(50) NOT NULL,
+  `old_values` JSON NULL,
+  `new_values` JSON NULL,
+  `note` TEXT NULL,
+  `ip_address` VARCHAR(45) NULL,
+  `user_agent` TEXT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NULL DEFAULT NULL,
+
+  PRIMARY KEY (`id`),
+  KEY `cafe_wallet_audit_logs_wallet_created_idx` (`wallet_id`, `created_at`),
+  KEY `cafe_wallet_audit_logs_admin_id_index` (`admin_id`),
+  KEY `cafe_wallet_audit_logs_action_index` (`action`),
+
+  CONSTRAINT `cafe_wallet_audit_logs_wallet_fk`
+    FOREIGN KEY (`wallet_id`) REFERENCES `cafe_wallets` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
