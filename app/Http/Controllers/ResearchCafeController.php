@@ -20,6 +20,7 @@ use App\Models\Community;
 use App\Models\CommunityPost;
 use App\Models\CommunityViewTrack;
 use App\Models\CampusSuggestion;
+use App\Models\CafeWallet;
 use App\Country;
 use Auth;
 use DB;
@@ -40,6 +41,21 @@ class ResearchCafeController extends Controller
         $data['cafeUser'] = $cafeUser;
 
         return view('research_cafe.cafe_profile',$data);
+    }
+
+    public function cafeWallet()
+    {
+        $cafeUser = Auth::guard('researchcafe')->user();
+        abort_unless((int) $cafeUser->has_cafe_wallet_access === 1, 403);
+
+        $wallet = CafeWallet::with(['transactions' => function ($query) {
+            $query->latest()->limit(100);
+        }])->where('member_id', $cafeUser->id)->first();
+
+        return view('research_cafe.wallet', [
+            'cafeUser' => $cafeUser,
+            'cafeWallet' => $wallet,
+        ]);
     }
 
     public function researchDashboard(){

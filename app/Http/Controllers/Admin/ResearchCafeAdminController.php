@@ -25,6 +25,7 @@ use App\Models\CommunityPost;
 use App\Models\HostManagement;
 use App\Models\CampusSuggestion;
 use App\Models\PayoutInvoice;
+use App\Models\CafeWallet;
 use Auth;
 use DB;
 use Carbon\Carbon;
@@ -227,6 +228,21 @@ class ResearchCafeAdminController extends Controller
     public function researchMemberProfileAdmin($id){
         $data['adminUser'] = Auth::guard('admin')->user();
         $data['registeredMember'] = ResearchCafe::with(['host_member', 'presentLocation'])->find($id);
+        $data['cafeWallet'] = CafeWallet::with(['transactions' => function ($query) {
+            $query->latest()->limit(100);
+        }])->where('member_id', $id)->first();
+        $data['cafeWalletSummary'] = $data['cafeWallet']
+            ? $data['cafeWallet']->transactions()->where('status', 'completed')->selectRaw(
+                "COALESCE(SUM(CASE WHEN type IN ('activation_credit', 'credit') THEN amount ELSE 0 END), 0) as total_credited,
+                 COALESCE(SUM(CASE WHEN type IN ('debit', 'hold_capture') THEN amount ELSE 0 END), 0) as total_spent,
+                 COALESCE(SUM(CASE WHEN type = 'refund' THEN amount ELSE 0 END), 0) as total_refunded,
+                 COUNT(*) as transaction_count,
+                 COALESCE(SUM(CASE WHEN type IN ('activation_credit', 'credit') THEN 1 ELSE 0 END), 0) as credit_count,
+                 COALESCE(SUM(CASE WHEN type = 'debit' THEN 1 ELSE 0 END), 0) as debit_count,
+                 COALESCE(SUM(CASE WHEN type = 'refund' THEN 1 ELSE 0 END), 0) as refund_count,
+                 COALESCE(SUM(CASE WHEN type IN ('hold', 'hold_release', 'hold_capture') THEN 1 ELSE 0 END), 0) as hold_count"
+            )->first()
+            : (object) ['total_credited' => 0, 'total_spent' => 0, 'total_refunded' => 0, 'transaction_count' => 0, 'credit_count' => 0, 'debit_count' => 0, 'refund_count' => 0, 'hold_count' => 0];
 
         $bookingStats = DB::table('seat_reservation_memberships as sr')
             ->join('events as e', 'e.id', '=', 'sr.event_id')

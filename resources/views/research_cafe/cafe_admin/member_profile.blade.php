@@ -929,6 +929,21 @@
     .rcw-chk-list li:last-child {
         border-bottom: 0;
     }
+    .rcw-chk-list li.rcw-status-row {
+        display: grid;
+        grid-template-columns: 16px minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+        column-gap: 8px;
+    }
+    .rcw-chk-list li.rcw-status-row > .fi {
+        flex: none;
+    }
+    .rcw-chk-list li.rcw-status-row > span:last-child {
+        min-width: 0;
+        margin-left: 0;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
     .rcw-chk-list li span:last-child {
         margin-left: auto;
         font-size: 13px;
@@ -1334,11 +1349,11 @@
                                             </div>
                                         </form>
                                     </div>
-                                    
+
                                 </div>
                                 <!-- Name + chips -->
                                 <div class="col hero-info-col px-3">
-                                     
+
                                     <div class="hero-eyebrow">Member Profile</div>
                                     <div class="hero-name">{{$registeredMember->first_name }} {{$registeredMember->last_name }}</div>
                                     <div class="hero-meta">
@@ -1764,7 +1779,15 @@
                                         <button class="tog {{ (int) ($registeredMember->has_community_secretary_access ?? 0) === 0 ? 'active-no' : '' }}" onclick="toggle_community_secretary(this,'no')" data-id="{{ $registeredMember->id }}" data-group="g2">No</button>
                                     </div>
                                 </div>
-                                
+
+                                <div class="toggle-row">
+                                    <span class="toggle-label">Café Wallet Access?</span>
+                                    <div class="toggle-group">
+                                        <button type="button" class="tog {{ (int) ($registeredMember->has_cafe_wallet_access ?? 0) === 1 ? 'active-yes' : '' }}" onclick="toggle_cafe_wallet_access(this,'yes')" data-id="{{ $registeredMember->id }}">Yes</button>
+                                        <button type="button" class="tog {{ (int) ($registeredMember->has_cafe_wallet_access ?? 0) === 0 ? 'active-no' : '' }}" onclick="toggle_cafe_wallet_access(this,'no')" data-id="{{ $registeredMember->id }}">No</button>
+                                    </div>
+                                </div>
+
                                 <div class="inner-heading" style="margin-top:4px;">Admin Note</div>
                                 <div class="note-wrap">
                                     <div class="note-display" id="noteDisplay" onclick="openNoteEditor()" data-note="{{ $registeredMember->admin_notes }}" title="Click to add a note">{{ $registeredMember->admin_notes ?: 'No admin notes added for this member yet.' }}</div>
@@ -1827,7 +1850,7 @@
                                                         @endif
                                                         @if($hostUser->academic_profile_linkedin)
                                                             <a href="{{ $hostUser->academic_profile_linkedin }}" class="act-link">LinkedIn ↗</a>
-                                                        @endif 
+                                                        @endif
                                                         @if($hostUser->academic_profile_google_scholar)
                                                             <a href="{{ $hostUser->academic_profile_google_scholar }}" class="act-link">Google Scholar ↗</a>
                                                         @endif
@@ -1885,7 +1908,7 @@
                                         <div class="col-md-4">
                                             <div class="info-row">
                                                 <span class="info-key">Current Status</span>
-                                                <span class="info-val"> 
+                                                <span class="info-val">
                                                     @if($hostUser->status == 0)
                                                         <span class="gen-badge orange">Pending</span>
                                                     @elseif($hostUser->status == 1)
@@ -1916,8 +1939,9 @@
                         </div>
                     </div>
                 @endif
+                <div id="cafe-wallet-section" style="{{ (int) ($registeredMember->has_cafe_wallet_access ?? 0) === 1 ? '' : 'display:none;' }}" data-member-id="{{ $registeredMember->id }}" data-wallet-id="{{ $cafeWallet->id ?? '' }}" data-activate-url="{{ route('admin.wallet.activate', $registeredMember->id) }}" data-wallet-base-url="{{ url('/admin/wallets') }}">
                 <!-- ── ROW 3 ── -->
-                <div class="row g-3 mb-3">
+                <div class="row g-3 mb-3" style="{{ $cafeWallet ? 'display:none;' : '' }}">
                     <!-- Wallet -->
                     <div class="col-12">
                         <div class="rc-card h-100">
@@ -1940,35 +1964,47 @@
                                         </p>
                                         <button type="button" class="btn-rc btn-rc-cancel">Back</button>
                                         <button type="button" class="btn gen_btn confirm-btn">
-                                            <i class="fi fi-rr-power"></i> 
+                                            <i class="fi fi-rr-power"></i>
                                             Confirm activation
                                         </button>
                                     </div>
                                 </div>
 
-                                <div class="rcw-act mt-3">
+                                <div class="rcw-act mt-3" style="{{ $cafeWallet ? 'display:none;' : '' }}">
                                     <div class="row g-0">
                                         <div class="col-lg-3 rcw-act-cell">
                                             <div class="rcw-act-col">
                                                 <div class="rcw-act-hd">
                                                     <span class="inner-heading">Eligibility</span>
-                                                    <span class="gen-badge green ms-auto">Eligible</span>
+                                                    {{-- <span class="gen-badge green ms-auto">Eligible</span> --}}
                                                 </div>
                                                 <ul class="rcw-chk-list">
                                                     <li>
                                                         <i class="fi fi-rr-badge-check"></i>
                                                         <span>Email verified</span>
-                                                        <span>12 Oct 2026</span>
+                                                        <span>{{ $registeredMember->email ? 'On file' : 'Not available' }}</span>
                                                     </li>
                                                     <li>
                                                         <i class="fi fi-rr-badge-check"></i>
-                                                        <span>Membership type</span>
-                                                        <span>PhD student</span>
+                                                        <span>Membership Type</span>
+                                                        <span>{{ $levelMap[$registeredMember->current_level] ?? 'Not specified' }}</span>
                                                     </li>
-                                                    <li>
+                                                    @php
+                                                        $communityRoles = [];
+                                                        if ($registeredMember->hasCommunityAmbassadorAccess()) {
+                                                            $communityRoles[] = 'Ambassador';
+                                                        }
+                                                        if ($registeredMember->hasCommunityAdvisorAccess()) {
+                                                            $communityRoles[] = 'Advisor';
+                                                        }
+                                                        if ((int) ($registeredMember->has_community_secretary_access ?? 0) === 1) {
+                                                            $communityRoles[] = 'Secretary';
+                                                        }
+                                                    @endphp
+                                                    <li class="rcw-status-row">
                                                         <i class="fi fi-rr-badge-check"></i>
                                                         <span>Research Café status</span>
-                                                        <span>Ambassador</span>
+                                                        <span>{{ $communityRoles ? implode(', ', $communityRoles) : '—' }}</span>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -1987,7 +2023,7 @@
                                                                 class="form-control rcw-inp"
                                                                 type="number"
                                                                 min="0"
-                                                                step="0.5"
+                                                                step="0.01"
                                                                 placeholder="0.00"
                                                                 value=""
                                                                 data-input="opening"
@@ -1997,27 +2033,27 @@
                                                     <div class="col-sm-6 form-label">
                                                         <label class="form-label" for="rcw-ctype">Credit reason</label>
                                                         <select id="rcw-ctype" class="form-control">
-                                                            <option selected="">Welcome credit</option>
-                                                            <option>Complimentary credit</option>
-                                                            <option>Goodwill adjustment</option>
+                                                            <option value="Welcome credit" selected>Welcome credit</option>
+                                                            <option value="Complimentary credit">Complimentary credit</option>
+                                                            <option value="Goodwill adjustment">Goodwill adjustment</option>
                                                         </select>
                                                     </div>
                                                     <div class="col-sm-6 form-group">
                                                         <label class="form-label" for="rcw-alert">Low-balance alert</label>
                                                         <select id="rcw-alert" class="form-control">
-                                                            <option selected="">Below £5.00</option>
-                                                            <option>Below £10.00</option>
-                                                            <option>Below £20.00</option>
-                                                            <option>Off</option>
+                                                            <option value="5.00" {{ !$cafeWallet || $cafeWallet->low_balance_threshold === '5.00' ? 'selected' : '' }}>Below £5.00</option>
+                                                            <option value="10.00" {{ $cafeWallet && $cafeWallet->low_balance_threshold === '10.00' ? 'selected' : '' }}>Below £10.00</option>
+                                                            <option value="20.00" {{ $cafeWallet && $cafeWallet->low_balance_threshold === '20.00' ? 'selected' : '' }}>Below £20.00</option>
+                                                            <option value="off" {{ $cafeWallet && $cafeWallet->low_balance_threshold === null ? 'selected' : '' }}>Off</option>
                                                         </select>
                                                     </div>
                                                     <div class="col-sm-6 form-group">
                                                         <label class="form-label" for="rcw-limit">Per-transaction limit</label>
                                                         <select id="rcw-limit" class="form-control">
-                                                            <option selected="">No limit</option>
-                                                            <option>£50.00</option>
-                                                            <option>£100.00</option>
-                                                            <option>£250.00</option>
+                                                            <option value="none" {{ !$cafeWallet || $cafeWallet->transaction_limit === null ? 'selected' : '' }}>No limit</option>
+                                                            <option value="50.00" {{ $cafeWallet && $cafeWallet->transaction_limit === '50.00' ? 'selected' : '' }}>£50.00</option>
+                                                            <option value="100.00" {{ $cafeWallet && $cafeWallet->transaction_limit === '100.00' ? 'selected' : '' }}>£100.00</option>
+                                                            <option value="250.00" {{ $cafeWallet && $cafeWallet->transaction_limit === '250.00' ? 'selected' : '' }}>£250.00</option>
                                                         </select>
                                                     </div>
                                                 </div>
@@ -2029,22 +2065,22 @@
                                                 <span class="inner-heading">Activation</span>
                                                 <div class="rcw-toggles">
                                                     <label class="rcw-checkline"
-                                                        ><input type="checkbox" data-input="notify" checked="" /><span
+                                                        ><input type="checkbox" data-input="notify" checked /><span
                                                             >Email member on activation</span
                                                         ></label
                                                     >
                                                     <label class="rcw-checkline"
-                                                        ><input type="checkbox" data-input="topups" checked="" /><span
+                                                        ><input type="checkbox" data-input="topups" checked /><span
                                                             >Allow member card top-ups</span
                                                         ></label
                                                     >
                                                 </div>
                                                 <div class="rcw-recap">
                                                     <div><span>Starting balance</span><b data-recap="">£0.00</b></div>
-                                                    <div><span>Activated by</span><b>Admin</b></div>
+                                                    <div><span>Activated by</span><b>{{ $adminUser->name ?? 'Admin' }}</b></div>
                                                 </div>
                                                 <button type="button" class="btn gen_btn activate-btn">
-                                                    <i class="fi fi-rr-power"></i> 
+                                                    <i class="fi fi-rr-power"></i>
                                                     Activate Wallet
                                                 </button>
                                                 <span class="rcw-audit"><i class="fi fi-rr-receipt"></i> Logged to the member's audit trail</span>
@@ -2057,7 +2093,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="row g-3 mb-3 row-after-activation" style="display: none;">
+                <div class="row g-3 mb-3 row-after-activation" style="{{ $cafeWallet ? '' : 'display:none;' }}">
                     <div class="col-12">
                         <div class="rc-card h-100">
                             <div class="card-header-rc">
@@ -2065,14 +2101,14 @@
                                     <i class="fi fi-rr-wallet"></i>
                                 </div>
                                 <span class="card-title-rc">Research Café Wallet</span>
-                                <span class="gen-bdg-bold">Wallet ID RCW-0418</span>
-                                <span class="gen-badge green js-badge-active">Active</span>
-                                <span class="gen-badge red js-badge-frozen" style="display:none;">Frozen</span>
+                                <span class="gen-bdg-bold">Wallet ID {{ $cafeWallet->wallet_number ?? '' }}</span>
+                                <span class="gen-badge green js-badge-active" style="{{ $cafeWallet && $cafeWallet->status === 'active' ? '' : 'display:none;' }}">Active</span>
+                                <span class="gen-badge red js-badge-frozen" style="{{ $cafeWallet && $cafeWallet->status !== 'active' ? '' : 'display:none;' }}">{{ $cafeWallet ? ucfirst(str_replace('_', ' ', $cafeWallet->status)) : 'Frozen' }}</span>
                                 <div class="card-header-right">
-                                    <span class="light-text">Activated 03 Dec 2026 by Admin</span>
-                                    <button type="button" class="btn-rc btn-rc-cancel js-freeze-btn">Freeze</button>
-                                    <button type="button" class="btn-rc btn-rc-cancel js-unfreeze-btn" style="display:none;">Unfreeze</button>
-                                    <button type="button" class="btn gen_btn ms-1 credit-btn">Add Credit</button>
+                                    <span class="light-text">{{ $cafeWallet ? 'Activated ' . optional($cafeWallet->activated_at)->format('d M Y') . ' by ' . ($cafeWallet->activated_by_admin_id ? 'Admin' : 'System') : '' }}</span>
+                                    <button type="button" class="btn-rc btn-rc-cancel js-freeze-btn" style="{{ $cafeWallet && $cafeWallet->status === 'active' ? '' : 'display:none;' }}">Freeze</button>
+                                    <button type="button" class="btn-rc btn-rc-cancel js-unfreeze-btn" style="{{ $cafeWallet && !in_array($cafeWallet->status, ['active', 'closed'], true) ? '' : 'display:none;' }}">Unfreeze</button>
+                                    <button type="button" class="btn gen_btn ms-1 credit-btn" style="{{ $cafeWallet && $cafeWallet->status === 'closed' ? 'display:none;' : '' }}">Add Credit</button>
                                 </div>
                             </div>
                             <div class="rc-card-body">
@@ -2087,7 +2123,7 @@
                                                     <button type="button" class="rcw-q" data-amount="50">£50</button>
                                                     <button type="button" class="rcw-q" data-amount="100">£100</button>
                                                     <label class="visually-hidden" for="rcw-amt">Custom amount</label>
-                                                    <input id="rcw-amt" class="form-control rcw-inp rcw-amt-input" type="number" min="1" step="0.5" value="20" data-input="amount">
+                                                    <input id="rcw-amt" class="form-control rcw-inp rcw-amt-input" type="number" min="0.01" step="0.01" value="20" data-input="amount">
                                                 </div>
                                             </div>
                                         </div>
@@ -2112,12 +2148,12 @@
                                     <div class="rcw-add-foot">
                                         <div class="row">
                                             <div class="col-md-8">
-                                                <span class="new-balance">New balance after credit: <strong class="js-new-balance">£20.00</strong> · Member is notified by email</span>
+                                                <span class="new-balance">New balance after credit: <strong class="js-new-balance">£20.00</strong> · This credit will be recorded in the audit trail</span>
                                                 <span class="rcw-spacer"></span>
                                             </div>
                                             <div class="col-md-4 text-end">
                                                 <button type="button" class="btn-rc btn-rc-cancel">Cancel</button>
-                                                <button type="button" class="btn gen_btn ms-1">Confirm Credit <span class="js-btn-amount">£20.00</span></button>
+                                                <button type="button" class="btn gen_btn ms-1 js-confirm-credit">Confirm Credit <span class="js-btn-amount">£20.00</span></button>
                                             </div>
                                         </div>
                                     </div>
@@ -2126,24 +2162,24 @@
                                     <div class="col-lg-4">
                                         <div class="rcw-bal">
                                             <span class="inner-heading">Available balance</span>
-                                            <span class="rcw-bal-amt">£0.00</span>
-                                            <span class="rcw-bal-sub">Nothing on hold</span>
-                                            <div class="rcw-bal-foot"><i class="fi fi-rr-bell"></i> Low-balance alert below £5.00</div>
+                                            <span class="rcw-bal-amt">£{{ number_format((float) ($cafeWallet->balance ?? 0), 2) }}</span>
+                                            <span class="rcw-bal-sub">£{{ number_format((float) ($cafeWallet->held_balance ?? 0), 2) }} on hold</span>
+                                            <div class="rcw-bal-foot"><i class="fi fi-rr-bell"></i> {{ $cafeWallet && $cafeWallet->low_balance_threshold !== null ? 'Low-balance alert below £' . number_format((float) $cafeWallet->low_balance_threshold, 2) : 'Low-balance alert off' }}</div>
                                         </div>
                                     </div>
                                     <div class="col-lg-4">
                                         <div class="row g-2 h-100">
                                             <div class="col-6">
-                                                <div class="rcw-stat"><span class="inner-heading">Total credited</span><b>£0.00</b></div>
+                                                <div class="rcw-stat"><span class="inner-heading">Total credited</span><b>£{{ number_format((float) $cafeWalletSummary->total_credited, 2) }}</b></div>
                                             </div>
                                             <div class="col-6">
-                                                <div class="rcw-stat"><span class="inner-heading">Total spent</span><b>£0.00</b></div>
+                                                <div class="rcw-stat"><span class="inner-heading">Total spent</span><b>£{{ number_format((float) $cafeWalletSummary->total_spent, 2) }}</b></div>
                                             </div>
                                             <div class="col-6">
-                                                <div class="rcw-stat"><span class="inner-heading">Refunded</span><b>£0.00</b></div>
+                                                <div class="rcw-stat"><span class="inner-heading">Refunded</span><b>£{{ number_format((float) $cafeWalletSummary->total_refunded, 2) }}</b></div>
                                             </div>
                                             <div class="col-6">
-                                                <div class="rcw-stat"><span class="inner-heading">Transactions</span><b>0</b></div>
+                                                <div class="rcw-stat"><span class="inner-heading">Transactions</span><b>{{ (int) $cafeWalletSummary->transaction_count }}</b></div>
                                             </div>
                                         </div>
                                     </div>
@@ -2152,7 +2188,7 @@
                                             <div class="rcw-last-row">
                                                 <span class="inner-heading">Last used</span><span class="rcw-spacer"></span><span class="rcw-meta"></span>
                                             </div>
-                                            <span class="rcw-empty">No spending yet. Payments for courses, workshops and events will appear here.</span>
+                                            <span class="rcw-empty">{{ $cafeWallet && $cafeWallet->transactions->isNotEmpty() ? $cafeWallet->transactions->first()->description . ' · ' . optional($cafeWallet->transactions->first()->created_at)->diffForHumans() : 'No spending yet. Payments for courses, workshops and events will appear here.' }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -2162,12 +2198,12 @@
                                             <i class="fi fi-rr-receipt d-flex"></i>
                                             Transaction History
                                         </div>
-                                        <div class="tabs">
-                                            <button class="tab tab_section_filter active" data-status="all">All <span class="cnt">1</span></button>
-                                            <button class="tab tab_section_filter" data-status="upcoming">Credits <span class="cnt">0</span></button>
-                                            <button class="tab tab_section_filter" data-status="past">Debits <span class="cnt">0</span></button>
-                                            <button class="tab tab_section_filter" data-status="past">Refunds <span class="cnt">0</span></button>
-                                            <button class="tab tab_section_filter" data-status="past">Holds <span class="cnt">0</span></button>
+                                        <div class="tabs wallet-transaction-tabs">
+                                            <button type="button" class="tab wallet-transaction-filter active" data-filter="all">All <span class="cnt">{{ (int) $cafeWalletSummary->transaction_count }}</span></button>
+                                            <button type="button" class="tab wallet-transaction-filter" data-filter="credits">Credits <span class="cnt">{{ (int) $cafeWalletSummary->credit_count }}</span></button>
+                                            <button type="button" class="tab wallet-transaction-filter" data-filter="debits">Debits <span class="cnt">{{ (int) $cafeWalletSummary->debit_count }}</span></button>
+                                            <button type="button" class="tab wallet-transaction-filter" data-filter="refunds">Refunds <span class="cnt">{{ (int) $cafeWalletSummary->refund_count }}</span></button>
+                                            <button type="button" class="tab wallet-transaction-filter" data-filter="holds">Holds <span class="cnt">{{ (int) $cafeWalletSummary->hold_count }}</span></button>
                                         </div>
                                         <div class="filter-row toolbar">
                                             <select class="filter-select filter-type">
@@ -2198,72 +2234,32 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    <tr>
-                                                        <td>
-                                                            <div class="bold_text">03 Dec 2026</div>
-                                                            <span class="light-text">10:58</span>
-                                                        </td>
-                                                        <td>SYS-0418</td>
-                                                        <td>
-                                                            <div class="bold_text">Wallet activated</div>
-                                                            <span class="light-text">By Admin</span>
-                                                        </td>
-                                                        <td class="text-center">
-                                                            <span class="gen-badge">System</span>
-                                                        </td>
-                                                        <td class="text-end">
-                                                            —
-                                                        </td>
-                                                        <td class="text-end">
-                                                            £0.00
-                                                        </td>
-                                                        <td class="text-center">
-                                                            <span class="gen-badge green">Completed</span>
-                                                        </td>
-                                                        <td class="text-center">
-                                                            <div class="d-inline-flex gap-1">
-                                                                <a href="javascript:void()" class="act-btn" title="Receipt">
-                                                                    <i class="fi fi-rr-receipt"></i>
-                                                                </a>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>
-                                                            <div class="bold_text">03 Dec 2026</div>
-                                                            <span class="light-text">10:58</span>
-                                                        </td>
-                                                        <td>SYS-0418</td>
-                                                        <td>
-                                                            <div class="bold_text">Wallet activated</div>
-                                                            <span class="light-text">By Admin</span>
-                                                        </td>
-                                                        <td class="text-center">
-                                                            <span class="gen-badge">System</span>
-                                                        </td>
-                                                        <td class="text-end">
-                                                            —
-                                                        </td>
-                                                        <td class="text-end">
-                                                            £0.00
-                                                        </td>
-                                                        <td class="text-center">
-                                                            <span class="gen-badge green">Completed</span>
-                                                        </td>
-                                                        <td class="text-center">
-                                                            <div class="d-inline-flex gap-1">
-                                                                <a href="javascript:void()" class="act-btn" title="Receipt">
-                                                                    <i class="fi fi-rr-receipt"></i>
-                                                                </a>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
+                                                    @forelse(($cafeWallet?->transactions ?? collect()) as $transaction)
+                                                        <tr class="wallet-transaction-row" data-type="{{ $transaction->type }}" data-filter="{{ in_array($transaction->type, ['activation_credit', 'credit'], true) ? 'credits' : (in_array($transaction->type, ['debit'], true) ? 'debits' : (in_array($transaction->type, ['refund'], true) ? 'refunds' : (in_array($transaction->type, ['hold', 'hold_release', 'hold_capture'], true) ? 'holds' : 'other'))) }}">
+                                                            <td>
+                                                                <div class="bold_text">{{ optional($transaction->created_at)->format('d M Y') }}</div>
+                                                                <span class="light-text">{{ optional($transaction->created_at)->format('H:i') }}</span>
+                                                            </td>
+                                                            <td>{{ $transaction->transaction_ref }}</td>
+                                                            <td>
+                                                                <div class="bold_text">{{ $transaction->description }}</div>
+                                                                @if($transaction->note)<span class="light-text">{{ $transaction->note }}</span>@endif
+                                                            </td>
+                                                            <td class="text-center"><span class="gen-badge">{{ ucfirst(str_replace('_', ' ', $transaction->type)) }}</span></td>
+                                                            <td class="text-end">{{ in_array($transaction->type, ['debit', 'hold']) ? '−' : '+' }}£{{ number_format((float) $transaction->amount, 2) }}</td>
+                                                            <td class="text-end">£{{ number_format((float) $transaction->balance_after, 2) }}</td>
+                                                            <td class="text-center"><span class="gen-badge {{ $transaction->status === 'completed' ? 'green' : 'red' }}">{{ ucfirst($transaction->status) }}</span></td>
+                                                            <td class="text-center">—</td>
+                                                        </tr>
+                                                    @empty
+                                                        <tr><td colspan="8" class="text-center light-text">No wallet transactions yet.</td></tr>
+                                                    @endforelse
                                                 </tbody>
                                             </table>
                                             <div class="pagination-bar">
                                                 <span class="pagination-info">Showing <strong>1–2</strong> of <strong>2</strong> members</span>
                                                 <div class="pagination-controls">
-                                                    
+
                                                 </div>
                                             </div>
                                         </div>
@@ -2272,6 +2268,7 @@
                             </div>
                         </div>
                     </div>
+                </div>
                 </div>
                 <!-- ── ROW 3 ── -->
                 <div class="row g-3 mb-3 d-none">
@@ -2413,131 +2410,134 @@
 @push('js')
 <script>
 
-    $(document).on('click', '.js-freeze-btn', function () {
-        const $card = $(this).closest('.rc-card');
+    $(function () {
+        const $walletSection = $('#cafe-wallet-section');
+        const walletBaseUrl = $walletSection.data('wallet-base-url');
+        const walletId = $walletSection.data('wallet-id');
+        const walletUrl = () => `${walletBaseUrl}/${walletId}`;
+        const csrfToken = $('meta[name="csrf-token"]').attr('content');
 
-        $(this).hide();
-        $card.find('.js-unfreeze-btn').show();
+        $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': csrfToken } });
 
-        $card.find('.credit-btn').hide();
-        $card.find('.rcw-add').slideUp(200); // close the credit panel if it's open
-
-        $card.find('.js-badge-active').hide();
-        $card.find('.js-badge-frozen').show();
-    });
-
-    $(document).on('click', '.js-unfreeze-btn', function () {
-        const $card = $(this).closest('.rc-card');
-
-        $(this).hide();
-        $card.find('.js-freeze-btn').show();
-
-        $card.find('.credit-btn').show();
-
-        $card.find('.js-badge-frozen').hide();
-        $card.find('.js-badge-active').show();
-    });
-
-    document.addEventListener('DOMContentLoaded', function () {
-        const wrap     = document.querySelector('.rcw-add');
-        const buttons  = wrap.querySelectorAll('.rcw-q');
-        const input    = wrap.querySelector('.rcw-amt-input');
-        const balance  = wrap.querySelector('.js-new-balance');
-        const btnLabel = wrap.querySelector('.js-btn-amount');
-
-        function format(value) {
-            const n = parseFloat(value);
-            return '£' + (isNaN(n) ? 0 : n).toFixed(2);
+        function walletError(xhr) {
+            const message = xhr.responseJSON && xhr.responseJSON.msg
+                ? xhr.responseJSON.msg
+                : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'Wallet request failed.');
+            if (typeof pop_up_msg === 'function') pop_up_msg(message, 'error');
+            else window.alert(message);
         }
 
-        function render(value) {
-            const text = format(value);
-            balance.textContent  = text;
-            btnLabel.textContent = text;
+        $('.rcw-add').each(function () {
+            const wrap = this;
+            const buttons = wrap.querySelectorAll('.rcw-q');
+            const input = wrap.querySelector('.rcw-amt-input');
+            const balance = wrap.querySelector('.js-new-balance');
+            const btnLabel = wrap.querySelector('.js-btn-amount');
+            if (!input || !balance || !btnLabel) return;
 
-            // highlight the quick button that matches the current amount (if any)
-            buttons.forEach(b => {
-                b.classList.toggle('active', parseFloat(b.dataset.amount) === parseFloat(value));
-            });
-        }
-
-        // quick buttons
-        buttons.forEach(btn => {
-            btn.addEventListener('click', function () {
+            const render = value => {
+                const parsed = Number.parseFloat(value);
+                const formatted = '£' + (Number.isFinite(parsed) ? parsed : 0).toFixed(2);
+                balance.textContent = formatted;
+                btnLabel.textContent = formatted;
+                buttons.forEach(button => button.classList.toggle('active', Number(button.dataset.amount) === parsed));
+            };
+            buttons.forEach(button => button.addEventListener('click', function () {
                 input.value = this.dataset.amount;
                 render(input.value);
-            });
+            }));
+            input.addEventListener('input', () => render(input.value));
+            render(input.value);
         });
 
-        // custom input
-        input.addEventListener('input', function () {
-            render(this.value);
-        });
-
-        // initial state
-        render(input.value);
-    });
-
-    $(document).ready(function () {
-
-        // Add credit button click
         $('.credit-btn').on('click', function () {
-            const $card = $(this).closest('.rc-card');
-            const $panel = $card.find('.rcw-add');
-
-            $panel.stop(true, true).slideToggle(200);
+            $(this).closest('.rc-card').find('.rcw-add').stop(true, true).slideToggle(200);
             $(this).toggleClass('is-open');
         });
 
-        // Cancel button closes the panel too
         $(document).on('click', '.rcw-add .btn-rc-cancel', function () {
-            const $card = $(this).closest('.rc-card');
-
             $(this).closest('.rcw-add').slideUp(200);
-            $card.find('.credit-btn').removeClass('is-open');
+            $(this).closest('.rc-card').find('.credit-btn').removeClass('is-open');
         });
 
-        // Activate button click
         $('.activate-btn').on('click', function () {
-
-            let $card = $(this).closest('.rc-card');
-
-            $card.find('.rcw-confirm').slideDown(200);
+            $(this).closest('.rc-card').find('.rcw-confirm').slideDown(200);
             $(this).prop('disabled', true);
-
         });
 
-        // Cancel button click
-        $('.btn-rc-cancel').on('click', function () {
-
-            let $card = $(this).closest('.rc-card');
-
-            $card.find('.rcw-confirm').slideUp(200);
-            $card.find('.activate-btn').prop('disabled', false);
-
+        $(document).on('click', '.rcw-confirm .btn-rc-cancel', function () {
+            $(this).closest('.rcw-confirm').slideUp(200);
+            $(this).closest('.rc-card').find('.activate-btn').prop('disabled', false);
         });
 
         $('.confirm-btn').on('click', function () {
-
-            let $currentRow = $(this).closest('.row.g-3.mb-3');
-
-            $currentRow.fadeOut(300, function () {
-                $currentRow.next('.row-after-activation').fadeIn(300);
-            });
-
+            const $card = $(this).closest('.rc-card');
+            const $activation = $card.find('.rcw-act');
+            const thresholdValue = $activation.find('#rcw-alert').val();
+            const limitValue = $activation.find('#rcw-limit').val();
+            const payload = {
+                opening_credit: $activation.find('#rcw-open').val() || '0.00',
+                opening_credit_reason: $activation.find('#rcw-ctype').val(),
+                low_balance_threshold: thresholdValue === 'off' ? null : thresholdValue,
+                transaction_limit: limitValue === 'none' ? null : limitValue,
+                allow_card_topups: $activation.find('[data-input="topups"]').is(':checked') ? 1 : 0,
+                email_on_activation: $activation.find('[data-input="notify"]').is(':checked') ? 1 : 0,
+            };
+            const $button = $(this).prop('disabled', true);
+            $.post($walletSection.data('activate-url'), payload)
+                .done(function () { window.location.reload(); })
+                .fail(walletError)
+                .always(() => $button.prop('disabled', false));
         });
 
-    });
+        $('.js-freeze-btn, .js-unfreeze-btn').on('click', function () {
+            const status = $(this).hasClass('js-freeze-btn') ? 'frozen' : 'active';
+            const confirmText = status === 'frozen' ? 'Freeze this wallet?' : 'Unfreeze this wallet?';
+            if (!window.confirm(confirmText)) return;
+            $.ajax({
+                url: walletUrl() + '/status',
+                method: 'PATCH',
+                data: { status: status, reason: status === 'frozen' ? 'Frozen by admin' : null },
+            }).done(() => window.location.reload()).fail(walletError);
+        });
 
-    // Update starting balance on input
-    $('.rcw-inp').on('input', function () {
+        $('.js-confirm-credit').on('click', function () {
+            const $button = $(this).prop('disabled', true);
+            const $card = $(this).closest('.rc-card');
+            $.post(walletUrl() + '/credit', {
+                amount: $card.find('.rcw-amt-input').val(),
+                description: $card.find('#rcw-type').val(),
+                note: $card.find('#rcw-note').val(),
+                idempotency_key: 'admin-credit-' + walletId + '-' + Date.now() + '-' + Math.random().toString(36).slice(2),
+            }).done(() => window.location.reload()).fail(walletError).always(() => $button.prop('disabled', false));
+        });
 
-        let amount = parseFloat($(this).val()) || 0;
+        $('.wallet-transaction-filter').on('click', function () {
+            const filter = $(this).data('filter');
+            const $rows = $('.wallet-transaction-row');
+            $('.wallet-transaction-filter').removeClass('active');
+            $(this).addClass('active');
 
-        let formattedAmount = '£' + amount.toFixed(2);
+            let visibleCount = 0;
+            $rows.each(function () {
+                const matches = filter === 'all' || $(this).data('filter') === filter;
+                $(this).toggle(matches);
+                if (matches) visibleCount++;
+            });
 
-        $(this).closest('.rc-card').find('[data-recap]').text(formattedAmount);
+            $('.wallet-empty-filter-row').remove();
+            if ($rows.length > 0 && visibleCount === 0) {
+                $rows.first().closest('tbody').append(
+                    '<tr class="wallet-empty-filter-row"><td colspan="8" class="text-center light-text">No transactions in this category.</td></tr>'
+                );
+            }
+        });
 
+        $('.rcw-inp').on('input change', function () {
+            const value = Number.parseFloat($(this).val());
+            const formattedAmount = '£' + (Number.isFinite(value) ? value : 0).toFixed(2);
+            $(this).closest('.rc-card').find('[data-recap]').text(formattedAmount);
+        });
     });
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -3108,6 +3108,52 @@ $(function(){
                 });
 
             }
+        });
+    }
+
+    function toggle_cafe_wallet_access(clicked, val) {
+        const isYes = val === 'yes';
+        const group = clicked.closest('.toggle-group');
+        const walletSection = document.getElementById('cafe-wallet-section');
+
+        if (!group || !walletSection) return;
+        if (
+            (isYes && clicked.classList.contains('active-yes')) ||
+            (!isYes && clicked.classList.contains('active-no'))
+        ) return;
+
+        const formData = {
+            _token: "{{ csrf_token() }}",
+            id: $(clicked).data('id'),
+            status: isYes ? 1 : 0,
+        };
+
+        swal({
+            title: "Are you sure?",
+            text: isYes
+                ? "Enable Café Wallet access for this member?"
+                : "Disable Café Wallet access for this member?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: isYes ? "btn-success" : "btn-danger",
+            cancelButtonClass: "btn-info",
+            confirmButtonText: "Yes!",
+            cancelButtonText: "No!",
+        }, function(isConfirm) {
+            if (!isConfirm) return;
+
+            $.post("{{ route('admin.ajax-post', ['name'=>'cafe_wallet_access_settings']) }}", formData)
+                .done(function(res) {
+                    group.querySelectorAll('.tog').forEach(button => {
+                        button.classList.remove('active-yes', 'active-no');
+                    });
+                    clicked.classList.add(isYes ? 'active-yes' : 'active-no');
+                    walletSection.style.display = isYes ? '' : 'none';
+                    pop_up_msg(res.msg);
+                })
+                .fail(function(err) {
+                    pop_up_msg(err_msg(err), 'error');
+                });
         });
     }
 
