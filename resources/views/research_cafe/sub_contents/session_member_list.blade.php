@@ -111,6 +111,46 @@
         color: #8b8b9a;
         cursor: help;
     }
+
+    .msg-box .msg-btn {
+        font-size: .725rem;
+        font-weight: 500;
+        color: #372580;
+        border: 1px solid #c8c8f0;
+        border-radius: 6px;
+        padding: 3px 9px;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        letter-spacing: .2px;
+        width: fit-content;
+        margin: 0 auto;
+        gap: 6px;
+        display: inline-flex;
+    }
+    .msg-box .msg-btn .fi{
+        font-size: 10px;
+        margin-top: 2px;
+    }
+    .msg-box .msg-btn .dot{
+        background: #d97706;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-top: 2.5px;
+    }
+    .msg-box .msg-text {
+        font-weight: 300;
+        font-size: .75rem;
+        color: #8886aa;
+        display: block;
+        margin-top: 6px;
+    }
+    .msg-box.replied .msg-text {
+        color: #1e7a6a;
+    }
+    .msg-box.awaiting .msg-text {
+        color: #d97706;
+    }
 </style>
 @php
     $levelMap = [
@@ -141,6 +181,7 @@
                     <th class="text-center">Payment</th>
                     <th class="text-center">Attendance</th>
                     <th class="text-center">Registered</th>
+                    <th class="text-center">Messages</th>
                     <th class="text-center">Save</th>
                 </tr>
             </thead>
@@ -290,6 +331,19 @@
                                 @if($isWithdrawn && $withdrawnAtLabel !== '')
                                     <span class="withdrawn-time tooltips" data-bs-toggle="tooltip" data-bs-placement="top" title="Withdrawn time.">{{ $withdrawnAtLabel }}</span>
                                 @endif
+                            </td>
+                            <td class="text-center">
+                                <div class="msg-box replied">
+                                    <div class="msg-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'session_member_messages'])}}" data-eye_brow="07 Nov 2026 &bull; 05:00 PM – 05:14 PM" data-title="Cafe User">
+                                        <i class="fi fi-rr-comment-dots"></i>
+                                        <span>&bull;</span>
+                                        2
+                                        {{-- <span class="dot">&nbsp;</span> --}}
+                                    </div>
+                                    <span class="msg-text">Replied</span>
+                                    {{-- <span class="msg-text">Awaiting reply</span>
+                                    <span class="msg-text">No messages</span> --}}
+                                </div>
                             </td>
                             <td class="text-center">
                                 @unless($isWithdrawn || $attStatus === 'refund')
