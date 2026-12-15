@@ -334,7 +334,7 @@
                             </td>
                             <td class="text-center">
                                 <div class="msg-box replied">
-                                    <div class="msg-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'session_member_messages'])}}" data-eye_brow="07 Nov 2026 &bull; 05:00 PM – 05:14 PM" data-title="Cafe User">
+                                    <div class="msg-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'session_member_messages'])}}" data-eye_brow="" data-title="Any sum is appreciated">
                                         <i class="fi fi-rr-comment-dots"></i>
                                         <span>&bull;</span>
                                         2

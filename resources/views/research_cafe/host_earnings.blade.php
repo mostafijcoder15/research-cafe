@@ -894,6 +894,36 @@
     font-weight:700;
 }
 
+.bank-details .sec-label .btn-rc-light-sm{
+    position: absolute;
+    right: 0;
+}
+.bank-details .info-row {
+    padding: 9px 0;
+    border-right: 1px solid var(--border);
+}
+.bank-details .col-md-4:last-child .info-row {
+    border-right: none;
+}
+.bank-details .info-row:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.bank-details .info-row .info-key {
+    font-size: 10px;
+    font-weight: 600;
+    color: #5a5780;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 2px;
+}
+.bank-details .info-row .info-val {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.4;
+}
+
 
 </style>
 @endpush
@@ -1236,6 +1266,83 @@
                         </div>
                     </div>
                     <div class="col-lg-12 col-xl-12">
+                        <div class="rc-card bank-details">
+                            <div class="sec-label">
+                                Bank Details
+                                <button type="button" class="btn btn-rc-light-sm add-bank">Add</button>
+                            </div>
+                            <div class="add-bank-form">
+                                <div class="row">
+                                    <div class="col-md-4 form-group mb-3">
+                                        <label class="form-label" for="bank_name">Bank Name</label>
+                                        <input type="text" class="form-control" name="bank_name" value="" placeholder="Bank Name" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-4 form-group mb-3">
+                                        <label class="form-label" for="bank_address">Bank Address</label>
+                                        <input type="text" class="form-control" name="bank_address" value="" placeholder="Bank Address" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-4 form-group mb-3">
+                                        <label class="form-label" for="beneficiary_name">Beneficiary Name</label>
+                                        <input type="text" class="form-control" name="beneficiary_name" value="" placeholder="Beneficiary Name" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-4 form-group mb-3">
+                                        <label class="form-label" for="account_number">Account Number</label>
+                                        <input type="text" class="form-control" name="account_number" value="" placeholder="Account Number" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-4 form-group mb-3">
+                                        <label class="form-label" for="sort_code">Sort Code</label>
+                                        <input type="text" class="form-control" name="sort_code" value="" placeholder="Sort Code" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-4 form-group mb-3">
+                                        <label class="form-label" for="iban_number">IBAN Number</label>
+                                        <input type="text" class="form-control" name="iban_number" value="" placeholder="IBAN Number" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-12 form-group text-end">
+                                        <button type="button" class="btn gen_btn_cl add-bank-form-close">
+                                            <i class="fi fi-rr-cross"></i>
+                                        </button>
+                                        <button class="btn gen_btn">Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bank-info">
+                                {{-- <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="info-row">
+                                            <div class="info-key">Beneficiary Name</div>
+                                            <div class="info-val">John Doe</div>
+                                        </div>
+                                        <div class="info-row">
+                                            <div class="info-key">IBAN Number</div>
+                                            <div class="info-val">5264</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="info-row">
+                                            <div class="info-key">Account Number</div>
+                                            <div class="info-val">805-5565-25201</div>
+                                        </div>
+                                        <div class="info-row">
+                                            <div class="info-key">Sort Code</div>
+                                            <div class="info-val">40-12-34</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="info-row">
+                                            <div class="info-key">Bank Name</div>
+                                            <div class="info-val">HSBC Business</div>
+                                        </div>
+                                        <div class="info-row">
+                                            <div class="info-key">Bank Address</div>
+                                            <div class="info-val">91 Gell Street, Sheffield S3 7QT United Kingdom.</div>
+                                        </div>
+                                    </div>
+                                </div> --}}
+                                <div class="text-danger mt-2">No bank details available</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-xl-12">
                         <div class="data-card">
                             <div class="card-header card-header-events">
                                 <div class="sec-label">Session Earnings Breakdown</div>
@@ -1548,6 +1655,16 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
 <script>
+
+$(".add-bank-form").hide();
+$(".add-bank").click(function () {
+    $(".bank-info").slideToggle(300);
+    $(".add-bank-form").slideToggle(300);
+});
+$(".add-bank-form-close").click(function () {
+    $(".add-bank-form").slideUp(300);
+    $(".bank-info").slideToggle(300);
+});
 
 function openPrintOverlay(btn) {
     const data = JSON.parse(btn.dataset.invoice);
