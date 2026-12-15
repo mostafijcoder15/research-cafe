@@ -380,7 +380,7 @@ $(function(){
 
         $('.modal-title').html(title); 
 
-        let eye_brow = $(this).data('eye_brow'); 
+        let eye_brow = $(this).data('eye_brow');  
 
         if(!eye_brow) eye_brow = ''; 
 

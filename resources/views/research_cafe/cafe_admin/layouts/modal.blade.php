@@ -45,11 +45,11 @@
       margin-bottom: 6px;
   }
   .modal-eye_brow::before {
-      content: '';
+      /* content: '';
       width: 16px;
       height: 1.5px;
       background: var(--accent);
-      display: block;
+      display: block; */
   }
   .modal-title{
       font-size: 15px;
