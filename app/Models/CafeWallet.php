@@ -51,9 +51,4 @@ class CafeWallet extends Model
     {
         return $this->hasMany(CafeWalletAuditLog::class, 'wallet_id');
     }
-
-    public function isUsable(): bool
-    {
-        return $this->status === 'active';
-    }
 }

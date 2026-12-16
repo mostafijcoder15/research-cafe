@@ -49,6 +49,12 @@ class CafeWalletServiceTest extends TestCase
         $migration = require database_path('migrations/2026_12_09_130000_create_cafe_wallet_tables.php');
         $migration->up();
 
+        $migration = require database_path('migrations/2026_12_13_000002_add_transaction_ref_to_cafe_wallet_audit_logs.php');
+        $migration->up();
+
+        $migration = require database_path('migrations/2026_12_13_000001_create_cafe_wallet_reference_sequences_table.php');
+        $migration->up();
+
         $this->member = ResearchCafe::create(['has_cafe_wallet_access' => 1]);
         $this->wallets = new CafeWalletService();
     }
@@ -235,6 +241,55 @@ class CafeWalletServiceTest extends TestCase
 
         $this->assertSame('5.00', $wallet->fresh()->balance);
         $this->assertSame('frozen', $wallet->fresh()->status);
+    }
+
+    public function test_reference_codes_follow_operation_prefixes(): void
+    {
+        $year = now()->format('Y');
+        $wallet = $this->activateWithBalance('20.00');
+
+        $this->assertSame('SYS-' . $year . '-001', $wallet->transactions()->first()->transaction_ref);
+
+        $credit = $this->wallets->credit($wallet->id, '5.00', 'Manual credit', 1);
+        $this->assertSame('ADM-' . $year . '-001', $credit->transaction_ref);
+
+        $debit = $this->wallets->debit($wallet->id, '3.00', 'Booking', 1);
+        $this->assertSame('PAY-' . $year . '-001', $debit->transaction_ref);
+
+        $refund = $this->wallets->refund($wallet->id, $debit->id, '1.00', 'Refund', 1);
+        $this->assertSame('REF-' . $year . '-001', $refund->transaction_ref);
+
+        $hold = $this->wallets->placeHold($wallet->id, '2.00', 'Hold', 1);
+        $this->assertSame('HLD-' . $year . '-001', $hold->transaction_ref);
+
+        $release = $this->wallets->releaseHold($wallet->id, $hold->id, 'Release', 1);
+        $this->assertSame('HLD-' . $year . '-002', $release->transaction_ref);
+
+        $topUp = $this->wallets->memberTopUp($wallet->id, '10.00', 'Card top-up');
+        $this->assertSame('TOP-' . $year . '-001', $topUp->transaction_ref);
+    }
+
+    public function test_status_change_creates_ledger_entry_and_audit_reference(): void
+    {
+        $year = now()->format('Y');
+        $wallet = $this->activateWithBalance('10.00');
+
+        $this->wallets->changeStatus($wallet->id, 'frozen', 4, 'Admin review');
+        $this->wallets->changeStatus($wallet->id, 'active', 4, 'Review complete');
+
+        $changes = CafeWalletTransaction::where('wallet_id', $wallet->id)
+            ->where('type', 'status_change')->orderBy('id')->get();
+        $this->assertCount(2, $changes);
+        $this->assertSame('SYS-' . $year . '-002', $changes[0]->transaction_ref);
+        $this->assertSame('SYS-' . $year . '-003', $changes[1]->transaction_ref);
+        $this->assertSame('frozen', $changes[0]->metadata['to_status']);
+        $this->assertSame('active', $changes[1]->metadata['to_status']);
+
+        $audits = CafeWalletAuditLog::where('wallet_id', $wallet->id)
+            ->whereIn('action', ['frozen', 'resumed'])->orderBy('id')->get();
+        $this->assertCount(2, $audits);
+        $this->assertSame($changes[0]->transaction_ref, $audits[0]->transaction_ref);
+        $this->assertSame($changes[1]->transaction_ref, $audits[1]->transaction_ref);
     }
 
     private function activateWithBalance(string $amount): CafeWallet

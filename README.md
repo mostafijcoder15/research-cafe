@@ -1,61 +1,147 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Research Admission Portal
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
-</p>
+**A Comprehensive Research Admission & PhD Supervisor Matching Platform**
 
-## About Laravel
+Research Admission is a web-based platform designed to simplify the PhD admission journey by connecting prospective doctoral applicants with academic supervisors worldwide.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The platform provides a centralized environment for applicants to discover research opportunities, connect with supervisors, submit research proposals, and track application progress. It also helps supervisors manage applications, review proposals, and communicate with prospective PhD candidates.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🌐 Live Application
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Website:** https://researchadmission.com/
+- **Login:** https://researchadmission.com/login
 
-## Learning Laravel
+## 🚀 Key Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 1. Applicant Management
+- Applicant registration and authentication.
+- Personal and academic profile management.
+- Search and discover research supervisors.
+- Browse supervisors by research interests and subject areas.
+- Submit research proposals.
+- Track proposal and application status.
+- Communicate with potential supervisors.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Supervisor Management
+- Supervisor registration and authentication.
+- Academic and professional profile management.
+- Research interest management.
+- Publish PhD opportunities and research adverts.
+- Receive and manage applicant proposals.
+- Review and evaluate applications.
+- Accept or decline proposals.
+- Manage applicant communications.
 
-## Laravel Sponsors
+### 3. Department Management
+- Dedicated department dashboard.
+- Manage departmental recruitment activities.
+- Support PhD recruitment workflows.
+- Manage department-related information.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### 4. Research Café Management
+- Research community management.
+- Academic networking opportunities.
+- Research learning resources.
+- Events, workshops, and sessions.
+- Support for students, researchers, and academics.
 
-### Premium Partners
+### 5. Administration
+- Centralized administration dashboard.
+- User and role management.
+- Manage applicants, supervisors, and departments.
+- Platform-wide management and monitoring.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[OP.GG](https://op.gg)**
+### 6. Proposal Screening System
+- Centralized research proposal management.
+- Structured proposal review workflow.
+- Application evaluation.
+- Shortlisting and decision management.
+- Applicant notification and communication.
 
-## Contributing
+## 👥 User Roles
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+The platform supports role-based access control with dedicated dashboards and functionalities.
 
-## Code of Conduct
+| User Role | Description |
+|---|---|
+| Applicant | Search supervisors and submit research proposals. |
+| Supervisor | Publish research opportunities and manage applications. |
+| Department | Manage departmental recruitment activities. |
+| Research Café | Manage research community activities and learning resources. |
+| Admin | Manage and oversee the entire platform. |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🛠️ Technology Stack
 
-## Security Vulnerabilities
+**Backend**
+- PHP 8.4
+- Laravel 12
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**Frontend**
+- Vue.js
+- JavaScript
+- HTML5
+- CSS3
+- Bootstrap
 
-## License
+**Database**
+- MySQL
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Development Practices**
+- Object-Oriented Programming (OOP)
+- MVC Architecture
+- RESTful API Development
+- Role-Based Access Control
+- Database Design and Optimization
+
+## 🏗️ Application Architecture
+
+The application follows the Laravel MVC architecture.
+
+- **Models:** Handle application data and database relationships.
+- **Views:** Provide the user interface.
+- **Controllers:** Manage application logic and user requests.
+- **Middleware:** Handle authentication and access permissions.
+- **Database:** MySQL for structured application data.
+
+## ⚙️ Installation Guide
+
+### Requirements
+
+- PHP
+- Composer
+- MySQL
+- Node.js and NPM
+- Laravel-compatible web server 
+ 
+
+## 👨‍💻 Development Responsibility
+
+**Role: Project Lead & Full Stack Developer**
+
+Responsible for the overall development and implementation of the Research Admission Portal.
+
+Key responsibilities included:
+
+- Designed and developed the complete application.
+- Implemented backend architecture using Laravel.
+- Developed frontend interfaces using Vue.js.
+- Designed and managed MySQL database structures.
+- Implemented role-based authentication and authorization.
+- Developed dedicated dashboards for different user roles.
+- Implemented applicant and supervisor management workflows.
+- Developed research proposal submission and management functionality.
+- Managed application logic, database relationships, and system functionality.
+- Maintained and improved the application.
+
+## 🎯 Project Objective
+
+To create a centralized research admission ecosystem that simplifies communication between PhD applicants, academic supervisors, and educational institutions while making the doctoral recruitment process more organized and efficient.
+
+## 📄 License
+
+This repository is intended for project demonstration and portfolio purposes. Please contact the project owner for licensing or reuse permissions.
+
+---
+
+**Research Admission Portal**  
+Connecting Researchers, Applicants, and Academic Supervisors Worldwide.

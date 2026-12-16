@@ -1958,9 +1958,11 @@
                             <div class="rc-card-body">
                                 <div class="rcw-confirm mt-3">
                                     <div class="inner">
-                                        <p>
-                                            Activate this member's wallet with <b>no opening credit</b>, <b>an alert below £5.00</b> and
-                                            <b>no per-transaction limit</b>? The member will be emailed.
+                                        <p id="rcw-confirm-text">
+                                            Activate this member's wallet with <b data-confirm="opening">no opening credit</b>,
+                                            <b data-confirm="alert">an alert below £5.00</b> and
+                                            <b data-confirm="limit">no per-transaction limit</b>?
+                                            <span data-confirm="notify">The member will be emailed.</span>
                                         </p>
                                         <button type="button" class="btn-rc btn-rc-cancel">Back</button>
                                         <button type="button" class="btn gen_btn confirm-btn">
@@ -2257,7 +2259,17 @@
                                                 </tbody>
                                             </table>
                                             <div class="pagination-bar">
-                                                <span class="pagination-info">Showing <strong>1–2</strong> of <strong>2</strong> members</span>
+                                                @php
+                                                    $walletShownCount = $cafeWallet ? $cafeWallet->transactions->count() : 0;
+                                                    $walletTotalCount = $cafeWallet ? $cafeWallet->transactions()->count() : 0;
+                                                @endphp
+                                                <span class="pagination-info">
+                                                    Showing <strong>{{ $walletShownCount }}</strong> of <strong>{{ $walletTotalCount }}</strong>
+                                                    {{ \Illuminate\Support\Str::plural('transaction', $walletTotalCount) }}
+                                                    @if($walletTotalCount > $walletShownCount)
+                                                        <span class="light-text">(latest {{ $walletShownCount }} shown)</span>
+                                                    @endif
+                                                </span>
                                                 <div class="pagination-controls">
 
                                                 </div>
@@ -2410,6 +2422,104 @@
 @push('js')
 <script>
 
+    /**
+     * SweetAlert2 confirm that also works when the legacy SweetAlert v1 script
+     * (loaded after SweetAlert2 in layouts/bottom) has overwritten the global `swal`.
+     * Usage: rcConfirm(msg, onConfirm, { confirmButtonClass: 'btn-success' })
+     */
+    window.rcConfirm = function (message, onConfirm, options) {
+        options = options || {};
+
+        var titleText = 'Are you sure?';
+
+        // Preferred: SweetAlert2 API (v2 is loaded from CDN in the admin layout).
+        if (window.Swal && typeof window.Swal.fire === 'function') {
+            return window.Swal.fire({
+                title: titleText,
+                text: message,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes!',
+                cancelButtonText: 'No!',
+                confirmButtonColor: options.confirmButtonClass === 'btn-success' ? '#1e7a6a' : '#c0392b',
+                cancelButtonColor: '#6c757d',
+                reverseButtons: true,
+            }).then(function (result) {
+                if (result.isConfirmed) {
+                    onConfirm();
+                }
+            });
+        }
+
+        // Fallback: legacy SweetAlert v1.
+        if (typeof window.swal === 'function') {
+            return window.swal({
+                title: titleText,
+                text: message,
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonClass: options.confirmButtonClass || 'btn-danger',
+                cancelButtonClass: 'btn-info',
+                confirmButtonText: 'Yes!',
+                cancelButtonText: 'No!',
+            }, function (isConfirm) {
+                if (isConfirm) {
+                    onConfirm();
+                }
+            });
+        }
+
+        // Last resort: native browser confirm.
+        if (window.confirm(message)) {
+            onConfirm();
+        }
+    };
+
+    /**
+     * Legacy bridge: layouts/bottom loads the old SweetAlert v1 script AFTER
+     * SweetAlert2, which replaces window.swal with the v1 API. v1 is not
+     * guaranteed to exist, which made every swal(...) call on this page silently
+     * do nothing (e.g. the Active / Suspended buttons).
+     *
+     * This maps the v1 signature swal({options}, callback) onto SweetAlert2,
+     * so all existing call sites keep working and get the modern dialog.
+     */
+    (function () {
+        if (!window.Swal || typeof window.Swal.fire !== 'function') {
+            return;
+        }
+
+        window.swal = function (options, callback) {
+            options = options || {};
+
+            var config = {
+                title: options.title || options.text || '',
+                text: options.text && options.title ? options.text : undefined,
+                icon: options.type || options.icon || undefined,
+                showCancelButton: !!options.showCancelButton,
+                confirmButtonText: options.confirmButtonText || 'OK',
+                cancelButtonText: options.cancelButtonText || 'Cancel',
+                confirmButtonColor: options.confirmButtonClass === 'btn-success' ? '#1e7a6a'
+                    : (options.confirmButtonClass === 'btn-danger' ? '#c0392b' : undefined),
+                cancelButtonColor: '#6c757d',
+                reverseButtons: true,
+                allowOutsideClick: false,
+                allowEscapeKey: true,
+            };
+
+            if (!config.text) {
+                delete config.text;
+            }
+
+            return window.Swal.fire(config).then(function (result) {
+                if (typeof callback === 'function') {
+                    // v1 semantics: the callback receives true / false.
+                    callback(result.isConfirmed);
+                }
+            });
+        };
+    })();
+
     $(function () {
         const $walletSection = $('#cafe-wallet-section');
         const walletBaseUrl = $walletSection.data('wallet-base-url');
@@ -2460,10 +2570,49 @@
             $(this).closest('.rc-card').find('.credit-btn').removeClass('is-open');
         });
 
+        // Build the confirmation sentence from the values actually chosen above,
+        // so the admin never confirms text that contradicts the form.
+        function updateActivationConfirm() {
+            const $activation = $('#cafe-wallet-section .rcw-act');
+            if (!$activation.length) return;
+
+            const money = value => '£' + (Number.isFinite(Number.parseFloat(value)) ? Number.parseFloat(value) : 0).toFixed(2);
+
+            const openingValue = Number.parseFloat($activation.find('#rcw-open').val());
+            const opening = (Number.isFinite(openingValue) && openingValue > 0)
+                ? money(openingValue) + ' opening credit'
+                : 'no opening credit';
+
+            const alertValue = $activation.find('#rcw-alert').val();
+            const alert = alertValue === 'off'
+                ? 'low-balance alerts turned off'
+                : 'an alert below ' + money(alertValue);
+
+            const limitValue = $activation.find('#rcw-limit').val();
+            const limit = limitValue === 'none'
+                ? 'no per-transaction limit'
+                : 'a ' + money(limitValue) + ' per-transaction limit';
+
+            const notify = $activation.find('[data-input="notify"]').is(':checked')
+                ? 'The member will be emailed.'
+                : 'The member will not be emailed.';
+
+            $activation.find('[data-confirm="opening"]').text(opening);
+            $activation.find('[data-confirm="alert"]').text(alert);
+            $activation.find('[data-confirm="limit"]').text(limit);
+            $activation.find('[data-confirm="notify"]').text(notify);
+        }
+
+        updateActivationConfirm();
+
         $('.activate-btn').on('click', function () {
+            updateActivationConfirm();
             $(this).closest('.rc-card').find('.rcw-confirm').slideDown(200);
             $(this).prop('disabled', true);
         });
+
+        $('#rcw-open, #rcw-alert, #rcw-limit, [data-input="notify"]')
+            .on('input change', updateActivationConfirm);
 
         $(document).on('click', '.rcw-confirm .btn-rc-cancel', function () {
             $(this).closest('.rcw-confirm').slideUp(200);
@@ -2485,7 +2634,12 @@
             };
             const $button = $(this).prop('disabled', true);
             $.post($walletSection.data('activate-url'), payload)
-                .done(function () { window.location.reload(); })
+                .done(function (res) {
+                    if (typeof pop_up_msg === 'function') {
+                        pop_up_msg((res && res.msg) ? res.msg : 'Café Wallet activated.');
+                    }
+                    setTimeout(function () { window.location.reload(); }, 1600);
+                })
                 .fail(walletError)
                 .always(() => $button.prop('disabled', false));
         });
@@ -2493,23 +2647,35 @@
         $('.js-freeze-btn, .js-unfreeze-btn').on('click', function () {
             const status = $(this).hasClass('js-freeze-btn') ? 'frozen' : 'active';
             const confirmText = status === 'frozen' ? 'Freeze this wallet?' : 'Unfreeze this wallet?';
-            if (!window.confirm(confirmText)) return;
-            $.ajax({
-                url: walletUrl() + '/status',
-                method: 'PATCH',
-                data: { status: status, reason: status === 'frozen' ? 'Frozen by admin' : null },
-            }).done(() => window.location.reload()).fail(walletError);
+            const $button = $(this);
+            rcConfirm(confirmText, function () {
+                $.ajax({
+                    url: walletUrl() + '/status',
+                    method: 'PATCH',
+                    data: { status: status, reason: status === 'frozen' ? 'Frozen by admin' : null },
+                }).done(function (res) {
+                    if (typeof pop_up_msg === 'function') pop_up_msg((res && res.msg) ? res.msg : 'Wallet status updated.');
+                    setTimeout(function () { window.location.reload(); }, 1600);
+                }).fail(walletError);
+            });
         });
 
         $('.js-confirm-credit').on('click', function () {
             const $button = $(this).prop('disabled', true);
             const $card = $(this).closest('.rc-card');
+            const amount = $card.find('.rcw-amt-input').val();
             $.post(walletUrl() + '/credit', {
-                amount: $card.find('.rcw-amt-input').val(),
+                amount: amount,
                 description: $card.find('#rcw-type').val(),
                 note: $card.find('#rcw-note').val(),
                 idempotency_key: 'admin-credit-' + walletId + '-' + Date.now() + '-' + Math.random().toString(36).slice(2),
-            }).done(() => window.location.reload()).fail(walletError).always(() => $button.prop('disabled', false));
+            }).done(function (res) {
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg(res.msg || ('Wallet credited £' + Number(amount || 0).toFixed(2)));
+                }
+                // Let the toast be seen before the page reloads.
+                setTimeout(function () { window.location.reload(); }, 1600);
+            }).fail(walletError).always(() => $button.prop('disabled', false));
         });
 
         $('.wallet-transaction-filter').on('click', function () {
@@ -3128,33 +3294,26 @@ $(function(){
             status: isYes ? 1 : 0,
         };
 
-        swal({
-            title: "Are you sure?",
-            text: isYes
+        rcConfirm(
+            isYes
                 ? "Enable Café Wallet access for this member?"
                 : "Disable Café Wallet access for this member?",
-            type: "warning",
-            showCancelButton: true,
-            confirmButtonClass: isYes ? "btn-success" : "btn-danger",
-            cancelButtonClass: "btn-info",
-            confirmButtonText: "Yes!",
-            cancelButtonText: "No!",
-        }, function(isConfirm) {
-            if (!isConfirm) return;
-
-            $.post("{{ route('admin.ajax-post', ['name'=>'cafe_wallet_access_settings']) }}", formData)
-                .done(function(res) {
-                    group.querySelectorAll('.tog').forEach(button => {
-                        button.classList.remove('active-yes', 'active-no');
+            function () {
+                $.post("{{ route('admin.ajax-post', ['name'=>'cafe_wallet_access_settings']) }}", formData)
+                    .done(function(res) {
+                        group.querySelectorAll('.tog').forEach(button => {
+                            button.classList.remove('active-yes', 'active-no');
+                        });
+                        clicked.classList.add(isYes ? 'active-yes' : 'active-no');
+                        walletSection.style.display = isYes ? '' : 'none';
+                        pop_up_msg(res.msg);
+                    })
+                    .fail(function(err) {
+                        pop_up_msg(err_msg(err), 'error');
                     });
-                    clicked.classList.add(isYes ? 'active-yes' : 'active-no');
-                    walletSection.style.display = isYes ? '' : 'none';
-                    pop_up_msg(res.msg);
-                })
-                .fail(function(err) {
-                    pop_up_msg(err_msg(err), 'error');
-                });
-        });
+            },
+            { confirmButtonClass: isYes ? 'btn-success' : 'btn-danger' }
+        );
     }
 
     function host_toggle(clicked, val) {
