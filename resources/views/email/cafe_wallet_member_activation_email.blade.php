@@ -193,24 +193,28 @@
                               <tr>
                                 <td align="left" class="stack-table" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                                   <table cellpadding="0" cellspacing="0" width="100%" border="0" style="color:#555555;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:22px;table-layout:auto;width:100%;border:none;">
+                                    @if(($starting_balance_amount ?? 0) > 0)
                                     <tr>
                                       <td width="20%" style="font-weight: bold; font-size: 13px; vertical-align: top;" valign="top"> Starting balance: </td>
                                       <td width="80%">
                                         {{ $starting_balance }}
                                       </td>
                                     </tr>
+                                    @endif
                                     <tr>
                                       <td width="20%" style="font-weight: bold; font-size: 13px; vertical-align: top;" valign="top"> Activated: </td>
                                       <td width="80%">
                                         {{ $activated_date }}
                                       </td>
                                     </tr>
+                                    @if(($opening_credit_amount ?? 0) > 0)
                                     <tr>
                                       <td width="20%" style="font-weight: bold; font-size: 13px; vertical-align: top;" valign="top"> Opening credit: </td>
                                       <td width="80%">
                                         {{ $opening_credit }} · {{ $credit_reason }} from Research Café
                                       </td>
                                     </tr>
+                                    @endif
                                   </table>
                                 </td>
                               </tr>
@@ -275,7 +279,7 @@
                                     <tbody>
                                       <t>
                                         <td align="center" bgcolor="#372580" role="presentation" style="border:none;border-radius:6px;cursor:auto;mso-padding-alt:10px 25px;background:#372580;" valign="middle">
-                                          <a href="{{ $wallet_url }}" style="display:inline-block;background:#372580;color:#ffffff;font-family:Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;line-height:120%;letter-spacing:.5px;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:6px;" target="_blank"> View my wallet </a>
+                                          <a href="{{ $wallet_url }}" style="display:inline-block;background:#372580;color:#ffffff;font-family:Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;line-height:120%;letter-spacing:.5px;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:6px;" target="_blank"> View My Wallet </a>
                                         </td>
                                       </t
                                     </tbody>

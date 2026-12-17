@@ -90,14 +90,16 @@ class CafeWalletController extends Controller
             $mailData = [
                 'first_name' => $member->first_name ?: 'Member',
                 'starting_balance' => '£' . number_format($openingCredit, 2),
+                'starting_balance_amount' => $openingCredit,
                 'activated_date' => optional($wallet->activated_at)->format('d M Y, H:i') ?? now()->format('d M Y, H:i'),
                 'opening_credit' => '£' . number_format($openingCredit, 2),
+                'opening_credit_amount' => $openingCredit,
                 'credit_reason' => $openingCredit > 0
                     ? ($data['opening_credit_reason'] ?? 'Welcome credit')
                     : 'No opening credit',
                 'support_email' => 'notification@researchadmission.com',
                 'year' => date('Y'),
-                'wallet_url' => route('cafe.wallet'),
+                'wallet_url' => config('app.url') . '/member/wallet',
             ];
 
             try {
