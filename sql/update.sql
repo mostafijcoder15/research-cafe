@@ -733,13 +733,28 @@ ALTER TABLE `seat_reservation_memberships`
   ADD INDEX `events_payout_invoice_status_index` (`payout_invoice_status`);
 
 
-ALTER TABLE `research_cafes`
-ADD COLUMN `has_cafe_wallet_access` TINYINT UNSIGNED NOT NULL DEFAULT 0
-COMMENT '1 = Yes Café Wallet access; 0 = No'
-AFTER `has_community_secretary_access`;
+-- ============================================================================
+-- CAFÉ WALLET  (safe to re-run: every statement below is guarded)
+-- ============================================================================
+
+-- 1) Member access flag (MySQL has no ADD COLUMN IF NOT EXISTS, so check first)
+SET @col_exists := (
+  SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE()
+    AND TABLE_NAME   = 'research_cafes'
+    AND COLUMN_NAME  = 'has_cafe_wallet_access'
+);
+SET @sql := IF(@col_exists = 0,
+  'ALTER TABLE `research_cafes`
+     ADD COLUMN `has_cafe_wallet_access` TINYINT UNSIGNED NOT NULL DEFAULT 0
+     COMMENT ''1 = Yes Café Wallet access; 0 = No''
+     AFTER `has_community_secretary_access`',
+  'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
 
-CREATE TABLE `cafe_wallets` (
+-- 2) Wallet master
+CREATE TABLE IF NOT EXISTS `cafe_wallets` (
   `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `member_id` BIGINT UNSIGNED NOT NULL,
   `wallet_number` VARCHAR(32) NOT NULL,
@@ -768,7 +783,8 @@ CREATE TABLE `cafe_wallets` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
-CREATE TABLE `cafe_wallet_transactions` (
+-- 3) Ledger
+CREATE TABLE IF NOT EXISTS `cafe_wallet_transactions` (
   `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `wallet_id` BIGINT UNSIGNED NOT NULL,
   `transaction_ref` VARCHAR(64) NOT NULL,
@@ -809,11 +825,13 @@ CREATE TABLE `cafe_wallet_transactions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
-CREATE TABLE `cafe_wallet_audit_logs` (
+-- 4) Audit trail
+CREATE TABLE IF NOT EXISTS `cafe_wallet_audit_logs` (
   `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `wallet_id` BIGINT UNSIGNED NOT NULL,
   `admin_id` BIGINT UNSIGNED NULL,
   `action` VARCHAR(50) NOT NULL,
+  `transaction_ref` VARCHAR(64) NULL,
   `old_values` JSON NULL,
   `new_values` JSON NULL,
   `note` TEXT NULL,
@@ -826,9 +844,24 @@ CREATE TABLE `cafe_wallet_audit_logs` (
   KEY `cafe_wallet_audit_logs_wallet_created_idx` (`wallet_id`, `created_at`),
   KEY `cafe_wallet_audit_logs_admin_id_index` (`admin_id`),
   KEY `cafe_wallet_audit_logs_action_index` (`action`),
+  KEY `cafe_wallet_audit_logs_transaction_ref_index` (`transaction_ref`),
 
   CONSTRAINT `cafe_wallet_audit_logs_wallet_fk`
     FOREIGN KEY (`wallet_id`) REFERENCES `cafe_wallets` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+-- 5) Reference counter (one row per prefix per year: SYS-2026-001, PAY-2026-001, ...)
+CREATE TABLE IF NOT EXISTS `cafe_wallet_reference_sequences` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `prefix` VARCHAR(8) NOT NULL,
+  `year` SMALLINT UNSIGNED NOT NULL,
+  `next_value` BIGINT UNSIGNED NOT NULL DEFAULT 1,
+  `created_at` TIMESTAMP NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NULL DEFAULT NULL,
+
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cafe_wallet_ref_seq_prefix_year_unique` (`prefix`, `year`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 

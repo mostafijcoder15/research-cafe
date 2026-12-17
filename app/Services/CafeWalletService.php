@@ -15,6 +15,23 @@ class CafeWalletService
 {
     private const STATUSES = ['active', 'on_hold', 'frozen', 'closed'];
 
+    /**
+     * Transaction reference prefixes (see the "Transaction references" design table).
+     * Format: PREFIX-YEAR-SEQUENCE, e.g. SYS-2026-001. The sequence is zero-padded
+     * to three digits and simply grows beyond that (…-999 -> …-1000).
+     */
+    private const REFERENCE_PREFIXES = [
+        'activation_credit' => 'SYS',  // wallet activated
+        'status_change' => 'SYS',      // frozen / unfrozen / closed
+        'credit' => 'ADM',             // admin credit or adjustment
+        'top_up' => 'TOP',             // member card top-up
+        'debit' => 'PAY',              // payment from the wallet
+        'refund' => 'REF',             // refund approved
+        'hold' => 'HLD',               // seat hold
+        'hold_release' => 'HLD',       // seat hold released
+        'hold_capture' => 'HLD',       // seat hold captured
+    ];
+
     public function activate(ResearchCafe $member, ?int $adminId, array $settings = []): CafeWallet
     {
         return DB::transaction(function () use ($member, $adminId, $settings) {
@@ -52,7 +69,7 @@ class CafeWalletService
                 'activated_by_admin_id' => $adminId,
             ]);
 
-            $this->recordTransaction($wallet, [
+            $activation = $this->recordTransaction($wallet, [
                 'type' => 'activation_credit',
                 'amount' => $initialCredit,
                 'description' => $initialCredit > 0
@@ -68,7 +85,8 @@ class CafeWalletService
                 'low_balance_threshold' => $wallet->low_balance_threshold,
                 'transaction_limit' => $wallet->transaction_limit,
                 'allow_card_topups' => $wallet->allow_card_topups,
-            ]);
+                'transaction_ref' => $activation->transaction_ref,
+            ], null, $activation->transaction_ref);
 
             return $wallet->fresh();
         });
@@ -98,6 +116,18 @@ class CafeWalletService
                 'admin_id' => $adminId,
             ]), $before, $held, $after, $held);
         });
+    }
+
+    public function memberTopUp(int $walletId, $amount, string $description, ?array $details = []): CafeWalletTransaction
+    {
+        if (!(bool) CafeWallet::whereKey($walletId)->value('allow_card_topups')) {
+            throw new RuntimeException('Card top-ups are disabled for this wallet.');
+        }
+
+        return $this->credit($walletId, $amount, $description, null, array_merge($details, [
+            'reference_prefix' => 'TOP',
+            'source_type' => $details['source_type'] ?? 'card',
+        ]));
     }
 
     public function debit(int $walletId, $amount, string $description, ?int $adminId = null, array $details = []): CafeWalletTransaction
@@ -287,8 +317,9 @@ class CafeWalletService
                 return $wallet;
             }
 
+            $oldStatus = $wallet->status;
             $oldValues = [
-                'status' => $wallet->status,
+                'status' => $oldStatus,
                 'status_reason' => $wallet->status_reason,
             ];
             $wallet->status = $status;
@@ -297,13 +328,27 @@ class CafeWalletService
             $wallet->status_changed_by_admin_id = $adminId;
             $wallet->save();
 
+            $reference = $this->nextReference('SYS');
+            $balance = $this->toMinorUnits($wallet->balance);
+            $held = $this->toMinorUnits($wallet->held_balance);
+            $this->recordTransaction($wallet, [
+                'type' => 'status_change',
+                'reference' => $reference,
+                'amount' => 0,
+                'description' => 'Wallet status changed from ' . str_replace('_', ' ', $oldStatus) . ' to ' . str_replace('_', ' ', $status),
+                'metadata' => ['from_status' => $oldStatus, 'to_status' => $status],
+                'admin_id' => $adminId,
+                'skip_audit' => true,
+            ], $balance, $held, $balance, $held);
+
             $auditAction = $status === 'active'
                 ? 'resumed'
                 : ($status === 'on_hold' ? 'put_on_hold' : $status);
             $this->audit($wallet, $adminId, $auditAction, $oldValues, [
                 'status' => $wallet->status,
                 'status_reason' => $wallet->status_reason,
-            ], $reason);
+                'transaction_ref' => $reference,
+            ], $reason, $reference);
 
             return $wallet->fresh();
         });
@@ -339,8 +384,12 @@ class CafeWalletService
 
     private function recordTransaction(CafeWallet $wallet, array $details, int $balanceBefore, int $heldBefore, int $balanceAfter, int $heldAfter): CafeWalletTransaction
     {
+        $reference = $details['reference'] ?? $this->nextReference(
+            $details['reference_prefix'] ?? $this->prefixFor($details['type'])
+        );
+
         $transaction = $wallet->transactions()->create([
-            'transaction_ref' => 'CWT-' . now()->format('Ymd') . '-' . strtoupper(Str::random(12)),
+            'transaction_ref' => $reference,
             'type' => $details['type'],
             'status' => 'completed',
             'amount' => $this->formatMinorUnits($details['amount']),
@@ -361,32 +410,77 @@ class CafeWalletService
             'processed_at' => now(),
         ]);
 
-        $this->audit($wallet, $details['admin_id'] ?? null, $details['type'], [
-            'balance' => $this->formatMinorUnits($balanceBefore),
-            'held_balance' => $this->formatMinorUnits($heldBefore),
-        ], [
-            'transaction_ref' => $transaction->transaction_ref,
-            'amount' => $transaction->amount,
-            'balance' => $transaction->balance_after,
-            'held_balance' => $transaction->held_balance_after,
-            'related_transaction_id' => $transaction->related_transaction_id,
-        ], $details['description']);
+        if (!($details['skip_audit'] ?? false)) {
+            $this->audit($wallet, $details['admin_id'] ?? null, $details['type'], [
+                'balance' => $this->formatMinorUnits($balanceBefore),
+                'held_balance' => $this->formatMinorUnits($heldBefore),
+            ], [
+                'transaction_ref' => $transaction->transaction_ref,
+                'amount' => $transaction->amount,
+                'balance' => $transaction->balance_after,
+                'held_balance' => $transaction->held_balance_after,
+                'related_transaction_id' => $transaction->related_transaction_id,
+            ], $details['description'], $transaction->transaction_ref);
+        }
 
         return $transaction;
     }
 
-    private function audit(CafeWallet $wallet, ?int $adminId, string $action, ?array $oldValues, ?array $newValues, ?string $note = null): void
+    private function audit(CafeWallet $wallet, ?int $adminId, string $action, ?array $oldValues, ?array $newValues, ?string $note = null, ?string $transactionRef = null): void
     {
         CafeWalletAuditLog::create([
             'wallet_id' => $wallet->id,
             'admin_id' => $adminId,
             'action' => $action,
+            'transaction_ref' => $transactionRef,
             'old_values' => $oldValues,
             'new_values' => $newValues,
             'note' => $note,
             'ip_address' => request()->ip(),
             'user_agent' => substr((string) request()->userAgent(), 0, 65535) ?: null,
         ]);
+    }
+
+    private function nextReference(string $prefix): string
+    {
+        $year = (int) now()->format('Y');
+        DB::table('cafe_wallet_reference_sequences')->insertOrIgnore([
+            'prefix' => $prefix,
+            'year' => $year,
+            'next_value' => 1,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $sequence = DB::table('cafe_wallet_reference_sequences')
+            ->where('prefix', $prefix)
+            ->where('year', $year)
+            ->lockForUpdate()
+            ->first();
+
+        if (!$sequence) {
+            throw new RuntimeException('Unable to allocate a wallet transaction reference.');
+        }
+
+        $value = (int) $sequence->next_value;
+        DB::table('cafe_wallet_reference_sequences')
+            ->where('id', $sequence->id)
+            ->update(['next_value' => $value + 1, 'updated_at' => now()]);
+
+        return sprintf('%s-%d-%03d', $prefix, $year, $value);
+    }
+
+    /**
+     * Resolve the reference prefix for a transaction type.
+     * Throws instead of silently inventing a reference so money can never become untraceable.
+     */
+    private function prefixFor(string $type): string
+    {
+        if (!isset(self::REFERENCE_PREFIXES[$type])) {
+            throw new InvalidArgumentException('No reference prefix is defined for transaction type "' . $type . '".');
+        }
+
+        return self::REFERENCE_PREFIXES[$type];
     }
 
     private function existingIdempotentTransaction(CafeWallet $wallet, ?string $key, ?string $type = null, ?int $amount = null, ?int $relatedTransactionId = null): ?CafeWalletTransaction

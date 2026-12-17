@@ -81,15 +81,31 @@ class CafeWalletController extends Controller
             return $this->errorResponse($exception);
         }
 
+        // "Email member on activation" was checked -> send the activation email.
         if ($wallet->email_on_activation && $wallet->member && $wallet->member->email) {
+            $member = $wallet->member;
+            $from = 'notification@researchadmission.com';
+            $openingCredit = (float) $wallet->balance;
+
+            $mailData = [
+                'first_name' => $member->first_name ?: 'Member',
+                'starting_balance' => '£' . number_format($openingCredit, 2),
+                'activated_date' => optional($wallet->activated_at)->format('d M Y, H:i') ?? now()->format('d M Y, H:i'),
+                'opening_credit' => '£' . number_format($openingCredit, 2),
+                'credit_reason' => $openingCredit > 0
+                    ? ($data['opening_credit_reason'] ?? 'Welcome credit')
+                    : 'No opening credit',
+                'support_email' => 'notification@researchadmission.com',
+                'year' => date('Y'),
+                'wallet_url' => route('cafe.wallet'),
+            ];
+
             try {
-                Mail::raw(
-                    'Your Research Café Wallet is now active. Wallet number: ' . $wallet->wallet_number . '. Available balance: £' . $wallet->balance . '.',
-                    function ($message) use ($wallet) {
-                        $message->to($wallet->member->email, $wallet->member->full_name)
-                            ->subject('Your Research Café Wallet is active');
-                    }
-                );
+                Mail::send('email.cafe_wallet_member_activation_email', $mailData, function ($message) use ($member, $from) {
+                    $message->from($from)
+                        ->to($member->email, trim($member->first_name . ' ' . $member->last_name))
+                        ->subject('Wallet activated · Ready to use');
+                });
             } catch (Throwable $exception) {
                 report($exception);
             }

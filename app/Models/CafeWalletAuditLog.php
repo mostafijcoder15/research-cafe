@@ -12,6 +12,7 @@ class CafeWalletAuditLog extends Model
         'wallet_id',
         'admin_id',
         'action',
+        'transaction_ref',
         'old_values',
         'new_values',
         'note',
