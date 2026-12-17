@@ -214,6 +214,10 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'consult_peer_modal'])
                 ->name('consult-peer-modal');
 
+        Route::get('become-a-peer',
+                [App\Http\Controllers\ResearchCafeController::class,'become_a_peer'])
+                ->name('become-a-peer');
+
         // Cafe Ajax
         Route::get('ajax/{name}',[
                 App\Http\Controllers\AjaxController::class,'get'

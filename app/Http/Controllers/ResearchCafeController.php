@@ -1992,6 +1992,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.consult_peer_modal');
     }
 
+    public function become_a_peer(){
+        return view('research_cafe.become_a_peer');
+    }
+
     public function cafeHome()
     {
         return redirect()->route('cafe-dashboard');
