@@ -68,6 +68,358 @@
     color: #1e1b3a;
 }
 
+/* ===== Form controls (errors shown by the browser's own validation) ===== */
+.rc-input {
+    border: 1.5px solid #e0dcf2;
+    border-radius: 8px;
+    font-weight: 500;
+    color: #1e1b3a;
+}
+.rc-input:focus {
+    border-color: #5b5bd6;
+    box-shadow: 0 0 0 3px #eaeaf9;
+}
+.rc-input:user-invalid {
+    border-color: #c0392b;
+    background-color: #fdecea;
+}
+.rc-textarea {
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 140px;
+}
+.rc-input-addon {
+    background: #eaeaf9;
+    border: 1.5px solid #e0dcf2;
+    color: #4e4b6e;
+    font-weight: 600;
+}
+
+/* ===== Etc ===== */
+.rc-hint {
+    font-size: 11px;
+    font-weight: 400;
+    color: #75747e;
+}
+.rc-sub-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #5a5780;
+}
+.rc-sec-hint {
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+
+/* ===== Availability: day pills ===== */
+.rc-day-btn {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    transition: all .15s;
+    white-space: nowrap;
+    display: flex;
+    cursor: pointer;
+}
+.rc-day-btn:hover {
+    border-color: #50519e;
+    color: #50519e;
+}
+.rc-day-check:checked + .rc-day-btn {
+    background: #50519e;
+    border-color: #50519e;
+    color: #fff;
+}
+.rc-day-check:focus-visible + .rc-day-btn {
+    box-shadow: 0 0 0 3px #eaeaf9;
+}
+
+/* ===== Availability: per-day schedule (shown/hidden by the day pills, pure CSS) ===== */
+.rc-sched-day,
+.rc-sum-day,
+.rc-sched-empty,
+.rc-sum-none {
+    display: none;
+}
+.rc-form:has(#dayMon:checked) [data-day="Mon"] {
+    display: flex;
+}
+.rc-form:has(#dayTue:checked) [data-day="Tue"] {
+    display: flex;
+}
+.rc-form:has(#dayWed:checked) [data-day="Wed"] {
+    display: flex;
+}
+.rc-form:has(#dayThu:checked) [data-day="Thu"] {
+    display: flex;
+}
+.rc-form:has(#dayFri:checked) [data-day="Fri"] {
+    display: flex;
+}
+.rc-form:has(#daySat:checked) [data-day="Sat"] {
+    display: flex;
+}
+.rc-form:has(#daySun:checked) [data-day="Sun"] {
+    display: flex;
+}
+.rc-form:not(:has(.rc-day-check:checked)) .rc-sched-empty,
+.rc-form:not(:has(.rc-day-check:checked)) .rc-sum-none {
+    display: block;
+}
+
+.rc-sched-day {
+    gap: 14px;
+    background: #f4f2fb;
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+.rc-sched-empty {
+    font-size: 13px;
+    font-weight: 500;
+    color: #7a779a;
+    background: #f4f2fb;
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+.rc-sched-name {
+    flex: 0 0 92px;
+    padding-top: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1e1b3a;
+}
+.rc-sched-name small {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #75747e;
+}
+.rc-sched-body {
+    flex: 1;
+}
+.rc-slot .form-control {
+    max-width: 140px;
+    font-size: 13px;
+    font-weight: 400;
+}
+.rc-slot.has-error .form-control {
+    border-color: #c0392b;
+    background-color: #fdecea;
+}
+.rc-slot-to {
+    font-size: 12px;
+    font-weight: 500;
+    color: #75747e;
+}
+.rc-slot-len {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #4a4770;
+    background: #e5e4f2;
+    border-radius: 4px;
+    padding: 3px 10px;
+    white-space: nowrap;
+}
+.rc-slot-len:empty {
+    display: none;
+}
+.rc-slot-remove {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 0;
+    background: transparent;
+    color: #7a779a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+.rc-slot-remove:hover {
+    background: #fdecea;
+    color: #c0392b;
+}
+.rc-btn-add {
+    background: #fff;
+}
+.rc-btn-add .fi {
+    font-size: 11px;
+    top: 1px;
+    position: relative;
+}
+.rc-btn-add:disabled {
+    opacity: 0.45;
+}
+.rc-btn-link {
+    background: none;
+    border: 0;
+    font-size: 12px;
+    font-weight: 400;
+    color: #75747e;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.rc-copy-note {
+    font-size: 12px;
+    font-weight: 400;
+    color: #2e9e61;
+}
+
+/* ===== Duration buttons (radio) ===== */
+.rc-duration {
+    min-width: 86px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy);
+    background: var(--primary-soft);
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    padding: 10px 18px;
+    cursor: pointer;
+}
+.rc-duration:hover {
+    border-color: #50519e;
+}
+.rc-duration small {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #4a4770;
+    background: #fff;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-top: 4px;
+}
+.btn-check:checked + .rc-duration {
+    background: #50519e;
+    color: #fff;
+}
+.btn-check:checked + .rc-duration small {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+.btn-check:focus-visible + .rc-duration {
+    box-shadow: 0 0 0 3px #eaeaf9;
+}
+
+/* ===== Scheduling window ===== */
+.rc-sw-option {
+    padding: 10px 12px 10px 36px;
+    border-radius: 8px;
+}
+.rc-sw-option:hover {
+    background: #f4f2fb;
+}
+.rc-sw-option .form-check-input {
+    margin-top: 3px;
+    border: 2px solid #e0dcf2;
+}
+.rc-sw-option .form-check-input:checked {
+    background-color: #5b5bd6;
+    border-color: #5b5bd6;
+}
+.rc-sw-option .form-check-input:focus {
+    box-shadow: 0 0 0 3px #eaeaf9;
+}
+.rc-sw-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e1b3a;
+}
+.rc-sw-desc {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #7a779a;
+}
+.rc-sw-dates {
+    display: none;
+    background: #f4f2fb;
+    border-radius: 8px;
+    padding: 14px;
+}
+.rc-sw-wrap:has(#swRange:checked) .rc-sw-dates {
+    display: flex;
+}
+.rc-sw-limit {
+    background: #f4f2fb;
+    border-radius: 8px;
+    padding: 14px 16px;
+    height: 100%;
+}
+.rc-sw-limit-label {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #3c3960;
+}
+.rc-sw-check {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    border: 1.5px solid #e0dcf2;
+    border-radius: 4px;
+}
+.rc-sw-check:checked {
+    background-color: #5b5bd6;
+    border-color: #5b5bd6;
+}
+.rc-sw-check:focus {
+    box-shadow: 0 0 0 3px #eaeaf9;
+    border-color: #5b5bd6;
+}
+.rc-sw-num {
+    width: 84px;
+    flex: none;
+    font-size: 15px;
+    font-weight: 700;
+    background: #eaeaf9;
+    border-color: transparent;
+}
+.rc-sw-num:disabled {
+    background: #fff;
+    border-color: #e0dcf2;
+    color: #7a779a;
+}
+.rc-sw-unit {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4e4b6e;
+}
+.rc-field-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #5a5780;
+}
+.rc-help {
+    font-size: 14px;
+    color: #7a779a;
+    cursor: help;
+    margin-left: 4px;
+}
+.rc-help:hover {
+    color: #5b5bd6;
+}
+
+
 /* ===== Sidebar ===== */
 .rc-side {
     position: sticky;
@@ -254,6 +606,7 @@
         <form class="rc-form" action="#" method="post">
             <div class="row g-4 align-items-start">
                 <div class="col-lg-8">
+                    <!-- About -->
                     <div class="rc-card pb mb-4">
                         <div class="sec-label">About You</div>
                         <p class="rc-sec-hint mb-3">
@@ -270,6 +623,206 @@
                         ></textarea>
                         <div class="rc-hint text-end mt-2"><span id="charCount">0</span> / 500 characters</div>
                     </div>
+                    <!-- Availability -->
+                    <div class="rc-card pb mb-4" id="availabilityCard">
+                        <div class="sec-label">Availability Days</div>
+                        <p class="rc-sec-hint mb-3">Which days are you available for consultations?</p>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <input type="checkbox" class="btn-check rc-day-check" id="dayMon" name="days[]" value="Mon" /><label
+                                class="rc-day-btn"
+                                for="dayMon"
+                                >Mon</label
+                            >
+                            <input type="checkbox" class="btn-check rc-day-check" id="dayTue" name="days[]" value="Tue" checked /><label
+                                class="rc-day-btn"
+                                for="dayTue"
+                                >Tue</label
+                            >
+                            <input type="checkbox" class="btn-check rc-day-check" id="dayWed" name="days[]" value="Wed" checked /><label
+                                class="rc-day-btn"
+                                for="dayWed"
+                                >Wed</label
+                            >
+                            <input type="checkbox" class="btn-check rc-day-check" id="dayThu" name="days[]" value="Thu" /><label
+                                class="rc-day-btn"
+                                for="dayThu"
+                                >Thu</label
+                            >
+                            <input type="checkbox" class="btn-check rc-day-check" id="dayFri" name="days[]" value="Fri" checked /><label
+                                class="rc-day-btn"
+                                for="dayFri"
+                                >Fri</label
+                            >
+                            <input type="checkbox" class="btn-check rc-day-check" id="daySat" name="days[]" value="Sat" /><label
+                                class="rc-day-btn"
+                                for="daySat"
+                                >Sat</label
+                            >
+                            <input type="checkbox" class="btn-check rc-day-check" id="daySun" name="days[]" value="Sun" /><label
+                                class="rc-day-btn"
+                                for="daySun"
+                                >Sun</label
+                            >
+                        </div>
+
+                        <hr class="rc-divider" />
+
+                        <div class="rc-sub-label mb-2">Time Slots</div>
+                        <p class="rc-sec-hint mb-3">Add one or more time slots for each day, e.g. a morning and an evening block.</p>
+
+                        <div class="d-flex flex-column gap-2">
+                            <div class="rc-sched-empty">Select at least one day above to add time slots.</div>
+
+                            <div class="rc-sched-day" data-day="Mon"></div>
+                            <div class="rc-sched-day" data-day="Tue"></div>
+                            <div class="rc-sched-day" data-day="Wed"></div>
+                            <div class="rc-sched-day" data-day="Thu"></div>
+                            <div class="rc-sched-day" data-day="Fri"></div>
+                            <div class="rc-sched-day" data-day="Sat"></div>
+                            <div class="rc-sched-day" data-day="Sun"></div>
+                        </div>
+
+                        <span class="gen-badge mt-3">
+                            <i class="fi fi-rr-calendar"></i>
+                            Days selected: <span class="rc-count-days"></span> · <span id="slotInfo"></span>
+                        </span>
+
+                        <hr class="rc-divider" />
+
+                        <div class="rc-sub-label mb-2">Minimum Session Duration</div>
+                        <p class="rc-sec-hint mb-3">What is the shortest session you're willing to take?</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <input type="radio" class="btn-check" name="min_duration" id="dur30" value="30" data-label="30 min" />
+                            <label class="rc-duration d-flex flex-column align-items-center" for="dur30"
+                                >30 min<small>half hour</small></label
+                            >
+
+                            <input type="radio" class="btn-check" name="min_duration" id="dur60" value="60" data-label="1 hr" checked />
+                            <label class="rc-duration d-flex flex-column align-items-center" for="dur60"
+                                >1 hr<small>recommended</small></label
+                            >
+
+                            <input type="radio" class="btn-check" name="min_duration" id="dur90" value="90" data-label="1.5 hr" />
+                            <label class="rc-duration d-flex flex-column align-items-center" for="dur90"
+                                >1.5 hr<small>90 minutes</small></label
+                            >
+
+                            <input type="radio" class="btn-check" name="min_duration" id="dur120" value="120" data-label="2 hr" />
+                            <label class="rc-duration d-flex flex-column align-items-center" for="dur120"
+                                >2 hr<small>deep dive</small></label
+                            >
+                        </div>
+
+                        <hr class="rc-divider" />
+
+                        <div class="rc-sub-label mb-2">Scheduling Window</div>
+                        <p class="rc-sec-hint mb-3">Limit the time range during which students can book you.</p>
+
+                        <div class="rc-sw-wrap">
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-check rc-sw-option">
+                                        <input class="form-check-input" type="radio" name="sw_mode" id="swNow" value="now" checked />
+                                        <label class="form-check-label w-100" for="swNow"
+                                            ><span class="rc-sw-title">Available now</span
+                                            ><span class="rc-sw-desc">Students can book from today onwards</span></label
+                                        >
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check rc-sw-option">
+                                        <input class="form-check-input" type="radio" name="sw_mode" id="swRange" value="range" />
+                                        <label class="form-check-label w-100" for="swRange"
+                                            ><span class="rc-sw-title">Start and end dates</span
+                                            ><span class="rc-sw-desc">Limit the date range for all consultations</span></label
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rc-sw-dates row g-3 mx-0 mt-2">
+                                <div class="col-sm-6">
+                                    <label class="rc-field-label mb-1" for="swStart">Start date</label>
+                                    <input class="form-control rc-input" type="date" id="swStart" name="sw_start" />
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="rc-field-label mb-1" for="swEnd">End date</label>
+                                    <input class="form-control rc-input" type="date" id="swEnd" name="sw_end" />
+                                </div>
+                                <div class="col-12 rc-msg error" id="swDateMsg"></div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <div class="rc-sw-limit">
+                                    <div class="rc-sw-limit-label mb-2">
+                                        Maximum time in advance that a consultation can be booked
+                                        <i
+                                            class="fi fi-rr-interrogation rc-help"
+                                            title="Students can't book further ahead than this. Untick to allow bookings any time in the future."
+                                        ></i>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input
+                                            class="form-check-input rc-sw-check"
+                                            type="checkbox"
+                                            id="swMaxOn"
+                                            checked
+                                            aria-label="Limit how far ahead students can book"
+                                        />
+                                        <input
+                                            class="form-control rc-input rc-sw-num text-center"
+                                            type="number"
+                                            id="swMax"
+                                            name="max_advance_days"
+                                            value="60"
+                                            min="1"
+                                            max="365"
+                                            required
+                                            aria-label="Maximum days in advance"
+                                        />
+                                        <span class="rc-sw-unit">days</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="rc-sw-limit">
+                                    <div class="rc-sw-limit-label mb-2">
+                                        Minimum time before the consultation starts that it can be booked
+                                        <i
+                                            class="fi fi-rr-interrogation rc-help"
+                                            title="Gives you notice to prepare. Students can't book a slot that starts sooner than this."
+                                        ></i>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input
+                                            class="form-check-input rc-sw-check"
+                                            type="checkbox"
+                                            id="swMinOn"
+                                            checked
+                                            aria-label="Require minimum notice"
+                                        />
+                                        <input
+                                            class="form-control rc-input rc-sw-num text-center"
+                                            type="number"
+                                            id="swMin"
+                                            name="min_notice_hours"
+                                            value="4"
+                                            min="1"
+                                            max="168"
+                                            required
+                                            aria-label="Minimum hours notice"
+                                        />
+                                        <span class="rc-sw-unit">hours</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 rc-msg error" id="swLimitMsg"></div>
+                        </div>
+                    </div>
+
                 </div>
                 <aside class="col-lg-4">
                     <div class="rc-side">
@@ -331,6 +884,77 @@
                     </div>
                 </aside>
             </div>
+
+            <!-- Templates: HTML stays in the markup, JS only clones it -->
+            <template id="daySlotsTpl">
+                <div class="rc-sched-name"><span class="bold-line-sm"></span><small class="rc-slot-count"></small></div>
+                <div class="rc-sched-body">
+                    <div class="rc-slots d-flex flex-column gap-2"></div>
+                    <div class="d-flex align-items-center flex-wrap gap-3 mt-2">
+                        <button type="button" class="rc-btn-add btn-rc-light-sm d-inline-flex align-items-center gap-1 ms-0" data-act="add">
+                            <i class="fi fi-rr-plus"></i>Add slot
+                        </button>
+                        <button type="button" class="rc-btn-link hov_clr" data-act="copy">Copy to all selected days</button>
+                        <span class="rc-copy-note"></span>
+                    </div>
+                </div>
+            </template>
+
+            <template id="slotTpl">
+                <div class="rc-slot">
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                        <input
+                            type="time"
+                            class="form-control form-control-sm rc-input rc-start"
+                            min="06:00"
+                            max="22:30"
+                            step="1800"
+                            required
+                            aria-label="Start time"
+                        />
+                        <span class="rc-slot-to">to</span>
+                        <input
+                            type="time"
+                            class="form-control form-control-sm rc-input rc-end"
+                            min="06:30"
+                            max="23:00"
+                            step="1800"
+                            required
+                            aria-label="End time"
+                        />
+                        <span class="rc-slot-len"></span>
+                        <button
+                            type="button"
+                            class="rc-slot-remove ms-auto"
+                            data-act="remove"
+                            title="Remove slot"
+                            aria-label="Remove slot"
+                        >
+                            <i class="fi fi-rr-cross-small"></i>
+                        </button>
+                    </div>
+                    <div class="rc-msg"></div>
+                </div>
+            </template>
+
+            <template id="customTpl">
+                <div class="col">
+                    <input type="checkbox" class="btn-check" name="expertise[]" checked />
+                    <label class="rc-exp-card rc-custom">
+                        <span class="rc-exp-icon d-flex align-items-center justify-content-center"
+                            ><i class="fi fi-rr-sparkles"></i
+                        ></span>
+                        <span class="rc-exp-name"></span>
+                        <button type="button" class="rc-exp-remove" data-act="remove-exp" title="Remove" aria-label="Remove">
+                            <i class="fi fi-rr-cross-small"></i>
+                        </button>
+                        <span class="rc-exp-check d-flex align-items-center justify-content-center"
+                            ><i class="fi fi-rr-check"></i
+                        ></span>
+                    </label>
+                </div>
+            </template>
+
         </form>
     </div>
 </div>
@@ -338,6 +962,262 @@
 
 @push('js')
 <script>
+/* ===== SHARED: helpers + sidebar completion bar (every part below sets its own flag in `checks`) ===== */
+const $ = (s) => document.querySelector(s),
+    $$ = (s) => [...document.querySelectorAll(s)];
+const checks = { duration: true };
+const progress = () => {
+    const pct = Math.round((Object.values(checks).filter(Boolean).length / 7) * 100);
+    $("#pctLabel").textContent = pct + "%";
+    $("#pctBar").style.width = pct + "%";
+};
+
+/* ===== 1. ABOUT: bio character counter ===== */
+(() => {
+    const about = $("#aboutText");
+    const run = () => {
+        $("#charCount").textContent = about.value.length;
+        checks.about = !!about.value.trim();
+        progress();
+    };
+    about.oninput = run;
+    run();
+})();
+
+/* ===== 2. AVAILABILITY: time slots, minimum session, scheduling window ===== */
+(() => {
+    const card = $("#availabilityCard");
+    const [swStart, swEnd, maxN, minN, maxOn, minOn] = ["swStart", "swEnd", "swMax", "swMin", "swMaxOn", "swMinOn"].map(
+        (id) => document.getElementById(id)
+    );
+    const toMin = (v) => (v ? v.slice(0, 2) * 60 + +v.slice(3) : NaN);
+    const hhmm = (m) => String((m / 60) | 0).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+    const len = (m) => ((m >= 60 ? ((m / 60) | 0) + "h " : "") + (m % 60 ? (m % 60) + "m" : "")).trim() || "0m";
+    const pl = (n, w) => n + " " + w + (n == 1 ? "" : "s");
+    const nd = (x) =>
+        new Date(x + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+    // add one slot row (cloned from #slotTpl)
+    const addRow = (day, s, e) => {
+        const row = $("#slotTpl").content.firstElementChild.cloneNode(true),
+            [a, b] = row.querySelectorAll("input"),
+            d = day.dataset.day;
+        Object.assign(a, { name: `slots[${d}][start][]`, value: s });
+        Object.assign(b, { name: `slots[${d}][end][]`, value: e });
+        day.querySelector(".rc-slots").append(row);
+    };
+
+    // validate slots: end after start, no overlap, minimum session
+    const checkSlots = () => {
+        const min = +$("[name=min_duration]:checked").value;
+        let n = 0,
+            mins = 0,
+            bad = 0;
+        $$(".rc-sched-day").forEach((day) => {
+            const on = $("#day" + day.dataset.day).checked,
+                rows = [...day.querySelectorAll(".rc-slot")];
+            const t = rows.map((r) => [
+                toMin(r.querySelector(".rc-start").value),
+                toMin(r.querySelector(".rc-end").value),
+            ]);
+            rows.forEach((r, i) => {
+                const [s, e] = t[i],
+                    msg = r.querySelector(".rc-msg");
+                const err = !(e > s)
+                    ? "End time must be after the start time."
+                    : t.some(([s2, e2], j) => j != i && e2 > s2 && s < e2 && s2 < e)
+                      ? "This slot overlaps another slot on " + day.dataset.day + "."
+                      : "";
+                const warn =
+                    !err && e - s < min
+                        ? "Shorter than your " + len(min) + " minimum session, so it can't be booked."
+                        : "";
+                r.querySelectorAll("input").forEach((x) => (x.disabled = !on));
+                r.querySelector(".rc-end").setCustomValidity(err);
+                r.classList.toggle("has-error", !!err);
+                msg.className = "rc-msg " + (err ? "error" : "warn");
+                msg.textContent = err || warn;
+                r.querySelector(".rc-slot-len").textContent = e > s ? len(e - s) : "";
+                if (on) err ? bad++ : (n++, (mins += e - s));
+            });
+            day.querySelector(".rc-slot-count").textContent = pl(rows.length, "slot");
+            day.querySelector("[data-act=add]").disabled =
+                rows.length >= 6 || Math.max(0, ...t.map((x) => x[1] || 0)) >= 1350;
+        });
+        return { n, mins, bad };
+    };
+
+    // scheduling window: dates, max days ahead, min hours notice (browser validation messages)
+    const checkWindow = () => {
+        const range = $("#swRange").checked,
+            today = new Date().toLocaleDateString("en-CA");
+        [swStart, swEnd].forEach((i) => {
+            i.disabled = !range;
+            i.required = range;
+        });
+        if (range && !swStart.value) {
+            swStart.value = today;
+            swEnd.value = new Date(Date.now() + 90 * 864e5).toLocaleDateString("en-CA");
+        }
+        swStart.min = today;
+        swEnd.min = swStart.value || today;
+        maxN.disabled = !maxOn.checked;
+        minN.disabled = !minOn.checked;
+        minN.setCustomValidity(
+            !maxN.disabled && !minN.disabled && maxN.value && +minN.value >= maxN.value * 24
+                ? "Minimum notice must be shorter than the maximum booking window."
+                : ""
+        );
+        const bad = (l) => l.find((i) => !i.disabled && !i.validity.valid),
+            d = range && bad([swStart, swEnd]),
+            l = bad([maxN, minN]);
+        $("#swDateMsg").textContent = d ? d.validationMessage : "";
+        $("#swLimitMsg").textContent = l ? l.validationMessage : "";
+        const parts = [
+            range && !d ? nd(swStart.value) + " – " + nd(swEnd.value) : "From now",
+            !maxN.disabled && "up to " + pl(+maxN.value, "day") + " ahead",
+            !minN.disabled && pl(+minN.value, "hr") + " notice",
+        ];
+        return { ok: !d && !l, text: d || l ? "Needs fixing" : parts.filter(Boolean).join(" · ") };
+    };
+
+    // refresh this card + sidebar summary
+    const run = () => {
+        const { n, mins, bad } = checkSlots(),
+            w = checkWindow();
+        $("#slotInfo").textContent = "Slots: " + n + " · " + len(mins) + " per week";
+        $("#sumWindow").textContent = n
+            ? len(mins) + " across " + pl(n, "slot") + (bad ? " · " + bad + " to fix" : "")
+            : bad
+              ? bad + " to fix"
+              : "No slots yet";
+        $("#sumBooking").textContent = w.text;
+        $("#sumDuration").textContent = $("[name=min_duration]:checked").dataset.label;
+        Object.assign(checks, { days: !!$(".rc-day-check:checked"), slots: n > 0 && !bad, window: w.ok });
+        progress();
+    };
+
+    // buttons: add slot, remove slot, copy to all selected days
+    card.onclick = (e) => {
+        const btn = e.target.closest("[data-act]");
+        if (!btn) return;
+        const day = btn.closest(".rc-sched-day"),
+            act = btn.dataset.act;
+        const rows = () =>
+            [...day.querySelectorAll(".rc-slot")].map((r) => [
+                r.querySelector(".rc-start").value,
+                r.querySelector(".rc-end").value,
+            ]);
+        if (act == "add") {
+            const s = Math.min(Math.max(...rows().map((r) => toMin(r[1]) || 0)) + 60, 1350);
+            addRow(day, hhmm(s), hhmm(Math.min(s + 120, 1380)));
+        }
+        if (act == "remove") {
+            btn.closest(".rc-slot").remove();
+            if (!day.querySelector(".rc-slot")) {
+                $("#day" + day.dataset.day).checked = false;
+                addRow(day, "10:00", "16:00");
+            }
+        }
+        if (act == "copy") {
+            const src = rows(),
+                note = day.querySelector(".rc-copy-note");
+            $$(".rc-day-check:checked").forEach((c) => {
+                const d = $(".rc-sched-day[data-day=" + c.value + "]");
+                if (d != day) {
+                    d.querySelector(".rc-slots").replaceChildren();
+                    src.forEach((p) => addRow(d, ...p));
+                }
+            });
+            note.textContent = "Copied to all selected days";
+            setTimeout(() => (note.textContent = ""), 2000);
+        }
+        run();
+    };
+    card.oninput = run;
+
+    // init: build each day block from #daySlotsTpl with one default slot
+    $$(".rc-sched-day").forEach((d) => {
+        d.append($("#daySlotsTpl").content.cloneNode(true));
+        d.querySelector(".bold-line-sm").textContent = d.dataset.day;
+        addRow(d, "10:00", "16:00");
+    });
+    run();
+})();
+
+/* ===== 3. FEE: sidebar fee pill + minimum £5 ===== */
+(() => {
+    const fee = $("#feeInput");
+    const run = () => {
+        $("#sumFee").textContent = (fee.value ? "£" + fee.value : "£—") + " / hr";
+        checks.fee = fee.value >= 5;
+        progress();
+    };
+    fee.oninput = run;
+    run();
+})();
+
+/* ===== 4. EXPERTISE: custom areas (add, remove, max 5, duplicates) ===== */
+(() => {
+    const card = $("#expertiseCard"),
+        input = $("#customInput"),
+        add = $("#customAdd");
+    const hint = (t, err) => {
+        $("#customMsg").textContent = t;
+        $("#customHint").classList.toggle("error", !!err);
+    };
+    const run = () => {
+        $("#customCount").textContent = input.value.length + " / 40";
+        checks.expertise = !!$("#expertiseGrid .btn-check:checked");
+        progress();
+    };
+
+    const addCustom = () => {
+        const name = input.value.trim().replace(/\s+/g, " ");
+        if (!name) return;
+        if ($$(".rc-custom").length >= 5) return hint("You can add up to 5 custom areas.", true);
+        const dup = $$("#expertiseGrid .rc-exp-name").find((n) => n.textContent.toLowerCase() == name.toLowerCase());
+        let msg;
+        if (dup) {
+            dup.closest(".col").querySelector("input").checked = true;
+            msg = '"' + dup.textContent + '" is already in the list, so it has been selected.';
+        } else {
+            const col = $("#customTpl").content.firstElementChild.cloneNode(true),
+                box = col.querySelector("input"),
+                id = "ex" + Date.now();
+            Object.assign(box, { id, value: name });
+            col.querySelector("label").htmlFor = id;
+            col.querySelector(".rc-exp-name").textContent = name;
+            $("#expertiseGrid").append(col);
+            const left = 5 - $$(".rc-custom").length;
+            add.disabled = !left;
+            msg = left ? "Added. You can add " + left + " more." : "You've added the maximum of 5 custom areas.";
+        }
+        hint(msg);
+        input.value = "";
+        run();
+    };
+
+    card.oninput = run;
+    card.onclick = (e) => {
+        // remove a custom card
+        const b = e.target.closest("[data-act=remove-exp]");
+        if (!b) return;
+        e.preventDefault();
+        b.closest(".col").remove();
+        add.disabled = false;
+        hint("Press Enter to add. You can add up to 5.");
+        run();
+    };
+    add.onclick = addCustom;
+    input.onkeydown = (e) => {
+        if (e.key == "Enter") {
+            e.preventDefault();
+            addCustom();
+        }
+    };
+    run();
+})();
 
 </script>
 @endpush
