@@ -978,28 +978,28 @@ course-page
                                                 $dateDisplay = $startDateTime ?: $eventStartDate;
                                                 //$now = \Carbon\Carbon::now($tz);
                                                 //$isEnded = $now->greaterThan($eventEndDate);
-        
+
                                                 $duration = ($eventStartDate && $eventEndDate)
                                                     ? $eventStartDate->diff($eventEndDate)
                                                     : null;
-        
+
                                                 $parts = [];
-        
+
                                                 if ($duration && $duration->d > 0) {
                                                     $parts[] = $duration->d . ' day' . ($duration->d > 1 ? 's' : '');
                                                 }
-        
+
                                                 if ($duration && $duration->h > 0) {
                                                     $parts[] = $duration->h . ' hour' . ($duration->h > 1 ? 's' : '');
                                                 }
-        
+
                                                 if ($duration && $duration->i > 0) {
                                                     $parts[] = $duration->i . ' minute' . ($duration->i > 1 ? 's' : '');
                                                 }
-        
+
                                                 $isOnline = $featuredEvent->session_format == 'online';
                                                 $isInPerson = $featuredEvent->session_format == 'in_person';
-        
+
                                             @endphp
                                             Date : <span class="bold">{{ $dateDisplay ? $dateDisplay->format('l') . ', ' . $dateDisplay->format('d M Y') : '' }}</span>
                                         </span>
@@ -1098,9 +1098,9 @@ course-page
                             </div>
                         </div>
                     @endif
-                    <div class="row"> 
-                        <div class="col-md-8"> 
-                            
+                    <div class="row">
+                        <div class="col-md-8">
+
                             <form action="{{ route('stripe.post') }}" method="post"  id="checkout-form">
                                 @csrf
                                 <input type='hidden' name='stripeToken' id='stripe-token-id'>
@@ -1308,7 +1308,7 @@ course-page
                                         </div>
                                         <div class="box_body">
                                             <div class="payment_select_box">
-                                                <div class="pay_option" data-target="#card_form">
+                                                <div class="pay_option active" data-target="#card_form">
                                                     Card
                                                     <i class="fi fi-rr-dot-circle"></i>
                                                 </div>
@@ -1320,13 +1320,15 @@ course-page
                                                     Bank Transfer
                                                     <i class="fi fi-rr-dot-circle"></i>
                                                 </div> --}}
-                                                {{-- <div class="pay_option wallet-opt" data-target="#wallet_form">
+                                                @if($walletAccessible)
+                                                <div class="pay_option wallet-opt" data-target="#wallet_form">
                                                     <span class="wallet-opt-badge">Instant</span>
                                                     Research Café Wallet
                                                     <i class="fi fi-rr-dot-circle"></i>
-                                                </div> --}}
+                                                </div>
+                                                @endif
                                             </div>
-                                            <div id="card_form" class="payment_details" style="display:none">
+                                            <div id="card_form" class="payment_details" style="display:block">
                                                 <div class="row">
                                                     <div class="col-md-12 form-group mb-3">
                                                         <label for="cardholder_name" class="form-label">Cardholder Name <span class="text-danger">*</span></label>
@@ -1349,14 +1351,15 @@ course-page
                                             <div id="bank_form" class="payment_details" style="display:none">
                                                 Bank Transfer
                                             </div> --}}
+                                            @if($walletAccessible)
                                             <div id="wallet_form" class="payment_details" style="display:none">
                                                 <div class="wallet-pay-banner">
                                                     <div class="wpb-left">
                                                         <div class="wpb-icon"><i class="fi fi-rr-wallet"></i></div>
                                                         <div>
                                                             <div class="wpb-label">Research Café Wallet Balance</div>
-                                                            <div class="wpb-amount">£<span id="walletBalDisplay">1,248.40</span></div>
-                                                            <div class="wpb-id">RCW-7A2F-9841</div>
+                                                            <div class="wpb-amount">£<span id="walletBalDisplay">{{ number_format((float) ($cafeWallet->balance ?? 0), 2) }}</span></div>
+                                                            <div class="wpb-id">{{ $cafeWallet->wallet_number ?? '' }}</div>
                                                         </div>
                                                     </div>
                                                     <div class="wpb-status">
@@ -1373,32 +1376,33 @@ course-page
                                                 <div class="wallet-deduct-box">
                                                     <div class="wdb-row">
                                                         <span class="wdb-lbl">Seat × <span id="wdb-qty">1</span></span>
-                                                        <span class="wdb-val">£<span id="wdb-subtotal">50.00</span></span>
+                                                        <span class="wdb-val">£<span id="wdb-subtotal">{{ number_format((float) ($amount ?? 0), 2) }}</span></span>
                                                     </div>
-                                                    <div class="wdb-row">
+                                                    {{-- <div class="wdb-row">
                                                         <span class="wdb-lbl">Booking fee</span>
                                                         <span class="wdb-val green">Free</span>
-                                                    </div>
+                                                    </div> --}}
                                                     <div class="wdb-row">
                                                         <span class="wdb-lbl">Total Charge</span>
-                                                        <span class="wdb-val total">£<span id="wdb-total">50.00</span></span>
+                                                        <span class="wdb-val total">£<span id="wdb-total">{{ number_format((float) ($amount ?? 0), 2) }}</span></span>
                                                     </div>
-                                                    <div class="wdb-row" style="border-bottom:none;">
+                                                    @php $balanceAfter = (float) ($cafeWallet->balance ?? 0) - (float) ($amount ?? 0); @endphp
+                                                    <div class="wdb-row" id="wdbAfterRow" style="border-bottom:none;{{ $balanceAfter > 0 ? '' : ' display:none;' }}">
                                                         <span class="wdb-lbl">Balance after payment</span>
-                                                        <span class="wdb-val after">£<span id="wdb-after">1,198.40</span></span>
+                                                        <span class="wdb-val after">£<span id="wdb-after">{{ number_format(max($balanceAfter, 0), 2) }}</span></span>
                                                     </div>
                                                     <div class="wdb-row shortfall" style="border-bottom:none;">
                                                         <span class="wdb-lbl">Shortfall</span>
-                                                        <span class="wdb-val after">-£<span id="wdb-after">35.50</span></span>
+                                                        <span class="wdb-val after">£<span id="wdb-shortfall">{{ number_format(max((float) ($amount ?? 0) - (float) ($cafeWallet->balance ?? 0), 0), 2) }}</span></span>
                                                     </div>
                                                 </div>
                                                 <div class="wallet-state-ok" id="walletStateOk">
                                                     <i class="fi fi-rr-shield-check"></i>
                                                     Your wallet has sufficient funds for this booking.
                                                 </div>
-                                                <div class="wallet-state-err" id="walletStateErr">
+                                                <div class="wallet-state-err" id="walletStateErr" style="display:none">
                                                     <i class="fi fi-rr-exclamation"></i>
-                                                    Not enough funds to cover this booking. Your wallet is £35.00 short of the total. Please pay by card to complete this booking.
+                                                    Not enough funds to cover this booking. Your wallet is £{{ number_format(max(-(float) $balanceAfter, 0), 2) }} short of the total. Please pay by card to complete this booking.
                                                 </div>
                                                 {{-- <div class="wallet-pin-section" id="walletPinSection">
                                                     <div class="wallet-pin-label">
@@ -1418,6 +1422,7 @@ course-page
                                                     </div>
                                                 </div> --}}
                                             </div>
+                                            @endif
                                         </div>
                                     </div>
                                 @endif
@@ -1447,7 +1452,7 @@ course-page
 
                         <div class="col-md-4">
                             <div class="right_box">
-                                <div class="event_box"> 
+                                <div class="event_box">
 
                                     @php
                                         $hostName = null;
@@ -1525,7 +1530,7 @@ course-page
                                                             {{ $locationInfo }}
                                                         </div>
                                                     @endif
-                                                @endif 
+                                                @endif
                                             </div>
                                         </div>
                                     @endif
@@ -1552,7 +1557,7 @@ course-page
                                                 <div class="right">Free</div>
                                             @endif
                                         </div>
-                                         
+
                                         @if($featuredEvent->admission_type === 'paid')
                                             <div class="item">
                                                 <div class="left">Total Due</div>
@@ -1560,7 +1565,7 @@ course-page
                                             </div>
                                         @endif
                                     </div>
-                                     
+
                                 </div>
                             </div>
 
@@ -1595,7 +1600,7 @@ course-page
 @push('js')
 <script src="https://js.stripe.com/v3/"></script>
 
-<script> 
+<script>
 
     // FIX: define early so free/paid handlers never hit TDZ if later code throws
     const IS_ONLINE = {{ $isOnline ? 'true' : 'false' }};
@@ -1678,7 +1683,8 @@ course-page
             const targetEl = document.querySelector(target);
             if (targetEl) targetEl.style.display = "block";
 
-            //if (target === '#wallet_form') refreshWalletUI();
+            // Re-evaluate wallet shortfall state on every tab switch (wallet <-> card).
+            refreshWalletUI();
         });
     });
 
@@ -1758,10 +1764,10 @@ course-page
         //     pop_up_error_msg("You must agree to the Terms & Conditions.");
         //     return;
         // }
-        
+
 
         document.getElementById("pay-btn").disabled = true;
-        
+
         let stripeCardName = cardHolderName;
         if (MEMBERSHIP_NUMBER) {
             stripeCardName = cardHolderName + ', Member Ref - ' + MEMBERSHIP_NUMBER;
@@ -1790,8 +1796,8 @@ course-page
                 document.getElementById("stripe-token-id").value = result.token.id;
                 document.getElementById('checkout-form').submit();
             }
-        }); 
-        
+        });
+
     }
 
     function createFreeBooking() {
@@ -1832,7 +1838,7 @@ course-page
     const filledSeats = 28;
     const totalSeats = 40;
     //const PRICE_PER_SEAT = 50;
-    const WALLET_BALANCE = 1248.40;
+    const WALLET_BALANCE = {{ (float) ($cafeWallet->balance ?? 0) }};
 
     let walletBalance = WALLET_BALANCE;
 
@@ -1887,20 +1893,45 @@ course-page
 
     // ── Wallet UI refresh ──
     function refreshWalletUI() {
+        if (!document.getElementById('walletBalDisplay')) return;
+
         const qty = parseInt(qtyInput.value) || 1;
         const total = qty * PRICE_PER_SEAT;
         const after = walletBalance - total;
+        const shortfall = Math.max(total - walletBalance, 0);
 
         document.getElementById('wdb-qty').textContent = qty;
         document.getElementById('wdb-subtotal').textContent = total.toFixed(2);
         document.getElementById('wdb-total').textContent = total.toFixed(2);
         document.getElementById('walletBalDisplay').textContent = fmtGBP(walletBalance);
         document.getElementById('wdb-after').textContent = fmtGBP(Math.max(after, 0));
+        document.getElementById('wdb-shortfall').textContent = fmtGBP(shortfall);
+
+        // "Balance after payment" is only meaningful when something is left over.
+        const afterRow = document.getElementById('wdbAfterRow');
+        if (afterRow) afterRow.style.display = after > 0 ? '' : 'none';
 
         const ok = walletBalance >= total;
         document.getElementById('walletStateOk').style.display  = ok ? 'flex' : 'none';
         document.getElementById('walletStateErr').style.display = ok ? 'none' : 'flex';
-        document.getElementById('walletPinSection').style.display = ok ? 'block' : 'none';
+        document.getElementById('walletShortfallMsg').textContent = fmtGBP(shortfall);
+
+        // Confirm & Pay is only blocked while the wallet tab is selected AND funds are short.
+        // Never touch a disable we didn't set (createToken() disables the button while Stripe tokenises).
+        const payBtn = document.getElementById('pay-btn');
+        if (payBtn) {
+            const shortOnWallet = activePayTarget === '#wallet_form' && !ok;
+            if (shortOnWallet) {
+                payBtn.disabled = true;
+                payBtn.dataset.walletShort = '1';
+            } else if (payBtn.dataset.walletShort === '1') {
+                payBtn.disabled = false;
+                delete payBtn.dataset.walletShort;
+            }
+        }
+
+        const pinSection = document.getElementById('walletPinSection');
+        if (pinSection) pinSection.style.display = ok ? 'block' : 'none';
     }
 
     function fmtGBP(n) {
@@ -1984,7 +2015,8 @@ course-page
         }, 4000);
     }
 
-
+    // Initialise wallet panel (balance / shortfall / state) when the tab exists.
+    if (document.getElementById('walletBalDisplay')) refreshWalletUI();
 
 </script>
 

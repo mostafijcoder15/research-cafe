@@ -1451,7 +1451,7 @@
                                 <div class="hstat-label">Courses Enrolled</div>
                                 </div>
                                 <div class="col hstat">
-                                <div class="hstat-num" style="font-size:13px;font-weight:800;">{{ date('d M Y', strtotime($registeredMember->created_at))}}</div>
+                                <div class="hstat-num" style="font-size:13px;font-weight:800;">{{ $registeredMember->created_at ? utc_to_ltz($registeredMember->created_at, 'd M Y', local_tz($adminUser)) : '' }}</div>
                                 <div class="hstat-label">Joined</div>
                                 </div>
                             </div>
@@ -1510,7 +1510,7 @@
                                     <div class="info-row"><span class="info-label">Last Login</span><span class="info-val muted">{{utc_to_ltz($registeredMember->last_logged_at, 'd M Y g:i A', local_tz($adminUser))}}</span></div>
                                 @endif
 
-                                <div class="info-row"><span class="info-key">Account Created</span><span class="info-val muted">{{ date('d M Y', strtotime($registeredMember->created_at))}}</span></div>
+                                <div class="info-row"><span class="info-key">Account Created</span><span class="info-val muted">{{ $registeredMember->created_at ? utc_to_ltz($registeredMember->created_at, 'd M Y', local_tz($adminUser)) : '' }}</span></div>
                             </div>
                             <div class="rc-card-body edit-personal-box">
                                 <div id="personal_form"></div>
@@ -1537,7 +1537,7 @@
                                     <div class="info-row"><span class="info-key">Member ID</span><span class="info-val muted">{{$registeredMember->membership_number}}</span></div>
                                 @endif
 
-                                <div class="info-row"><span class="info-key">Joining Date</span><span class="info-val">{{ date('d M Y', strtotime($registeredMember->created_at))}}</span></div>
+                                <div class="info-row"><span class="info-key">Joining Date</span><span class="info-val">{{ $registeredMember->created_at ? utc_to_ltz($registeredMember->created_at, 'd M Y', local_tz($adminUser)) : '' }}</span></div>
                                 <div class="info-row"><span class="info-key">Membership Type</span><span class="info-val"><span class="gen-badge">Basic</span></span></div>
                                 <div class="info-row">
                                     <span class="info-key">Account Status</span>
@@ -1863,12 +1863,12 @@
                                             @endif
                                             <div class="info-row">
                                                 <span class="info-key">Submitted On</span>
-                                                <span class="info-val">{{ date('d M Y, g:i A', strtotime($hostUser->host_submitted_at)) }}</span>
+                                                <span class="info-val">{{ $hostUser->host_submitted_at ? utc_to_ltz($hostUser->host_submitted_at, 'd M Y, g:i A', local_tz($adminUser)) : '—' }}</span>
                                             </div>
                                             @if($hostUser->approved_at)
                                             <div class="info-row">
                                                 <span class="info-key">Approved On</span>
-                                                <span class="info-val">{{ date('d M Y, g:i A', strtotime($hostUser->approved_at)) }}</span>
+                                                <span class="info-val">{{ $hostUser->approved_at ? utc_to_ltz($hostUser->approved_at, 'd M Y, g:i A', local_tz($adminUser)) : '—' }}</span>
                                             </div>
                                             @endif
                                             <div class="info-row">
@@ -2107,7 +2107,7 @@
                                 <span class="gen-badge green js-badge-active" style="{{ $cafeWallet && $cafeWallet->status === 'active' ? '' : 'display:none;' }}">Active</span>
                                 <span class="gen-badge red js-badge-frozen" style="{{ $cafeWallet && $cafeWallet->status !== 'active' ? '' : 'display:none;' }}">{{ $cafeWallet ? ucfirst(str_replace('_', ' ', $cafeWallet->status)) : 'Frozen' }}</span>
                                 <div class="card-header-right">
-                                    <span class="light-text">{{ $cafeWallet ? 'Activated ' . optional($cafeWallet->activated_at)->format('d M Y') . ' by ' . ($cafeWallet->activated_by_admin_id ? 'Admin' : 'System') : '' }}</span>
+                                    <span class="light-text">{{ $cafeWallet ? 'Activated ' . ($cafeWallet->activated_at ? utc_to_ltz($cafeWallet->activated_at, 'd M Y, h:i A', local_tz($adminUser)) : '') . ' by ' . ($cafeWallet->activated_by_admin_id ? 'Admin' : 'System') : '' }}</span>
                                     <button type="button" class="btn-rc btn-rc-cancel js-freeze-btn" style="{{ $cafeWallet && $cafeWallet->status === 'active' ? '' : 'display:none;' }}">Freeze</button>
                                     <button type="button" class="btn-rc btn-rc-cancel js-unfreeze-btn" style="{{ $cafeWallet && !in_array($cafeWallet->status, ['active', 'closed'], true) ? '' : 'display:none;' }}">Unfreeze</button>
                                     <button type="button" class="btn gen_btn ms-1 credit-btn" style="{{ $cafeWallet && $cafeWallet->status === 'closed' ? 'display:none;' : '' }}">Add Credit</button>
@@ -2239,8 +2239,8 @@
                                                     @forelse(($cafeWallet?->transactions ?? collect()) as $transaction)
                                                         <tr class="wallet-transaction-row" data-type="{{ $transaction->type }}" data-filter="{{ in_array($transaction->type, ['activation_credit', 'credit'], true) ? 'credits' : (in_array($transaction->type, ['debit'], true) ? 'debits' : (in_array($transaction->type, ['refund'], true) ? 'refunds' : (in_array($transaction->type, ['hold', 'hold_release', 'hold_capture'], true) ? 'holds' : 'other'))) }}">
                                                             <td>
-                                                                <div class="bold_text">{{ optional($transaction->created_at)->format('d M Y') }}</div>
-                                                                <span class="light-text">{{ optional($transaction->created_at)->format('H:i') }}</span>
+                                                                <div class="bold_text">{{ $transaction->created_at ? utc_to_ltz($transaction->created_at, 'd M Y', local_tz($adminUser)) : '' }}</div>
+                                                                <span class="light-text">{{ $transaction->created_at ? utc_to_ltz($transaction->created_at, 'h:i A', local_tz($adminUser)) : '' }}</span>
                                                             </td>
                                                             <td>{{ $transaction->transaction_ref }}</td>
                                                             <td>
@@ -2248,7 +2248,7 @@
                                                                 @if($transaction->note)<span class="light-text">{{ $transaction->note }}</span>@endif
                                                             </td>
                                                             <td class="text-center"><span class="gen-badge">{{ ucfirst(str_replace('_', ' ', $transaction->type)) }}</span></td>
-                                                            <td class="text-end">{{ in_array($transaction->type, ['debit', 'hold']) ? '−' : '+' }}£{{ number_format((float) $transaction->amount, 2) }}</td>
+                                                            <td class="text-end">@if((float) $transaction->amount > 0)<span @if(in_array($transaction->type, ['debit', 'hold'])) class="text-danger" @else style="color:var(--primary)" @endif>{{ in_array($transaction->type, ['debit', 'hold']) ? '−' : '+' }}£{{ number_format((float) $transaction->amount, 2) }}</span>@else&mdash;@endif</td>
                                                             <td class="text-end">£{{ number_format((float) $transaction->balance_after, 2) }}</td>
                                                             <td class="text-center"><span class="gen-badge {{ $transaction->status === 'completed' ? 'green' : 'red' }}">{{ ucfirst($transaction->status) }}</span></td>
                                                             <td class="text-center">—</td>

@@ -48,14 +48,8 @@ class ResearchCafeController extends Controller
         $cafeUser = Auth::guard('researchcafe')->user();
         abort_unless((int) $cafeUser->has_cafe_wallet_access === 1, 403);
 
-        $wallet = CafeWallet::with(['transactions' => function ($query) {
-            $query->latest()->limit(100);
-        }])->where('member_id', $cafeUser->id)->first();
-
-        return view('research_cafe.wallet', [
-            'cafeUser' => $cafeUser,
-            'cafeWallet' => $wallet,
-        ]);
+        // Previous (static) wallet page design — no dynamic data.
+        return view('research_cafe.cafe_wallet');
     }
 
     public function researchDashboard(){
@@ -141,14 +135,14 @@ class ResearchCafeController extends Controller
         ])
         ->where('status', 1);
 
-        $latestWorkshopSession = (clone $workshopSessionQuery) 
+        $latestWorkshopSession = (clone $workshopSessionQuery)
             ->where('featured_status', 1)
             // End 12:15:00 stays visible through 12:15:59 and hides at 12:16:00.
             ->where('end_date', '>=', now()->startOfMinute())
             ->orderBy('start_date', 'desc')
             ->first();
 
-        $upcomingWorkshopSession = (clone $workshopSessionQuery) 
+        $upcomingWorkshopSession = (clone $workshopSessionQuery)
             ->where('start_date', '>', now())
             ->where('end_date', '>=', now())
             ->when($latestWorkshopSession, fn($q) => $q->where('id', '!=', $latestWorkshopSession->id))
@@ -1056,10 +1050,17 @@ class ResearchCafeController extends Controller
 
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
 
+        $walletAccessible = (int) ($cafeUser->has_cafe_wallet_access ?? 0) === 1;
+        $cafeWallet = $walletAccessible
+            ? CafeWallet::where('member_id', $cafeUser->id)->first()
+            : null;
+
         $data =[
             'cafeUser'=> $cafeUser,
             'featuredEvent' => $featuredEvent,
             'countries' => $countries,
+            'walletAccessible' => $walletAccessible,
+            'cafeWallet' => $cafeWallet,
         ];
 
         return view('research_cafe.reserve_a_seat_new', $data);
