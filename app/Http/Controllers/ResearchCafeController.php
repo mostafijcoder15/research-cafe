@@ -48,8 +48,75 @@ class ResearchCafeController extends Controller
         $cafeUser = Auth::guard('researchcafe')->user();
         abort_unless((int) $cafeUser->has_cafe_wallet_access === 1, 403);
 
-        // Previous (static) wallet page design — no dynamic data.
-        return view('research_cafe.cafe_wallet');
+        $wallet = CafeWallet::where('member_id', $cafeUser->id)->first();
+
+        $spentThisMonth = 0.0;
+        $totalRefunded = 0.0;
+        $bookingsPaid = 0;
+        $openHoldsCount = 0;
+
+        if ($wallet) {
+            // Outgoing money this month; includes open seat holds (matches the
+            // "Out" total of the Transaction History list for the same month).
+            $spentThisMonth = (float) $wallet->transactions()
+                ->where('status', 'completed')
+                ->whereIn('type', ['debit', 'hold'])
+                ->whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()])
+                ->sum('amount');
+
+            $totalRefunded = (float) $wallet->transactions()
+                ->where('status', 'completed')
+                ->where('type', 'refund')
+                ->sum('amount');
+
+            $bookingsPaid = (int) $wallet->transactions()
+                ->where('status', 'completed')
+                ->where('type', 'debit')
+                ->where('source_type', 'seat_booking')
+                ->distinct()
+                ->count('source_id');
+
+            // Holds that still have an unsettled remainder.
+            $holds = $wallet->transactions()
+                ->where('status', 'completed')
+                ->where('type', 'hold')
+                ->get(['id', 'amount']);
+
+            if ($holds->isNotEmpty()) {
+                $settled = $wallet->transactions()
+                    ->where('status', 'completed')
+                    ->whereIn('type', ['hold_release', 'hold_capture'])
+                    ->whereIn('related_transaction_id', $holds->pluck('id'))
+                    ->selectRaw('related_transaction_id, SUM(amount) as settled_amount')
+                    ->groupBy('related_transaction_id')
+                    ->pluck('settled_amount', 'related_transaction_id');
+
+                foreach ($holds as $hold) {
+                    if ((float) $hold->amount > (float) ($settled[$hold->id] ?? 0)) {
+                        $openHoldsCount++;
+                    }
+                }
+            }
+        }
+
+        $walletSince = $wallet?->activated_at ?? $wallet?->created_at;
+
+        $walletStats = [
+            'available_balance' => (float) ($wallet->balance ?? 0),
+            'held_balance' => (float) ($wallet->held_balance ?? 0),
+            'open_holds_count' => $openHoldsCount,
+            'spent_this_month' => $spentThisMonth,
+            'month_name' => now()->format('F'),
+            'total_refunded' => $totalRefunded,
+            'bookings_paid' => $bookingsPaid,
+            'since' => $walletSince ? $walletSince->format('d M Y') : null,
+        ];
+
+        return view('research_cafe.cafe_wallet', [
+            'wallet' => $wallet,
+            'walletStats' => $walletStats,
+            'history' => app(\App\Services\CafeWalletHistory::class)->build($wallet),
+        ]);
     }
 
     public function researchDashboard(){

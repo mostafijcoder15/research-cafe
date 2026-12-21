@@ -749,6 +749,12 @@
         align-items: center;
         gap: 8px;
     }
+    /* Disabled wallet Confirm & Pay (shortfall) */
+    #wallet-pay-btn:disabled {
+        opacity: .55;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
     /* Wallet PIN entry */
     .wallet-pin-section {
         margin-top: 4px;
@@ -905,6 +911,48 @@
     }
     .workshop-page.cafe-talk .reserve_a_seat .right_box .event_box {
         background: linear-gradient(135deg, #232045 0%, #008b8b 40%, #008b8bc9 100%);
+    }
+
+    /* Toast notifications (wallet payment / booking messages) */
+    .rc-toast-wrap {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        max-width: 360px;
+        pointer-events: none;
+    }
+    .rc-toast {
+        background: #1e1b3a;
+        color: #fff;
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.4;
+        box-shadow: 0 10px 30px rgba(30, 27, 58, .25);
+        border-left: 4px solid #1e90ff;
+        opacity: 1;
+        transition: opacity .3s ease;
+        animation: rcToastIn .25s ease-out;
+        pointer-events: auto;
+    }
+    .rc-toast.success { border-left-color: #03b459; }
+    .rc-toast.danger {
+        background: #e5484d;
+        border-left-color: #b91c1c;
+    }
+    .rc-toast.warn { border-left-color: #f5a524; }
+    @keyframes rcToastIn {
+        from { opacity: 0; transform: translateY(-8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 575px) {
+        .rc-toast-wrap { left: 12px; right: 12px; top: 12px; max-width: none; align-items: stretch; }
     }
 </style>
 @endpush
@@ -1391,9 +1439,9 @@ course-page
                                                         <span class="wdb-lbl">Balance after payment</span>
                                                         <span class="wdb-val after">£<span id="wdb-after">{{ number_format(max($balanceAfter, 0), 2) }}</span></span>
                                                     </div>
-                                                    <div class="wdb-row shortfall" style="border-bottom:none;">
+                                                    <div class="wdb-row shortfall" id="wdbShortfallRow" style="border-bottom:none;{{ $balanceAfter < 0 ? '' : ' display:none;' }}">
                                                         <span class="wdb-lbl">Shortfall</span>
-                                                        <span class="wdb-val after">£<span id="wdb-shortfall">{{ number_format(max((float) ($amount ?? 0) - (float) ($cafeWallet->balance ?? 0), 0), 2) }}</span></span>
+                                                        <span class="wdb-val after"><span id="wdb-shortfall">{{ $balanceAfter < 0 ? '-' : '' }}£{{ number_format(max(-(float) $balanceAfter, 0), 2) }}</span></span>
                                                     </div>
                                                 </div>
                                                 <div class="wallet-state-ok" id="walletStateOk">
@@ -1426,27 +1474,68 @@ course-page
                                         </div>
                                     </div>
                                 @endif
-                                <div class="box mt-4">
-                                    <div class="box_body">
-                                        <label class="agree-check">
-                                            <input type="checkbox" required>
-                                            <span class="checkmark"></span>
-                                            I agree to the&nbsp;<a href="https://researchadmission.com/terms-of-business" class="hov_clr">Terms of Business</a>
-                                        </label>
+                                @if($featuredEvent->admission_type === 'paid')
+                                    {{-- Card payment: own agreement checkbox, Cancel and Confirm & Pay --}}
+                                    <div id="cardActions">
+                                        <div class="box mt-4">
+                                            <div class="box_body">
+                                                <label class="agree-check">
+                                                    <input type="checkbox" id="cardAgree" required>
+                                                    <span class="checkmark"></span>
+                                                    I agree to the&nbsp;<a href="https://researchadmission.com/terms-of-business" class="hov_clr">Terms of Business</a>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-2">
+                                                <a href="{{ url('/event/details/'. $featuredEvent->id) }}" type="button" class="btn gen_btn_cl back_btn mt-4">Cancel</a>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <button id='pay-btn' type="button" onclick="createToken()" class="btn gen_btn confirm_btn mt-4">Confirm & Pay <span class="confirm_pay">{{ $currencyLabel}} {{ $amount}} </span></button>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-2">
-                                        <a href="{{ url('/event/details/'. $featuredEvent->id) }}" type="button" class="btn gen_btn_cl back_btn mt-4">Cancel</a>
+                                    @if($walletAccessible)
+                                        {{-- Wallet payment: own agreement checkbox, Cancel and Confirm & Pay --}}
+                                        <div id="walletActions" style="display:none;">
+                                            <div class="box mt-4">
+                                                <div class="box_body">
+                                                    <label class="agree-check">
+                                                        <input type="checkbox" id="walletAgree">
+                                                        <span class="checkmark"></span>
+                                                        I agree to the&nbsp;<a href="https://researchadmission.com/terms-of-business" class="hov_clr">Terms of Business</a>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-2">
+                                                    <a href="{{ url('/event/details/'. $featuredEvent->id) }}" type="button" class="btn gen_btn_cl back_btn mt-4">Cancel</a>
+                                                </div>
+                                                <div class="col-md-10">
+                                                    <button id="wallet-pay-btn" type="button" onclick="confirmWalletPayment()" class="btn gen_btn confirm_btn mt-4">Confirm & Pay <span class="confirm_pay">{{ $currencyLabel}} {{ $amount}} </span></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                @else
+                                    <div class="box mt-4">
+                                        <div class="box_body">
+                                            <label class="agree-check">
+                                                <input type="checkbox" required>
+                                                <span class="checkmark"></span>
+                                                I agree to the&nbsp;<a href="https://researchadmission.com/terms-of-business" class="hov_clr">Terms of Business</a>
+                                            </label>
+                                        </div>
                                     </div>
-                                    <div class="col-md-10">
-                                        @if($featuredEvent->admission_type === 'paid')
-                                            <button id='pay-btn' type="button" onclick="createToken()" class="btn gen_btn confirm_btn mt-4">Confirm & Pay <span class="confirm_pay">{{ $currencyLabel}} {{ $amount}} </span></button>
-                                        @else
+                                    <div class="row">
+                                        <div class="col-md-2">
+                                            <a href="{{ url('/event/details/'. $featuredEvent->id) }}" type="button" class="btn gen_btn_cl back_btn mt-4">Cancel</a>
+                                        </div>
+                                        <div class="col-md-10">
                                             <button id="fee_booking_btn" type="button" onclick="createFreeBooking()" class="btn gen_btn confirm_btn mt-4">Confirm</button>
-                                        @endif
+                                        </div>
                                     </div>
-                                </div>
+                                @endif
                             </form>
                         </div>
 
@@ -1652,12 +1741,10 @@ course-page
         let currencyLabel = CURRENCY_LABEL || currency;
 
         const setText = (selector, value) => {
-            const el = document.querySelector(selector);
-            if (el) el.textContent = value;
+            document.querySelectorAll(selector).forEach(el => el.textContent = value);
         };
         const setValue = (selector, value) => {
-            const el = document.querySelector(selector);
-            if (el) el.value = value;
+            document.querySelectorAll(selector).forEach(el => el.value = value);
         };
 
         setText('.per_seat', `${currencyLabel} ${total}`);
@@ -1682,6 +1769,15 @@ course-page
             document.querySelectorAll(".payment_details").forEach(f => f.style.display = "none");
             const targetEl = document.querySelector(target);
             if (targetEl) targetEl.style.display = "block";
+
+            // Card and Wallet each have their own agreement checkbox + Cancel + Confirm & Pay.
+            const cardActions = document.getElementById("cardActions");
+            const walletActions = document.getElementById("walletActions");
+            if (cardActions && walletActions) {
+                const isWallet = target === "#wallet_form";
+                cardActions.style.display = isWallet ? "none" : "";
+                walletActions.style.display = isWallet ? "" : "none";
+            }
 
             // Re-evaluate wallet shortfall state on every tab switch (wallet <-> card).
             refreshWalletUI();
@@ -1905,30 +2001,25 @@ course-page
         document.getElementById('wdb-total').textContent = total.toFixed(2);
         document.getElementById('walletBalDisplay').textContent = fmtGBP(walletBalance);
         document.getElementById('wdb-after').textContent = fmtGBP(Math.max(after, 0));
-        document.getElementById('wdb-shortfall').textContent = fmtGBP(shortfall);
+        document.getElementById('wdb-shortfall').textContent = (shortfall > 0 ? '-£' : '£') + fmtGBP(shortfall);
 
         // "Balance after payment" is only meaningful when something is left over.
         const afterRow = document.getElementById('wdbAfterRow');
         if (afterRow) afterRow.style.display = after > 0 ? '' : 'none';
 
+        // Shortfall row only shows when the wallet cannot cover the total.
+        const shortfallRow = document.getElementById('wdbShortfallRow');
+        if (shortfallRow) shortfallRow.style.display = shortfall > 0 ? '' : 'none';
+
         const ok = walletBalance >= total;
         document.getElementById('walletStateOk').style.display  = ok ? 'flex' : 'none';
         document.getElementById('walletStateErr').style.display = ok ? 'none' : 'flex';
-        document.getElementById('walletShortfallMsg').textContent = fmtGBP(shortfall);
+        const shortfallMsg = document.getElementById('walletShortfallMsg');
+        if (shortfallMsg) shortfallMsg.textContent = fmtGBP(shortfall);
 
-        // Confirm & Pay is only blocked while the wallet tab is selected AND funds are short.
-        // Never touch a disable we didn't set (createToken() disables the button while Stripe tokenises).
-        const payBtn = document.getElementById('pay-btn');
-        if (payBtn) {
-            const shortOnWallet = activePayTarget === '#wallet_form' && !ok;
-            if (shortOnWallet) {
-                payBtn.disabled = true;
-                payBtn.dataset.walletShort = '1';
-            } else if (payBtn.dataset.walletShort === '1') {
-                payBtn.disabled = false;
-                delete payBtn.dataset.walletShort;
-            }
-        }
+        // Wallet Confirm & Pay is disabled while the wallet cannot cover the total.
+        const walletPayBtn = document.getElementById('wallet-pay-btn');
+        if (walletPayBtn) walletPayBtn.disabled = !ok;
 
         const pinSection = document.getElementById('walletPinSection');
         if (pinSection) pinSection.style.display = ok ? 'block' : 'none';
@@ -1977,6 +2068,79 @@ course-page
         ['pin1','pin2','pin3','pin4'].forEach(id => {
             document.getElementById(id).value = '';
             document.getElementById(id).classList.remove('filled');
+        });
+    }
+
+    // ── Wallet Confirm & Pay ──
+    const WALLET_PAY_URL = @json(route('cafe.wallet.pay'));
+    const WALLET_CSRF_TOKEN = @json(csrf_token());
+    let walletPaying = false;
+
+    function confirmWalletPayment() {
+        const agree = document.getElementById('walletAgree');
+        if (!agree || !agree.checked) {
+            pop_up_error_msg("You must agree to the Terms & Conditions.");
+            return;
+        }
+        if (walletPaying) return;
+
+        const qty = parseInt(qtyInput.value) || 1;
+        const total = qty * PRICE_PER_SEAT;
+
+        if (walletBalance < total) {
+            showToastMsg('Insufficient wallet balance. Please top up first.', 'danger');
+            return;
+        }
+
+        const form = document.getElementById('checkout-form');
+        const btn = document.getElementById('wallet-pay-btn');
+        const eventId = form.querySelector("input[name='event_id']").value;
+        const phoneEl = form.querySelector("input[name='phone']");
+        const studyEl = form.querySelector("input[name='study_field']");
+
+        const body = new FormData();
+        body.append('event_id', eventId);
+        body.append('qty', qty);
+        body.append('agree', '1');
+        body.append('phone', phoneEl ? phoneEl.value : '');
+        body.append('study_field', studyEl ? studyEl.value : '');
+        body.append('idempotency_key', 'wallet-pay-' + eventId + '-' + Date.now() + '-' + Math.random().toString(36).slice(2));
+
+        walletPaying = true;
+        if (btn) btn.disabled = true;
+
+        fetch(WALLET_PAY_URL, {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': WALLET_CSRF_TOKEN,
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: body
+        })
+        .then(res => res.json().then(data => ({ ok: res.ok, data })))
+        .then(({ ok, data }) => {
+            if (!ok) {
+                const message = data.msg
+                    || (data.errors ? Object.values(data.errors).flat()[0] : 'Wallet payment failed.');
+                showToastMsg(message, 'danger');
+                walletPaying = false;
+                if (btn) btn.disabled = false;
+                return;
+            }
+            walletBalance = parseFloat(data.balance);
+            refreshWalletUI();
+            showToastMsg(data.msg || 'Payment confirmed via RC Wallet.', 'success');
+            // Booking is already created — keep the button locked, then go to My Wallet.
+            if (btn) btn.disabled = true;
+            setTimeout(function () {
+                window.location.href = data.redirect || @json(route('cafe.wallet'));
+            }, 1200);
+        })
+        .catch(() => {
+            walletPaying = false;
+            if (btn) btn.disabled = false;
+            showToastMsg('Wallet payment could not be completed. Please try again.', 'danger');
         });
     }
 

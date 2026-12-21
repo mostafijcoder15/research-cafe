@@ -350,6 +350,10 @@
     .top-card{
         display: none;
     }
+    /* keep a vertical gutter between the stat cards row and the history / top-up row */
+    .rc-main-row {
+        margin-top: 0;
+    }
     .topup-content .card-header-title{
         font-size: 13px;
         font-weight: 700;
@@ -409,6 +413,19 @@
     .card-details {
         margin-top: 18px;
     }
+    /* Stripe Elements mount points (match the existing input look) */
+    .card-details .stripe-field {
+        height: 43px;
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        border: 1px solid #dedee6;
+        border-radius: 10px;
+        background: #fff;
+    }
+    .card-details .stripe-field.stripe-focus {
+        border-color: #50519e;
+    }
     /* Balance summary */
     .balance-summary {
         margin-top: 22px;
@@ -439,15 +456,25 @@
 @section('content')
 <div class="row">
     <div class="col-lg-12 mt-5 pt-2">
+        @php
+            $walletStatus = $wallet->status ?? null;
+            $walletStatusLabel = $walletStatus ? ucfirst(str_replace('_', ' ', $walletStatus)) : 'Not activated';
+            $walletStatusClass = $walletStatus === 'active' ? 'green' : ($walletStatus ? 'red' : '');
+            $heldText = $walletStats['held_balance'] > 0
+                ? '£' . number_format($walletStats['held_balance'], 2) . ' on hold for ' . $walletStats['open_holds_count'] . ' upcoming ' . \Illuminate\Support\Str::plural('seat', $walletStats['open_holds_count'])
+                : 'No funds on hold';
+        @endphp
         <div class="sec-label">
             <div class="row">
                 <div class="col-md-7">
                     My Wallet
                 </div>
                 <div class="col-md-5 text-end pe-0">
-                    <span class="gen-bdg-bold">RCW-7A2F-9841</span>
-                    <span class="gen-bdg-bold green ms-2">Active</span>
-                    <a href="javascript:void()" type="button" class="btn gen_btn ms-2 toggle-top">Top up</a>
+                    <span class="gen-bdg-bold">{{ $wallet->wallet_number ?? '—' }}</span>
+                    <span class="gen-bdg-bold {{ $walletStatusClass }} ms-2">{{ $walletStatusLabel }}</span>
+                    @if($wallet && $wallet->status === 'active' && $wallet->allow_card_topups)
+                    <a href="javascript:void(0)" type="button" class="btn gen_btn ms-2 toggle-top">Top up</a>
+                    @endif
                 </div>
             </div>
         </div>
@@ -456,39 +483,41 @@
             <div class="col-lg-3">
                 <div class="rcw-bal">
                     <span class="inner-heading">Available balance</span>
-                    <span class="rcw-bal-amt">£38.50</span>
-                    <span class="rcw-bal-sub">£10.00 on hold for 1 upcoming seat</span>
+                    <span class="rcw-bal-amt">£{{ number_format($walletStats['available_balance'], 2) }}</span>
+                    <span class="rcw-bal-sub">{{ $heldText }}</span>
                 </div>
             </div>
             <div class="col-lg-3">
                 <div class="rcw-stat">
-                    <span class="inner-heading">Spent in December</span>
-                    <b>£30.00</b>
+                    <span class="inner-heading">Spent in {{ $walletStats['month_name'] }}</span>
+                    <b>£{{ number_format($walletStats['spent_this_month'], 2) }}</b>
                     <span class="line">Including seats on hold</span>
                 </div>
             </div>
             <div class="col-lg-3">
                 <div class="rcw-stat">
                     <span class="inner-heading">Refunds received</span>
-                    <b>£7.50</b>
+                    <b>£{{ number_format($walletStats['total_refunded'], 2) }}</b>
                     <span class="line">Returned to wallet</span>
                 </div>
             </div>
             <div class="col-lg-3">
                 <div class="rcw-stat">
                     <span class="inner-heading">Bookings paid</span>
-                    <b>7</b>
-                    <span class="line">Since 12 Oct 2026</span>
+                    <b>{{ $walletStats['bookings_paid'] }}</b>
+                    <span class="line">{{ $walletStats['since'] ? 'Since ' . $walletStats['since'] : 'No bookings yet' }}</span>
                 </div>
             </div>
         </div>
 
+        @if($walletStats['held_balance'] > 0)
         <div class="rc-notice d-flex align-items-center gap-2 my-4" role="status">
             <i class="fi fi-rr-clock"></i>
-            <span><b>£10.00 on hold</b> for Viva Preparation Clinic on 10 Dec 2026, 16:00. It's charged when the session runs and released to your balance if it's cancelled.</span>
+            <span><b>£{{ number_format($walletStats['held_balance'], 2) }} on hold</b> for {{ $walletStats['open_holds_count'] }} upcoming {{ \Illuminate\Support\Str::plural('seat', $walletStats['open_holds_count']) }}. It's charged when the session runs and released to your balance if it's cancelled.</span>
         </div>
+        @endif
 
-        <div class="row g-3 align-items-start">
+        <div class="row g-3 align-items-start rc-main-row">
             <!-- history -->
             <section class="col-lg-8">
                 <div class="rc-card rc-hist p-0">
@@ -499,18 +528,16 @@
                                 Transaction History
                             </div>
                             <div class="tabs" id="tabs">
-                                <button class="tab rc-tab is-on" data-kind="all">All <span class="cnt">13</span></button>
-                                <button class="tab rc-tab" data-kind="Payment">Payments <span class="cnt">7</span></button>
-                                <button class="tab rc-tab" data-kind="Credit">Credits <span class="cnt">4</span></button>
-                                <button class="tab rc-tab" data-kind="Refund">Refunds <span class="cnt">1</span></button>
-                                <button class="tab rc-tab" data-kind="Hold">Holds <span class="cnt">1</span></button>
+                                @foreach($history['counts'] as $kindKey => $kindCount)
+                                    <button class="tab rc-tab{{ $loop->first ? ' is-on' : '' }}" data-kind="{{ $kindKey }}">{{ \App\Services\CafeWalletHistory::TAB_LABELS[$kindKey] }} <span class="count">{{ $kindCount }}</span></button>
+                                @endforeach
                             </div>
                             <div class="filter-row toolbar">
                                 <select class="filter-select filter-type" id="f-range">
                                     <option value="all">All time</option>
-                                    <option value="2026-12">December 2026</option>
-                                    <option value="2026-11">November 2026</option>
-                                    <option value="2026-10">October 2026</option>
+                                    @foreach($history['months'] as $month)
+                                        <option value="{{ $month['value'] }}">{{ $month['label'] }}</option>
+                                    @endforeach
                                 </select>
                                 <div class="search-wrap">
                                     <i class="fi fi-rr-search"></i>
@@ -520,487 +547,71 @@
                         </div>
                     </div>
 
+                    @php
+                        $firstRow = $history['rows'][0] ?? null;
+                        $isFirstRow = true;
+                    @endphp
                     <div id="list">
-                        <!-- December 2026 -->
-                        <div class="rc-group">
-                            <div class="rc-month d-flex align-items-center gap-3">
-                                <b>December 2026</b><span class="ms-auto">In <span class="rc-in">£0.00</span></span
-                                ><span>Out <span class="rc-out">£30.00</span></span>
+                        @foreach($history['groups'] as $group)
+                            <div class="rc-group">
+                                <div class="rc-month d-flex align-items-center gap-3">
+                                    <b>{{ $group['label'] }}</b><span class="ms-auto">In <span class="rc-in">{{ $group['in_text'] }}</span></span
+                                    ><span>Out <span class="rc-out">{{ $group['out_text'] }}</span></span>
+                                </div>
+
+                                @foreach($group['rows'] as $row)
+                                    <button
+                                        type="button"
+                                        class="rc-tx{{ $isFirstRow ? ' is-sel' : '' }} w-100 d-flex align-items-center gap-3 text-start"
+                                        data-kind="{{ $row['kind'] }}"
+                                        data-month="{{ $row['month_key'] }}"
+                                        data-icon="{{ $row['icon'] }}"
+                                        data-label="{{ $row['label'] }}"
+                                        data-id="{{ $row['ref'] }}"
+                                        data-display-ref="{{ $row['display_ref'] }}"
+                                        data-booking-ref="{{ $row['booking_ref'] }}"
+                                        data-title="{{ $row['title'] }}"
+                                        data-amount="{{ $row['amount_text'] }}"
+                                        data-pos="{{ $row['pos'] ? '1' : '' }}"
+                                        data-date="{{ $row['date'] }}"
+                                        data-session="{{ $row['session'] }}"
+                                        data-sub="{{ $row['sub'] }}"
+                                        data-related="{{ $row['related'] }}"
+                                        data-status="{{ $row['status_text'] }}"
+                                        data-after="{{ $row['after_text'] }}"
+                                    >
+                                        <span class="rc-ico rc-k-{{ $row['kind'] }} d-flex align-items-center justify-content-center"
+                                            ><i class="fi {{ $row['icon'] }}"></i
+                                        ></span>
+                                        <span class="rc-main flex-grow-1"
+                                            ><b class="d-block text-truncate bold_text">{{ $row['title'] }}</b
+                                            ><small class="d-block text-truncate"
+                                                >{{ $row['sub'] }} · {{ $row['display_ref'] }}</small
+                                            ></span
+                                        >
+                                        <span class="rc-date d-none d-md-block">{{ $row['date_day'] }}<small>{{ $row['time'] }}</small></span>
+                                        <span class="rc-st-col d-none d-md-block">
+                                            <span class="gen-badge {{ $row['badge_class'] }}">
+                                                {{ $row['status_text'] }}
+                                            </span>
+                                        </span>
+                                        <span class="rc-amt-col text-end"><b class="amount-gen-bold{{ $row['pos'] ? ' rc-pos' : '' }}">{{ $row['amount_text'] }}</b><small>Bal. {{ $row['after_text'] }}</small></span>
+                                    </button>
+                                    @php $isFirstRow = false; @endphp
+                                @endforeach
                             </div>
-
-                            <button
-                                type="button"
-                                class="rc-tx is-sel w-100 d-flex align-items-center gap-3 text-start"
-                                data-kind="Payment"
-                                data-month="2026-12"
-                                data-icon="fi-rr-arrow-up-right"
-                                data-label="Payment"
-                                data-id="TXN-2356"
-                                data-title="Writing a Literature Review"
-                                data-amount="−£20.00"
-                                data-pos=""
-                                data-date="5 Dec 2026, 20:44"
-                                data-session=""
-                                data-sub="Course · 6 modules · Host RCH-002"
-                                data-related=""
-                                data-status="Completed"
-                                data-after="£38.50"
-                            >
-                                <span class="rc-ico rc-k-Payment d-flex align-items-center justify-content-center"
-                                    ><i class="fi fi-rr-arrow-up-right"></i
-                                ></span>
-                                <span class="rc-main flex-grow-1"
-                                    ><b class="d-block text-truncate bold_text">Writing a Literature Review</b
-                                    ><small class="d-block text-truncate"
-                                        >Course · 6 modules · Host RCH-002 · TXN-2356</small
-                                    ></span
-                                >
-                                <span class="rc-date d-none d-md-block">5 Dec 2026<small>20:44</small></span>
-                                <span class="rc-st-col d-none d-md-block">
-                                    <span class="gen-badge green">
-                                        Completed
-                                    </span>
-                                </span>
-                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£20.00</b><small>Bal. £38.50</small></span>
-                            </button>
-
-                            <button
-                                type="button"
-                                class="rc-tx w-100 d-flex align-items-center gap-3 text-start"
-                                data-kind="Hold"
-                                data-month="2026-12"
-                                data-icon="fi-rr-clock"
-                                data-label="On hold"
-                                data-id="HLD-2349"
-                                data-title="Seat hold — Viva Preparation Clinic"
-                                data-amount="−£10.00"
-                                data-pos=""
-                                data-date="2 Dec 2026, 09:30"
-                                data-session="10 Dec 2026, 16:00"
-                                data-sub="Event · 1 seat · Host RCH-005"
-                                data-related=""
-                                data-status="On hold"
-                                data-after="£58.50"
-                            >
-                                <span class="rc-ico rc-k-Hold d-flex align-items-center justify-content-center"
-                                    ><i class="fi fi-rr-clock"></i
-                                ></span>
-                                <span class="rc-main flex-grow-1"
-                                    ><b class="d-block text-truncate bold_text">Seat hold — Viva Preparation Clinic</b
-                                    ><small class="d-block text-truncate">Event · 1 seat · Host RCH-005 · HLD-2349</small></span
-                                >
-                                <span class="rc-date d-none d-md-block">2 Dec 2026<small>09:30</small></span>
-                                <span class="rc-st-col d-none d-md-block">
-                                    <span class="gen-badge orange">
-                                        On Hold
-                                    </span>
-                                </span>
-                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£10.00</b><small>Bal. £58.50</small></span>
-                            </button>
-                        </div>
-
-                        <!-- November 2026 -->
-                        <div class="rc-group">
-                            <div class="rc-month d-flex align-items-center gap-3">
-                                <b>November 2026</b><span class="ms-auto">In <span class="rc-in">£25.00</span></span
-                                ><span>Out <span class="rc-out">£15.00</span></span>
-                            </div>
-
-                            <button
-                                type="button"
-                                class="rc-tx w-100 d-flex align-items-center gap-3 text-start"
-                                data-kind="Credit"
-                                data-month="2026-11"
-                                data-icon="fi-rr-arrow-down-left"
-                                data-label="Credit"
-                                data-id="TXN-2334"
-                                data-title="Credit added"
-                                data-amount="+£25.00"
-                                data-pos="1"
-                                data-date="25 Nov 2026, 19:08"
-                                data-session=""
-                                data-sub="Card •••• 4242"
-                                data-related=""
-                                data-status="Completed"
-                                data-after="£68.50"
-                            >
-                                <span class="rc-ico rc-k-Credit d-flex align-items-center justify-content-center"
-                                    ><i class="fi fi-rr-arrow-down-left"></i
-                                ></span>
-                                <span class="rc-main flex-grow-1"
-                                    ><b class="d-block text-truncate bold_text">Credit added</b
-                                    ><small class="d-block text-truncate">Card •••• 4242 · TXN-2334</small></span
-                                >
-                                <span class="rc-date d-none d-md-block">25 Nov 2026<small>19:08</small></span>
-                                <span class="rc-st-col d-none d-md-block">
-                                    <span class="gen-badge green">
-                                        Completed
-                                    </span>
-                                </span>
-                                <span class="rc-amt-col text-end"><b class="amount-gen-bold rc-pos">+£25.00</b><small>Bal. £68.50</small></span>
-                            </button>
-
-                            <button
-                                type="button"
-                                class="rc-tx w-100 d-flex align-items-center gap-3 text-start"
-                                data-kind="Payment"
-                                data-month="2026-11"
-                                data-icon="fi-rr-arrow-up-right"
-                                data-label="Payment"
-                                data-id="TXN-2318"
-                                data-title="Double Shot: Applying for UK PhDs"
-                                data-amount="−£5.00"
-                                data-pos=""
-                                data-date="18 Nov 2026, 12:15"
-                                data-session="20 Nov 2026, 13:00"
-                                data-sub="Department session · 1 seat"
-                                data-related=""
-                                data-status="Completed"
-                                data-after="£43.50"
-                            >
-                                <span class="rc-ico rc-k-Payment d-flex align-items-center justify-content-center"
-                                    ><i class="fi fi-rr-arrow-up-right"></i
-                                ></span>
-                                <span class="rc-main flex-grow-1"
-                                    ><b class="d-block text-truncate bold_text">Double Shot: Applying for UK PhDs</b
-                                    ><small class="d-block text-truncate">Department session · 1 seat · TXN-2318</small></span
-                                >
-                                <span class="rc-date d-none d-md-block">18 Nov 2026<small>12:15</small></span>
-                                <span class="rc-st-col d-none d-md-block">
-                                    <span class="gen-badge green">
-                                        Completed
-                                    </span>
-                                </span>
-                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£5.00</b><small>Bal. £43.50</small></span>
-                            </button>
-
-                            <button
-                                type="button"
-                                class="rc-tx w-100 d-flex align-items-center gap-3 text-start"
-                                data-kind="Payment"
-                                data-month="2026-11"
-                                data-icon="fi-rr-arrow-up-right"
-                                data-label="Payment"
-                                data-id="TXN-2291"
-                                data-title="Thesis Structure Clinic"
-                                data-amount="−£10.00"
-                                data-pos=""
-                                data-date="4 Nov 2026, 10:41"
-                                data-session="6 Nov 2026, 14:00"
-                                data-sub="Event · 1 seat · Host RCH-002"
-                                data-related=""
-                                data-status="Completed"
-                                data-after="£48.50"
-                            >
-                                <span class="rc-ico rc-k-Payment d-flex align-items-center justify-content-center"
-                                    ><i class="fi fi-rr-arrow-up-right"></i
-                                ></span>
-                                <span class="rc-main flex-grow-1"
-                                    ><b class="d-block text-truncate bold_text">Thesis Structure Clinic</b
-                                    ><small class="d-block text-truncate">Event · 1 seat · Host RCH-002 · TXN-2291</small></span
-                                >
-                                <span class="rc-date d-none d-md-block">4 Nov 2026<small>10:41</small></span>
-                                <span class="rc-st-col d-none d-md-block">
-                                    <span class="gen-badge green">
-                                        Completed
-                                    </span>
-                                </span>
-                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£10.00</b><small>Bal. £48.50</small></span>
-                            </button>
-                        </div>
-
-                        <!-- October 2026 -->
-                        <div class="rc-group">
-                            <div class="rc-month d-flex align-items-center gap-3">
-                                <b>October 2026</b><span class="ms-auto">In <span class="rc-in">£127.50</span></span
-                                ><span>Out <span class="rc-out">£69.00</span></span>
-                            </div>
-
-                            <button
-                                type="button"
-                                class="rc-tx w-100 d-flex align-items-center gap-3 text-start"
-                                data-kind="Payment"
-                                data-month="2026-10"
-                                data-icon="fi-rr-arrow-up-right"
-                                data-label="Payment"
-                                data-id="TXN-2284"
-                                data-title="Academic Writing Workshop"
-                                data-amount="−£12.00"
-                                data-pos=""
-                                data-date="28 Oct 2026, 14:22"
-                                data-session="3 Nov 2026, 10:00"
-                                data-sub="Workshop · 1 seat · Host RCH-002"
-                                data-related=""
-                                data-status="Completed"
-                                data-after="£58.50"
-                            >
-                                <span class="rc-ico rc-k-Payment d-flex align-items-center justify-content-center"
-                                    ><i class="fi fi-rr-arrow-up-right"></i
-                                ></span>
-                                <span class="rc-main flex-grow-1"
-                                    ><b class="d-block text-truncate bold_text">Academic Writing Workshop</b
-                                    ><small class="d-block text-truncate"
-                                        >Workshop · 1 seat · Host RCH-002 · TXN-2284</small
-                                    ></span
-                                >
-                                <span class="rc-date d-none d-md-block">28 Oct 2026<small>14:22</small></span>
-                                <span class="rc-st-col d-none d-md-block">
-                                    <span class="gen-badge green">
-                                        Completed
-                                    </span>
-                                </span>
-                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£12.00</b><small>Bal. £58.50</small></span>
-                            </button>
-
-                            <button
-                                type="button"
-                                class="rc-tx w-100 d-flex align-items-center gap-3 text-start"
-                                data-kind="Credit"
-                                data-month="2026-10"
-                                data-icon="fi-rr-arrow-down-left"
-                                data-label="Credit"
-                                data-id="TXN-2271"
-                                data-title="Credit added"
-                                data-amount="+£50.00"
-                                data-pos="1"
-                                data-date="24 Oct 2026, 09:05"
-                                data-session=""
-                                data-sub="Card •••• 4242"
-                                data-related=""
-                                data-status="Completed"
-                                data-after="£70.50"
-                            >
-                                <span class="rc-ico rc-k-Credit d-flex align-items-center justify-content-center"
-                                    ><i class="fi fi-rr-arrow-down-left"></i
-                                ></span>
-                                <span class="rc-main flex-grow-1"
-                                    ><b class="d-block text-truncate bold_text">Credit added</b
-                                    ><small class="d-block text-truncate">Card •••• 4242 · TXN-2271</small></span
-                                >
-                                <span class="rc-date d-none d-md-block">24 Oct 2026<small>09:05</small></span>
-                                <span class="rc-st-col d-none d-md-block">
-                                    <span class="gen-badge green">
-                                        Completed
-                                    </span>
-                                </span>
-                                <span class="rc-amt-col text-end"><b class="amount-gen-bold rc-pos">+£50.00</b><small>Bal. £70.50</small></span>
-                            </button>
-
-                            <button
-                                type="button"
-                                class="rc-tx w-100 d-flex align-items-center gap-3 text-start"
-                                data-kind="Refund"
-                                data-month="2026-10"
-                                data-icon="fi-rr-undo"
-                                data-label="Refund"
-                                data-id="TXN-2263"
-                                data-title="Refund — Research Methods Q&amp;A"
-                                data-amount="+£7.50"
-                                data-pos="1"
-                                data-date="21 Oct 2026, 16:30"
-                                data-session=""
-                                data-sub="Session cancelled by host"
-                                data-related="TXN-2238 · Research Methods Q&amp;A"
-                                data-status="Completed"
-                                data-after="£20.50"
-                            >
-                                <span class="rc-ico rc-k-Refund d-flex align-items-center justify-content-center"
-                                    ><i class="fi fi-rr-undo"></i
-                                ></span>
-                                <span class="rc-main flex-grow-1"
-                                    ><b class="d-block text-truncate bold_text">Refund — Research Methods Q&amp;A</b
-                                    ><small class="d-block text-truncate">Session cancelled by host · TXN-2263</small></span
-                                >
-                                <span class="rc-date d-none d-md-block">21 Oct 2026<small>16:30</small></span>
-                                <span class="rc-st-col d-none d-md-block">
-                                    <span class="gen-badge green">
-                                        Completed
-                                    </span>
-                                </span>
-                                <span class="rc-amt-col text-end"><b class="amount-gen-bold rc-pos">+£7.50</b><small>Bal. £20.50</small></span>
-                            </button>
-
-                            <button
-                                type="button"
-                                class="rc-tx w-100 d-flex align-items-center gap-3 text-start"
-                                data-kind="Payment"
-                                data-month="2026-10"
-                                data-icon="fi-rr-arrow-up-right"
-                                data-label="Payment"
-                                data-id="TXN-2250"
-                                data-title="Intro to Systematic Reviews"
-                                data-amount="−£35.00"
-                                data-pos=""
-                                data-date="19 Oct 2026, 11:12"
-                                data-session=""
-                                data-sub="Course · 4 modules"
-                                data-related=""
-                                data-status="Completed"
-                                data-after="£13.00"
-                            >
-                                <span class="rc-ico rc-k-Payment d-flex align-items-center justify-content-center"
-                                    ><i class="fi fi-rr-arrow-up-right"></i
-                                ></span>
-                                <span class="rc-main flex-grow-1"
-                                    ><b class="d-block text-truncate bold_text">Intro to Systematic Reviews</b
-                                    ><small class="d-block text-truncate">Course · 4 modules · TXN-2250</small></span
-                                >
-                                <span class="rc-date d-none d-md-block">19 Oct 2026<small>11:12</small></span>
-                                <span class="rc-st-col d-none d-md-block">
-                                    <span class="gen-badge green">
-                                        Completed
-                                    </span>
-                                </span>
-                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£35.00</b><small>Bal. £13.00</small></span>
-                            </button>
-
-                            <button
-                                type="button"
-                                class="rc-tx w-100 d-flex align-items-center gap-3 text-start"
-                                data-kind="Payment"
-                                data-month="2026-10"
-                                data-icon="fi-rr-arrow-up-right"
-                                data-label="Payment"
-                                data-id="TXN-2244"
-                                data-title="PhD Applications Panel"
-                                data-amount="−£14.50"
-                                data-pos=""
-                                data-date="17 Oct 2026, 18:47"
-                                data-session="24 Oct 2026, 17:30"
-                                data-sub="Event · 1 seat · Host RCH-007"
-                                data-related=""
-                                data-status="Completed"
-                                data-after="£48.00"
-                            >
-                                <span class="rc-ico rc-k-Payment d-flex align-items-center justify-content-center"
-                                    ><i class="fi fi-rr-arrow-up-right"></i
-                                ></span>
-                                <span class="rc-main flex-grow-1"
-                                    ><b class="d-block text-truncate bold_text">PhD Applications Panel</b
-                                    ><small class="d-block text-truncate">Event · 1 seat · Host RCH-007 · TXN-2244</small></span
-                                >
-                                <span class="rc-date d-none d-md-block">17 Oct 2026<small>18:47</small></span>
-                                <span class="rc-st-col d-none d-md-block">
-                                    <span class="gen-badge green">
-                                        Completed
-                                    </span>
-                                </span>
-                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£14.50</b><small>Bal. £48.00</small></span>
-                            </button>
-
-                            <button
-                                type="button"
-                                class="rc-tx w-100 d-flex align-items-center gap-3 text-start"
-                                data-kind="Payment"
-                                data-month="2026-10"
-                                data-icon="fi-rr-arrow-up-right"
-                                data-label="Payment"
-                                data-id="TXN-2238"
-                                data-title="Research Methods Q&amp;A"
-                                data-amount="−£7.50"
-                                data-pos=""
-                                data-date="15 Oct 2026, 13:20"
-                                data-session="20 Oct 2026, 18:00"
-                                data-sub="Event · 1 seat · Host RCH-005"
-                                data-related=""
-                                data-status="Completed"
-                                data-after="£62.50"
-                            >
-                                <span class="rc-ico rc-k-Payment d-flex align-items-center justify-content-center"
-                                    ><i class="fi fi-rr-arrow-up-right"></i
-                                ></span>
-                                <span class="rc-main flex-grow-1"
-                                    ><b class="d-block text-truncate bold_text">Research Methods Q&amp;A</b
-                                    ><small class="d-block text-truncate">Event · 1 seat · Host RCH-005 · TXN-2238</small></span
-                                >
-                                <span class="rc-date d-none d-md-block">15 Oct 2026<small>13:20</small></span>
-                                <span class="rc-st-col d-none d-md-block">
-                                    <span class="gen-badge green">
-                                        Completed
-                                    </span>
-                                </span>
-                                <span class="rc-amt-col text-end"><b class="amount-gen-bold">−£7.50</b><small>Bal. £62.50</small></span>
-                            </button>
-
-                            <button
-                                type="button"
-                                class="rc-tx w-100 d-flex align-items-center gap-3 text-start"
-                                data-kind="Credit"
-                                data-month="2026-10"
-                                data-icon="fi-rr-arrow-down-left"
-                                data-label="Credit"
-                                data-id="TXN-2233"
-                                data-title="Credit added"
-                                data-amount="+£50.00"
-                                data-pos="1"
-                                data-date="13 Oct 2026, 10:02"
-                                data-session=""
-                                data-sub="Card •••• 4242"
-                                data-related=""
-                                data-status="Completed"
-                                data-after="£70.00"
-                            >
-                                <span class="rc-ico rc-k-Credit d-flex align-items-center justify-content-center"
-                                    ><i class="fi fi-rr-arrow-down-left"></i
-                                ></span>
-                                <span class="rc-main flex-grow-1"
-                                    ><b class="d-block text-truncate bold_text">Credit added</b
-                                    ><small class="d-block text-truncate">Card •••• 4242 · TXN-2233</small></span
-                                >
-                                <span class="rc-date d-none d-md-block">13 Oct 2026<small>10:02</small></span>
-                                <span class="rc-st-col d-none d-md-block">
-                                    <span class="gen-badge green">
-                                        Completed
-                                    </span>
-                                </span>
-                                <span class="rc-amt-col text-end"><b class="amount-gen-bold rc-pos">+£50.00</b><small>Bal. £70.00</small></span>
-                            </button>
-
-                            <button
-                                type="button"
-                                class="rc-tx w-100 d-flex align-items-center gap-3 text-start"
-                                data-kind="Credit"
-                                data-month="2026-10"
-                                data-icon="fi-rr-arrow-down-left"
-                                data-label="Credit"
-                                data-id="TXN-2230"
-                                data-title="Welcome credit"
-                                data-amount="+£20.00"
-                                data-pos="1"
-                                data-date="12 Oct 2026, 15:40"
-                                data-session=""
-                                data-sub="From Research Café · Launch offer"
-                                data-related=""
-                                data-status="Completed"
-                                data-after="£20.00"
-                            >
-                                <span class="rc-ico rc-k-Credit d-flex align-items-center justify-content-center"
-                                    ><i class="fi fi-rr-arrow-down-left"></i
-                                ></span>
-                                <span class="rc-main flex-grow-1"
-                                    ><b class="d-block text-truncate bold_text">Welcome credit</b
-                                    ><small class="d-block text-truncate"
-                                        >From Research Café · Launch offer · TXN-2230</small
-                                    ></span
-                                >
-                                <span class="rc-date d-none d-md-block">12 Oct 2026<small>15:40</small></span>
-                                <span class="rc-st-col d-none d-md-block">
-                                    <span class="gen-badge green">
-                                        Completed
-                                    </span>
-                                </span>
-                                <span class="rc-amt-col text-end"><b class="amount-gen-bold rc-pos">+£20.00</b><small>Bal. £20.00</small></span>
-                            </button>
-                        </div>
+                        @endforeach
                     </div>
 
                     <div class="rc-empty text-center d-none" id="empty">No transactions match these filters.</div>
-                    <div class="rc-foot" id="foot">Showing 13 of 13 transactions</div>
+                    <div class="rc-foot" id="foot">Showing {{ $history['total'] }} of {{ $history['total'] }} transactions</div>
                 </div>
             </section>
 
             <!-- side -->
             <aside class="col-lg-4 rc-side" aria-label="Transaction details">
+                @if($wallet && $wallet->status === 'active' && $wallet->allow_card_topups)
+                @php $topupDefault = 100; $topupBalance = (float) ($walletStats['available_balance'] ?? 0); @endphp
                 <div class="rc-card mb-3 top-card">
                     <div class="topup-content">
                         <div class="card-header-title">
@@ -1011,14 +622,14 @@
                         <div class="mb-3">
                             <label class="form-label">AMOUNT</label>
                             <div class="amount-options">
-                                <button type="button">£10</button>
-                                <button type="button">£25</button>
-                                <button type="button">£50</button>
-                                <button type="button" class="active">£100</button>
+                                <button type="button" data-amount="10">£10</button>
+                                <button type="button" data-amount="25">£25</button>
+                                <button type="button" data-amount="50">£50</button>
+                                <button type="button" data-amount="100" class="active">£100</button>
                             </div>
                             <div class="other-amount">
                                 <span>£</span>
-                                <input type="number" placeholder="Other amount">
+                                <input type="number" id="topup-other" placeholder="Other amount" min="5" max="500" step="0.01" inputmode="decimal">
                             </div>
                             <small class="amount-info">Between £5.00 and £500.00.</small>
                         </div>
@@ -1026,19 +637,16 @@
                         <div class="card-details">
                             <div class="mb-3">
                                 <label class="form-label">CARD NUMBER</label>
-                                <input type="text" class="form-control"
-                                    placeholder="1234 5678 9012 3456">
+                                <div id="card-number-element" class="stripe-field"></div>
                             </div>
                             <div class="row g-2">
                                 <div class="col-6">
                                     <label class="form-label">EXPIRY</label>
-                                    <input type="text" class="form-control"
-                                        placeholder="MM / YY">
+                                    <div id="card-expiry-element" class="stripe-field"></div>
                                 </div>
                                 <div class="col-6">
                                     <label class="form-label">CVC</label>
-                                    <input type="text" class="form-control"
-                                        placeholder="123">
+                                    <div id="card-cvc-element" class="stripe-field"></div>
                                 </div>
                             </div>
                         </div>
@@ -1046,11 +654,11 @@
                         <div class="balance-summary">
                             <div class="summary-item">
                                 <span>Top-up</span>
-                                <strong class="amount-gen-bold">£100.00</strong>
+                                <strong class="amount-gen-bold" id="topup-summary-amount">£{{ number_format($topupDefault, 2) }}</strong>
                             </div>
                             <div class="summary-item new-balance">
                                 <span>New balance</span>
-                                <strong class="amount-gen-bold">£138.50</strong>
+                                <strong class="amount-gen-bold" id="topup-summary-balance">£{{ number_format($topupBalance + $topupDefault, 2) }}</strong>
                             </div>
                         </div>
                         <div class="line my-3">
@@ -1058,67 +666,76 @@
                             Secure card payment
                         </div>
                         <button type="button" class="btn gen_btn_cl close-top">Cancel</button>
-                        <button type="submit" class="btn gen_btn">Top up</button>
+                        <button type="button" class="btn gen_btn" id="topup-btn">Top up</button>
                     </div>
                 </div>
+                @endif
 
+                @if($firstRow)
                 <div class="rc-card mb-3">
                     <div class="rc-detail d-flex flex-column gap-3">
                         <div class="d-flex align-items-center gap-3">
-                            <span class="rc-ico-lg rc-k-Payment d-flex align-items-center justify-content-center" id="d-box"
-                                ><i class="fi fi-rr-arrow-up-right" id="d-icon"></i
+                            <span class="rc-ico-lg rc-k-{{ $firstRow['kind'] }} d-flex align-items-center justify-content-center" id="d-box"
+                                ><i class="fi {{ $firstRow['icon'] }}" id="d-icon"></i
                             ></span>
                             <div class="d-flex flex-column">
-                                <span class="rc-lbl mb-0" id="d-label">Payment</span>
-                                <span class="rc-d-amt" id="d-amt">−£20.00</span>
+                                <span class="rc-lbl mb-0" id="d-label">{{ $firstRow['label'] }}</span>
+                                <span class="rc-d-amt{{ $firstRow['pos'] ? ' rc-pos' : '' }}" id="d-amt">{{ $firstRow['amount_text'] }}</span>
                             </div>
                         </div>
-                        <h3 class="rc-d-title" id="d-title">Writing a Literature Review</h3>
+                        <h3 class="rc-d-title" id="d-title">{{ $firstRow['title'] }}</h3>
                         <dl class="rc-dl">
                             <div class="d-flex justify-content-between gap-3">
-                                <dt>Reference</dt>
-                                <dd id="d-id">TXN-2356</dd>
+                                <dt id="d-ref-label">{{ $firstRow['booking_ref'] !== '' ? 'Tran. Reference' : 'Reference' }}</dt>
+                                <dd id="d-id">{{ $firstRow['ref'] }}</dd>
+                            </div>
+                            <div class="d-flex justify-content-between gap-3{{ $firstRow['booking_ref'] !== '' ? '' : ' d-none' }}" id="d-booking-row">
+                                <dt>Booking Ref. No</dt>
+                                <dd id="d-booking-ref">{{ $firstRow['booking_ref'] }}</dd>
                             </div>
                             <div class="d-flex justify-content-between gap-3">
                                 <dt>Type</dt>
-                                <dd id="d-type">Payment</dd>
+                                <dd id="d-type">{{ $firstRow['label'] }}</dd>
                             </div>
                             <div class="d-flex justify-content-between gap-3">
                                 <dt>Date</dt>
-                                <dd id="d-date">5 Dec 2026, 20:44</dd>
+                                <dd id="d-date">{{ $firstRow['date'] }}</dd>
                             </div>
-                            <div class="d-flex justify-content-between gap-3 d-none" id="d-session-row">
+                            <div class="d-flex justify-content-between gap-3{{ $firstRow['session'] !== '' ? '' : ' d-none' }}" id="d-session-row">
                                 <dt>Session date</dt>
-                                <dd id="d-session"></dd>
+                                <dd id="d-session">{{ $firstRow['session'] }}</dd>
                             </div>
                             <div class="d-flex justify-content-between gap-3">
                                 <dt>Details</dt>
-                                <dd id="d-sub">Course · 6 modules · Host RCH-002</dd>
+                                <dd id="d-sub">{{ $firstRow['sub'] }}</dd>
                             </div>
-                            <div class="d-flex justify-content-between gap-3 d-none" id="d-related-row">
+                            <div class="d-flex justify-content-between gap-3{{ $firstRow['related'] !== '' ? '' : ' d-none' }}" id="d-related-row">
                                 <dt>Refund for</dt>
-                                <dd id="d-related"></dd>
+                                <dd id="d-related">{{ $firstRow['related'] }}</dd>
                             </div>
                             <div class="d-flex justify-content-between gap-3">
                                 <dt>Status</dt>
-                                <dd id="d-status">Completed</dd>
+                                <dd id="d-status">{{ $firstRow['status_text'] }}</dd>
                             </div>
                             <div class="d-flex justify-content-between gap-3">
                                 <dt>Balance after</dt>
-                                <dd id="d-after">£38.50</dd>
+                                <dd id="d-after">{{ $firstRow['after_text'] }}</dd>
                             </div>
                         </dl>
+                        {{-- Download receipt & View booking buttons commented out for now
                         <div class="d-flex flex-wrap gap-2">
                             <button type="button" class="btn btn-rc-light-sm rc-btn-sm d-inline-flex align-items-center gap-2 ms-0">
                                 <i class="fi fi-rr-receipt"></i> Download receipt
                             </button>
-                            <button type="button" class="btn btn-rc-light-sm rc-btn-sm d-none ms-0" id="d-view">View booking</button>
+                            <button type="button" class="btn btn-rc-light-sm rc-btn-sm{{ ($firstRow['kind'] === 'Payment' && $firstRow['session'] !== '') ? '' : ' d-none' }} ms-0" id="d-view">View booking</button>
                         </div>
+                        --}}
                         <p class="rc-note">
-                            Something not right with this transaction? Report to <a href="mailto:support@researchadmission.com">support@researchadmission.com</a> and quote <span id="d-report">TXT 2356</span>.
+                            Something not right with this transaction? Report to <a href="mailto:support@researchadmission.com">support@researchadmission.com</a> and quote <span id="d-report">{{ $firstRow['ref'] }}</span>.
                         </p>
                     </div>
                 </div>
+                @endif
 
                 <div class="rc-card rc-help d-flex flex-column gap-2">
                     <span class="rc-lbl">Good to know</span>
@@ -1137,10 +754,173 @@
 @endsection
 
 @push('js')
+<script src="https://js.stripe.com/v3/"></script>
 <script>
 
+    /* ---------- Wallet Top up (Stripe Elements — same flow as reserve-a-seat) ---------- */
+    var topupBalance = {{ (float) ($walletStats['available_balance'] ?? 0) }};
+    var topupStripe = null;
+    var topupElements = null;
+    var topupCardNumber = null;
+    var topupCardExpiry = null;
+    var topupCardCvc = null;
+    var topupInitialized = false;
+    var topupSelected = 100;
+
+    function topupInit() {
+        if (topupInitialized) return;
+        var numberEl = document.getElementById("card-number-element");
+        if (!numberEl || typeof Stripe === "undefined") return;
+
+        topupInitialized = true;
+        topupStripe = Stripe(@json(config("services.stripe.key")));
+        topupElements = topupStripe.elements({ locale: "en-GB" });
+
+        topupCardNumber = topupElements.create("cardNumber", { showIcon: true });
+        topupCardExpiry = topupElements.create("cardExpiry");
+        topupCardCvc = topupElements.create("cardCvc");
+
+        topupCardNumber.mount("#card-number-element");
+        topupCardExpiry.mount("#card-expiry-element");
+        topupCardCvc.mount("#card-cvc-element");
+
+        [
+            [topupCardNumber, "card-number-element"],
+            [topupCardExpiry, "card-expiry-element"],
+            [topupCardCvc, "card-cvc-element"],
+        ].forEach(function (pair) {
+            pair[0].on("focus", function () {
+                var el = document.getElementById(pair[1]);
+                if (el) el.classList.add("stripe-focus");
+            });
+            pair[0].on("blur", function () {
+                var el = document.getElementById(pair[1]);
+                if (el) el.classList.remove("stripe-focus");
+            });
+        });
+    }
+
+    function topupMoney(value) {
+        return "£" + (isFinite(value) ? value : 0).toFixed(2);
+    }
+
+    function topupCurrentAmount() {
+        var other = document.getElementById("topup-other");
+        var raw = other ? other.value.trim() : "";
+        if (raw !== "") {
+            var v = parseFloat(raw);
+            return isFinite(v) ? v : NaN;
+        }
+        return topupSelected;
+    }
+
+    function topupRefreshSummary() {
+        var amount = topupCurrentAmount();
+        var safe = isFinite(amount) && amount > 0 ? amount : 0;
+        var amtEl = document.getElementById("topup-summary-amount");
+        var balEl = document.getElementById("topup-summary-balance");
+        if (amtEl) amtEl.textContent = topupMoney(safe);
+        if (balEl) balEl.textContent = topupMoney(topupBalance + safe);
+    }
+
+    document.querySelectorAll(".amount-options button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            document.querySelectorAll(".amount-options button").forEach(function (b) {
+                b.classList.remove("active");
+            });
+            btn.classList.add("active");
+            topupSelected = parseFloat(btn.dataset.amount) || 0;
+            var other = document.getElementById("topup-other");
+            if (other) other.value = "";
+            topupRefreshSummary();
+        });
+    });
+
+    var topupOtherInput = document.getElementById("topup-other");
+    if (topupOtherInput) {
+        topupOtherInput.addEventListener("input", function () {
+            var hasOther = this.value.trim() !== "";
+            document.querySelectorAll(".amount-options button").forEach(function (b) {
+                b.classList.toggle("active", !hasOther && parseFloat(b.dataset.amount) === topupSelected);
+            });
+            topupRefreshSummary();
+        });
+    }
+
+    var topupBtn = document.getElementById("topup-btn");
+    if (topupBtn) {
+        topupBtn.addEventListener("click", function () {
+            topupInit();
+
+            if (!topupStripe || !topupCardNumber) {
+                pop_up_error_msg("Payment form is not available.");
+                return;
+            }
+
+            var amount = topupCurrentAmount();
+            if (!isFinite(amount) || amount < 5 || amount > 500) {
+                pop_up_error_msg("Please enter an amount between £5.00 and £500.00.");
+                return;
+            }
+            amount = Math.round(amount * 100) / 100;
+
+            topupBtn.disabled = true;
+
+            topupStripe.createToken(topupCardNumber).then(function (result) {
+                if (result.error) {
+                    topupBtn.disabled = false;
+                    pop_up_error_msg(result.error.message);
+                    return;
+                }
+
+                fetch(@json(route("cafe.wallet.topup")), {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json",
+                        "X-CSRF-TOKEN": @json(csrf_token()),
+                        "X-Requested-With": "XMLHttpRequest",
+                        "X-Idempotency-Key": "t" + Date.now() + "-" + Math.random().toString(36).slice(2, 10),
+                    },
+                    body: JSON.stringify({ amount: amount, stripeToken: result.token.id }),
+                })
+                    .then(function (res) {
+                        var contentType = res.headers.get("content-type") || "";
+                        /* a redirect (e.g. expired session → login page 200 HTML) is not a successful top-up */
+                        if (res.redirected || contentType.indexOf("application/json") === -1) {
+                            return {
+                                ok: false,
+                                data: { msg: "Your session may have expired. Please refresh the page and try again." },
+                            };
+                        }
+                        return res.json().catch(function () { return {}; }).then(function (data) {
+                            return { ok: res.ok, data: data };
+                        });
+                    })
+                    .then(function (out) {
+                        /* success only when the server confirms the wallet was actually credited */
+                        if (!out.ok || out.data.success !== true || !out.data.transaction_ref) {
+                            topupBtn.disabled = false;
+                            pop_up_error_msg(out.data.msg || out.data.message || "Card payment could not be processed. Please try again.");
+                            return;
+                        }
+                        pop_up_error_msg(out.data.msg || "Wallet topped up successfully.", "success");
+                        setTimeout(function () { window.location.reload(); }, 900);
+                    })
+                    .catch(function () {
+                        topupBtn.disabled = false;
+                        pop_up_error_msg("Card payment could not be processed. Please try again.");
+                    });
+            });
+        });
+    }
+
     $('.toggle-top').on('click', function () {
-        $('.top-card').slideToggle(300);
+        var card = $('.top-card');
+        var opening = !card.is(':visible');
+        card.slideToggle(300, function () {
+            if (opening && card.is(':visible')) topupInit();
+        });
 
         $(this).find('i').toggleClass('fi-rr-angle-down fi-rr-angle-up');
     });
@@ -1149,32 +929,99 @@
         $('.top-card').slideUp(300);
     });
 
-    var rows = document.querySelectorAll(".rc-tx");
+    var rows = Array.prototype.slice.call(document.querySelectorAll(".rc-tx"));
     var kind = "all",
         month = "all",
         query = "";
 
+    /* searchable text per row: visible text + session date + refund-for ref + kind label */
+    rows.forEach(function (row) {
+        var d = row.dataset;
+        row.dataset.search = [
+            row.textContent,
+            d.id || "",
+            d.session || "",
+            d.related || "",
+            d.label || "",
+        ].join(" ").toLowerCase().replace(/\s+/g, " ");
+    });
+
+    function setText(id, text) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = text;
+    }
+
+    /* show the selected transaction in the detail panel */
+    function selectRow(row) {
+        if (!row) return;
+
+        document.querySelectorAll(".rc-tx.is-sel").forEach(function (el) {
+            el.classList.remove("is-sel");
+        });
+        row.classList.add("is-sel");
+
+        var d = row.dataset;
+        document.getElementById("d-box").className =
+            "rc-ico-lg rc-k-" + d.kind + " d-flex align-items-center justify-content-center";
+        document.getElementById("d-icon").className = "fi " + d.icon;
+        document.getElementById("d-amt").className = "rc-d-amt" + (d.pos ? " rc-pos" : "");
+        setText("d-label", d.label);
+        setText("d-amt", d.amount);
+        setText("d-title", d.title);
+        setText("d-id", d.id);
+        setText("d-ref-label", d.bookingRef ? "Tran. Reference" : "Reference");
+        setText("d-booking-ref", d.bookingRef || "");
+        setText("d-type", d.label);
+        setText("d-date", d.date);
+        setText("d-session", d.session);
+        setText("d-sub", d.sub);
+        setText("d-related", d.related);
+        setText("d-status", d.status);
+        setText("d-after", d.after);
+        setText("d-report", d.id);
+
+        document.getElementById("d-session-row").classList.toggle("d-none", !d.session);
+        document.getElementById("d-booking-row").classList.toggle("d-none", !d.bookingRef);
+        document.getElementById("d-related-row").classList.toggle("d-none", !d.related);
+        /* "View booking" button is commented out for now
+        document.getElementById("d-view").classList.toggle("d-none", !(d.kind === "Payment" && d.session)); */
+    }
+
     /* filter by type, month and search text */
     function applyFilter() {
         var count = 0;
+        var firstVisible = null;
+
         rows.forEach(function (row) {
             var show =
                 (kind === "all" || row.dataset.kind === kind) &&
                 (month === "all" || row.dataset.month === month) &&
-                row.textContent.toLowerCase().indexOf(query) > -1;
+                (query === "" || row.dataset.search.indexOf(query) > -1);
             row.classList.toggle("d-none", !show);
-            if (show) count++;
+            if (show) {
+                count++;
+                if (!firstVisible) firstVisible = row;
+            }
         });
+
         document.querySelectorAll(".rc-group").forEach(function (group) {
             group.classList.toggle("d-none", !group.querySelector(".rc-tx:not(.d-none)"));
         });
         document.getElementById("empty").classList.toggle("d-none", count > 0);
         document.getElementById("foot").textContent = "Showing " + count + " of " + rows.length + " transactions";
+
+        /* if the selected row was filtered out, show the first visible transaction in the detail panel */
+        var selected = document.querySelector(".rc-tx.is-sel");
+        if (count > 0 && (!selected || selected.classList.contains("d-none"))) {
+            selectRow(firstVisible);
+        }
     }
 
     document.querySelectorAll(".rc-tab").forEach(function (tab) {
         tab.addEventListener("click", function () {
-            document.querySelector(".rc-tab.is-on").classList.remove("is-on");
+            document.querySelectorAll(".rc-tab.is-on").forEach(function (el) {
+                el.classList.remove("is-on");
+            });
             tab.classList.add("is-on");
             kind = tab.dataset.kind;
             applyFilter();
@@ -1187,41 +1034,13 @@
     });
 
     document.getElementById("f-q").addEventListener("input", function (e) {
-        query = e.target.value.trim().toLowerCase();
+        query = e.target.value.trim().toLowerCase().replace(/\s+/g, " ");
         applyFilter();
     });
 
-    /* show the clicked transaction in the detail panel */
-    function setText(id, text) {
-        document.getElementById(id).textContent = text;
-    }
-
     rows.forEach(function (row) {
         row.addEventListener("click", function () {
-            var d = row.dataset;
-            document.querySelector(".rc-tx.is-sel").classList.remove("is-sel");
-            row.classList.add("is-sel");
-
-            document.getElementById("d-box").className =
-                "rc-ico-lg rc-k-" + d.kind + " d-flex align-items-center justify-content-center";
-            document.getElementById("d-icon").className = "fi " + d.icon;
-            document.getElementById("d-amt").className = "rc-d-amt" + (d.pos ? " rc-pos" : "");
-            setText("d-label", d.label);
-            setText("d-amt", d.amount);
-            setText("d-title", d.title);
-            setText("d-id", d.id);
-            setText("d-type", d.label);
-            setText("d-date", d.date);
-            setText("d-session", d.session);
-            setText("d-sub", d.sub);
-            setText("d-related", d.related);
-            setText("d-status", d.status);
-            setText("d-after", d.after);
-            setText("d-report", d.id);
-
-            document.getElementById("d-session-row").classList.toggle("d-none", !d.session);
-            document.getElementById("d-related-row").classList.toggle("d-none", !d.related);
-            document.getElementById("d-view").classList.toggle("d-none", !d.session);
+            selectRow(row);
         });
     });
 </script>

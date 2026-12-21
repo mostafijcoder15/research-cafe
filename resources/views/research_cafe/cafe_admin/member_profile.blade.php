@@ -2244,8 +2244,8 @@
                                                             </td>
                                                             <td>{{ $transaction->transaction_ref }}</td>
                                                             <td>
-                                                                <div class="bold_text">{{ $transaction->description }}</div>
-                                                                @if($transaction->note)<span class="light-text">{{ $transaction->note }}</span>@endif
+                                                                <div class="bold_text">{{ $transaction->source_type === 'seat_booking' && !empty($transaction->metadata['event_title']) ? $transaction->metadata['event_title'] : $transaction->description }}</div>
+                                                                @if($transaction->note)<span class="light-text">{{ preg_replace_callback('/^(\d+)\s+seat\(s\)/i', fn ($m) => $m[1] . ' ' . ((int) $m[1] === 1 ? 'Seat' : 'Seats'), $transaction->note) }}</span>@endif
                                                             </td>
                                                             <td class="text-center"><span class="gen-badge">{{ ucfirst(str_replace('_', ' ', $transaction->type)) }}</span></td>
                                                             <td class="text-end">@if((float) $transaction->amount > 0)<span @if(in_array($transaction->type, ['debit', 'hold'])) class="text-danger" @else style="color:var(--primary)" @endif>{{ in_array($transaction->type, ['debit', 'hold']) ? '−' : '+' }}£{{ number_format((float) $transaction->amount, 2) }}</span>@else&mdash;@endif</td>
