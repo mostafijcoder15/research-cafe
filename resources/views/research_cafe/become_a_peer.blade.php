@@ -8,6 +8,44 @@
     top: 1px;
     position: relative;
 }
+.hero .stat-card.commission .inner{
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+.hero .stat-card.commission .inner .part{
+    width: 50%;
+    padding: 16px 20px;
+}
+.hero .stat-card.commission .inner .part:first-child{
+    border-right: 1px solid var(--border);
+    background: #4285f46b;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+}
+.hero .stat-card.commission .inner .part:last-child{
+    background: #d5cbd3;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* CSS counters: live "days selected" and "expertise selected" numbers with no JS */
+.rc-form {
+    counter-reset: days exp;
+}
+.rc-day-check:checked {
+    counter-increment: days;
+}
+#expertiseGrid .btn-check:checked {
+    counter-increment: exp;
+}
+.rc-count-days::before {
+    content: counter(days);
+}
+.rc-count-exp::before {
+    content: counter(exp);
+}
+
 
 /* ===== Progress steps ===== */
 .rc-glass {
@@ -35,7 +73,6 @@
     height: 28px;
     border-radius: 50%;
     background: #fff;
-    border: 1.5px solid #e0dcf2;
     color: #7a779a;
     font-size: 12px;
     font-weight: 800;
@@ -47,10 +84,8 @@
     color: #fff;
 }
 .rc-step.active .rc-step-circle {
-    background: linear-gradient(135deg, #5b5bd6 0%, #8b5cf6 100%);
-    border: 2px solid #fff;
+    background: #50519e;
     color: #fff;
-    box-shadow: 0 2px 8px rgba(91, 91, 214, 0.25);
 }
 .rc-step-label {
     margin-left: 9px;
@@ -72,7 +107,7 @@
 .rc-input {
     border: 1.5px solid #e0dcf2;
     border-radius: 8px;
-    font-weight: 500;
+    font-weight: 400;
     color: #1e1b3a;
 }
 .rc-input:focus {
@@ -336,15 +371,15 @@
 }
 .rc-sw-title {
     display: block;
-    font-size: 14px;
-    font-weight: 700;
-    color: #1e1b3a;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy);
 }
 .rc-sw-desc {
     display: block;
     font-size: 12px;
-    font-weight: 500;
-    color: #7a779a;
+    font-weight: 400;
+    color: #75747e;
 }
 .rc-sw-dates {
     display: none;
@@ -363,9 +398,9 @@
 }
 .rc-sw-limit-label {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
+    color: var(--navy);
     line-height: 1.4;
-    color: #3c3960;
 }
 .rc-sw-check {
     width: 22px;
@@ -385,10 +420,10 @@
     border-color: #5b5bd6;
 }
 .rc-sw-num {
-    width: 84px;
+    width: 84px !important;
     flex: none;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 400;
     background: #eaeaf9;
     border-color: transparent;
 }
@@ -398,14 +433,13 @@
     color: #7a779a;
 }
 .rc-sw-unit {
-    font-size: 14px;
-    font-weight: 600;
-    color: #4e4b6e;
+    font-size: 13px;
+    font-weight: 400;
 }
 .rc-field-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.9px;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     color: #5a5780;
 }
@@ -418,6 +452,124 @@
 .rc-help:hover {
     color: #5b5bd6;
 }
+
+/* ===== Fee ===== */
+.rc-fee-note {
+    background: linear-gradient(135deg, var(--primary-soft), #f0eeff);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 13px;
+}
+.rc-chip {
+    background: #fff;
+    color: #7a779a;
+    border: 1px solid #e0dcf2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* ===== Expertise cards (checkbox) ===== */
+.rc-exp-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #e0dcf2;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+}
+.rc-exp-card:hover {
+    border-color: #7c7ce8;
+    background: #f4f2fb;
+}
+.rc-exp-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #eaeaf9;
+    color: #5b5bd6;
+    flex-shrink: 0;
+}
+.rc-exp-name {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.25;
+}
+.rc-exp-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid #e0dcf2;
+    background: #fff;
+    color: #fff;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+.rc-exp-check i {
+    opacity: 0;
+}
+.rc-exp-card.rc-custom .rc-exp-icon {
+    background: #fdecea;
+    color: #c0392b;
+}
+.rc-exp-remove {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 0;
+    background: transparent;
+    color: #7a779a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+}
+.rc-exp-remove:hover {
+    background: #fdecea;
+    color: #c0392b;
+}
+.btn-check:checked + .rc-exp-card {
+    border-color: #50519e;
+    background: #eaeaf9;
+}
+.btn-check:checked + .rc-exp-card .rc-exp-icon {
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(91, 91, 214, 0.1);
+}
+.btn-check:checked + .rc-exp-card .rc-exp-check {
+    background: #50519e;
+    border-color: #50519e;
+}
+.btn-check:checked + .rc-exp-card .rc-exp-check i {
+    opacity: 1;
+}
+.btn-check:focus-visible + .rc-exp-card {
+    box-shadow: 0 0 0 3px #eaeaf9;
+}
+.rc-custom-wrap {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px dashed rgba(91, 91, 214, 0.2);
+}
+.rc-custom-input {
+    border-style: dashed;
+}
+.rc-custom-input:focus {
+    border-style: solid;
+}
+
 
 
 /* ===== Sidebar ===== */
@@ -432,14 +584,14 @@
     color: #fff;
 }
 .rc-reg-head {
-    background: linear-gradient(150deg, #242065 0%, #1a1738 100%);
+    background: #433e6b;
     padding: 20px 22px;
 }
 .rc-reg-head .rc-sub-label {
     color: rgba(255, 255, 255, 0.55);
 }
 .rc-reg-title {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
 }
 .rc-fee-pill {
@@ -447,12 +599,13 @@
     font-weight: 700;
     padding: 4px 12px;
     border-radius: 20px;
-    background: rgba(192, 57, 43, 0.18);
-    color: #ff8a7a;
+    background: rgb(192 57 43 / 56%);
+    color: #ffd9d4;
     border: 1px solid rgba(192, 57, 43, 0.28);
 }
 .rc-reg-body {
     padding: 18px 22px 22px;
+    background: #50519e;
 }
 .rc-info-row {
     padding: 10px 0;
@@ -462,23 +615,23 @@
 }
 .rc-info-key {
     font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.9px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.5);
-    margin-bottom: 3px;
+    margin-bottom: 4px;
 }
 .rc-info-value {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
 }
 .rc-sum-day {
     align-items: center;
     background: rgba(255, 255, 255, 0.12);
     border-radius: 20px;
-    padding: 2px 10px;
+    padding: 2px 12px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 400;
 }
 .rc-completion-top {
     font-size: 10px;
@@ -496,14 +649,14 @@
     border-radius: 10px;
 }
 .rc-progress .progress-bar {
-    background: linear-gradient(90deg, #c0392b, #e0604f);
+    background: linear-gradient(90deg, #c0392b, #b93d35);
     border-radius: 10px;
 }
 .rc-btn-cta {
-    background: #c0392b;
+    background: #372580;
     color: #fff;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     border: 0;
     border-radius: 8px;
     padding: 13px;
@@ -513,14 +666,13 @@
         transform 0.2s;
 }
 .rc-btn-cta:hover {
-    background: #e04e3f;
+    background: #503d9d;
     color: #fff;
-    box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
     transform: translateY(-1px);
 }
 .rc-disclaimer {
-    font-size: 11px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 400;
     line-height: 1.5;
     color: rgba(255, 255, 255, 0.55);
 }
@@ -565,13 +717,17 @@
                                         <div class="stat-value">£20–£40/hr</div>
                                         <div class="stat-label">Typical Rate</div>
                                     </div>
-                                    <div class="stat-card">
-                                        <div class="stat-value">0%</div>
-                                        <div class="stat-label">Commission</div>
-                                    </div>
-                                    <div class="stat-card">
-                                        <div class="stat-value">24 hrs</div>
-                                        <div class="stat-label">Profile Review</div>
+                                    <div class="stat-card commission p-0">
+                                        <div class="inner">
+                                            <div class="part">
+                                                <div class="stat-value"> 90%</div>
+                                                <div class="stat-label">User Commission</div>
+                                            </div>
+                                            <div class="part">
+                                                <div class="stat-value"> 10%</div>
+                                                <div class="stat-label">Café Commission</div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -822,7 +978,215 @@
                             <div class="col-12 rc-msg error" id="swLimitMsg"></div>
                         </div>
                     </div>
+                    <!-- Fee -->
+                    <div class="rc-card pb mb-4" id="feeCard">
+                        <div class="sec-label">Consultation Fee</div>
+                        <p class="rc-sec-hint mb-3">Set your hourly rate. You can update this anytime.</p>
+                        <div class="row align-items-center">
+                            <div class="col-md-5">
+                                <div class="input-group flex-grow-1">
+                                    <span class="input-group-text rc-fee-prefix">£</span>
+                                    <input
+                                        class="form-control rc-input rc-fee-input"
+                                        id="feeInput"
+                                        type="number"
+                                        name="fee"
+                                        value="25"
+                                        min="5"
+                                        max="200"
+                                        placeholder="0"
+                                        required
+                                    />
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <select name="" class="form-control" id="">
+                                    <option value="">GBP</option>
+                                    <option value="">US Dollar</option>
+                                    <option value="">AUS Dollar</option>
+                                    <option value="">Euro</option>
+                                    <option value="">BD Taka</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <span class="rc-chip rc-chip-neutral">per hour</span>
+                            </div>
+                        </div>
+                        <p class="rc-fee-note d-flex align-items-start gap-2 mt-3 mb-0">
+                            <i class="fi fi-rr-bulb"></i>
+                            <span>PhD students in your field typically charge £20–£40/hr. Platform takes no commission.</span>
+                        </p>
+                    </div>
+                    <!-- Expertise -->
+                    <div class="rc-card pb mb-4" id="expertiseCard">
+                        <div class="sec-label">Areas of Expertise</div>
+                        <p class="rc-sec-hint mb-3">Select all topics you can confidently advise on (pick at least 1).</p>
 
+                        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-2" id="expertiseGrid">
+                            <div class="col">
+                                <input
+                                    type="checkbox"
+                                    class="btn-check"
+                                    name="expertise[]"
+                                    value="Data Analysis"
+                                    id="ex1"
+                                    checked
+                                /><label class="rc-exp-card" for="ex1"
+                                    ><span class="rc-exp-icon d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-chart-histogram"></i></span
+                                    ><span class="rc-exp-name">Data Analysis</span
+                                    ><span class="rc-exp-check d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-check"></i></span
+                                ></label>
+                            </div>
+                            <div class="col">
+                                <input type="checkbox" class="btn-check" name="expertise[]" value="Academic Writing" id="ex2" /><label
+                                    class="rc-exp-card"
+                                    for="ex2"
+                                    ><span class="rc-exp-icon d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-document"></i></span
+                                    ><span class="rc-exp-name">Academic Writing</span
+                                    ><span class="rc-exp-check d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-check"></i></span
+                                ></label>
+                            </div>
+                            <div class="col">
+                                <input
+                                    type="checkbox"
+                                    class="btn-check"
+                                    name="expertise[]"
+                                    value="Research Design"
+                                    id="ex3"
+                                    checked
+                                /><label class="rc-exp-card" for="ex3"
+                                    ><span class="rc-exp-icon d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-cardinal-compass"></i></span
+                                    ><span class="rc-exp-name">Research Design</span
+                                    ><span class="rc-exp-check d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-check"></i></span
+                                ></label>
+                            </div>
+                            <div class="col">
+                                <input type="checkbox" class="btn-check" name="expertise[]" value="Statistics" id="ex4" /><label
+                                    class="rc-exp-card"
+                                    for="ex4"
+                                    ><span class="rc-exp-icon d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-chart-line-up"></i></span
+                                    ><span class="rc-exp-name">Statistics</span
+                                    ><span class="rc-exp-check d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-check"></i></span
+                                ></label>
+                            </div>
+                            <div class="col">
+                                <input type="checkbox" class="btn-check" name="expertise[]" value="Lab Methods" id="ex5" /><label
+                                    class="rc-exp-card"
+                                    for="ex5"
+                                    ><span class="rc-exp-icon d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-flask"></i></span
+                                    ><span class="rc-exp-name">Lab Methods</span
+                                    ><span class="rc-exp-check d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-check"></i></span
+                                ></label>
+                            </div>
+                            <div class="col">
+                                <input type="checkbox" class="btn-check" name="expertise[]" value="Presentations" id="ex6" /><label
+                                    class="rc-exp-card"
+                                    for="ex6"
+                                    ><span class="rc-exp-icon d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-presentation"></i></span
+                                    ><span class="rc-exp-name">Presentations</span
+                                    ><span class="rc-exp-check d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-check"></i></span
+                                ></label>
+                            </div>
+                            <div class="col">
+                                <input type="checkbox" class="btn-check" name="expertise[]" value="Literature Review" id="ex7" /><label
+                                    class="rc-exp-card"
+                                    for="ex7"
+                                    ><span class="rc-exp-icon d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-book"></i></span
+                                    ><span class="rc-exp-name">Literature Review</span
+                                    ><span class="rc-exp-check d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-check"></i></span
+                                ></label>
+                            </div>
+                            <div class="col">
+                                <input type="checkbox" class="btn-check" name="expertise[]" value="Coding &amp; ML" id="ex8" /><label
+                                    class="rc-exp-card"
+                                    for="ex8"
+                                    ><span class="rc-exp-icon d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-code-simple"></i></span
+                                    ><span class="rc-exp-name">Coding &amp; ML</span
+                                    ><span class="rc-exp-check d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-check"></i></span
+                                ></label>
+                            </div>
+                            <div class="col">
+                                <input type="checkbox" class="btn-check" name="expertise[]" value="Thesis Structure" id="ex9" /><label
+                                    class="rc-exp-card"
+                                    for="ex9"
+                                    ><span class="rc-exp-icon d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-bank"></i></span
+                                    ><span class="rc-exp-name">Thesis Structure</span
+                                    ><span class="rc-exp-check d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-check"></i></span
+                                ></label>
+                            </div>
+                            <div class="col">
+                                <input type="checkbox" class="btn-check" name="expertise[]" value="AI &amp; Ethics" id="ex10" /><label
+                                    class="rc-exp-card"
+                                    for="ex10"
+                                    ><span class="rc-exp-icon d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-robot"></i></span
+                                    ><span class="rc-exp-name">AI &amp; Ethics</span
+                                    ><span class="rc-exp-check d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-check"></i></span
+                                ></label>
+                            </div>
+                            <div class="col">
+                                <input type="checkbox" class="btn-check" name="expertise[]" value="Viva Prep" id="ex11" /><label
+                                    class="rc-exp-card"
+                                    for="ex11"
+                                    ><span class="rc-exp-icon d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-comment"></i></span
+                                    ><span class="rc-exp-name">Viva Prep</span
+                                    ><span class="rc-exp-check d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-check"></i></span
+                                ></label>
+                            </div>
+                            <div class="col">
+                                <input type="checkbox" class="btn-check" name="expertise[]" value="Grant Writing" id="ex12" /><label
+                                    class="rc-exp-card"
+                                    for="ex12"
+                                    ><span class="rc-exp-icon d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-medal"></i></span
+                                    ><span class="rc-exp-name">Grant Writing</span
+                                    ><span class="rc-exp-check d-flex align-items-center justify-content-center"
+                                        ><i class="fi fi-rr-check"></i></span
+                                ></label>
+                            </div>
+                        </div>
+
+                        <div class="rc-custom-wrap">
+                            <div class="rc-sub-label mb-2">Don't see your area? Add your own</div>
+                            <div class="input-group">
+                                <span class="input-group-text rc-input-addon"><i class="fi fi-rr-tags"></i></span>
+                                <input
+                                    class="form-control rc-input rc-custom-input"
+                                    id="customInput"
+                                    type="text"
+                                    maxlength="40"
+                                    placeholder="e.g. Qualitative Interviewing, GIS Mapping, NVivo"
+                                />
+                                <button type="button" class="btn btn-rc-light" id="customAdd">
+                                    <i class="fi fi-rr-plus me-1"></i>Add
+                                </button>
+                            </div>
+                            <div class="rc-hint d-flex justify-content-between mt-2" id="customHint">
+                                <span id="customMsg">Press Enter to add. You can add up to 5.</span><span id="customCount">0 / 40</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <aside class="col-lg-4">
                     <div class="rc-side">
@@ -1073,12 +1437,26 @@ const progress = () => {
             l = bad([maxN, minN]);
         $("#swDateMsg").textContent = d ? d.validationMessage : "";
         $("#swLimitMsg").textContent = l ? l.validationMessage : "";
+        // const parts = [
+        //     range && !d ? nd(swStart.value) + " – " + nd(swEnd.value) : "From now",
+        //     !maxN.disabled && "up to " + pl(+maxN.value, "day") + " ahead",
+        //     !minN.disabled && pl(+minN.value, "hr") + " notice",
+        // ];
         const parts = [
             range && !d ? nd(swStart.value) + " – " + nd(swEnd.value) : "From now",
             !maxN.disabled && "up to " + pl(+maxN.value, "day") + " ahead",
             !minN.disabled && pl(+minN.value, "hr") + " notice",
         ];
-        return { ok: !d && !l, text: d || l ? "Needs fixing" : parts.filter(Boolean).join(" · ") };
+        const filteredParts = parts.filter(Boolean);
+        // return { ok: !d && !l, text: d || l ? "Needs fixing" : parts.filter(Boolean).join(" · ") };
+        return {
+            ok: !d && !l,
+            text: d || l
+                ? "Needs fixing"
+                : filteredParts[0] +
+                "<br>" +
+                filteredParts.slice(1).join(" · ")
+        };
     };
 
     // refresh this card + sidebar summary
@@ -1091,7 +1469,8 @@ const progress = () => {
             : bad
               ? bad + " to fix"
               : "No slots yet";
-        $("#sumBooking").textContent = w.text;
+        //$("#sumBooking").textContent = w.text;
+        document.querySelector("#sumBooking").innerHTML = checkWindow().text;
         $("#sumDuration").textContent = $("[name=min_duration]:checked").dataset.label;
         Object.assign(checks, { days: !!$(".rc-day-check:checked"), slots: n > 0 && !bad, window: w.ok });
         progress();
