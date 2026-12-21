@@ -91,7 +91,7 @@ class CafeWalletController extends Controller
                 'first_name' => $member->first_name ?: 'Member',
                 'starting_balance' => '£' . number_format($openingCredit, 2),
                 'starting_balance_amount' => $openingCredit,
-                'activated_date' => optional($wallet->activated_at)->format('d M Y, H:i') ?? now()->format('d M Y, H:i'),
+                'activated_date' => optional($wallet->activated_at)->format('d M Y, h:i A') ?? now()->format('d M Y, h:i A'),
                 'opening_credit' => '£' . number_format($openingCredit, 2),
                 'opening_credit_amount' => $openingCredit,
                 'credit_reason' => $openingCredit > 0
@@ -99,7 +99,7 @@ class CafeWalletController extends Controller
                     : 'No opening credit',
                 'support_email' => 'notification@researchadmission.com',
                 'year' => date('Y'),
-                'wallet_url' => config('app.url') . '/member/wallet',
+                'wallet_url' => 'https://researchadmission.com/cafe/my-wallet',
             ];
 
             try {
