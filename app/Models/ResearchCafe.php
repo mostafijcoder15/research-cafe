@@ -106,6 +106,21 @@ class ResearchCafe extends Authenticatable
         return $this->hasOne(CafeWallet::class, 'member_id');
     }
 
+    /**
+     * Member portal "My Wallet" visibility: wallet access must be enabled AND
+     * the wallet must actually be activated (status = active).
+     */
+    public function hasActiveCafeWallet(): bool
+    {
+        if ((int) ($this->has_cafe_wallet_access ?? 0) !== 1) {
+            return false;
+        }
+
+        return $this->cafeWallet()
+            ->where('status', 'active')
+            ->exists();
+    }
+
     public function hasCommunityAmbassadorAccess(): bool
     {
         return (int) $this->has_community_ambassador_access === 1;

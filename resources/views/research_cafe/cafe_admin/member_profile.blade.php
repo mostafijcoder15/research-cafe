@@ -2576,6 +2576,10 @@
             const $activation = $('#cafe-wallet-section .rcw-act');
             if (!$activation.length) return;
 
+            // The confirmation banner (.rcw-confirm) is a sibling of .rcw-act, so
+            // look it up inside the whole wallet section instead of $activation.
+            const $section = $('#cafe-wallet-section');
+
             const money = value => '£' + (Number.isFinite(Number.parseFloat(value)) ? Number.parseFloat(value) : 0).toFixed(2);
 
             const openingValue = Number.parseFloat($activation.find('#rcw-open').val());
@@ -2597,10 +2601,10 @@
                 ? 'The member will be emailed.'
                 : 'The member will not be emailed.';
 
-            $activation.find('[data-confirm="opening"]').text(opening);
-            $activation.find('[data-confirm="alert"]').text(alert);
-            $activation.find('[data-confirm="limit"]').text(limit);
-            $activation.find('[data-confirm="notify"]').text(notify);
+            $section.find('[data-confirm="opening"]').text(opening);
+            $section.find('[data-confirm="alert"]').text(alert);
+            $section.find('[data-confirm="limit"]').text(limit);
+            $section.find('[data-confirm="notify"]').text(notify);
         }
 
         updateActivationConfirm();

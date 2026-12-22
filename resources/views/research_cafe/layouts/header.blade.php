@@ -305,7 +305,7 @@
                                     </a>
                                 </li>
                             @endif
-                            @if((int) optional(Auth::guard('researchcafe')->user())->has_cafe_wallet_access === 1)
+                            @if(optional(Auth::guard('researchcafe')->user())->hasActiveCafeWallet())
                                 <li class="list-inline-item mb-0">
                                     <a href="{{ route('cafe.wallet') }}"
                                     class="{{ Request::is('my-wallet') ? 'current' : '' }}">
