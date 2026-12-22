@@ -13,8 +13,12 @@ Route::post('basic-ajax/{name}', [App\Http\Controllers\BasicController::class,'a
 ->name('basic.ajax-post');
 
 Route::middleware(['cafe.auth'])->group(function () {
-        Route::get('/wallet', [App\Http\Controllers\ResearchCafeController::class, 'cafeWallet'])
+        Route::get('/my-wallet', [App\Http\Controllers\ResearchCafeController::class, 'cafeWallet'])
                 ->name('cafe.wallet');
+        Route::post('/my-wallet/pay', [App\Http\Controllers\StripePaymentController::class, 'walletPost'])
+                ->name('cafe.wallet.pay');
+        Route::post('/my-wallet/topup', [App\Http\Controllers\StripePaymentController::class, 'walletTopupPost'])
+                ->name('cafe.wallet.topup');
 
         Route::get('/',
                 [App\Http\Controllers\ResearchCafeController::class,'cafeHome'])

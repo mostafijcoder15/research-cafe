@@ -35,6 +35,7 @@ class CafeWalletServiceTest extends TestCase
         Schema::create('research_cafes', function (Blueprint $table) {
             $table->id();
             $table->unsignedTinyInteger('has_cafe_wallet_access')->default(0);
+            $table->unsignedTinyInteger('current_level')->default(0);
             $table->timestamps();
         });
         Schema::create('admins', function (Blueprint $table) {
@@ -290,6 +291,62 @@ class CafeWalletServiceTest extends TestCase
         $this->assertCount(2, $audits);
         $this->assertSame($changes[0]->transaction_ref, $audits[0]->transaction_ref);
         $this->assertSame($changes[1]->transaction_ref, $audits[1]->transaction_ref);
+    }
+
+    public function test_source_linkage_is_stored_and_inherited_by_refunds_and_holds(): void
+    {
+        $wallet = $this->activateWithBalance('30.00');
+
+        $debit = $this->wallets->debit($wallet->id, '12.00', 'Seat booking', 1, [
+            'source_type' => 'seat_booking',
+            'source_id' => 77,
+            'external_reference' => 'EB-26-0001',
+            'metadata' => ['event_id' => 5, 'qty' => 1],
+        ]);
+        $this->assertSame('seat_booking', $debit->source_type);
+        $this->assertSame(77, (int) $debit->source_id);
+        $this->assertSame('EB-26-0001', $debit->external_reference);
+        $this->assertSame(['event_id' => 5, 'qty' => 1], $debit->metadata);
+
+        $refund = $this->wallets->refund($wallet->id, $debit->id, '4.00', 'Partial refund', 1);
+        $this->assertSame('seat_booking', $refund->source_type);
+        $this->assertSame(77, (int) $refund->source_id);
+        $this->assertSame('EB-26-0001', $refund->external_reference);
+        $this->assertSame(['event_id' => 5, 'qty' => 1], $refund->metadata);
+
+        $hold = $this->wallets->placeHold($wallet->id, '5.00', 'Seat hold', 1, [
+            'source_type' => 'seat_booking',
+            'source_id' => 88,
+            'external_reference' => 'EB-26-0002',
+            'metadata' => ['event_id' => 6, 'qty' => 1],
+        ]);
+        $release = $this->wallets->releaseHold($wallet->id, $hold->id, 'Released', 1);
+        $this->assertSame('seat_booking', $release->source_type);
+        $this->assertSame(88, (int) $release->source_id);
+        $this->assertSame('EB-26-0002', $release->external_reference);
+
+        $hold2 = $this->wallets->placeHold($wallet->id, '5.00', 'Seat hold 2', 1, [
+            'source_type' => 'seat_booking',
+            'source_id' => 99,
+            'external_reference' => 'EB-26-0003',
+            'metadata' => ['event_id' => 7, 'qty' => 2],
+        ]);
+        $capture = $this->wallets->captureHold($wallet->id, $hold2->id, 'Captured', 1);
+        $this->assertSame('seat_booking', $capture->source_type);
+        $this->assertSame(99, (int) $capture->source_id);
+        $this->assertSame('EB-26-0003', $capture->external_reference);
+        $this->assertSame(['event_id' => 7, 'qty' => 2], $capture->metadata);
+    }
+
+    public function test_wallet_number_uses_year_user_type_and_random_digits(): void
+    {
+        $this->member->current_level = 2;
+        $this->member->save();
+
+        $wallet = $this->wallets->activate($this->member->fresh(), 1);
+        $expectedPrefix = 'RCW ' . now()->format('y') . '02 ';
+
+        $this->assertMatchesRegularExpression('/^' . preg_quote($expectedPrefix, '/') . '\d{4}$/', $wallet->wallet_number);
     }
 
     private function activateWithBalance(string $amount): CafeWallet

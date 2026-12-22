@@ -7,7 +7,6 @@ use App\Models\CafeWalletAuditLog;
 use App\Models\CafeWalletTransaction;
 use App\Models\ResearchCafe;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use InvalidArgumentException;
 use RuntimeException;
 
@@ -56,7 +55,7 @@ class CafeWalletService
 
             $wallet = CafeWallet::create([
                 'member_id' => $lockedMember->id,
-                'wallet_number' => $this->newWalletNumber(),
+                'wallet_number' => $this->newWalletNumber($lockedMember),
                 'status' => 'active',
                 'currency' => 'GBP',
                 'balance' => $this->formatMinorUnits($initialCredit),
@@ -189,6 +188,10 @@ class CafeWalletService
                 'amount' => $minor,
                 'description' => $description,
                 'related_transaction_id' => $original->id,
+                'source_type' => $details['source_type'] ?? $original->source_type,
+                'source_id' => $details['source_id'] ?? $original->source_id,
+                'external_reference' => $details['external_reference'] ?? $original->external_reference,
+                'metadata' => $details['metadata'] ?? $original->metadata,
                 'admin_id' => $adminId,
             ]), $before, $held, $after, $held);
         });
@@ -256,6 +259,10 @@ class CafeWalletService
                 'amount' => $remaining,
                 'description' => $description,
                 'related_transaction_id' => $hold->id,
+                'source_type' => $details['source_type'] ?? $hold->source_type,
+                'source_id' => $details['source_id'] ?? $hold->source_id,
+                'external_reference' => $details['external_reference'] ?? $hold->external_reference,
+                'metadata' => $details['metadata'] ?? $hold->metadata,
                 'admin_id' => $adminId,
             ]), $balanceBefore, $heldBefore, $balanceAfter, $heldAfter);
         });
@@ -294,6 +301,10 @@ class CafeWalletService
                 'amount' => $remaining,
                 'description' => $description,
                 'related_transaction_id' => $hold->id,
+                'source_type' => $details['source_type'] ?? $hold->source_type,
+                'source_id' => $details['source_id'] ?? $hold->source_id,
+                'external_reference' => $details['external_reference'] ?? $hold->external_reference,
+                'metadata' => $details['metadata'] ?? $hold->metadata,
                 'admin_id' => $adminId,
             ]), $balance, $heldBefore, $balance, $heldAfter);
         });
@@ -535,10 +546,21 @@ class CafeWalletService
         }
     }
 
-    private function newWalletNumber(): string
+    /**
+     * Wallet number format: RCW YYUT XXXX
+     *   RCW  - fixed prefix
+     *   YY   - last two digits of the current year
+     *   UT   - 2-digit member user type (research_cafes.current_level)
+     *   XXXX - 4 random digits, unique across wallets
+     * Example: RCW 2602 4827
+     */
+    private function newWalletNumber(ResearchCafe $member): string
     {
+        $year = now()->format('y');
+        $userType = str_pad((string) (int) ($member->current_level ?? 0), 2, '0', STR_PAD_LEFT);
+
         do {
-            $number = 'RCW-' . strtoupper(Str::random(12));
+            $number = 'RCW ' . $year . $userType . ' ' . random_int(1000, 9999);
         } while (CafeWallet::where('wallet_number', $number)->exists());
 
         return $number;

@@ -305,13 +305,15 @@
                                     </a>
                                 </li>
                             @endif
-                            <li class="list-inline-item mb-0">
-                                <a href="{{ url('/wallet') }}"
-                                class="{{ Request::is('wallet') ? 'current' : '' }}">
-                                    <i class="fi fi-rr-wallet"></i>
-                                    My Wallet
-                                </a>
-                            </li>
+                            @if((int) optional(Auth::guard('researchcafe')->user())->has_cafe_wallet_access === 1)
+                                <li class="list-inline-item mb-0">
+                                    <a href="{{ route('cafe.wallet') }}"
+                                    class="{{ Request::is('my-wallet') ? 'current' : '' }}">
+                                        <i class="fi fi-rr-wallet"></i>
+                                        My Wallet
+                                    </a>
+                                </li>
+                            @endif
                             <li class="list-inline-item mb-0">
                                 <a href="javascript:void()" class="my_profile_toggle">
                                     <i class="fi fi-rr-user"></i>
@@ -1195,11 +1197,6 @@
                                     <li><a href="javascript:void(0)" class="sub-menu-item">Become a Consultant</a></li>
                                 @endif
                             @endif --}}
-                        @endif
-                        @if((int) optional($authCafeUser)->has_cafe_wallet_access === 1)
-                            <li class="{{ request()->is('wallet') ? 'active' : '' }}">
-                                <a href="{{ route('cafe.wallet') }}" class="sub-menu-item">Café Wallet</a>
-                            </li>
                         @endif
                 </ul><!--end navigation menu-->
             </div><!--end navigation-->
