@@ -201,6 +201,17 @@ Route::middleware(['cafe.auth'])->group(function () {
                 [App\Http\Controllers\ResearchCafeController::class,'researchMyBooking'])
                 ->name('cafe-my-booking');
 
+        // Booking list — "Contact your Consultant" conversation (member side)
+        Route::get('consultant-conversation/{eventId}',
+                [App\Http\Controllers\ConsultantConversationController::class,'show'])
+                ->whereNumber('eventId')
+                ->name('cafe.consultant-conversation.show');
+
+        Route::post('consultant-conversation/{eventId}',
+                [App\Http\Controllers\ConsultantConversationController::class,'send'])
+                ->whereNumber('eventId')
+                ->name('cafe.consultant-conversation.send');
+
         Route::get('header-resource-modal',
                         [App\Http\Controllers\ResearchCafeController::class,'header_resource_modal'])
                         ->name('header-resource-modal');

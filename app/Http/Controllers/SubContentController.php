@@ -143,7 +143,9 @@ class SubContentController extends Controller
                         'm.last_name as member_last_name',
                         'm.designation as member_designation',
                         'm.university as member_university',
-                        'c.name as company_name'
+                        'm.profile_photo as member_profile_photo',
+                        'c.name as company_name',
+                        'c.logo as company_logo'
                     )->get();
 
             $data['allBookingList'] = $allBookingList; 

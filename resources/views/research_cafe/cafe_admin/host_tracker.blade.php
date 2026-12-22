@@ -480,7 +480,7 @@
                                     Hello,
                                     <br>
                                     @php
-                                       $hostUserDetails = $hostUser->user; 
+                                       $hostUserDetails = $hostUser->user;
                                     @endphp
                                     <span>{{ $hostUserDetails->first_name }} {{ $hostUserDetails->last_name }}</span>
                                 </h1>
@@ -552,7 +552,7 @@
                         @if($workshopCount > 0)
                             <button class="tab-btn tab_section_filter" data-status="workshop" id="tab-workshop">Workshops <span class="tab-count" id="cnt-workshop">{{ $workshopCount }}</span></button>
                         @endif
-                        @if($archiveCount > 0)  
+                        @if($archiveCount > 0)
                             <button class="tab-btn tab_section_filter" data-status="archive" id="tab-archive">Archive <span class="tab-count" id="cnt-archive">{{ $archiveCount }}</span></button>
                         @endif
                         @if($draftCount > 0)
@@ -560,7 +560,7 @@
                         @endif
                         @if($approvalAwaitingCount > 0)
                             <button class="tab-btn tab_section_filter" data-status="approval_awaiting" id="tab-approval"><i class="fi fi-rr-triangle-warning"></i>Approval Awaiting <span class="tab-count" id="cnt-approval">{{ $approvalAwaitingCount }}</span></button>
-                        @endif 
+                        @endif
                     </div>
                     <div class="section-filter-group">
                         <div class="bc-search">
@@ -585,7 +585,7 @@
                 </div>
                 <!-- Cards Grid -->
                 <div class="list-view" id="cardsGrid">
-                    <div id="manage_host_tab_list"></div>  
+                    <div id="manage_host_tab_list"></div>
                 </div>
                 <!-- /cardsGrid -->
                 <!-- No Results -->
@@ -681,7 +681,7 @@
             typingTimer = setTimeout(() => {
                 loadData();
             }, 300);
-        }); 
+        });
 
     });
 
@@ -720,7 +720,7 @@ function showToast(msg, type) {
         t.style.transition = 'opacity .3s';
         setTimeout(() => t.remove(), 320);
     }, 3000);
-} 
+}
 
 
 </script>

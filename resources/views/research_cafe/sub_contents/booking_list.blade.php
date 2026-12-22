@@ -13,14 +13,14 @@
     .link-reveal.address .fi{
         color: inherit;
         font-size: .825rem;
-        margin-top: 2px;        
+        margin-top: 2px;
     }
     .link-reveal.address .lr-label{
         color: inherit;
         font-size: .825rem;
         font-weight: 400;
         text-transform: none;
-        letter-spacing: normal;      
+        letter-spacing: normal;
     }
     .btns{
         /* min-height: 3.75rem; */
@@ -382,7 +382,7 @@
 
                 $showMeetingLink = $startUtc && $endUtc
                     ? $nowUtc->between($startUtc->copy()->subHours(2), $endUtc)
-                    : false; 
+                    : false;
 
                 $hostName = null;
                 $hostMeta = null;
@@ -412,14 +412,14 @@
 
                 $isFree = $booking->admission_type === 'free';
                 $amount = $booking->paid_amount ?? 0;
-                $formattedAmount = fmod($amount, 1) == 0 
-                    ? number_format($amount, 0) 
-                    : number_format($amount, 2); 
-                
+                $formattedAmount = fmod($amount, 1) == 0
+                    ? number_format($amount, 0)
+                    : number_format($amount, 2);
+
                 $dateClassLevel = [
                     'event'=>'date-box-event',
                     'workshop'=>'date-box-workshop',
-                    'course'=>'date-box-course', 
+                    'course'=>'date-box-course',
                 ];
 
                 $dateClass = $dateClassLevel[$booking->create_type] ?? '';
@@ -443,6 +443,10 @@
                     'workshop'=>'workshop',
                     'course'=>'course',
                 ];
+
+                // "Contact your Consultant" conversation lock (10 days after session end)
+                $conversationLockAt = $endUtc ? $endUtc->copy()->addDays(10) : null;
+                $conversationLocked = $conversationLockAt ? $nowUtc->greaterThanOrEqualTo($conversationLockAt) : false;
             @endphp
         <div class="rc-card">
             <div class="row g-3 align-items-start">
@@ -453,10 +457,10 @@
                         <div class="year">{{ $startMemberLocal ? $startMemberLocal->format('Y') : '' }}</div>
                     </div>
                     {{-- <div class="time"><i class="fi fi-rr-clock"></i>{{ $startDateTime->format('g:i') }} – {{ $endDateTime->format('g:i') }}</div> --}}
-                </div> 
+                </div>
                 <div class="col card-info">
                     <div class="bk-top-row">
-                        
+
                         @if($booking->create_type === 'workshop')
                             @if($booking->session_type === 'espresso')
                                 <span class="gen-badge espresso">Espresso Session</span>
@@ -476,16 +480,16 @@
                     <a href="{{ url('/event/details/'.$booking->id) }}">
                         <div class="bold-line-sm hov_clr">{{ $booking->title }} </div>
                     </a>
-                    
+
                     {{-- @if($hostName && ($booking->create_type === 'course' || $booking->create_type === 'workshop'))
                         <div class="icon-text mb-2">
-                            <div class="item"><i class="fi fi-rr-user"></i>Hosted by: 
+                            <div class="item"><i class="fi fi-rr-user"></i>Hosted by:
                                 <strong>
                                     {{ $hostName }}
-                                    @if($hostUni) &nbsp;·&nbsp; {{ $hostUni}} @endif 
+                                    @if($hostUni) &nbsp;·&nbsp; {{ $hostUni}} @endif
                                     @if($presentLocation) &nbsp;·&nbsp; {{ $presentLocation}} @endif
-                                </strong> 
-                                
+                                </strong>
+
                             </div>
                         </div>
                     @endif --}}
@@ -495,18 +499,18 @@
                             {{ $startMemberLocal ? $startMemberLocal->format('h:i A') : '' }} – {{ $endMemberLocal ? $endMemberLocal->format('h:i A') : '' }}
                             <span class="mx-1">&bull;</span>
                             @if($hours > 0)
-                                {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
-                            @endif 
-                            @if($minutes > 0)  
-                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                            @endif
+                            @if($minutes > 0)
+                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                             @endif
                         </div>
                         {{-- <div class="item"><i class="fi fi-rr-clock"></i>
                             @if($hours > 0)
-                                {{ $hours }} {{ \Str::plural('Hour', $hours) }} 
-                            @endif 
-                            @if($minutes > 0)  
-                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}  
+                                {{ $hours }} {{ \Str::plural('Hour', $hours) }}
+                            @endif
+                            @if($minutes > 0)
+                                {{ $minutes }} {{ \Str::plural('min', $minutes) }}
                             @endif
                         </div> --}}
                         <div class="item">
@@ -514,7 +518,7 @@
                                 <i class="fi fi-rr-computer"></i>
                             @elseif($isInPerson)
                                 <i class="fi fi-rr-marker"></i>
-                            @endif 
+                            @endif
                             {{ $isOnline ? 'Online' : 'In Person' }}
                         </div>
                         {{-- @if($booking->level)
@@ -538,14 +542,14 @@
                     <div class="text-end mb-2">
                         @if(!$isFree)
                             <div class="amount-green-bold">
-                                <i class="fi fi-rr-check me-1"></i> 
+                                <i class="fi fi-rr-check me-1"></i>
                                 {{ getCurrencySymbol($booking->currency) }} {{$formattedAmount}}
                             </div>
                         @else
                             <div class="amount-gold-bold">
-                                <i class="fi fi-rr-check me-1"></i> 
+                                <i class="fi fi-rr-check me-1"></i>
                                 Free
-                            </div> 
+                            </div>
                         @endif
                         <div class="light-text mt-0">Admission fee</div>
                     </div>
@@ -564,7 +568,7 @@
             <div class="row g-3 align-items-start link-row">
                 <div class="col-auto big-date mt-0">
                     <div class="date-box date-box-event"></div>
-                </div> 
+                </div>
                 <div class="col card-info mt-0">
                     @if($isOnline)
                         @if($eventEnded)
@@ -574,7 +578,7 @@
                                     {{-- {{ $create_type[$booking->create_type] ?? '' }} Ended --}}
                                     Session ended, link expired.
                                 </div>
-                            </div> 
+                            </div>
                         @elseif($showMeetingLink && $booking->venue_session_link)
                             <div class="link-reveal">
                                 <i class="fi fi-rr-video-camera"></i>
@@ -585,13 +589,13 @@
                                 <button type="button" class="btn-rc-light-sm" onclick="copyMeetingLink(this)" data-link="{{ $booking->venue_session_link }}">Copy Link</button>
                             </div>
                         @else
-                            <div class="link-reveal locked"> 
+                            <div class="link-reveal locked">
                                 <div class="label"><i class="fi fi-rr-link-alt"></i> Meeting link will appear here 2 hours before the event</div>
                             </div>
                         @endif
                     @elseif($isInPerson)
                         <div class="link-reveal address">
-                            <i class="fi fi-rr-marker"></i> 
+                            <i class="fi fi-rr-marker"></i>
                             <div class="lr-label">
                                 @php
                                     $venueParts = array_values(array_filter([
@@ -603,20 +607,24 @@
                                     ]));
                                 @endphp
                                 {{ !empty($venueParts) ? implode(', ', $venueParts) : '-' }}
-                            </div> 
+                            </div>
                         </div>
-                    @endif 
+                    @endif
                 </div>
                 <div class="col-auto text-end mt-0">
-                    {{-- @if($eventEnded)
-                        <div class="toggle-msg btn-rc-light-sm">
+                    {{-- @if($eventEnded) --}}
+                        <div class="toggle-msg btn-rc-light-sm" data-event-id="{{ $booking->id }}" role="button" tabindex="0">
                             <i class="fi fi-rr-messages-question"></i>
                             Contact your Consultant
                         </div>
-                    @endif --}}
+                    {{-- @endif --}}
                 </div>
             </div>
-            <div class="msg-card">
+            <div class="msg-card"
+                data-event-id="{{ $booking->id }}"
+                data-locked="{{ $conversationLocked ? '1' : '0' }}"
+                data-thread-url="{{ route('cafe.consultant-conversation.show', $booking->id) }}"
+                data-send-url="{{ route('cafe.consultant-conversation.send', $booking->id) }}">
                 <div class="header">
                     <div class="d-flex gap-3 icon-with-text">
                         <div class="d-flex align-items-center justify-content-center icon">
@@ -627,30 +635,9 @@
                             <span class="light-text d-block">Ask anything about this session. Your consultant will reply here, and you can keep the conversation going for 10 days after the session ends.</span>
                         </div>
                     </div>
-                    <span class="gen-badge green">Open</span>
+                    <span class="gen-badge {{ $conversationLocked ? 'red' : 'green' }}">{{ $conversationLocked ? 'Closed' : 'Open' }}</span>
                 </div>
-                <div class="messages scroll_bar">
-                    <div class="msg left">
-                        <div class="avatar">DS</div>
-                        <div class="body">
-                            <div class="meta"><strong>Demo Student Account <span class="gen-badge ms-1">You</span></strong> 30 Sept 2026, 11:00 AM</div>
-                            <div class="bubble">Thanks for the session! Could you point me to a couple of readings on structuring a literature review?</div>
-                        </div>
-                    </div>
-                    <div class="msg right">
-                        <div class="avatar">
-                            {{-- DA --}}
-                            <img src="{{ asset('web/images/01.jpg') }}" alt="User">
-                        </div>
-                        <div class="body">
-                            <div class="meta">
-                                <strong>Dr. A. Rahman</strong> 1 Oct 2026, 06:00 PM
-                                <span class="d-block">Consultant, Aston University, United Kingdom</span>
-                            </div>
-                            <div class="bubble">Happy to — start with Ridley's "The Literature Review" for structure.</div>
-                        </div>
-                    </div>
-                </div>
+                <div class="messages scroll_bar"></div>
                 <div class="composer">
                     <textarea
                         class="form-control description"
@@ -665,7 +652,7 @@
                         <div class="col-md-6">
                             <div class="btn-box">
                                 <button type="button" class="btn gen_btn_cl">Clear</button>
-                                <button type="button" class="btn gen_btn">Send Response</button>
+                                <button type="button" class="btn gen_btn send-msg">Send Response</button>
                             </div>
                         </div>
                     </div>
@@ -737,14 +724,188 @@
 
     initQuillEditors();
 
-    $('.toggle-msg').on('click', function () {
-        $('.msg-card').slideToggle(300);
+    // ── "Contact your Consultant" conversation ──────────────────────────
+    var CONSULTANT_CSRF = @json(csrf_token());
 
-        $(this).find('i').toggleClass('fi-rr-angle-down fi-rr-angle-up');
+    function consultantEsc(value) {
+        return $('<div>').text(value == null ? '' : String(value)).html();
+    }
+
+    function consultantInitials(name) {
+        var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return 'C';
+        var first = parts[0].charAt(0);
+        var last = parts.length > 1 ? parts[parts.length - 1].charAt(0) : '';
+        return (first + last).toUpperCase();
+    }
+
+    function buildConsultantMessageHtml(m) {
+        var isAdmin = m.sender === 'admin';
+        var cls = isAdmin ? 'msg right' : 'msg left';
+        var initials = m.initials || consultantInitials(m.name);
+        var avatarHtml;
+
+        if (isAdmin && m.avatar_url) {
+            avatarHtml = '<div class="avatar"><img src="' + consultantEsc(m.avatar_url) + '" alt="Consultant"></div>';
+        } else {
+            avatarHtml = '<div class="avatar">' + consultantEsc(initials) + '</div>';
+        }
+
+        var metaHtml = isAdmin
+            ? '<strong>' + consultantEsc(m.name || 'Consultant') + '</strong> ' + consultantEsc(m.time || '') +
+              (m.meta ? '<span class="d-block">' + consultantEsc(m.meta) + '</span>' : '')
+            : '<strong>' + consultantEsc(m.name || 'Member') + ' <span class="gen-badge ms-1">You</span></strong> ' + consultantEsc(m.time || '');
+
+        return '<div class="' + cls + '">' +
+            avatarHtml +
+            '<div class="body">' +
+                '<div class="meta">' + metaHtml + '</div>' +
+                '<div class="bubble">' + (m.body || '') + '</div>' +
+            '</div>' +
+        '</div>';
+    }
+
+    function renderConsultantMessages(card, data) {
+        var $messages = card.find('.messages');
+        $messages.empty();
+
+        var list = (data && data.messages) || [];
+
+        if (!list.length) {
+            $messages.append('<div class="light-text text-center consultant-empty">No messages yet. Ask your consultant anything about this session.</div>');
+        } else {
+            list.forEach(function (m) {
+                $messages.append(buildConsultantMessageHtml(m));
+            });
+        }
+
+        if ($messages.length) {
+            $messages.scrollTop($messages[0].scrollHeight);
+        }
+    }
+
+    function applyConsultantLock(card, locked) {
+        card.data('locked', locked ? 1 : 0);
+
+        card.find('.header .gen-badge').first()
+            .toggleClass('green', !locked)
+            .toggleClass('red', locked)
+            .text(locked ? 'Closed' : 'Open');
+
+        var quill = card.find('.editor').data('quill');
+        if (quill) {
+            if (locked) { quill.disable(); } else { quill.enable(); }
+        }
+
+        card.find('.send-msg, .gen_btn_cl').prop('disabled', !!locked);
+    }
+
+    function loadConsultantThread(card) {
+        var url = card.data('thread-url');
+        if (!url) return;
+
+        card.find('.messages').html('<div class="light-text text-center consultant-empty">Loading conversation…</div>');
+
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        }).done(function (res) {
+            card.data('loaded', 1);
+            renderConsultantMessages(card, res);
+            applyConsultantLock(card, !!(res && res.locked));
+        }).fail(function () {
+            card.data('loaded', 0);
+            card.find('.messages').html('<div class="text-danger light-text text-center">Failed to load conversation. Please try again.</div>');
+        });
+    }
+
+    // Open / close only the clicked booking's card
+    $(document).off('click.consultantMsg', '.toggle-msg').on('click.consultantMsg', '.toggle-msg', function () {
+        var $toggle = $(this);
+        var $card = $toggle.closest('.rc-card').children('.msg-card').first();
+        if (!$card.length) return;
+
+        if ($card.is(':visible')) {
+            $card.slideUp(300);
+            $toggle.find('i').removeClass('fi-rr-angle-up').addClass('fi-rr-angle-down');
+            return;
+        }
+
+        $toggle.find('i').removeClass('fi-rr-angle-down').addClass('fi-rr-angle-up');
+        $card.slideDown(300);
+        loadConsultantThread($card);
     });
 
-    $('.close-msg').on('click', function () {
-        $('.msg-card').slideUp(300);
+    $(document).off('click.consultantMsg', '.msg-card .close-msg').on('click.consultantMsg', '.msg-card .close-msg', function () {
+        var $card = $(this).closest('.msg-card');
+        $card.slideUp(300);
+        $card.closest('.rc-card').find('.toggle-msg i').removeClass('fi-rr-angle-up').addClass('fi-rr-angle-down');
+    });
+
+    $(document).off('click.consultantMsg', '.msg-card .gen_btn_cl').on('click.consultantMsg', '.msg-card .gen_btn_cl', function () {
+        var $card = $(this).closest('.msg-card');
+        if ($card.data('locked')) return;
+
+        var quill = $card.find('.editor').data('quill');
+        if (quill) quill.setContents([]);
+        $card.find('.description').val('');
+    });
+
+    $(document).off('click.consultantMsg', '.msg-card .send-msg').on('click.consultantMsg', '.msg-card .send-msg', function () {
+        var $btn = $(this);
+        var $card = $btn.closest('.msg-card');
+
+        if ($card.data('locked') || $btn.data('sending')) return;
+
+        var quill = $card.find('.editor').data('quill');
+        if (!quill) return;
+
+        var body = quill.root.innerHTML;
+        var text = quill.getText().trim();
+
+        if (!text) {
+            pop_up_msg('Please type your message first.', 'error');
+            return;
+        }
+
+        $btn.data('sending', 1).prop('disabled', true);
+
+        $.ajax({
+            url: $card.data('send-url'),
+            type: 'POST',
+            dataType: 'json',
+            headers: {
+                'X-CSRF-TOKEN': CONSULTANT_CSRF,
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            data: { body: body }
+        }).done(function (res) {
+            quill.setContents([]);
+            $card.find('.description').val('');
+
+            var $messages = $card.find('.messages');
+            $messages.find('.consultant-empty').remove();
+            $messages.append(buildConsultantMessageHtml(res.message || {}));
+            if ($messages.length) {
+                $messages.scrollTop($messages[0].scrollHeight);
+            }
+
+            pop_up_msg(res.msg || 'Message sent.');
+        }).fail(function (err) {
+            pop_up_msg(typeof err_msg === 'function' ? err_msg(err) : 'Failed to send your message. Please try again.', 'error');
+        }).always(function () {
+            $btn.data('sending', 0).prop('disabled', !!$card.data('locked'));
+        });
+    });
+
+    // Locked conversations start read-only
+    $('.msg-card').each(function () {
+        var $card = $(this);
+        if ($card.data('locked')) {
+            applyConsultantLock($card, true);
+        }
     });
 
     //Copy Link
@@ -775,5 +936,5 @@
         setTimeout(() => {
             button.innerText = oldText;
         }, 2000);
-    } 
+    }
 </script>
