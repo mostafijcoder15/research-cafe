@@ -1820,6 +1820,10 @@ class ResearchCafeController extends Controller
         return view('research_cafe.host_earnings');
     }
 
+    public function researchHostInvoiceDetails(){
+        return view('research_cafe.host_invoice_details');
+    }
+
     public function researchConsultantAgreement(){
         $user = Auth::guard('researchcafe')->user();
 
@@ -2054,6 +2058,10 @@ class ResearchCafeController extends Controller
 
     public function consult_peer_modal(){
         return view('research_cafe.consult_peer_modal');
+    }
+
+    public function become_a_peer(){
+        return view('research_cafe.become_a_peer');
     }
 
     public function cafeHome()

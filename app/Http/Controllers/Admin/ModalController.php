@@ -137,6 +137,8 @@ class ModalController extends Controller{
                 ->orderByDesc('seat_reservation_memberships.id')
                 ->get();
 
+        }elseif($name=="admin_session_member_messages"){
+
         }else $name='default';
 
 
