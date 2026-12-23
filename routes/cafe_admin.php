@@ -239,6 +239,16 @@ Route::middleware(['admin.auth'])->group(function () {
                 App\Http\Controllers\Admin\SubContentController::class, 'get'
         ])->name('admin.sub-content');
 
+        // Admin session member conversation (reply always allowed for admin)
+        Route::get('consultant-conversation/{eventId}/{memberId}', [
+                App\Http\Controllers\ConsultantConversationController::class, 'adminShow'
+        ])->whereNumber('eventId')->whereNumber('memberId')
+        ->name('admin.consultant-conversation.show');
+        Route::post('consultant-conversation/{eventId}/{memberId}', [
+                App\Http\Controllers\ConsultantConversationController::class, 'adminSend'
+        ])->whereNumber('eventId')->whereNumber('memberId')
+        ->name('admin.consultant-conversation.send');
+
 
         Route::get('modal/{name}',[
                 App\Http\Controllers\Admin\ModalController::class,'get'

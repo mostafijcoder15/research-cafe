@@ -179,6 +179,14 @@
     .msg-card .composer .notice svg {
         flex: none;
     }
+    .msg-card .composer .editor.is-locked {
+        pointer-events: none;
+        opacity: .65;
+    }
+    .msg-card .composer .btn:disabled {
+        opacity: .55;
+        cursor: not-allowed;
+    }
     .toggle-msg {
         cursor: pointer;
         border: none;
@@ -447,6 +455,14 @@
                 // "Contact your Consultant" conversation lock (10 days after session end)
                 $conversationLockAt = $endUtc ? $endUtc->copy()->addDays(10) : null;
                 $conversationLocked = $conversationLockAt ? $nowUtc->greaterThanOrEqualTo($conversationLockAt) : false;
+
+                // "Contact your Consultant" visibility:
+                // 1) paid session only, 2) session has ended (end date + time),
+                // 3) if the host is a member, participant attendance must be "attended".
+                $canContactConsultant = !$isFree
+                    && $booking->payment_status === 'paid'
+                    && $eventEnded
+                    && ($booking->host_type !== 'member' || $booking->attendance_status === 'attended');
             @endphp
         <div class="rc-card">
             <div class="row g-3 align-items-start">
@@ -611,15 +627,16 @@
                         </div>
                     @endif
                 </div>
+                @if($canContactConsultant)
                 <div class="col-auto text-end mt-0">
-                    {{-- @if($eventEnded) --}}
-                        <div class="toggle-msg btn-rc-light-sm" data-event-id="{{ $booking->id }}" role="button" tabindex="0">
-                            <i class="fi fi-rr-messages-question"></i>
-                            Contact your Consultant
-                        </div>
-                    {{-- @endif --}}
+                    <div class="toggle-msg btn-rc-light-sm" data-event-id="{{ $booking->id }}" role="button" tabindex="0">
+                        <i class="fi fi-rr-messages-question"></i>
+                        Contact your Consultant
+                    </div>
                 </div>
+                @endif
             </div>
+            @if($canContactConsultant)
             <div class="msg-card"
                 data-event-id="{{ $booking->id }}"
                 data-locked="{{ $conversationLocked ? '1' : '0' }}"
@@ -643,16 +660,17 @@
                         class="form-control description"
                         name="description"
                         hidden
+                        @if($conversationLocked) disabled @endif
                     ></textarea>
-                    <div class="editor" style="height:100px;"></div>
+                    <div class="editor {{ $conversationLocked ? 'is-locked' : '' }}" style="height:100px;"></div>
                     <div class="row">
                         <div class="col-md-6">
                             <button type="button" class="btn btn-rc-light close-msg">Close</button>
                         </div>
                         <div class="col-md-6">
                             <div class="btn-box">
-                                <button type="button" class="btn gen_btn_cl">Clear</button>
-                                <button type="button" class="btn gen_btn send-msg">Send Response</button>
+                                <button type="button" class="btn gen_btn_cl"{{ $conversationLocked ? ' disabled' : '' }}>Clear</button>
+                                <button type="button" class="btn gen_btn send-msg"{{ $conversationLocked ? ' disabled' : '' }}>Send Response</button>
                             </div>
                         </div>
                     </div>
@@ -661,10 +679,11 @@
                             <rect x="4" y="11" width="16" height="10" rx="2"/>
                             <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
                         </svg>
-                        This conversation locked 10 days after the session and can no longer receive new messages.
+                        <span class="notice-text">{{ $conversationLocked ? 'This conversation can no longer receive new messages.' : 'This conversation locked 10 days after the session and can no longer receive new messages.' }}</span>
                     </div>
                 </div>
             </div>
+            @endif
         </div>
     @endforeach
 @else
@@ -745,8 +764,8 @@
         var initials = m.initials || consultantInitials(m.name);
         var avatarHtml;
 
-        if (isAdmin && m.avatar_url) {
-            avatarHtml = '<div class="avatar"><img src="' + consultantEsc(m.avatar_url) + '" alt="Consultant"></div>';
+        if (m.avatar_url) {
+            avatarHtml = '<div class="avatar"><img src="' + consultantEsc(m.avatar_url) + '" alt="' + consultantEsc(m.name || 'Member') + '"></div>';
         } else {
             avatarHtml = '<div class="avatar">' + consultantEsc(initials) + '</div>';
         }
@@ -796,8 +815,13 @@
         if (quill) {
             if (locked) { quill.disable(); } else { quill.enable(); }
         }
+        card.find('.editor').toggleClass('is-locked', !!locked);
+        card.find('.composer textarea.description').prop('disabled', !!locked);
 
         card.find('.send-msg, .gen_btn_cl').prop('disabled', !!locked);
+        card.find('.notice-text').text(locked
+            ? 'This conversation can no longer receive new messages.'
+            : 'This conversation locked 10 days after the session and can no longer receive new messages.');
     }
 
     function loadConsultantThread(card) {
@@ -894,6 +918,9 @@
 
             pop_up_msg(res.msg || 'Message sent.');
         }).fail(function (err) {
+            if (err.responseJSON && err.responseJSON.locked) {
+                applyConsultantLock($card, true);
+            }
             pop_up_msg(typeof err_msg === 'function' ? err_msg(err) : 'Failed to send your message. Please try again.', 'error');
         }).always(function () {
             $btn.data('sending', 0).prop('disabled', !!$card.data('locked'));

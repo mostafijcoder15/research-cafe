@@ -10,6 +10,7 @@ use App\Models\Event;
 use App\Models\SeatReservationMembership;
 use App\Models\Community;
 use App\Models\CommunityPost;
+use App\Models\ConsultantConversation;
 use App\Models\HostManagement;
 use App\Models\CampusSuggestion;
 use App\Models\PayoutInvoice;
@@ -1078,12 +1079,28 @@ class SubContentController extends Controller
 
             $hostFeeTotal = (float) SeatReservationMembership::where('event_id', $event->id)->sum('host_fee');
 
+            $conversationStats = [];
+            $pageMemberIds = $sessionMembers->pluck('member_id')->filter()->all();
+            if (!empty($pageMemberIds)) {
+                $conversations = ConsultantConversation::withCount('messages')
+                    ->where('event_id', $event->id)
+                    ->whereIn('member_id', $pageMemberIds)
+                    ->get();
+                foreach ($conversations as $conv) {
+                    $conversationStats[$conv->member_id] = [
+                        'count' => (int) $conv->messages_count,
+                        'unread' => $conv->unreadForAdmin(),
+                    ];
+                }
+            }
+
             $data = [
                 'sessionMembers' => $sessionMembers,
                 'event' => $event,
                 'paidCount' => $paidCount,
                 'waivedCount' => $waivedCount,
                 'hostFeeTotal' => $hostFeeTotal,
+                'conversationStats' => $conversationStats,
             ];
         }elseif($name=="payouts_approval_table"){
 

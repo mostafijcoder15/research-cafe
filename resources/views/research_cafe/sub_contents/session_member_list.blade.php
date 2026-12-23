@@ -138,6 +138,9 @@
         border-radius: 50%;
         margin-top: 2.5px;
     }
+    .msg-box .msg-btn.msg-btn-unread {
+        border-color: #1e7a6a;
+    }
     .msg-box .msg-text {
         font-weight: 300;
         font-size: .75rem;
@@ -230,6 +233,15 @@
                             $refundReason = $attStatus === 'refund' ? trim((string) ($reservation->refund_reason ?? '')) : '';
                             $isWithdrawn = ($reservation->attendance_status ?? '') === 'withdrawn'
                                 || ($reservation->status ?? '') === 'cancelled';
+
+                            // Same visibility rules as the member booking-list "Contact your Consultant" button:
+                            // paid session, session ended (end date + time), and attended when host is a member.
+                            $canMessageParticipant = ($event->admission_type ?? '') !== 'free'
+                                && $reservation->payment_status === 'paid'
+                                && event_session_has_ended($event)
+                                && (($event->host_type ?? '') !== 'member' || $reservation->attendance_status === 'attended');
+
+                            $convStat = $conversationStats[$member->id] ?? ['count' => 0, 'unread' => 0];
                             $withdrawnAtLabel = '';
                             if ($isWithdrawn) {
                                 $withdrawnAt = $reservation->cancelled_at ?: $reservation->updated_at;
@@ -333,17 +345,18 @@
                                 @endif
                             </td>
                             <td class="text-center">
-                                <div class="msg-box replied">
-                                    <div class="msg-btn open_modal_page" data-url="{{ route('modal-get',['name'=>'session_member_messages'])}}" data-eye_brow="" data-title="Any sum is appreciated">
-                                        <i class="fi fi-rr-comment-dots"></i>
-                                        <span>&bull;</span>
-                                        2
-                                        {{-- <span class="dot">&nbsp;</span> --}}
+                                @if($canMessageParticipant)
+                                    <div class="msg-box {{ $convStat['unread'] > 0 ? 'awaiting' : ($convStat['count'] > 0 ? 'replied' : '') }}">
+                                        <div class="msg-btn open_modal_page{{ $convStat['unread'] > 0 ? ' msg-btn-unread' : '' }}"
+                                            data-url="{{ route('modal-get', ['name' => 'session_member_messages', 'event_id' => $reservation->event_id, 'member_id' => $reservation->member_id]) }}"
+                                            data-eye_brow=""
+                                            data-title="{{ $event->title }}">
+                                            <i class="fi fi-rr-comment-dots"></i>
+                                            <span>&bull;</span>
+                                            {{ $convStat['count'] }}
+                                        </div>
                                     </div>
-                                    <span class="msg-text">Replied</span>
-                                    {{-- <span class="msg-text">Awaiting reply</span>
-                                    <span class="msg-text">No messages</span> --}}
-                                </div>
+                                @endif
                             </td>
                             <td class="text-center">
                                 @unless($isWithdrawn || $attStatus === 'refund')

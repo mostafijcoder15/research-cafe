@@ -11,6 +11,7 @@ use App\Models\HostManagement;
 use App\Models\SeatReservationMembership;
 use App\Models\Community;
 use App\Models\CommunityPost;
+use App\Models\ConsultantConversation;
 use App\Country;
 use Carbon\Carbon;
 use Auth;
@@ -130,6 +131,7 @@ class SubContentController extends Controller
                     ->orderBy('e.start_date', 'desc')
                     ->select(
                         'sr.event_id', 'sr.paid_amount', 'sr.currency', 'sr.ref_no',
+                        'sr.payment_status', 'sr.attendance_status',
                         'e.id', 'e.start_date', 'e.end_date', 'e.time_zone', 'e.title', 'e.create_type', 'e.session_type',
                         'e.session_format', 'e.host_type', 'e.host_member_id', 'e.host_company_id','e.admission_type',
                         'e.level','e.venue_session_link',
@@ -429,11 +431,27 @@ class SubContentController extends Controller
                 ->where('payment_status', 'waived')
                 ->count();
 
+            $conversationStats = [];
+            $pageMemberIds = $sessionMembers->pluck('member_id')->filter()->all();
+            if (!empty($pageMemberIds)) {
+                $conversations = ConsultantConversation::withCount('messages')
+                    ->where('event_id', $event->id)
+                    ->whereIn('member_id', $pageMemberIds)
+                    ->get();
+                foreach ($conversations as $conv) {
+                    $conversationStats[$conv->member_id] = [
+                        'count' => (int) $conv->messages_count,
+                        'unread' => $conv->unreadForAdmin(),
+                    ];
+                }
+            }
+
             $data = [
                 'sessionMembers' => $sessionMembers,
                 'event' => $event,
                 'paidCount' => $paidCount,
                 'waivedCount' => $waivedCount,
+                'conversationStats' => $conversationStats,
             ];
         } elseif ($name === 'manage_community_event_list') {
 

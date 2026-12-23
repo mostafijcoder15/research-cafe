@@ -2072,8 +2072,8 @@
                                                         ></label
                                                     >
                                                     <label class="rcw-checkline"
-                                                        ><input type="checkbox" data-input="topups" checked /><span
-                                                            >Allow member card top-ups</span
+                                                        ><input type="checkbox" data-input="topups" /><span
+                                                            >Allow member to top-up</span
                                                         ></label
                                                     >
                                                 </div>
@@ -2105,6 +2105,11 @@
                                 <span class="card-title-rc">Research Café Wallet</span>
                                 <span class="gen-bdg-bold">Wallet ID {{ $cafeWallet->wallet_number ?? '' }}</span>
                                 <span class="gen-badge green js-badge-active" style="{{ $cafeWallet && $cafeWallet->status === 'active' ? '' : 'display:none;' }}">Active</span>
+                                <label class="rcw-checkline"
+                                    ><input type="checkbox" class="js-topup-toggle" {{ $cafeWallet && $cafeWallet->allow_card_topups ? 'checked' : '' }} /><span
+                                        >Allow member to top-up</span
+                                    ></label
+                                >
                                 <span class="gen-badge red js-badge-frozen" style="{{ $cafeWallet && $cafeWallet->status !== 'active' ? '' : 'display:none;' }}">{{ $cafeWallet ? ucfirst(str_replace('_', ' ', $cafeWallet->status)) : 'Frozen' }}</span>
                                 <div class="card-header-right">
                                     <span class="light-text">{{ $cafeWallet ? 'Activated ' . ($cafeWallet->activated_at ? utc_to_ltz($cafeWallet->activated_at, 'd M Y, h:i A', local_tz($adminUser)) : '') . ' by ' . ($cafeWallet->activated_by_admin_id ? 'Admin' : 'System') : '' }}</span>
@@ -2661,6 +2666,28 @@
                     if (typeof pop_up_msg === 'function') pop_up_msg((res && res.msg) ? res.msg : 'Wallet status updated.');
                     setTimeout(function () { window.location.reload(); }, 1600);
                 }).fail(walletError);
+            });
+        });
+
+        $('.js-topup-toggle').on('change', function () {
+            const $toggle = $(this);
+            const enabled = $toggle.is(':checked');
+            $toggle.prop('disabled', true);
+            $.ajax({
+                url: walletUrl() + '/settings',
+                method: 'PATCH',
+                data: { allow_card_topups: enabled ? 1 : 0 },
+            }).done(function () {
+                if (typeof pop_up_msg === 'function') {
+                    pop_up_msg(enabled
+                        ? 'Top-up enabled for this member'
+                        : 'Top-up disabled for this member');
+                }
+            }).fail(function (xhr) {
+                $toggle.prop('checked', !enabled);
+                walletError(xhr);
+            }).always(function () {
+                $toggle.prop('disabled', false);
             });
         });
 

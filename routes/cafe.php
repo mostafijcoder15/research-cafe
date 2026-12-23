@@ -216,6 +216,19 @@ Route::middleware(['cafe.auth'])->group(function () {
                 ->whereNumber('eventId')
                 ->name('cafe.consultant-conversation.send');
 
+        // Host/consultant side — session member list "Messages" modal
+        Route::get('consultant-conversation/{eventId}/{memberId}',
+                [App\Http\Controllers\ConsultantConversationController::class,'hostShow'])
+                ->whereNumber('eventId')
+                ->whereNumber('memberId')
+                ->name('cafe.consultant-conversation.host-show');
+
+        Route::post('consultant-conversation/{eventId}/{memberId}',
+                [App\Http\Controllers\ConsultantConversationController::class,'hostSend'])
+                ->whereNumber('eventId')
+                ->whereNumber('memberId')
+                ->name('cafe.consultant-conversation.host-send');
+
         Route::get('header-resource-modal',
                         [App\Http\Controllers\ResearchCafeController::class,'header_resource_modal'])
                         ->name('header-resource-modal');

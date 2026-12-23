@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\ConsultantConversation;
 use App\Models\ConsultantMessage;
+use App\Models\ResearchCafe;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -95,6 +96,7 @@ class ConsultantConversationController extends Controller
         if ($this->isLocked($lockAt)) {
             return response([
                 'msg' => 'This conversation is locked and can no longer receive new messages.',
+                'locked' => true,
             ], 422);
         }
 
@@ -135,6 +137,231 @@ class ConsultantConversationController extends Controller
     }
 
     /**
+     * GET: thread for the host/consultant's session member message modal.
+     */
+    public function hostShow(Request $req, $eventId, $memberId)
+    {
+        $host = Auth::guard('researchcafe')->user();
+        $booking = $this->bookingForHost((int) $host->id, (int) $eventId, (int) $memberId);
+        $participant = ResearchCafe::find((int) $memberId);
+
+        if (!$booking || !$participant) {
+            return response()->json(["msg" => "Conversation not found."], 404);
+        }
+
+        $lockAt = $this->lockAt($booking);
+        $locked = $this->isLocked($lockAt);
+
+        $conversation = ConsultantConversation::where('event_id', $booking->id)
+            ->where('member_id', $participant->id)
+            ->first();
+
+        $messages = $conversation
+            ? $conversation->messages()->orderBy('id')->get()
+            : collect();
+
+        if ($conversation) {
+            if ($messages->isNotEmpty()) {
+                // Host opened the thread — mark member messages as read.
+                $conversation->admin_last_read_at = now();
+            }
+            $desiredStatus = $locked ? 'locked' : 'open';
+            if ($conversation->status !== $desiredStatus) {
+                $conversation->status = $desiredStatus;
+            }
+            if ($conversation->isDirty()) {
+                $conversation->save();
+            }
+        }
+
+        $tz = local_tz($host);
+
+        return response()->json([
+            'conversation_id' => $conversation->id ?? null,
+            'locked' => $locked,
+            'lock_at' => $lockAt ? $lockAt->format('c') : null,
+            'messages' => $messages
+                ->map(fn (ConsultantMessage $message) => $this->payload($message, $booking, $participant, $tz))
+                ->values(),
+        ]);
+    }
+
+    /**
+     * POST: host/consultant replies in the thread for a participant.
+     */
+    public function hostSend(Request $req, $eventId, $memberId)
+    {
+        $host = Auth::guard('researchcafe')->user();
+        $booking = $this->bookingForHost((int) $host->id, (int) $eventId, (int) $memberId);
+        $participant = ResearchCafe::find((int) $memberId);
+
+        if (!$booking || !$participant) {
+            return response()->json(["msg" => "Conversation not found."], 404);
+        }
+
+        $validator = \Validator::make($req->all(), [
+            'body' => ['required', 'string', 'max:20000'],
+        ]);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $lockAt = $this->lockAt($booking);
+        if ($this->isLocked($lockAt)) {
+            return response([
+                'msg' => 'This conversation is locked and can no longer receive new messages.',
+                'locked' => true,
+            ], 422);
+        }
+
+        $body = $this->sanitizeHtml((string) $req->input('body'));
+
+        if ($this->plainText($body) === '') {
+            return response(['msg' => 'Please type your message first.'], 422);
+        }
+
+        $conversation = ConsultantConversation::firstOrNew([
+            'event_id' => $booking->id,
+            'member_id' => $participant->id,
+        ]);
+
+        $conversation->booking_id = $booking->booking_id;
+        $conversation->consultant_member_id = $host->id;
+        $conversation->consultant_company_id = null;
+        $conversation->status = 'open';
+        $conversation->save();
+
+        $message = $conversation->messages()->create([
+            'sender_type' => 'admin',
+            'sender_id' => $host->id,
+            'body' => $body,
+        ]);
+
+        $conversation->forceFill([
+            'last_message_at' => $message->created_at,
+            'admin_last_read_at' => $message->created_at,
+        ])->save();
+
+        return response()->json([
+            'msg' => 'Message sent.',
+            'conversation_id' => $conversation->id,
+            'message' => $this->payload($message, $booking, $participant, local_tz($host)),
+        ]);
+    }
+
+    /**
+     * GET: thread for the admin session member message modal.
+     */
+    public function adminShow(Request $req, $eventId, $memberId)
+    {
+        $admin = Auth::guard('admin')->user();
+        $booking = $this->bookingForAdmin((int) $eventId, (int) $memberId);
+        $participant = ResearchCafe::find((int) $memberId);
+
+        if (!$booking || !$participant) {
+            return response()->json(["msg" => "Conversation not found."], 404);
+        }
+
+        $lockAt = $this->lockAt($booking);
+        $locked = $this->isLocked($lockAt);
+
+        $conversation = ConsultantConversation::where('event_id', $booking->id)
+            ->where('member_id', $participant->id)
+            ->first();
+
+        $messages = $conversation
+            ? $conversation->messages()->orderBy('id')->get()
+            : collect();
+
+        if ($conversation) {
+            if ($messages->isNotEmpty()) {
+                // Admin opened the thread — mark member messages as read.
+                $conversation->admin_last_read_at = now();
+            }
+            $desiredStatus = $locked ? 'locked' : 'open';
+            if ($conversation->status !== $desiredStatus) {
+                $conversation->status = $desiredStatus;
+            }
+            if ($conversation->isDirty()) {
+                $conversation->save();
+            }
+        }
+
+        $tz = local_tz($admin);
+
+        return response()->json([
+            'conversation_id' => $conversation->id ?? null,
+            'locked' => $locked,
+            'lock_at' => $lockAt ? $lockAt->format('c') : null,
+            'messages' => $messages
+                ->map(fn (ConsultantMessage $message) => $this->payload($message, $booking, $participant, $tz))
+                ->values(),
+        ]);
+    }
+
+    /**
+     * POST: admin replies in the thread for a participant.
+     *
+     * Unlike the member/host side, the admin can always reply — the 10-day
+     * lock only stops the participant from sending new messages.
+     */
+    public function adminSend(Request $req, $eventId, $memberId)
+    {
+        $admin = Auth::guard('admin')->user();
+        $booking = $this->bookingForAdmin((int) $eventId, (int) $memberId);
+        $participant = ResearchCafe::find((int) $memberId);
+
+        if (!$booking || !$participant) {
+            return response()->json(["msg" => "Conversation not found."], 404);
+        }
+
+        $validator = \Validator::make($req->all(), [
+            'body' => ['required', 'string', 'max:20000'],
+        ]);
+
+        if ($validator->fails()) {
+            return response(['msg' => $validator->errors()->first()], 422);
+        }
+
+        $body = $this->sanitizeHtml((string) $req->input('body'));
+
+        if ($this->plainText($body) === '') {
+            return response(['msg' => 'Please type your message first.'], 422);
+        }
+
+        $lockAt = $this->lockAt($booking);
+
+        $conversation = ConsultantConversation::firstOrNew([
+            'event_id' => $booking->id,
+            'member_id' => $participant->id,
+        ]);
+
+        $conversation->booking_id = $booking->booking_id;
+        $conversation->consultant_member_id = $booking->host_type === 'member' ? $booking->host_member_id : null;
+        $conversation->consultant_company_id = $booking->host_type === 'company' ? $booking->host_company_id : null;
+        $conversation->status = $this->isLocked($lockAt) ? 'locked' : 'open';
+        $conversation->save();
+
+        $message = $conversation->messages()->create([
+            'sender_type' => 'admin',
+            'sender_id' => $admin->id,
+            'body' => $body,
+        ]);
+
+        $conversation->forceFill([
+            'last_message_at' => $message->created_at,
+            'admin_last_read_at' => $message->created_at,
+        ])->save();
+
+        return response()->json([
+            'msg' => 'Message sent.',
+            'conversation_id' => $conversation->id,
+            'message' => $this->payload($message, $booking, $participant, local_tz($admin)),
+        ]);
+    }
+
+    /**
      * The member's seat booking for this event (published/updated events only).
      */
     private function bookingForMember(int $memberId, int $eventId)
@@ -145,6 +372,75 @@ class ConsultantConversationController extends Controller
             ->leftJoin('companies as c', 'c.id', '=', 'e.host_company_id')
             ->where('sr.member_id', $memberId)
             ->where('e.id', $eventId)
+            ->whereIn('e.action_type', ['publish', 'updated'])
+            ->select(
+                'e.id',
+                'e.title',
+                'e.start_date',
+                'e.end_date',
+                'e.time_zone',
+                'e.host_type',
+                'e.host_member_id',
+                'e.host_company_id',
+                'sr.id as booking_id',
+                'sr.ref_no',
+                'm.first_name as member_first_name',
+                'm.last_name as member_last_name',
+                'm.designation as member_designation',
+                'm.university as member_university',
+                'm.profile_photo as member_profile_photo',
+                'c.name as company_name',
+                'c.logo as company_logo'
+            )
+            ->first();
+    }
+
+    /**
+     * A participant's booking for an event hosted by the given host member.
+     */
+    private function bookingForHost(int $hostId, int $eventId, int $memberId)
+    {
+        return DB::table('seat_reservation_memberships as sr')
+            ->join('events as e', 'e.id', '=', 'sr.event_id')
+            ->leftJoin('research_cafes as m', 'm.id', '=', 'e.host_member_id')
+            ->leftJoin('companies as c', 'c.id', '=', 'e.host_company_id')
+            ->where('e.host_member_id', $hostId)
+            ->where('e.id', $eventId)
+            ->where('sr.member_id', $memberId)
+            ->whereIn('e.action_type', ['publish', 'updated'])
+            ->select(
+                'e.id',
+                'e.title',
+                'e.start_date',
+                'e.end_date',
+                'e.time_zone',
+                'e.host_type',
+                'e.host_member_id',
+                'e.host_company_id',
+                'sr.id as booking_id',
+                'sr.ref_no',
+                'm.first_name as member_first_name',
+                'm.last_name as member_last_name',
+                'm.designation as member_designation',
+                'm.university as member_university',
+                'm.profile_photo as member_profile_photo',
+                'c.name as company_name',
+                'c.logo as company_logo'
+            )
+            ->first();
+    }
+
+    /**
+     * A participant's booking for an event (admin view — any event).
+     */
+    private function bookingForAdmin(int $eventId, int $memberId)
+    {
+        return DB::table('seat_reservation_memberships as sr')
+            ->join('events as e', 'e.id', '=', 'sr.event_id')
+            ->leftJoin('research_cafes as m', 'm.id', '=', 'e.host_member_id')
+            ->leftJoin('companies as c', 'c.id', '=', 'e.host_company_id')
+            ->where('e.id', $eventId)
+            ->where('sr.member_id', $memberId)
             ->whereIn('e.action_type', ['publish', 'updated'])
             ->select(
                 'e.id',
@@ -199,7 +495,8 @@ class ConsultantConversationController extends Controller
         } else {
             $name = trim(($member->first_name ?? '') . ' ' . ($member->last_name ?? '')) ?: 'Member';
             $meta = '';
-            $avatarUrl = null;
+            // Show the member's photo when one exists, otherwise the initials fallback.
+            $avatarUrl = !empty($member->profile_photo) ? tmp_aws_media($member->profile_photo) : null;
             $initials = $this->initials($name);
         }
 

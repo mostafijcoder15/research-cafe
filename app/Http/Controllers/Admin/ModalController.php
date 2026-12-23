@@ -138,7 +138,21 @@ class ModalController extends Controller{
                 ->get();
 
         }elseif($name=="admin_session_member_messages"){
+            $event = Event::where('id', $req->event_id)->firstOrFail();
+            $participant = ResearchCafe::findOrFail($req->member_id);
+            $booking = SeatReservationMembership::where('event_id', $event->id)
+                ->where('member_id', $participant->id)
+                ->firstOrFail();
 
+            $end = event_session_end($event);
+            $lockAt = $end ? $end->copy()->utc()->addDays(10) : null;
+            $locked = $lockAt !== null && Carbon::now('UTC')->greaterThanOrEqualTo($lockAt);
+
+            $data['event'] = $event;
+            $data['participant'] = $participant;
+            $data['conversationLocked'] = $locked;
+            $data['threadUrl'] = route('admin.consultant-conversation.show', [$event->id, $participant->id]);
+            $data['sendUrl'] = route('admin.consultant-conversation.send', [$event->id, $participant->id]);
         }else $name='default';
 
 

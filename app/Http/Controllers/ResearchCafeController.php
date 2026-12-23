@@ -1117,10 +1117,10 @@ class ResearchCafeController extends Controller
 
         $countries = Country::where('status',1)->orderBy('name','ASC')->get();
 
-        $walletAccessible = (int) ($cafeUser->has_cafe_wallet_access ?? 0) === 1;
-        $cafeWallet = $walletAccessible
-            ? CafeWallet::where('member_id', $cafeUser->id)->first()
+        $cafeWallet = $cafeUser
+            ? CafeWallet::where('member_id', $cafeUser->id)->where('status', 'active')->first()
             : null;
+        $walletAccessible = (int) ($cafeUser->has_cafe_wallet_access ?? 0) === 1 && $cafeWallet !== null;
 
         $data =[
             'cafeUser'=> $cafeUser,

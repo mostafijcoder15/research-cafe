@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\HostManagement;
 use App\Models\Event;
 use App\Models\SeatReservationMembership;
+use App\Models\ResearchCafe;
 use App\Models\Community;
 use Hash;
 use DB;
@@ -138,6 +139,25 @@ class ModalController extends Controller{
         }elseif($name=="my_community_event_details"){
 
         }elseif($name=="session_member_messages"){
+
+            $host = Auth::guard('researchcafe')->user();
+            $event = Event::where('id', $req->event_id)
+                ->where('host_member_id', $host->id)
+                ->firstOrFail();
+            $booking = SeatReservationMembership::where('event_id', $event->id)
+                ->where('member_id', $req->member_id)
+                ->firstOrFail();
+            $participant = ResearchCafe::findOrFail($req->member_id);
+
+            $end = event_session_end($event);
+            $lockAt = $end ? $end->copy()->utc()->addDays(10) : null;
+            $locked = $lockAt !== null && Carbon::now('UTC')->greaterThanOrEqualTo($lockAt);
+
+            $data['event'] = $event;
+            $data['participant'] = $participant;
+            $data['conversationLocked'] = $locked;
+            $data['threadUrl'] = route('cafe.consultant-conversation.host-show', [$event->id, $participant->id]);
+            $data['sendUrl'] = route('cafe.consultant-conversation.host-send', [$event->id, $participant->id]);
 
         }else $name='default';
 
